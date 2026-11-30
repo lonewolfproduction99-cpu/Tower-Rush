@@ -140,18 +140,27 @@ Put the owner's tower frames in `art/tower/` as `tower_0.png`, `tower_1.png`, �
 
 ## Levels and perks (replaces the upgrade shop)
 
-- **XP:** every broken piece gives XP equal to its strength (glass 1, concrete 2, metal 3, reinforced 6; partly drawn pieces 1). ObstacleGrid counts `BrokenHP`.
-- **Level up:** when the bar (under the HUD) is full, the run **pauses** and three random cards from the global `Perks` are offered. Tap one or press 1–3.
-  - **Passives** (up to level 5): gun damage, fire rate, accuracy, track speed, gem magnet. They raise the levels `Lv_<Upgrade>` of the `Upgrades` table, whose `Values` give the stats.
-  - **Actives** (up to level 3): ram, rockets, laser. The first pick puts it in a free slot, as a button at the bottom (keys 1–3 fire the slots). Picking it again cuts its recharge by `ActiveLevelCooldownCut` (20 %) per level.
-  - **Swapping:** with every slot full (`ActiveSlots` 3), a new active shows "tap a button below to replace it", or SKIP.
-- **Per run:** everything (level, perks, actives) resets each run.
-- **Settings:** `Tuning.XPBase` 25 (first level), `XPGrowth` 1.3 (each next level needs 30 % more), `XPPerHP` 1, `StartActives` (test only: start with all actives).
-- **Gems:** still collected and banked at game over, for a future use (see DESIGN_NOTES.md).
+- **XP:** every broken piece gives XP equal to its strength (glass 1, concrete 2, metal 3, reinforced 6; partly drawn 1).
+- **Level up:** a full bar **pauses** the run and offers 3 random cards (tap, or keys 1–3).
+- **Pacing:** `XPBase` 80, `XPGrowth` 1.3. Estimated from the generated buildings: about level 3 at the start of zone 2, then 5 / 7 / 9 / 11 by the ends of zones 2–5.
+- **Cap:** `LevelCap` 15. At the cap no more cards appear and the HUD shows "LV MAX"; the run is about how far that build gets.
+- **The cards** (global data `Perks`, 27 in all):
+  - **Passives** (up to 5 levels): gun damage, fire rate, accuracy, track speed, gem magnet (`Upgrades` table).
+  - **Actives** (6): ram, rockets, laser, overdrive, gas blower, shockwave. Taking one puts it in a free slot (bottom buttons, keys 1–3 fire the slots). With every slot full, a new active asks which button to replace, or SKIP.
+  - **Active perks** (global `Mods`), offered only once you own that active:
+    - **Ram:** size (22 px, just the tracks, up to 84 px, the whole tower), duration, damage, recharge.
+    - **Rockets:** more rockets, bigger blasts, recharge.
+    - **Laser:** duration, wider beam, recharge.
+    - **Overdrive:** duration, recharge.
+    - **Blower:** push distance, recharge.
+    - **Shockwave:** radius, recharge.
+
+    `Values[0]` is what you get when you first take the active.
+- **Per run:** everything resets each run. Gems are still banked (see DESIGN_NOTES.md for their future use).
 
 ## Power-ups (Phase 3, part 2)
 
-Three buttons sit in the bottom strip, y 892–952 (`Tuning.ButtonStripY`). Taps there neither aim nor fire the main gun. Tap a button, or press 1, 2 or 3, when it is ready. It fires, then recharges for its `Cooldown`, and a dark shade drains as it does; it glows yellow while active. All settings are in the global variable `PowerUps`. All three are unlocked for testing (`Unlocked` 1; 0 hides a button). `Tuning.PowerStartCharged` 1 makes them start ready.
+Up to three buttons (one per active slot) sit in the bottom strip, y 892–952 (`Tuning.ButtonStripY`). Taps there neither aim nor fire the main gun. Tap a button, or press 1, 2 or 3, when it is ready. It fires, then recharges for its `Cooldown`, and a dark shade drains as it does; it glows yellow while active. All settings are in the global variable `PowerUps`. All three are unlocked for testing (`Unlocked` 1; 0 hides a button). `Tuning.PowerStartCharged` 1 makes them start ready.
 
 | Power | What it does | Settings |
 |---|---|---|
@@ -197,3 +206,13 @@ Not handled yet: tapping a power button with a second finger while the first hol
   - The rules live in `ZONES` in that script; output is `data/generated_formations.json` (fixed seed, so the same buildings each rebuild).
 - **Region sets:** each region spawns from `RegionDecks[region]`: its generated buildings, plus the owner's hand-drawn formations whose difficulty fits that zone (twice, so they show up often). The first two obstacles of a run come from the easy zone-1 set.
 - **Tests:** `levels` (7 checks: XP, pause and cards, choosing, actives in slots, swapping, reset) and `zones` (each region spawns from its own set).
+
+### New actives (Dec 2026)
+
+| Active | What it does | Perks |
+|---|---|---|
+| OVERDRIVE | for its duration the gun fires `FireMult` (2) times as fast and does +`DamageBonus` (1) damage | duration 5 / 6.5 / 8 / 10 s; recharge 20 / 16.5 / 13.5 / 11 s |
+| GAS BLOWER | shoves the gas cloud back (shown as "GAS -15 m") | push 150 / 200 / 260 / 330 px; recharge 25 / 21 / 17.5 / 14 s |
+| SHOCKWAVE | a blast just ahead of the tower: `Damage` (3) to every piece within the radius | radius 70 / 90 / 110 / 130 px; recharge 16 / 13 / 10.5 / 8.5 s |
+
+**Only code-built buildings now:** the owner's earlier hand-drawn obstacles are retired (`art/formations/retired/`) and no longer spawn. Every obstacle comes from `tools/generate_buildings.py` and the owner's material tiles.

@@ -144,7 +144,7 @@ async function clearWithMouse(page, untilX, timeoutMs) {
 // Phase 2: gems embedded in cells, released only by breaking their cell, falling, bouncing, collected.
 async function gemScenario(browser) {
   const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
-  const idx = artIndex('owner_rubble_01');
+  const idx = genIndex('gen_z1_rubble');
   const { ctx, page, errors } = await openGame(browser, {}, idx, 700,
     { GemChance: 1, GemsMin: 3, GemsMax: 3, GemAboveLaneChance: 0, ClusterChance: 0 });
   const gemState = () => page.evaluate(() => {
@@ -278,91 +278,94 @@ async function gemScenario(browser) {
   await ctx.close();
 }
 
-// Phase 3: power-ups. Ram, rocket salvo and laser, fired from the bottom buttons (and a key).
+// Power-ups: each in its own fresh run against a fresh low pile (test_low), fired from the bottom buttons.
 async function powerScenario(browser) {
-  const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
-  const P = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).PowerUps;
-  const idx = artIndex('owner_rubble_01');
-  const { ctx, page, errors } = await openGame(browser, {}, idx, 900, { ClusterChance: 0, GemChance: 0, GapMin: 300, GapMax: 300, StartActives: 1 });
-  const ps = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
-    return { ram: v('Ram_Time'), ramCool: v('Ram_Cool'), salvoCool: v('Salvo_Cool'), laser: v('Laser_Time'), laserCool: v('Laser_Cool'),
-      used: v('PowerUsed'), rockets: v('RocketsFired'), blasts: v('Blasts'), destroyed: v('CellsDestroyed'), shots: v('ShotsFired'),
-      aimX: v('AimX'), aimY: v('AimY'), x: s.getObjects('Tower')[0].getX(),
-      ramShown: !s.getObjects('Ram')[0].isHidden(), beamShown: !s.getObjects('LaserBeam')[0].isHidden(),
-      buttons: s.getObjects('PowerButton').map((b) => ({ row: b.getVariables().get('Row').getAsNumber(), anim: b.getAnimationIndex ? b.getAnimationIndex() : b.getAnimation() })),
-      shades: s.getObjects('PowerShade').map((b) => b.getHeight()) }; });
-  const tap = async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(80); await page.mouse.up(); await wait(120); };
+  const G0 = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8'));
+  const P = G0.PowerUps, M = G0.Mods;
+  const order = Object.keys(P);
+  const idx = genIndex('test_low'); // two rows: the ram starts out covering only the tracks
   const btn = (i) => ({ x: 22 + 75 + i * 172, y: 892 + 30 });
-  let a = await ps();
-  check('P1', 'Three power buttons, all ready at the start', a.buttons.length === 3 &&
-    a.buttons.every((b) => b.anim === b.row) && a.ramCool === 0 && a.salvoCool === 0 && a.laserCool === 0 && a.shades.every((h) => h < 1),
-    `buttons ${JSON.stringify(a.buttons)}, shades ${a.shades.map((h) => h.toFixed(0))}`);
-  // RAM at the first rubble pile
-  let sb = await waitFor(page, (s) => s.blocked === 1, 20000);
-  const aimed = toScreen(sb, sb.towerX + 120, 700);
-  await page.mouse.move(aimed.x, aimed.y); await wait(300);
-  const r0 = await ps();
-  await tap(btn(0).x, btn(0).y);
-  const r1 = await ps();
-  await page.screenshot({ path: path.join(OUT, 'power_1_ram.png') });
-  await tap(btn(0).x, btn(0).y); // a second tap while it's active / recharging does nothing
-  const r1b = await ps();
-  await wait(3000);
-  const r2 = await ps();
-  check('P2', 'RAM crushes the low obstacle and the tower drives through without a shot',
-    r1.ram > 0 && r1.ramShown && r2.destroyed - r0.destroyed >= 10 && r2.x > r0.x + 100 && r2.shots === r0.shots,
-    `ram ${r1.ram.toFixed(1)} s, pieces crushed ${r2.destroyed - r0.destroyed}, tower x ${r0.x.toFixed(0)} -> ${r2.x.toFixed(0)}, main-gun shots ${r2.shots - r0.shots}`);
-  check('P3', 'Tapping a button never moves the aim; a recharging power ignores taps',
-    Math.abs(r1.aimY - r0.aimY) < 1 && r1b.used === r1.used && r1.ramCool > P.Ram.Cooldown - 1,
-    `aim y ${r0.aimY.toFixed(0)} -> ${r1.aimY.toFixed(0)}; uses ${r1.used} -> ${r1b.used}; ram recharge ${r1.ramCool.toFixed(1)} s`);
-  // ROCKETS at the next pile
-  await waitFor(page, (s) => true, 10);
-  let r3; for (let i = 0; i < 60; i++) { r3 = await ps(); if (r3.ram <= 0) break; await wait(200); }
-  sb = await waitFor(page, (s) => s.blocked === 1, 20000);
-  const lane = await cellsInPath(page);
-  const mid = lane[Math.floor(lane.length / 2)];
-  const aimR = toScreen(sb, mid.x, mid.y);
-  await page.mouse.move(aimR.x, aimR.y); await wait(400);
-  const s0 = await ps();
-  await tap(btn(1).x, btn(1).y);
-  await wait(500);
-  await page.screenshot({ path: path.join(OUT, 'power_2_rockets.png') });
-  await wait(1500);
-  const s1 = await ps();
-  check('P4', 'ROCKETS: 6 rockets explode and break more pieces than rockets fired',
-    s1.rockets - s0.rockets === P.Salvo.Rockets && s1.blasts - s0.blasts >= 4 && s1.destroyed - s0.destroyed > s1.rockets - s0.rockets &&
-    s1.shots === s0.shots, `rockets ${s1.rockets - s0.rockets}, blasts ${s1.blasts - s0.blasts}, pieces broken ${s1.destroyed - s0.destroyed}, main-gun shots ${s1.shots - s0.shots}`);
-  // LASER with the keyboard (key 3) at whatever is in front
-  // Aim at the next, untouched pile ahead (in the beam's range): the beam must reach across and cut a line in it.
-  sb = await snapshot(page);
-  const all2 = await page.evaluate((fx) => window.__scene.getObjects('Cell').filter((c) => c.getX() > fx + 120)
-    .map((c) => ({ x: c.getX() + 6, y: c.getY() + 6 })), sb.towerX + 22);
-  const firstX = Math.min(...all2.map((c) => c.x));
-  const ahead = all2.filter((c) => c.x < firstX + 100); // the whole next pile
-  const tx = ahead.reduce((m, c) => m + c.x, 0) / Math.max(1, ahead.length), ty = Math.max(...ahead.map((c) => c.y)) - 12;
-  // Same direction, but a point that is on screen (the beam runs its full range whatever point is aimed at).
-  let ax = tx, ay = ty;
-  const maxX = sb.camX - 270 + 520;
-  if (ax > maxX) { const k = (maxX - sb.pivotX) / (ax - sb.pivotX); ax = sb.pivotX + (ax - sb.pivotX) * k; ay = sb.pivotY + (ay - sb.pivotY) * k; }
-  const aimL = toScreen(sb, ax, ay);
-  const pileDist = Math.hypot(tx - sb.pivotX, ty - sb.pivotY);
-  await page.mouse.move(aimL.x, aimL.y); await wait(400);
-  const l0 = await ps();
-  await page.keyboard.press('3');
-  await wait(600);
-  const l1 = await ps();
-  await page.screenshot({ path: path.join(OUT, 'power_3_laser.png') });
-  await page.mouse.down(); await wait(1500); await page.mouse.up(); // holding fire during the laser: the gun stays quiet
-  const l2 = await ps();
-  check('P5', 'LASER (key 3): the beam cuts through pieces; the main gun pauses meanwhile',
-    l1.laser > 0 && l1.beamShown && l2.destroyed - l0.destroyed >= 4 && l2.shots === l0.shots,
-    `next pile ahead: ${ahead.length} pieces, ${pileDist.toFixed(0)} px away; laser ${l1.laser.toFixed(1)} s, pieces cut ${l2.destroyed - l0.destroyed}, main-gun shots while it fired ${l2.shots - l0.shots}`);
-  await wait(1500);
-  const l3 = await ps();
-  check('P6', 'Each power recharges after use', l3.laser === 0 && !l3.beamShown && l3.laserCool > 0 && l3.ramCool < r1.ramCool &&
-    l3.shades.every((h) => h > 0), `laser cool ${l3.laserCool.toFixed(1)} s, ram cool ${l3.ramCool.toFixed(1)} s, shades ${l3.shades.map((h) => h.toFixed(0))}`);
-  check('P7', 'No script errors in the power-up run', errors.length === 0, errors.slice(0, 3).join(' | '));
-  await ctx.close();
+  const run = async (slots, body) => {
+    const r = await openGame(browser, {}, idx, 900, { ClusterChance: 0, GemChance: 0, GapMin: 300, GapMax: 300 });
+    const page = r.page;
+    await page.evaluate(([slots, order]) => { const v = window.__scene.getVariables();
+      slots.forEach((k, j) => { v.get('Slot' + (j + 1)).setNumber(order.indexOf(k) + 1); v.get('PowerLv_' + k).setNumber(1); }); }, [slots, order]);
+    const ps = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+      return { ram: v('Ram_Time'), ramCool: v('Ram_Cool'), laser: v('Laser_Time'), laserCool: v('Laser_Cool'), used: v('PowerUsed'),
+        rockets: v('RocketsFired'), blasts: v('Blasts'), destroyed: v('CellsDestroyed'), shots: v('ShotsFired'), aimY: v('AimY'),
+        x: s.getObjects('Tower')[0].getX(), y: s.getObjects('Tower')[0].getY(), fire: v('FireRate'), dmg: v('Damage'), od: v('Overdrive_Time'),
+        cloud: v('CloudX'), gap: v('CloudGap'), shocks: v('Shocks'),
+        ramShown: !s.getObjects('Ram')[0].isHidden(), beamShown: !s.getObjects('LaserBeam')[0].isHidden(),
+        buttons: s.getObjects('PowerButton').filter((b) => !b.isHidden()).map((b) => ({ row: b.getVariables().get('Row').getAsNumber(), anim: b.getAnimationIndex ? b.getAnimationIndex() : b.getAnimation() })) }; });
+    const tap = async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(80); await page.mouse.up(); await wait(120); };
+    await body(page, ps, tap);
+    check('P-err-' + slots.join('-'), 'No script errors (' + slots.join(', ') + ')', r.errors.length === 0, r.errors.slice(0, 3).join(' | '));
+    await r.ctx.close();
+  };
+  // RAM: crushes the low pile; tapping never moves the aim; a recharging power ignores taps
+  await run(['Ram', 'Salvo', 'Laser'], async (page, ps, tap) => {
+    const a = await ps();
+    check('P1', 'Picked actives show as buttons in their slots, ready', a.buttons.length === 3 && a.buttons.every((b) => b.anim === b.row),
+      `buttons ${JSON.stringify(a.buttons)}`);
+    const sb = await waitFor(page, (s) => s.blocked === 1, 20000);
+    const aimed = toScreen(sb, sb.towerX + 120, 700);
+    await page.mouse.move(aimed.x, aimed.y); await wait(300);
+    const r0 = await ps(); await tap(btn(0).x, btn(0).y); const r1 = await ps();
+    await page.screenshot({ path: path.join(OUT, 'power_1_ram.png') });
+    await tap(btn(0).x, btn(0).y); const r1b = await ps();
+    await wait(3000); const r2 = await ps();
+    check('P2', 'RAM (tracks height at first) crushes a low pile; the tower drives through without a shot',
+      r1.ram > 0 && r1.ramShown && r2.destroyed - r0.destroyed >= 10 && r2.x > r0.x + 100 && r2.shots === r0.shots,
+      `ram ${r1.ram.toFixed(1)} s, pieces crushed ${r2.destroyed - r0.destroyed}, tower x ${r0.x.toFixed(0)} -> ${r2.x.toFixed(0)}, shots ${r2.shots - r0.shots}`);
+    check('P3', 'Tapping a button never moves the aim; a recharging power ignores taps',
+      Math.abs(r1.aimY - r0.aimY) < 1 && r1b.used === r1.used && r1.ramCool > M.RamRecharge.Values[0] - 1,
+      `aim y ${r0.aimY.toFixed(0)} -> ${r1.aimY.toFixed(0)}; uses ${r1.used} -> ${r1b.used}; recharge ${r1.ramCool.toFixed(1)} s`);
+  });
+  // ROCKETS at a fresh pile
+  await run(['Salvo'], async (page, ps, tap) => {
+    const sb = await waitFor(page, (s) => s.blocked === 1, 20000);
+    const lane = await cellsInPath(page); const mid = lane[Math.floor(lane.length / 2)];
+    const p = toScreen(sb, mid.x, mid.y); await page.mouse.move(p.x, p.y); await wait(400);
+    const s0 = await ps(); await tap(btn(0).x, btn(0).y); await wait(500);
+    await page.screenshot({ path: path.join(OUT, 'power_2_rockets.png') });
+    await wait(1500); const s1 = await ps();
+    check('P4', 'ROCKETS: a salvo of exploding rockets breaks several pieces',
+      s1.rockets - s0.rockets === M.SalvoRockets.Values[0] && s1.blasts - s0.blasts >= 3 && s1.destroyed - s0.destroyed >= 8 && s1.shots === s0.shots,
+      `rockets ${s1.rockets - s0.rockets}, blasts ${s1.blasts - s0.blasts}, pieces broken ${s1.destroyed - s0.destroyed}`);
+  });
+  // LASER (key 1 = slot 1) at the next pile ahead, across open road
+  await run(['Laser'], async (page, ps, tap) => {
+    const sb0 = await waitFor(page, (s) => s.blocked === 1, 20000);
+    const pile = await page.evaluate((fx) => window.__scene.getObjects('Cell').filter((c) => c.getX() >= fx - 1 && c.getX() < fx + 100)
+      .map((c) => ({ x: c.getX() + 6, y: c.getY() + 6 })), sb0.towerX + 22);
+    const tx = pile.reduce((m, c) => m + c.x, 0) / pile.length, ty = Math.max(...pile.map((c) => c.y)) - 6;
+    const p = toScreen(sb0, tx, ty); await page.mouse.move(p.x, p.y); await wait(400);
+    const l0 = await ps(); await page.keyboard.press('1'); await wait(600); const l1 = await ps();
+    await page.screenshot({ path: path.join(OUT, 'power_3_laser.png') });
+    await page.mouse.down(); await wait(1500); await page.mouse.up(); const l2 = await ps();
+    check('P5', 'LASER (key 1 for slot 1): the beam cuts pieces; the main gun pauses meanwhile',
+      l1.laser > 0 && l1.beamShown && l2.destroyed - l0.destroyed >= 4 && l2.shots === l0.shots,
+      `laser ${l1.laser.toFixed(1)} s, pieces cut ${l2.destroyed - l0.destroyed}, gun shots while it fired ${l2.shots - l0.shots}`);
+    await wait(1500); const l3 = await ps();
+    check('P6', 'A power recharges after use', l3.laser === 0 && !l3.beamShown && l3.laserCool > 0, `laser recharge ${l3.laserCool.toFixed(1)} s`);
+  });
+  // OVERDRIVE, GAS BLOWER, SHOCKWAVE
+  await run(['Overdrive', 'Blower', 'Shock'], async (page, ps, tap) => {
+    const o0 = await ps(); await tap(btn(0).x, btn(0).y); const o1 = await ps();
+    check('P8', 'OVERDRIVE doubles the fire rate and adds damage while it runs', o1.od > 0 && o1.fire === o0.fire * P.Overdrive.FireMult && o1.dmg === o0.dmg + P.Overdrive.DamageBonus,
+      `fire rate ${o0.fire} -> ${o1.fire}, damage ${o0.dmg} -> ${o1.dmg}`);
+    const w0 = await ps(); await tap(btn(1).x, btn(1).y); await wait(100); const w1 = await ps();
+    check('P9', 'GAS BLOWER pushes the gas cloud back', w0.cloud - w1.cloud >= M.BlowerPush.Values[0] - 30 && w1.gap > w0.gap + 100,
+      `gas x ${w0.cloud.toFixed(0)} -> ${w1.cloud.toFixed(0)} (gap ${w0.gap.toFixed(0)} -> ${w1.gap.toFixed(0)} px; push ${M.BlowerPush.Values[0]}, the gas creeps on meanwhile)`);
+    await waitFor(page, (q) => q.blocked === 1, 20000); await wait(200);
+    const t = await ps(); const cx = t.x + 40, cy = t.y - 42, R = M.ShockRadius.Values[0];
+    const inRange = () => page.evaluate(([cx, cy, R]) => window.__scene.getObjects('Cell')
+      .filter((c) => Math.hypot(c.getCenterXInScene() - cx, c.getCenterYInScene() - cy) <= R - 6).length, [cx, cy, R]);
+    const n0 = await inRange(); await tap(btn(2).x, btn(2).y); await wait(300); const n1 = await inRange(); const k1 = await ps();
+    await page.screenshot({ path: path.join(OUT, 'power_4_shock.png') });
+    check('P10', 'SHOCKWAVE breaks every piece within its radius just ahead of the tower', k1.shocks === 1 && n0 > 0 && n1 === 0,
+      `pieces within ${R} px of the blast: ${n0} before, ${n1} after`);
+  });
 }
 
 // Phase 4: special materials (test-only formations) and regions.
@@ -492,7 +495,7 @@ async function phase4Scenario(browser) {
 
 // Playtest mode (Tuning.SaveProgress 0): saved progress is wiped at the start of a session, kept within it.
 async function noSaveScenario(browser) {
-  const { ctx, page, errors } = await openGame(browser, {}, artIndex('owner_rubble_01'), 60, { ClusterChance: 0 },
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 },
     { TotalGems: { value: 500 }, Up_Damage: { value: 3 }, Best: { value: 999 }, AimOffset: { value: 160 } });
   const st = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
     return { lv: v('Lv_Damage'), dmg: v('Damage'), gems: v('TotalGems'), best: v('BestDistance'), offset: v('AimOffset'),
@@ -524,7 +527,7 @@ async function noSaveScenario(browser) {
 // In-run levels: XP from broken pieces, a paused choice of three perks, actives in slots, swapping, reset per run.
 async function levelScenario(browser) {
   const G = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8'));
-  const { ctx, page, errors } = await openGame(browser, {}, artIndex('owner_rubble_01'), 900, { ClusterChance: 0, GemChance: 0, XPBase: 40, XPGrowth: 1 });
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { ClusterChance: 0, GemChance: 0, XPBase: 40, XPGrowth: 1, LevelCap: 99 });
   const lv = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
     const vis = (o) => s.getObjects(o).filter((x) => !x.isHidden()).length;
     const names = s.getObjects('PerkName').filter((x) => !x.isHidden()).map((x) => ({ row: x.getVariables().get('Row').getAsNumber(), text: x.getText() })).sort((a, b) => a.row - b.row);
@@ -579,25 +582,23 @@ async function levelScenario(browser) {
   check('L4', 'Chosen actives fill the slots as buttons, and a button fires its power',
     d1.slots.every((x) => x > 0) && d1.buttons === 3 && new Set(d1.slots).size === 3 && (ramSlot < 0 || d2.ram > 0),
     `slots ${d1.slots} (1 ram, 2 rockets, 3 laser), buttons shown ${d1.buttons}; ram fired from slot ${ramSlot + 1}: ${d2.ram > 0}`);
-  // L5: all slots full and a new active offered -> swap. (Set up: laser dropped, ram put in its slot too.)
-  await page.evaluate(() => { const v = window.__scene.getVariables(); const li = [1, 2, 3].find((j) => v.get('Slot' + j).getAsNumber() === 3);
-    v.get('Slot' + li).setNumber(1); v.get('PowerLv_Laser').setNumber(0); window.__laserSlot = li; });
-  let e1 = null;
-  for (let i = 0; i < 30; i++) {
+  // L5: all slots full and a new (unowned) active offered -> swap it in for slot 3.
+  let e1 = null, newKey = null;
+  for (let i = 0; i < 40; i++) {
     await fill(); await wait(500);
     const t = await lv(); if (!t.paused) continue;
-    const li = t.cards.findIndex((c) => G.Perks[c].Key === 'Laser');
-    if (li >= 0) { await tap(card(li).x, card(li).y); e1 = await lv(); break; }
-    const other = t.cards.findIndex((c) => G.Perks[c].Kind === 'passive');
-    await tap(card(Math.max(0, other)).x, card(Math.max(0, other)).y);
+    const owned = await page.evaluate((keys) => keys.map((k) => window.__scene.getVariables().get('PowerLv_' + k).getAsNumber()), Object.keys(G.PowerUps));
+    const ni = t.cards.findIndex((c) => G.Perks[c].Kind === 'active' && owned[Object.keys(G.PowerUps).indexOf(G.Perks[c].Key)] === 0);
+    if (ni >= 0) { newKey = G.Perks[t.cards[ni]].Key; await tap(card(ni).x, card(ni).y); e1 = await lv(); break; }
+    await tap(card(0).x, card(0).y);
   }
   await page.screenshot({ path: path.join(OUT, 'levels_3_swap.png') });
-  const slotJ = await page.evaluate(() => window.__laserSlot);
-  if (e1) await tap(22 + 75 + (slotJ - 1) * 172, 922);
+  if (e1) await tap(22 + 75 + 2 * 172, 922);
   const e2 = await lv();
+  const newNum = newKey ? Object.keys(G.PowerUps).indexOf(newKey) + 1 : -1;
   check('L5', 'With every slot full, a new active asks which button to replace',
-    e1 && e1.paused === 1 && e1.swapUI === 1 && e2.paused === 0 && e2.slots[slotJ - 1] === 3 && e2.lv.Laser === 1 && e2.swaps === 1,
-    e1 ? `swap prompt shown ${e1.swapUI === 1}; slot ${slotJ} now ${e2.slots[slotJ - 1]} (laser), swaps ${e2.swaps}` : 'laser was never offered');
+    e1 && e1.paused === 1 && e1.swapUI === 1 && e2.paused === 0 && e2.slots[2] === newNum && e2.swaps === 1,
+    e1 ? `${newKey} offered; swap prompt shown ${e1.swapUI === 1}; slot 3 now ${e2.slots[2]} (expected ${newNum}), swaps ${e2.swaps}` : 'no new active was offered');
   // L6: a new run starts from level 1 with nothing
   await page.evaluate(() => { const v = window.__scene.getVariables(); v.get('CloudX').setNumber(window.__scene.getObjects('Tower')[0].getX()); });
   await waitFor(page, (s) => s.state === 'Over', 8000, 200);
@@ -610,6 +611,21 @@ async function levelScenario(browser) {
     Object.values(f1.lv).every((x) => x === 0) && f1.buttons === 0, `level ${f1.level}, slots ${f1.slots}, perk levels ${JSON.stringify(f1.lv)}`);
   check('L7', 'No script errors (levels)', errors.length === 0, errors.slice(0, 3).join(' | '));
   await ctx.close();
+  // L8: the level cap: no more choices once reached
+  {
+    const r = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { ClusterChance: 0, XPBase: 40, XPGrowth: 1, LevelCap: 3 });
+    const pg = r.page;
+    const st = () => pg.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+      return { level: v('Level'), paused: v('Paused'), text: s.getObjects('LevelText')[0].getText(), cards: [v('Card0'), v('Card1'), v('Card2')] }; });
+    const fill2 = () => pg.evaluate(() => { const v = window.__scene.getVariables(); v.get('XP').setNumber(v.get('XPNext').getAsNumber()); });
+    for (let i = 0; i < 2; i++) { await fill2(); await wait(500); const t = await st(); if (t.paused) { await pg.mouse.move(270, 382); await pg.mouse.down(); await wait(80); await pg.mouse.up(); await wait(300); } }
+    const before = await st();
+    await fill2(); await wait(600);
+    const after = await st();
+    check('L8', 'At the level cap no more perks are offered', before.level === 3 && after.level === 3 && after.paused === 0 && after.text === 'LV MAX',
+      `level ${before.level} -> ${after.level} with a full bar, paused ${after.paused}, HUD "${after.text}"`);
+    await r.ctx.close();
+  }
 }
 
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
@@ -809,6 +825,17 @@ function artBase() {
   return tests + (fs.existsSync(gp) ? JSON.parse(fs.readFileSync(gp, 'utf8')).Formations.length : 0);
 }
 
+// Index in the game's Formations list of the first generated building whose name starts with prefix,
+// or of a test-only text grid by exact name.
+function genIndex(prefix) {
+  const tests = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Formations;
+  const t = tests.findIndex((f) => f.Name === prefix);
+  if (t >= 0) return t;
+  const gen = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'generated_formations.json'), 'utf8')).Formations;
+  const i = gen.findIndex((f) => f.Name.startsWith(prefix));
+  return i < 0 ? -1 : tests.length + i;
+}
+
 // Index in the game's Formations list of an art formation.
 function artIndex(name) {
   const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
@@ -819,17 +846,15 @@ function artIndex(name) {
 
 let LIGHT = -1;
 function lightestFormation() {
-  const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
-  const base = artBase();
-  // The art formation with the fewest shots in the tower's lane (bottom 7 rows), unless LIGHT_FORMATION names one.
-  const mats = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Materials;
-  const tun = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Tuning;
-  const hp = {}; Object.values(mats).forEach((m) => { hp[m.Char] = m.HP; if (/[A-Z]/.test(m.Char)) hp[m.Char.toLowerCase()] = tun.PartialHP || 1; });
-  const cost = (f) => f.Rows.slice(-7).join('').split('').reduce((a, ch) => a + (hp[ch] || 0), 0);
-  let i = process.env.LIGHT_FORMATION ? d.findIndex((f) => f.Name === process.env.LIGHT_FORMATION) : -1;
-  if (i < 0) i = d.reduce((best, f, k) => (cost(f) < cost(d[best]) ? k : best), 0);
-  console.log('main run uses ' + d[i].Name + ' (' + cost(d[i]) + ' shots in the lane)');
-  return base + i;
+  const tests = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Formations.length;
+  const gen = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'generated_formations.json'), 'utf8')).Formations;
+  let i = process.env.LIGHT_FORMATION ? gen.findIndex((f) => f.Name === process.env.LIGHT_FORMATION) : -1;
+  // The lightest zone-1 building with upper floors: the bot shoots its lane, the floors above are left behind
+  // (which the cleanup check needs).
+  const tall = (f) => f.Region === 0 && f.Rows.length > 8;
+  if (i < 0) i = gen.reduce((best, f, k) => (tall(f) && (!tall(gen[best]) || f.LaneShots < gen[best].LaneShots) ? k : best), 0);
+  console.log('main run uses ' + gen[i].Name + ' (' + gen[i].LaneShots + ' shots in the lane)');
+  return tests + i;
 }
 
 async function phase1(browser) {

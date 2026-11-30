@@ -71,6 +71,8 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Actives live in Slot1..3 (power number = position in PowerUps + 1). Buttons follow the slots; `eff_cooldown()` scales by PowerLv.
 - Formations order: test text grids, generated buildings (`data/generated_formations.json`), art. Tests use `artBase()` / `artIndex()`. `openGame` defaults `XPBase` to 999999 (no level-ups) unless a test passes it.
 - Owner tiles: `art/tiles/tile_*.png` (protected, copied by the build).
+- Perks: kinds passive / active (Max 1) / mod (`Mods.<Power><Stat>`, offered only once that active is owned). `mod(name)` and `eff_cooldown()` / `duration()` read them. `LevelCap` stops level-ups.
+- The owner's hand-drawn obstacles are retired (`art/formations/retired/`); only generated buildings spawn. Tests use `genIndex(prefix)`; `test_low` is a 2-row test pile.
 
 ## Gotchas
 

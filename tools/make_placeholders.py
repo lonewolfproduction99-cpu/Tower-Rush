@@ -368,8 +368,9 @@ def power_art():
     d.rectangle([0, 2, 31, 5], fill=(255, 140, 150, 230))
     d.rectangle([0, 3, 31, 4], fill=(255, 255, 255, 255))
     out = {"power_ram.png": ram, "power_rocket.png": rocket, "power_blast.png": blast, "power_laser.png": laser}
-    for key, label, col in (("ram", "1 RAM", (150, 150, 140)), ("salvo", "2 ROCKETS", (220, 110, 50)),
-                            ("laser", "3 LASER", (230, 60, 80))):
+    for key, label, col in (("ram", "RAM", (150, 150, 140)), ("salvo", "ROCKETS", (220, 110, 50)),
+                            ("laser", "LASER", (230, 60, 80)), ("overdrive", "OVERDRIVE", (240, 200, 60)),
+                            ("blower", "BLOWER", (120, 220, 120)), ("shock", "SHOCK", (110, 170, 255))):
         b = rgba(150, 60)
         d = ImageDraw.Draw(b)
         d.rectangle([0, 0, 149, 59], fill=(30, 32, 36, 235), outline=col, width=3)

@@ -430,6 +430,10 @@ def upgrade_manager():
             ev([cmp(tune("SaveProgress"), "=", "0")], [A("DeleteFichier", q("TowerRush"))]),
         ]),
         ev([], [setv(u["Stat"], "=", "GlobalVariable(Upgrades.%s.Values[Variable(Lv_%s)])" % (k, k)) for k, u in UPGRADES]),
+        comment("Overdrive (an active power) boosts the gun while it runs."),
+        ev([isv("Overdrive_Time", ">", "0")], [
+            setv("FireRate", "*", "GlobalVariable(PowerUps.Overdrive.FireMult)"),
+            setv("Damage", "+", "GlobalVariable(PowerUps.Overdrive.DamageBonus)")]),
     ]
 
 
@@ -438,14 +442,17 @@ POWER_ORDER = list(DATA["PowerUps"])  # power number = position + 1 (slot values
 
 
 def perk_level_var(pk):
-    return ("Lv_" if pk["Kind"] == "passive" else "PowerLv_") + pk["Key"]
+    return {"passive": "Lv_", "active": "PowerLv_", "mod": "ModLv_"}[pk["Kind"]] + pk["Key"]
 
 
 def level_system():
     n = len(PERKS)
     slots = int(T.get("ActiveSlots", 3))
     roll = [setv("PickR", "=", "Random(%d)" % (n - 1)), setv("PickOk", "=", "0"), setv("PickDone", "=", "0")]
-    elig = [ev([isv("PickR", "=", str(i)), isv(perk_level_var(pk), "<", str(pk["Max"]))], [setv("PickOk", "=", "1")])
+    # A perk can be offered below its Max; an active's own perks only once that active is owned.
+    elig = [ev([isv("PickR", "=", str(i)), isv(perk_level_var(pk), "<", str(pk["Max"]))]
+               + ([isv("PowerLv_" + pk["For"], ">=", "1")] if pk["Kind"] == "mod" else []),
+               [setv("PickOk", "=", "1")])
             for i, pk in enumerate(PERKS)]
     assign = []
     for c in range(3):
@@ -459,9 +466,10 @@ def level_system():
         texts.append(ev([isov("PerkDesc", "Row", "=", str(c)), isv("Card%d" % c, "<", "0")], [A("Hide", "PerkDesc")]))
         for i, pk in enumerate(PERKS):
             lv = V(perk_level_var(pk))
-            if pk["Kind"] == "passive":
-                u = DATA["Upgrades"][pk["Key"]]
-                val = lambda idx: "ToString(GlobalVariable(Upgrades.%s.Values[%s]))" % (pk["Key"], idx)
+            if pk["Kind"] in ("passive", "mod"):
+                table = "Upgrades" if pk["Kind"] == "passive" else "Mods"
+                u = DATA[table][pk["Key"]]
+                val = lambda idx, table=table: "ToString(GlobalVariable(%s.%s.Values[%s]))" % (table, pk["Key"], idx)
                 desc = '"%s: " + %s + "%s > " + %s + "%s"' % (pk["Desc"], val(lv), u["Unit"], val(lv + " + 1"), u["Unit"])
                 name = '"%s   LV " + ToString(%s + 1)' % (pk["Name"], lv)
             else:
@@ -472,7 +480,7 @@ def level_system():
                 if pk["Kind"] == "active" else []
             texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkName", "Row", "=", str(c))],
                             [A("Show", "PerkName"), set_text("PerkName", name)], owned_name))
-            adesc = desc if pk["Kind"] == "passive" else q(pk["Desc"])
+            adesc = desc if pk["Kind"] in ("passive", "mod") else q(pk["Desc"])
             owned_desc = [ev([isv(perk_level_var(pk), ">=", "1")], [set_text("PerkDesc", q("recharges faster"))])] \
                 if pk["Kind"] == "active" else []
             texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkDesc", "Row", "=", str(c))],
@@ -481,9 +489,9 @@ def level_system():
     # applying a choice
     apply_ev = []
     for i, pk in enumerate(PERKS):
-        if pk["Kind"] == "passive":
+        if pk["Kind"] in ("passive", "mod"):
             apply_ev.append(ev([isv("Chosen", "=", str(i))],
-                               [setv("Lv_" + pk["Key"], "+", "1"), setv("Applied", "=", "1")]))
+                               [setv(perk_level_var(pk), "+", "1"), setv("Applied", "=", "1")]))
         else:
             k = pk["Key"]; num = str(POWER_ORDER.index(k) + 1); plv = "PowerLv_" + k
             sub = [ev([isv(plv, ">=", "1")], [setv(plv, "+", "1"), setv("Applied", "=", "1")])]
@@ -512,7 +520,7 @@ def level_system():
     for j, k in enumerate(POWER_ORDER[:slots]):
         start_actives += [setv("Slot%d" % (j + 1), "=", str(j + 1)), setv("PowerLv_" + k, "=", "1")]
     return [
-        comment("LEVEL SYSTEM - owns: XP, Level, XPNext, Paused, LevelTime, LevelUps, Card0..2, Chosen, Applied, "
+        comment("LEVEL SYSTEM - owns: XP, Level, XPNext, ModLv_<Perk> (each active's own perks), Paused, LevelTime, LevelUps, Card0..2, Chosen, Applied, "
                 "SwapPending, Swaps, the per-run perk levels Lv_<Upgrade> (passives) and PowerLv_<Power> (actives), and "
                 "the active slots Slot1..3 (0 = empty, else the power's number in PowerUps).\n"
                 "Every broken piece gives XP = its strength (ObstacleGrid counts BrokenHP). A full bar pauses the run "
@@ -526,7 +534,8 @@ def level_system():
         ev([], [setv("XP", "+", "(Variable(BrokenHP) - Variable(LastBrokenHP)) * %s" % tune("XPPerHP")),
                 setv("LastBrokenHP", "=", V("BrokenHP"))]),
         group("Level up: pause and offer three perks", [
-            ev([iss("State", q("Run")), isv("Paused", "=", "0"), cmp(V("XP"), ">=", V("XPNext"))], [
+            ev([iss("State", q("Run")), isv("Paused", "=", "0"), cmp(V("XP"), ">=", V("XPNext")),
+                cmp(V("Level"), "<", tune("LevelCap"))], [
                 setv("Level", "+", "1"), setv("XP", "-", V("XPNext")),
                 setv("XPNext", "=", "round(%s * pow(%s, Variable(Level) - 1))" % (tune("XPBase"), tune("XPGrowth"))),
                 setv("Paused", "=", "1"), setv("LevelTime", "=", "0"), setv("LevelUps", "+", "1"),
@@ -561,6 +570,10 @@ def level_system():
             ev([], [A("ResizableCapability::ResizableBehavior::SetWidth", "XPFill", "Resizable", "=",
                       "max(1, 504 * min(1, Variable(XP) / Variable(XPNext)))"),
                     set_text("LevelText", '"LV " + ToString(Variable(Level))')]),
+            comment("Level cap (Tuning.LevelCap): no more choices; the run is about how far this build gets."),
+            ev([cmp(V("Level"), ">=", tune("LevelCap"))], [
+                A("ResizableCapability::ResizableBehavior::SetWidth", "XPFill", "Resizable", "=", "504"),
+                set_text("LevelText", q("LV MAX"))]),
         ]),
     ]
 
@@ -573,9 +586,22 @@ def pu(k, f):
     return "GlobalVariable(PowerUps.%s.%s)" % (k, f)
 
 
+MODS = DATA.get("Mods", {})
+
+
+def mod(name):
+    """The value of a per-active perk at its current level this run (Mods.<name>.Values[ModLv_<name>])."""
+    return "GlobalVariable(Mods.%s.Values[Variable(ModLv_%s)])" % (name, name)
+
+
 def eff_cooldown(k):
-    """A power's recharge time at its current level (each level past the first cuts ActiveLevelCooldownCut)."""
-    return "%s * max(0.2, 1 - %s * (Variable(PowerLv_%s) - 1))" % (pu(k, "Cooldown"), tune("ActiveLevelCooldownCut"), k)
+    """A power's recharge time: its <Power>Recharge perk if it has one, else PowerUps.<Power>.Cooldown."""
+    return mod(k + "Recharge") if k + "Recharge" in MODS else pu(k, "Cooldown")
+
+
+def duration(k):
+    """How long a power stays active: its <Power>Duration perk if it has one, else PowerUps.<Power>.Duration."""
+    return mod(k + "Duration") if k + "Duration" in MODS else pu(k, "Duration")
 
 
 def power_ups():
@@ -596,10 +622,14 @@ def power_ups():
     slots = int(T.get("ActiveSlots", 3))
     for k, v in POWERS:
         num = str(POWER_ORDER.index(k) + 1)
-        start = [setv(k + "_Cool", "=", eff_cooldown(k)), setv(k + "_Time", "=", pu(k, "Duration")),
+        start = [setv(k + "_Cool", "=", eff_cooldown(k)), setv(k + "_Time", "=", duration(k)),
                  setv("PowerUsed", "+", "1")]
         if k == "Salvo":
-            start += [setv("Salvo_Left", "=", pu(k, "Rockets")), setv("Salvo_Timer", "=", "0")]
+            start += [setv("Salvo_Left", "=", mod("SalvoRockets")), setv("Salvo_Timer", "=", "0")]
+        if k == "Blower":
+            start += [setv("GasPushTotal", "+", mod("BlowerPush")), setv("BlowerUses", "+", "1")]
+        if k == "Shock":
+            start += [setv("Shock_Fire", "=", "1")]
         ready = [iss("State", q("Run")), isv("Paused", "=", "0"), isv(k + "_Cool", "<=", "0")]
         acts = []
         for j in range(1, slots + 1):
@@ -614,10 +644,10 @@ def power_ups():
         out.append(group("Ram: a plough on the tower front crushes the low cells it touches", [
             ev([isv("Ram_Time", ">", "0"), iss("State", q("Run"))], [
                 A("Show", "Ram"),
-                set_xy("Ram", "Tower.X() + 22", "%s - %s" % (GROUND, pu("Ram", "Height"))),
-                A("ResizableCapability::ResizableBehavior::SetSize", "Ram", "Resizable", pu("Ram", "Reach"), pu("Ram", "Height")),
+                set_xy("Ram", "Tower.X() + 22", "%s - %s" % (GROUND, mod("RamSize"))),
+                A("ResizableCapability::ResizableBehavior::SetSize", "Ram", "Resizable", pu("Ram", "Reach"), mod("RamSize")),
             ], [
-                ev([C("CollisionNP", "Ram", "Cell", "")], [setov("Cell", "HP", "-", "%s * %s" % (pu("Ram", "Dps"), DT))]),
+                ev([C("CollisionNP", "Ram", "Cell", "")], [setov("Cell", "HP", "-", "%s * %s" % (mod("RamDamage"), DT))]),
             ]),
             ev([isv("Ram_Time", "<=", "0")], [A("Hide", "Ram")]),
         ]))
@@ -647,11 +677,11 @@ def power_ups():
                     A("Create", "Blast", V("HitX"), V("HitY"), q("")),
                     A("SetZOrder", "Blast", "=", "28"),
                     A("ResizableCapability::ResizableBehavior::SetSize", "Blast", "Resizable",
-                      "%s * 2" % pu("Salvo", "Radius"), "%s * 2" % pu("Salvo", "Radius")),
+                      "%s * 2" % mod("SalvoBlast"), "%s * 2" % mod("SalvoBlast")),
                     A("Delete", "Rocket"),
                     setv("Blasts", "+", "1"),
                 ], [
-                    ev([C("PickAllInstances", "Cell"), C("Distance", "Cell", "Blast", pu("Salvo", "Radius"))],
+                    ev([C("PickAllInstances", "Cell"), C("Distance", "Cell", "Blast", mod("SalvoBlast"))],
                        [setov("Cell", "HP", "-", pu("Salvo", "Damage"))]),
                 ]),
                 ev([isv("RocketHit", "=", "0")], [
@@ -675,12 +705,36 @@ def power_ups():
                        "Variable(PivotY) + sin(ToRad(Variable(TurretAngle))) * %s" % tune("BarrelLength")),
                 A("SetAngle", "LaserBeam", "=", V("TurretAngle")),
                 A("ResizableCapability::ResizableBehavior::SetSize", "LaserBeam", "Resizable", pu("Laser", "Range"),
-                  "6 + RandomFloat(4)"),
+                  "%s - 2 + RandomFloat(4)" % mod("LaserWidth")),
             ], [
                 ev([C("CollisionNP", "LaserBeam", "Cell", "")],
                    [setov("Cell", "HP", "-", "%s * %s" % (pu("Laser", "Dps"), DT))]),
             ]),
             ev([isv("Laser_Time", "<=", "0")], [A("Hide", "LaserBeam")]),
+        ]))
+    if "Shock" in POWER_KEYS:
+        out.append(group("Shockwave: one blast just ahead of the tower", [
+            ev([isv("Shock_Fire", "=", "1")], [
+                setv("Shock_Fire", "=", "0"), setv("Shocks", "+", "1"),
+                A("Create", "Blast", "Tower.X() + 40", "Tower.Y() - 42", q("")),
+                A("SetZOrder", "Blast", "=", "28"),
+                A("ResizableCapability::ResizableBehavior::SetSize", "Blast", "Resizable",
+                  "%s * 2" % mod("ShockRadius"), "%s * 2" % mod("ShockRadius")),
+            ], [
+                ev([C("PickAllInstances", "Cell"), C("Distance", "Cell", "Blast", mod("ShockRadius"))],
+                   [setov("Cell", "HP", "-", pu("Shock", "Damage"))]),
+            ]),
+        ]))
+    if "Blower" in POWER_KEYS:
+        out.append(group("Gas blower: CloudController pushes the gas back by GasPushTotal (shown as a popup)", [
+            ev([isv("Blower_Time", "<=", "0"), cmp(V("GasPushTotal"), ">", V("GasPushShown"))], [
+                A("Create", "GemPopup", "Tower.X() - 60", "Tower.Y() - 140", q("")),
+                set_text("GemPopup", '"GAS -" + ToString(round((Variable(GasPushTotal) - Variable(GasPushShown)) / %s)) + " m"'
+                         % tune("PixelsPerMeter")),
+                A("TextObject::ChangeColor", "GemPopup", q("190;255;140")),
+                A("SetZOrder", "GemPopup", "=", "60"),
+                setv("GasPushShown", "=", V("GasPushTotal")),
+            ]),
         ]))
     out.append(ev([iss("State", q("Over"))], [A("Hide", "LaserBeam"), A("Hide", "Ram")]))
     btn = []
@@ -1134,6 +1188,10 @@ def cloud_controller():
                 "behind the back of the chassis. When it reaches the chassis the run ends."),
         ev([C("SceneJustBegins")], [setv("CloudX", "=", "Tower.X() - 22 - %s" % tune("CloudStartGap"))]),
         ev([iss("State", q("Run"))], [setv("CloudX", "+", "%s * %s" % (V("RegionCloudSpeed"), DT))]),
+        comment("The gas blower (PowerUps) adds to GasPushTotal; push the cloud back by what's new."),
+        ev([cmp(V("GasPushTotal"), ">", V("GasPushApplied"))],
+           [setv("CloudX", "-", "Variable(GasPushTotal) - Variable(GasPushApplied)"),
+            setv("GasPushApplied", "=", V("GasPushTotal"))]),
         comment("After the run ends the cloud rolls on a little to swallow the tower."),
         ev([iss("State", q("Over")), cmp(V("CloudX"), "<", "Tower.X() + 60")],
            [setv("CloudX", "+", "%s * 2 * %s" % (V("RegionCloudSpeed"), DT))]),
@@ -1191,6 +1249,8 @@ SYSTEMS = [
 
 SCENE_VARS = {
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
+    **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
+    "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "BlowerUses": 0,
     "XP": 0, "Level": 1, "XPNext": 25, "Paused": 0, "LevelTime": 0, "LevelUps": 0, "Card0": -1, "Card1": -1, "Card2": -1,
     "PickR": 0, "PickOk": 0, "PickDone": 0, "Chosen": -1, "Applied": 1, "SwapPending": 0, "Swaps": 0,
     "Slot1": 0, "Slot2": 0, "Slot3": 0, "BrokenHP": 0, "LastBrokenHP": 0,
@@ -1481,7 +1541,7 @@ def global_variables():
             if lane_cost(f) <= T.get("EasyLaneShots", 40) and int(f.get("Weight", 1)) > 0 and f.get("Region", 0) == 0]
     return [var("Tuning", T), var("Materials", DATA["Materials"]), var("Formations", forms),
             var("FormationDeck", deck), var("EasyDeck", easy), var("Gems", DATA["Gems"]),
-            var("Upgrades", DATA["Upgrades"]), var("PowerUps", DATA["PowerUps"]), var("Regions", DATA["Regions"]),
+            var("Upgrades", DATA["Upgrades"]), var("PowerUps", DATA["PowerUps"]), var("Regions", DATA["Regions"]), var("Mods", DATA.get("Mods", {})),
             var("SessionStarted", 0), var("RegionDecks", region_decks)]
 
 

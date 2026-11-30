@@ -34,7 +34,12 @@ DATA = json.load(open(os.path.join(ROOT, "data", "game_data.json"), encoding="ut
 _ART = os.path.join(ROOT, "data", "art_formations.json")
 # Whole-object pixel art turned into formations by tools/import_formations.py.
 ART_FORMATIONS = json.load(open(_ART, encoding="utf-8")) if os.path.exists(_ART) else []
-ALL_FORMATIONS = [dict(f, Texture="") for f in DATA["Formations"]] + ART_FORMATIONS
+_GEN = os.path.join(ROOT, "data", "generated_formations.json")
+# Code-built buildings from the owner's material tiles (tools/generate_buildings.py), grouped by zone.
+GEN = json.load(open(_GEN, encoding="utf-8")) if os.path.exists(_GEN) else {"Zones": [], "Formations": []}
+GEN_FORMATIONS = [dict(f, Texture="") for f in GEN["Formations"]]
+# Order in the game: test-only text grids, generated buildings, then the owner's hand-drawn art formations.
+ALL_FORMATIONS = [dict(f, Texture="") for f in DATA["Formations"]] + GEN_FORMATIONS + ART_FORMATIONS
 META = json.load(open(os.path.join(ROOT, "tools", "gd", "instructions.json")))
 T = DATA["Tuning"]
 MOUNT = DATA.get("TowerArt", {}).get("TurretMount", [30, 10])
@@ -162,7 +167,9 @@ V = "Variable(%s)".__mod__
 
 # The owner's backgrounds (art/backgrounds/sky.png, hills.png, ground.png) replace the placeholders.
 # The owner's tower (art/tower/tower_0.png, tower_1.png, ... and turret.png) likewise.
-for _f in glob.glob(os.path.join(ROOT, "art", "backgrounds", "*.png")) + glob.glob(os.path.join(ROOT, "art", "tower", "*.png")):
+# ... and the owner's material tiles (art/tiles/tile_<material>.png, 12 x 12).
+for _f in (glob.glob(os.path.join(ROOT, "art", "backgrounds", "*.png")) + glob.glob(os.path.join(ROOT, "art", "tower", "*.png"))
+           + glob.glob(os.path.join(ROOT, "art", "tiles", "tile_*.png"))):
     import shutil
     shutil.copyfile(_f, os.path.join(GAME, "assets", os.path.basename(_f)))
 
@@ -202,6 +209,8 @@ def run_manager():
             comment("Dt is the frame time, capped so a slow frame can never make the tower or a bullet skip "
                     "through a cell. Every system moves things with Dt, never with a fixed step per frame."),
             ev([], [setv("Dt", "=", "min(TimeDelta(), %s)" % tune("MaxFrameTime"))]),
+            comment("A level-up choice pauses the run: nothing moves while Paused (LevelSystem) is 1."),
+            ev([isv("Paused", "=", "1")], [setv("Dt", "=", "0")]),
         ]),
         group("Distance (only forward progress counts)", [
             ev([iss("State", q("Run")),
@@ -235,9 +244,6 @@ def run_manager():
             ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"),
                 C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RestartButton")],
                [A("Scene", q("Game"), "no")]),
-            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"),
-                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "UpgradesButton")],
-               [A("Scene", q("Shop"), "no")]),
             ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), C("KeyFromTextJustPressed", q("r"))],
                [A("Scene", q("Game"), "no")]),
             ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), C("KeyFromTextJustPressed", q("Space"))],
@@ -254,6 +260,10 @@ def lane_cost(f):
     hp = {info["Char"]: info["HP"] for info in DATA["Materials"].values()}
     hp.update({c.lower(): T.get("PartialHP", 1) for c in list(hp) if c.isalpha()})
     return sum(hp.get(ch, 0) for row in f["Rows"][-7:] for ch in row if ch != ".")
+
+
+REGION_PICK = ("GlobalVariable(RegionDecks[Variable(Region)][RandomInRange(0, "
+               "GlobalVariableChildCount(RegionDecks[Variable(Region)]) - 1)])")
 
 
 def deck_pick(deck):
@@ -306,7 +316,7 @@ def obstacle_generator():
                 "12 x 12 slice of the picture: the cell's X/Y offset is its column/row times 12."),
         group("Spawn the next formation ahead of the camera", [
             ev([cmp(V("NextFormationX"), "<", "%s + 270 + %s" % (CAM_X, tune("SpawnAhead")))], [
-                setv("FormationIndex", "=", deck_pick("FormationDeck")),
+                setv("FormationIndex", "=", REGION_PICK),
             ], [
                 comment("FormationDeck lists every formation as many times as its Weight (art/formations/<name>.json "
                         "{\"weight\": 2}). The first Tuning.EasyStart formations of a run come from EasyDeck (lane "
@@ -316,7 +326,7 @@ def obstacle_generator():
                 repeat("6", [], [
                     ev([cmp(V("FormationIndex"), "=", V("LastFormation")), cmp(V("FormationCount"), ">=", tune("EasyStart")),
                         cmp("GlobalVariableChildCount(Formations)", ">", "1")],
-                       [setv("FormationIndex", "=", deck_pick("FormationDeck"))]),
+                       [setv("FormationIndex", "=", REGION_PICK)]),
                     ev([cmp(V("FormationIndex"), "=", V("LastFormation")), cmp(V("FormationCount"), "<", tune("EasyStart")),
                         cmp("GlobalVariableChildCount(EasyDeck)", ">", "1")],
                        [setv("FormationIndex", "=", deck_pick("EasyDeck"))]),
@@ -409,97 +419,149 @@ UPGRADES = list(DATA["Upgrades"].items())  # [(key, {Label, Stat, Unit, Values, 
 
 
 def upgrade_manager():
-    """Game scene: loads the bought upgrade levels and sets the stats every other system reads."""
-    load = []
-    for key, u in UPGRADES:
-        load.append(ev([], [setv("Lv_" + key, "=", "0")], [
-            ev([C("GroupExists", q("TowerRush"), q("Up_" + key))],
-               [A("ReadNumberFromStorage", q("TowerRush"), q("Up_" + key), "Lv_" + key)]),
-            ev([], [setv("Lv_" + key, "=", "clamp(round(Variable(Lv_%s)), 0, %d)" % (key, len(u["Values"]) - 1)),
-                    setv(u["Stat"], "=", "GlobalVariable(Upgrades.%s.Values[Variable(Lv_%s)])" % (key, key))]),
-        ]))
+    """Game scene: the stats every other system reads, from this run's passive perk levels."""
     return [
-        comment("UPGRADE MANAGER - owns: the upgrade levels Lv_<Upgrade> and the stats Damage, FireRate, Spread, "
-                "TowerSpeed, PickupRadius (read by the other systems).\n"
-                "Levels are bought in the Shop scene and saved in storage TowerRush / Up_<Upgrade>. Each stat is "
-                "the global Upgrades.<Upgrade>.Values[level]; prices are Upgrades.<Upgrade>.Costs[level]."),
-        comment("Playtest mode: with Tuning.SaveProgress = 0 nothing is kept between sessions. The first scene of "
-                "a session wipes the storage TowerRush (upgrades, gems, best distance, aim offset); within the "
-                "session the shop and restarts work as usual. Set SaveProgress to 1 to keep progress."),
+        comment("UPGRADE MANAGER - owns: the stats Damage, FireRate, Spread, TowerSpeed, PickupRadius.\n"
+                "Each stat is Upgrades.<Upgrade>.Values[Lv_<Upgrade>]; the levels Lv_<Upgrade> are this run's passive "
+                "perks, chosen on level-up (LevelSystem) and reset every run."),
+        comment("Playtest mode: with Tuning.SaveProgress = 0 nothing is kept between sessions (the first scene of a "
+                "session wipes the storage TowerRush). Set it to 1 to keep the best distance and gems."),
         ev([C("SceneJustBegins"), isv("SessionStarted", "=", "0")], [setv("SessionStarted", "=", "1")], [
             ev([cmp(tune("SaveProgress"), "=", "0")], [A("DeleteFichier", q("TowerRush"))]),
         ]),
-        ev([C("SceneJustBegins")], [], load),
+        ev([], [setv(u["Stat"], "=", "GlobalVariable(Upgrades.%s.Values[Variable(Lv_%s)])" % (k, k)) for k, u in UPGRADES]),
     ]
 
 
-def shop_events():
-    """Shop scene: one row per upgrade (objects carry the variable Row = their upgrade's position)."""
-    rows = []
-    for i, (key, u) in enumerate(UPGRADES):
-        mx = len(u["Values"]) - 1
-        lv, gv = V("Lv_" + key), "Upgrades.%s" % key
-        val = lambda idx: 'ToString(GlobalVariable(%s.Values[%s]))' % (gv, idx)
-        unit = q(u["Unit"])
-        rows.append(group(u["Label"], [
-            ev([isov("RowName", "Row", "=", str(i))],
-               [set_text("RowName", '"%s   LV " + ToString(%s) + "/%d"' % (u["Label"].upper(), lv, mx))]),
-            ev([isov("RowInfo", "Row", "=", str(i)), isv("Lv_" + key, "<", str(mx))],
-               [set_text("RowInfo", '%s + %s + "   >   " + %s + %s' % (val(lv), unit, val(lv + " + 1"), unit))]),
-            ev([isov("RowInfo", "Row", "=", str(i)), isv("Lv_" + key, ">=", str(mx))],
-               [set_text("RowInfo", '%s + %s + "   (max)"' % (val(lv), unit))]),
-            ev([isov("BuyText", "Row", "=", str(i)), isv("Lv_" + key, "<", str(mx))],
-               [set_text("BuyText", 'ToString(GlobalVariable(%s.Costs[%s])) + " GEMS"' % (gv, lv))], [
-            ]),
-            ev([isov("BuyText", "Row", "=", str(i)), isv("Lv_" + key, ">=", str(mx))], [set_text("BuyText", q("MAX"))]),
-            comment("The button is gold when you can buy the next level, grey when you can't (or at max)."),
-            ev([isov("BuyButton", "Row", "=", str(i)), isv("Lv_" + key, "<", str(mx)),
-                cmp(V("TotalGems"), ">=", "GlobalVariable(%s.Costs[%s])" % (gv, lv))],
-               [A("ChangeColor", "BuyButton", q("255;255;255"))]),
-            ev([isov("BuyButton", "Row", "=", str(i)), isv("Lv_" + key, "<", str(mx)),
-                cmp(V("TotalGems"), "<", "GlobalVariable(%s.Costs[%s])" % (gv, lv))],
-               [A("ChangeColor", "BuyButton", q("120;120;120"))]),
-            ev([isov("BuyButton", "Row", "=", str(i)), isv("Lv_" + key, ">=", str(mx))],
-               [A("ChangeColor", "BuyButton", q("120;120;120"))]),
-            comment("Buy the next level: tap the row's button (a fresh release, after the first 0.3 s)."),
-            ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "BuyButton"),
-                isov("BuyButton", "Row", "=", str(i)), isv("ShopTime", ">", "0.3")], [], [
-                ev([isv("Lv_" + key, "<", str(mx)), cmp(V("TotalGems"), ">=", "GlobalVariable(%s.Costs[%s])" % (gv, lv))], [
-                    setv("TotalGems", "-", "GlobalVariable(%s.Costs[%s])" % (gv, lv)),
-                    setv("Lv_" + key, "+", "1"),
-                    A("EcrireFichierExp", q("TowerRush"), q("TotalGems"), V("TotalGems")),
-                    A("EcrireFichierExp", q("TowerRush"), q("Up_" + key), lv),
-                    setv("Purchases", "+", "1"),
-                    set_text("ShopMessage", q(u["Label"] + " upgraded!")),
-                ]),
-                ev([isv("Lv_" + key, "<", str(mx)), cmp(V("TotalGems"), "<", "GlobalVariable(%s.Costs[%s])" % (gv, lv))],
-                   [set_text("ShopMessage", q("Not enough gems"))]),
-            ]),
+PERKS = DATA["Perks"]
+POWER_ORDER = list(DATA["PowerUps"])  # power number = position + 1 (slot values, button animations)
+
+
+def perk_level_var(pk):
+    return ("Lv_" if pk["Kind"] == "passive" else "PowerLv_") + pk["Key"]
+
+
+def level_system():
+    n = len(PERKS)
+    slots = int(T.get("ActiveSlots", 3))
+    roll = [setv("PickR", "=", "Random(%d)" % (n - 1)), setv("PickOk", "=", "0"), setv("PickDone", "=", "0")]
+    elig = [ev([isv("PickR", "=", str(i)), isv(perk_level_var(pk), "<", str(pk["Max"]))], [setv("PickOk", "=", "1")])
+            for i, pk in enumerate(PERKS)]
+    assign = []
+    for c in range(3):
+        conds = [isv("PickOk", "=", "1"), isv("PickDone", "=", "0"), isv("Card%d" % c, "=", "-1")]
+        conds += [cmp(V("Card%d" % o), "!=", V("PickR")) for o in range(c)]
+        assign.append(ev(conds, [setv("Card%d" % c, "=", V("PickR")), setv("PickDone", "=", "1")]))
+    texts = []
+    for c in range(3):
+        texts.append(ev([isov("PerkCard", "Row", "=", str(c)), isv("Card%d" % c, "<", "0")], [A("Hide", "PerkCard")]))
+        texts.append(ev([isov("PerkName", "Row", "=", str(c)), isv("Card%d" % c, "<", "0")], [A("Hide", "PerkName")]))
+        texts.append(ev([isov("PerkDesc", "Row", "=", str(c)), isv("Card%d" % c, "<", "0")], [A("Hide", "PerkDesc")]))
+        for i, pk in enumerate(PERKS):
+            lv = V(perk_level_var(pk))
+            if pk["Kind"] == "passive":
+                u = DATA["Upgrades"][pk["Key"]]
+                val = lambda idx: "ToString(GlobalVariable(Upgrades.%s.Values[%s]))" % (pk["Key"], idx)
+                desc = '"%s: " + %s + "%s > " + %s + "%s"' % (pk["Desc"], val(lv), u["Unit"], val(lv + " + 1"), u["Unit"])
+                name = '"%s   LV " + ToString(%s + 1)' % (pk["Name"], lv)
+            else:
+                desc = q(pk["Desc"])
+                name = '"%s   " + "NEW ACTIVE"' % pk["Name"]
+            owned_name = [ev([isv(perk_level_var(pk), ">=", "1")],
+                             [set_text("PerkName", '"%s   LV " + ToString(%s + 1)' % (pk["Name"], lv))])] \
+                if pk["Kind"] == "active" else []
+            texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkName", "Row", "=", str(c))],
+                            [A("Show", "PerkName"), set_text("PerkName", name)], owned_name))
+            adesc = desc if pk["Kind"] == "passive" else q(pk["Desc"])
+            owned_desc = [ev([isv(perk_level_var(pk), ">=", "1")], [set_text("PerkDesc", q("recharges faster"))])] \
+                if pk["Kind"] == "active" else []
+            texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkDesc", "Row", "=", str(c))],
+                            [A("Show", "PerkDesc"), set_text("PerkDesc", adesc)], owned_desc))
+            texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkCard", "Row", "=", str(c))], [A("Show", "PerkCard")]))
+    # applying a choice
+    apply_ev = []
+    for i, pk in enumerate(PERKS):
+        if pk["Kind"] == "passive":
+            apply_ev.append(ev([isv("Chosen", "=", str(i))],
+                               [setv("Lv_" + pk["Key"], "+", "1"), setv("Applied", "=", "1")]))
+        else:
+            k = pk["Key"]; num = str(POWER_ORDER.index(k) + 1); plv = "PowerLv_" + k
+            sub = [ev([isv(plv, ">=", "1")], [setv(plv, "+", "1"), setv("Applied", "=", "1")])]
+            for j in range(1, slots + 1):
+                conds = [isv("Applied", "=", "0"), isv(plv, "=", "0"), isv("Slot%d" % j, "=", "0")]
+                sub.append(ev(conds, [setv("Slot%d" % j, "=", num), setv(plv, "=", "1"), setv("Applied", "=", "1")]))
+            sub.append(ev([isv("Applied", "=", "0")], [setv("SwapPending", "=", num), setv("Applied", "=", "1")]))
+            apply_ev.append(ev([isv("Chosen", "=", str(i))], [], sub))
+    choose = []
+    for c in range(3):
+        start = [setv("Chosen", "=", V("Card%d" % c)), setv("Applied", "=", "0")]
+        choose.append(ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PerkCard"),
+                          isov("PerkCard", "Row", "=", str(c))], start))
+        choose.append(ev([C("KeyFromTextJustPressed", q("Num%d" % (c + 1)))], start))
+    swap = []
+    for j in range(1, slots + 1):
+        old = [ev([isv("Slot%d" % j, "=", str(POWER_ORDER.index(k) + 1))], [setv("PowerLv_" + k, "=", "0")]) for k in POWER_ORDER]
+        new = [ev([isv("SwapPending", "=", str(POWER_ORDER.index(k) + 1))], [setv("PowerLv_" + k, "=", "1")]) for k in POWER_ORDER]
+        swap.append(ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PowerButton"),
+                        isov("PowerButton", "Row", "=", str(j - 1)), isv("Slot%d" % j, ">", "0")], [], old + [
+            ev([], [setv("Slot%d" % j, "=", V("SwapPending"))], new + [
+                ev([], [setv("SwapPending", "=", "0"), setv("Paused", "=", "0"), setv("Swaps", "+", "1")])]),
         ]))
-    load = [ev([], [setv("Lv_" + key, "=", "0")], [
-        ev([C("GroupExists", q("TowerRush"), q("Up_" + key))],
-           [A("ReadNumberFromStorage", q("TowerRush"), q("Up_" + key), "Lv_" + key)]),
-        ev([], [setv("Lv_" + key, "=", "clamp(round(Variable(Lv_%s)), 0, %d)" % (key, len(u["Values"]) - 1))]),
-    ]) for key, u in UPGRADES]
+    starts = [setv("Slot%d" % j, "=", "0") for j in range(1, 4)]
+    start_actives = []
+    for j, k in enumerate(POWER_ORDER[:slots]):
+        start_actives += [setv("Slot%d" % (j + 1), "=", str(j + 1)), setv("PowerLv_" + k, "=", "1")]
     return [
-        comment("SHOP - spend the saved gems (storage TowerRush / TotalGems) on upgrade levels (Up_<Upgrade>). "
-                "Rows, labels, values and prices come from the global variable Upgrades; the game reads the levels "
-                "in UpgradeManager."),
-        ev([C("SceneJustBegins")], [], [
-            ev([C("GroupExists", q("TowerRush"), q("TotalGems"))],
-               [A("ReadNumberFromStorage", q("TowerRush"), q("TotalGems"), "TotalGems")]),
-        ] + load),
-        ev([], [setv("ShopTime", "+", "TimeDelta()"),
-                set_text("ShopGems", '"GEMS  " + ToString(Variable(TotalGems))')]),
-        group("Rows", rows),
-        group("Centre the price on its button", [
-            foreach("BuyButton", [], [], [
-                ev([isov("BuyText", "Row", "=", "BuyButton.Variable(Row)")],
-                   [set_xy("BuyText", "BuyButton.CenterX() - BuyText.Width() / 2", "BuyButton.CenterY() - BuyText.Height() / 2")]),
+        comment("LEVEL SYSTEM - owns: XP, Level, XPNext, Paused, LevelTime, LevelUps, Card0..2, Chosen, Applied, "
+                "SwapPending, Swaps, the per-run perk levels Lv_<Upgrade> (passives) and PowerLv_<Power> (actives), and "
+                "the active slots Slot1..3 (0 = empty, else the power's number in PowerUps).\n"
+                "Every broken piece gives XP = its strength (ObstacleGrid counts BrokenHP). A full bar pauses the run "
+                "(Paused; RunManager sets Dt to 0) and offers 3 random perks from the global Perks: passives raise an "
+                "upgrade level, actives fill a free slot (a button at the bottom) or level up (faster recharge). With "
+                "every slot full, a new active asks which button to replace (or SKIP). Everything resets each run."),
+        ev([C("SceneJustBegins")], [setv("Level", "=", "1"), setv("XP", "=", "0"), setv("XPNext", "=", tune("XPBase")),
+                                    setv("Paused", "=", "0")] + starts, [
+            ev([cmp(tune("StartActives"), "=", "1")], start_actives),
+        ]),
+        ev([], [setv("XP", "+", "(Variable(BrokenHP) - Variable(LastBrokenHP)) * %s" % tune("XPPerHP")),
+                setv("LastBrokenHP", "=", V("BrokenHP"))]),
+        group("Level up: pause and offer three perks", [
+            ev([iss("State", q("Run")), isv("Paused", "=", "0"), cmp(V("XP"), ">=", V("XPNext"))], [
+                setv("Level", "+", "1"), setv("XP", "-", V("XPNext")),
+                setv("XPNext", "=", "round(%s * pow(%s, Variable(Level) - 1))" % (tune("XPBase"), tune("XPGrowth"))),
+                setv("Paused", "=", "1"), setv("LevelTime", "=", "0"), setv("LevelUps", "+", "1"),
+                setv("Card0", "=", "-1"), setv("Card1", "=", "-1"), setv("Card2", "=", "-1"), setv("SwapPending", "=", "0"),
+                set_text("LevelTitle", '"LEVEL " + ToString(Variable(Level)) + "!   CHOOSE ONE"'),
+            ], [
+                repeat("80", roll, elig + assign),
+                comment("Nothing left to offer: carry on."),
+                ev([isv("Card0", "<", "0")], [setv("Paused", "=", "0")]),
+            ]),
+            ev([isv("Paused", "=", "1")], [setv("LevelTime", "+", "TimeDelta()")]),
+        ]),
+        group("The cards", [
+            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0")], [A("Show", "LevelUI")], texts),
+            ev([isv("Paused", "=", "0")], [A("Hide", "LevelUI"), A("Hide", "SwapUI")]),
+            ev([isv("Paused", "=", "1"), isv("SwapPending", ">", "0")], [A("Hide", "LevelUI"), A("Show", "SwapUI")]),
+        ]),
+        group("Choosing a card (tap, or keys 1-3)", [
+            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("LevelTime", ">", "0.4")], [], choose),
+            ev([isv("Applied", "=", "0"), isv("Chosen", ">=", "0")], [], apply_ev + [
+                ev([isv("Applied", "=", "1"), isv("SwapPending", "=", "0")], [setv("Paused", "=", "0")]),
+                ev([], [setv("Chosen", "=", "-1")]),
             ]),
         ]),
-        ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PlayButton"), isv("ShopTime", ">", "0.3")],
-           [A("Scene", q("Game"), "no")]),
+        group("Swapping an active (all slots full)", [
+            ev([isv("Paused", "=", "1"), isv("SwapPending", ">", "0"), isv("LevelTime", ">", "0.4")], [], swap + [
+                ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SkipButton")],
+                   [setv("SwapPending", "=", "0"), setv("Paused", "=", "0")]),
+            ]),
+        ]),
+        group("XP bar", [
+            ev([], [A("ResizableCapability::ResizableBehavior::SetWidth", "XPFill", "Resizable", "=",
+                      "max(1, 504 * min(1, Variable(XP) / Variable(XPNext)))"),
+                    set_text("LevelText", '"LV " + ToString(Variable(Level))')]),
+        ]),
     ]
 
 
@@ -509,6 +571,11 @@ POWER_KEYS = [k for k, _ in POWERS]
 
 def pu(k, f):
     return "GlobalVariable(PowerUps.%s.%s)" % (k, f)
+
+
+def eff_cooldown(k):
+    """A power's recharge time at its current level (each level past the first cuts ActiveLevelCooldownCut)."""
+    return "%s * max(0.2, 1 - %s * (Variable(PowerLv_%s) - 1))" % (pu(k, "Cooldown"), tune("ActiveLevelCooldownCut"), k)
 
 
 def power_ups():
@@ -522,23 +589,27 @@ def power_ups():
                 "(Unlocked = 1 shows the button). Power-ups only lower Cell.HP; ObstacleGrid breaks the cells."),
         ev([C("SceneJustBegins")],
            [setv(k + "_Cool", "=", "%s * (1 - %s)" % (pu(k, "Cooldown"), tune("PowerStartCharged"))) for k in POWER_KEYS],
-           [ev([isov("PowerButton", "Row", "=", str(i))],
-               [A("AnimatableCapability::AnimatableBehavior::SetIndex", "PowerButton", "Animation", "=",
-                  str(list(DATA["PowerUps"]).index(k)))]) for i, k in enumerate(POWER_KEYS)]),
+           []),
         ev([], [setv(k + "_Cool", "=", "max(0, Variable(%s_Cool) - %s)" % (k, DT)) for k in POWER_KEYS]
                + [setv(k + "_Time", "=", "max(0, Variable(%s_Time) - %s)" % (k, DT)) for k in POWER_KEYS]),
     ]
-    for i, (k, v) in enumerate(POWERS):
-        start = [setv(k + "_Cool", "=", pu(k, "Cooldown")), setv(k + "_Time", "=", pu(k, "Duration")),
+    slots = int(T.get("ActiveSlots", 3))
+    for k, v in POWERS:
+        num = str(POWER_ORDER.index(k) + 1)
+        start = [setv(k + "_Cool", "=", eff_cooldown(k)), setv(k + "_Time", "=", pu(k, "Duration")),
                  setv("PowerUsed", "+", "1")]
         if k == "Salvo":
             start += [setv("Salvo_Left", "=", pu(k, "Rockets")), setv("Salvo_Timer", "=", "0")]
-        ready = [iss("State", q("Run")), isv(k + "_Cool", "<=", "0")]
-        out.append(group("Activate " + v["Label"], [
-            ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PowerButton"),
-                isov("PowerButton", "Row", "=", str(i)), cmp('CursorY("UI", 0)', ">=", strip)] + ready, start),
-            ev([C("KeyFromTextJustPressed", q(v["Key"]))] + ready, start),
-        ]))
+        ready = [iss("State", q("Run")), isv("Paused", "=", "0"), isv(k + "_Cool", "<=", "0")]
+        acts = []
+        for j in range(1, slots + 1):
+            acts += [
+                ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PowerButton"),
+                    isov("PowerButton", "Row", "=", str(j - 1)), isv("Slot%d" % j, "=", num),
+                    cmp('CursorY("UI", 0)', ">=", strip)] + ready, start),
+                ev([C("KeyFromTextJustPressed", q("Num%d" % j)), isv("Slot%d" % j, "=", num)] + ready, start),
+            ]
+        out.append(group("Activate " + v["Label"] + " (from whichever slot holds it)", acts))
     if "Ram" in POWER_KEYS:
         out.append(group("Ram: a plough on the tower front crushes the low cells it touches", [
             ev([isv("Ram_Time", ">", "0"), iss("State", q("Run"))], [
@@ -613,19 +684,30 @@ def power_ups():
         ]))
     out.append(ev([iss("State", q("Over"))], [A("Hide", "LaserBeam"), A("Hide", "Ram")]))
     btn = []
-    for i, (k, v) in enumerate(POWERS):
+    for j in range(1, slots + 1):
+        row = str(j - 1)
         btn += [
-            ev([isov("PowerShade", "Row", "=", str(i))], [
-                A("ResizableCapability::ResizableBehavior::SetHeight", "PowerShade", "Resizable", "=",
-                  "60 * Variable(%s_Cool) / %s" % (k, pu(k, "Cooldown"))),
-            ]),
-            ev([isov("PowerButton", "Row", "=", str(i)), isv(k + "_Time", ">", "0")],
-               [A("ChangeColor", "PowerButton", q("255;240;120"))]),
-            ev([isov("PowerButton", "Row", "=", str(i)), isv(k + "_Time", "<=", "0"), isv(k + "_Cool", "<=", "0")],
-               [A("ChangeColor", "PowerButton", q("255;255;255"))]),
-            ev([isov("PowerButton", "Row", "=", str(i)), isv(k + "_Time", "<=", "0"), isv(k + "_Cool", ">", "0")],
-               [A("ChangeColor", "PowerButton", q("150;150;150"))]),
+            ev([isov("PowerButton", "Row", "=", row), isv("Slot%d" % j, "=", "0")], [A("Hide", "PowerButton")]),
+            ev([isov("PowerShade", "Row", "=", row), isv("Slot%d" % j, "=", "0")], [A("Hide", "PowerShade")]),
+            ev([isov("PowerButton", "Row", "=", row), isv("Slot%d" % j, ">", "0")], [
+                A("Show", "PowerButton"),
+                A("AnimatableCapability::AnimatableBehavior::SetIndex", "PowerButton", "Animation", "=",
+                  "Variable(Slot%d) - 1" % j)]),
+            ev([isov("PowerShade", "Row", "=", row), isv("Slot%d" % j, ">", "0")], [A("Show", "PowerShade")]),
         ]
+        for k, v in POWERS:
+            num = str(POWER_ORDER.index(k) + 1)
+            btn += [
+                ev([isov("PowerShade", "Row", "=", row), isv("Slot%d" % j, "=", num)], [
+                    A("ResizableCapability::ResizableBehavior::SetHeight", "PowerShade", "Resizable", "=",
+                      "60 * Variable(%s_Cool) / max(0.1, %s)" % (k, eff_cooldown(k)))]),
+                ev([isov("PowerButton", "Row", "=", row), isv("Slot%d" % j, "=", num), isv(k + "_Time", ">", "0")],
+                   [A("ChangeColor", "PowerButton", q("255;240;120"))]),
+                ev([isov("PowerButton", "Row", "=", row), isv("Slot%d" % j, "=", num), isv(k + "_Time", "<=", "0"),
+                    isv(k + "_Cool", "<=", "0")], [A("ChangeColor", "PowerButton", q("255;255;255"))]),
+                ev([isov("PowerButton", "Row", "=", row), isv("Slot%d" % j, "=", num), isv(k + "_Time", "<=", "0"),
+                    isv(k + "_Cool", ">", "0")], [A("ChangeColor", "PowerButton", q("150;150;150"))]),
+            ]
     out.append(group("Buttons: shade = recharge left, yellow = active", btn))
     return out
 
@@ -726,7 +808,7 @@ def turret_controller():
             ev([], [setv("Firing", "=", "0"), setv("FireCooldown", "-", DT)]),
             ev([iss("State", q("Run")), isv("HasAimed", "=", "1"), C("MouseButtonFromTextPressed", q("Left")),
                 cmp('CursorY("UI", 0)', ">", "96"), cmp('CursorY("UI", 0)', "<", tune("ButtonStripY")),
-                isv("Laser_Time", "<=", "0")], [setv("Firing", "=", "1")]),
+                isv("Laser_Time", "<=", "0"), isv("Paused", "=", "0")], [setv("Firing", "=", "1")]),
             ev([isv("Firing", "=", "0"), isv("FireCooldown", "<", "0")], [setv("FireCooldown", "=", "0")]),
             ev([isv("Firing", "=", "1"), isv("FireCooldown", "<=", "0")], [
                 setv("FireCooldown", "+", "1 / %s" % V("FireRate")),
@@ -927,7 +1009,8 @@ def obstacle_grid():
             comment("Every damage source only lowers Cell.HP; this one place breaks the cells: crack and gem mark "
                     "removed, the gem released, debris thrown, the cell deleted."),
             ev([isov("Cell", "HP", "<=", "0")], [], [
-                foreach("Cell", [], [setv("CellsDestroyed", "+", "1")], break_children()),
+                foreach("Cell", [], [setv("CellsDestroyed", "+", "1"), setv("BrokenHP", "+", "Cell.Variable(MaxHP)")],
+                        break_children()),
             ]),
         ]),
         *regrowth_events(),
@@ -1100,13 +1183,17 @@ def camera_and_hud():
 
 SYSTEMS = [
     ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
-    ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller), ("PowerUps", power_ups),
-    ("ProjectileSystem", projectile_system), ("ObstacleGrid", obstacle_grid), ("TowerController", tower_controller),
-    ("GemSystem", gem_system), ("CloudController", cloud_controller), ("CameraAndHUD", camera_and_hud),
+    ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller),
+    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", obstacle_grid),
+    ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
+    ("CameraAndHUD", camera_and_hud),
 ]
 
 SCENE_VARS = {
-    **{"Lv_" + k: 0 for k in DATA["Upgrades"]},
+    **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
+    "XP": 0, "Level": 1, "XPNext": 25, "Paused": 0, "LevelTime": 0, "LevelUps": 0, "Card0": -1, "Card1": -1, "Card2": -1,
+    "PickR": 0, "PickOk": 0, "PickDone": 0, "Chosen": -1, "Applied": 1, "SwapPending": 0, "Swaps": 0,
+    "Slot1": 0, "Slot2": 0, "Slot3": 0, "BrokenHP": 0, "LastBrokenHP": 0,
     "State": "", "Dt": 0, "StartX": 0, "Distance": 0, "BestDistance": 0, "OverTime": 0,
     "NextFormationX": 0, "FormationCount": 0, "FormationIndex": 0, "Shape": "", "ShapeW": 0, "ShapeRows": 0,
     "SpawnX": 0, "FormationArt": 0, "Idx": 0, "Col": 0, "Row": 0, "Ch": "", "CellsSpawned": 0,
@@ -1212,6 +1299,17 @@ def build_objects():
         cell,
         sprite("Crack", [("Crack1", ["crack_1.png"]), ("Crack2", ["crack_2.png"])]),
         sprite("Ram", [("Idle", ["power_ram.png"])]),
+        sprite("XPBack", [("Idle", ["xp_back.png"])]),
+        sprite("XPFill", [("Idle", ["xp_fill.png"])]),
+        text("LevelText", 20, "170;255;140", "LV 1"),
+        sprite("LevelPanel", [("Idle", ["panel.png"])]),
+        text("LevelTitle", 30, "170;255;140", "LEVEL UP!"),
+        sprite("PerkCard", [("Idle", ["panel_row.png"])], {"Row": 0}),
+        dict(text("PerkName", 24, "255;255;255", "PERK"), variables=[var("Row", 0)]),
+        dict(text("PerkDesc", 18, "200;235;150", "what it does"), variables=[var("Row", 0)]),
+        text("SwapText", 24, "255;225;150", "All slots full: tap a button below\nto replace it with the new active"),
+        sprite("SkipButton", [("Idle", ["button_small.png"])]),
+        text("SkipText", 22, "255;255;255", "SKIP"),
         sprite("Regrowth", [("Seed", ["regrowth.png"])], {"Batch": 0, "FormIdx": 0, "SliceX": 0, "SliceY": 0, "Life": 0}),
         text("RegionBanner", 30, "255;225;150", "ROCKY WASTELAND"),
         sprite("Rocket", [("Fly", ["power_rocket.png"])], {"Extra": 0}, origin=(13, 3)),
@@ -1247,8 +1345,7 @@ def build_objects():
         text("BestResultText", 26, "255;225;150", "BEST 0 m"),
         sprite("RestartButton", [("Idle", ["button.png"])]),
         text("RestartText", 28, "40;24;8", "RESTART", outline=False),
-        sprite("UpgradesButton", [("Idle", ["button.png"])]),
-        text("UpgradesText", 26, "40;24;8", "UPGRADES", outline=False),
+
     ]
 
 
@@ -1279,6 +1376,15 @@ def build_instances():
         inst("GasText", 18, 84, 5, "UI"),
         inst("GemText", 18, 108, 5, "UI"),
         inst("RegionBanner", 120, 190, 6, "UI"),
+        inst("XPBack", 18, 138, 5, "UI", w=504, h=10),
+        inst("XPFill", 18, 138, 6, "UI", w=1, h=10),
+        inst("LevelText", 470, 112, 6, "UI"),
+        inst("LevelPanel", 30, 250, 40, "UI", w=480, h=460),
+        inst("LevelTitle", 70, 275, 41, "UI"),
+        *level_card_instances(),
+        inst("SwapText", 60, 640, 41, "UI"),
+        inst("SkipButton", 195, 820, 41, "UI"),
+        inst("SkipText", 245, 832, 42, "UI"),
         inst("OffsetButton", 374, 14, 5, "UI"),
         inst("OffsetText", 398, 26, 6, "UI"),
         inst("HintText", 70, 820, 5, "UI"),
@@ -1287,24 +1393,33 @@ def build_instances():
         inst("ResultText", 110, 395, 11, "UI"),
         inst("BestResultText", 110, 436, 11, "UI"),
         inst("GemsResultText", 110, 474, 11, "UI"),
-        inst("RestartButton", 60, 515, 11, "UI", w=200, h=64),
-        inst("RestartText", 103, 530, 12, "UI"),
-        inst("UpgradesButton", 280, 515, 11, "UI", w=200, h=64),
-        inst("UpgradesText", 312, 531, 12, "UI"),
+        inst("RestartButton", 150, 515, 11, "UI", w=240, h=64),
+        inst("RestartText", 210, 530, 12, "UI"),
     ]
+
+
+def level_card_instances():
+    out = []
+    for c in range(3):
+        y = 330 + c * 120
+        for o in (inst("PerkCard", 50, y, 41, "UI", w=440, h=104), inst("PerkName", 70, y + 14, 42, "UI"),
+                  inst("PerkDesc", 70, y + 56, 42, "UI")):
+            o["initialVariables"] = [var("Row", c)]
+            o["persistentUuid"] = uid("card-%s-%d" % (o["name"], c))
+            out.append(o)
+    return out
 
 
 def power_instances():
     out = []
     y = T.get("ButtonStripY", 892)
-    for i, (k, v) in enumerate(POWERS):
+    for i in range(int(T.get("ActiveSlots", 3))):
         x = 22 + i * 172
         b = inst("PowerButton", x, y, 20, "UI", w=150, h=60)
         sh = inst("PowerShade", x, y, 21, "UI", w=150, h=60)
         for o in (b, sh):
             o["initialVariables"] = [var("Row", i)]
             o["persistentUuid"] = uid("power-%s-%d" % (o["name"], i))
-        b["numberProperties"] = [{"name": "animation", "value": list(DATA["PowerUps"]).index(k)}]
         out += [b, sh]
     out += [inst("Ram", -500, -500, 24), inst("LaserBeam", -500, -800, 24)]
     return out
@@ -1330,6 +1445,30 @@ def build_resources():
     return res
 
 
+def zone_of(cost):
+    """The zone whose lane budget fits a formation (hand-drawn art goes where its difficulty belongs)."""
+    for zi, z in enumerate(GEN["Zones"]):
+        if cost <= z["Budget"][1]:
+            return zi
+    return max(0, len(GEN["Zones"]) - 1)
+
+
+def region_deck_lists():
+    """RegionDecks[r]: the formations region r draws from: its generated buildings and the art formations of its
+    difficulty (each art one twice, so the owner's art shows up often). Falls back to every playable formation."""
+    n = len(DATA["Regions"])
+    decks = [[] for _ in range(n)]
+    for i, f in enumerate(ALL_FORMATIONS):
+        if int(f.get("Weight", 1)) <= 0:
+            continue
+        if "Region" in f:
+            decks[min(f["Region"], n - 1)].append(i)
+        elif f["Texture"] and GEN["Zones"]:
+            decks[min(zone_of(lane_cost(f)), n - 1)] += [i, i]
+    playable = [i for i, f in enumerate(ALL_FORMATIONS) if int(f.get("Weight", 1)) > 0]
+    return [d or playable for d in decks]
+
+
 def global_variables():
     forms = [{"Name": f["Name"], "Shape": "|".join(f["Rows"]), "Art": 1 if f["Texture"] else 0}
              for f in ALL_FORMATIONS]
@@ -1337,12 +1476,13 @@ def global_variables():
         widths = {len(r) for r in f["Rows"]}
         assert len(widths) == 1, "Formation %s: every row needs the same width" % f["Name"]
     deck = [i for i, f in enumerate(ALL_FORMATIONS) for _ in range(int(f.get("Weight", 1)))]
+    region_decks = region_deck_lists()
     easy = [i for i, f in enumerate(ALL_FORMATIONS)
-            if lane_cost(f) <= T.get("EasyLaneShots", 40) and int(f.get("Weight", 1)) > 0]
+            if lane_cost(f) <= T.get("EasyLaneShots", 40) and int(f.get("Weight", 1)) > 0 and f.get("Region", 0) == 0]
     return [var("Tuning", T), var("Materials", DATA["Materials"]), var("Formations", forms),
             var("FormationDeck", deck), var("EasyDeck", easy), var("Gems", DATA["Gems"]),
             var("Upgrades", DATA["Upgrades"]), var("PowerUps", DATA["PowerUps"]), var("Regions", DATA["Regions"]),
-            var("SessionStarted", 0)]
+            var("SessionStarted", 0), var("RegionDecks", region_decks)]
 
 
 def scene_json(name, objects, instances, events, layers, variables, groups, bg=(0, 0, 0)):
@@ -1360,33 +1500,6 @@ def scene_json(name, objects, instances, events, layers, variables, groups, bg=(
     }
 
 
-def build_shop():
-    """Shop scene objects and layout (540 x 960): title, gem count, one row per upgrade, PLAY."""
-    objs = [
-        text("ShopTitle", 44, "255;225;150", "UPGRADES"),
-        text("ShopGems", 28, "120;230;255", "GEMS 0"),
-        text("ShopMessage", 22, "230;230;230", "Tap a price to buy the next level"),
-        sprite("RowPanel", [("Idle", ["panel_row.png"])], {"Row": 0}),
-        dict(text("RowName", 24, "255;255;255", "NAME"), variables=[var("Row", 0)]),
-        dict(text("RowInfo", 20, "200;235;150", "INFO"), variables=[var("Row", 0)]),
-        sprite("BuyButton", [("Idle", ["button.png"])], {"Row": 0}),
-        dict(text("BuyText", 22, "40;24;8", "0 GEMS", outline=False), variables=[var("Row", 0)]),
-        sprite("PlayButton", [("Idle", ["button.png"])]),
-        text("PlayText", 34, "40;24;8", "PLAY", outline=False),
-    ]
-    insts = [inst("ShopTitle", 150, 34, 5), inst("ShopGems", 30, 108, 5), inst("ShopMessage", 30, 150, 5)]
-    for i in range(len(UPGRADES)):
-        y = 200 + i * 124
-        for o in (inst("RowPanel", 20, y, 1, w=500, h=110), inst("RowName", 38, y + 14, 5),
-                  inst("RowInfo", 38, y + 58, 5), inst("BuyButton", 352, y + 26, 4, w=150, h=58),
-                  inst("BuyText", 372, y + 44, 6)):
-            o["initialVariables"] = [var("Row", i)]
-            o["persistentUuid"] = uid("shop-%s-%d" % (o["name"], i))
-            insts.append(o)
-    insts += [inst("PlayButton", 150, 840, 5), inst("PlayText", 228, 856, 6)]
-    return objs, insts
-
-
 def build_project():
     objects = build_objects()
     scene_events = [
@@ -1398,12 +1511,9 @@ def build_project():
                        [var(k, v) for k, v in SCENE_VARS.items()],
                        [{"name": "GameOverUI", "objects": [{"name": n} for n in (
                            "Panel", "GameOverTitle", "ResultText", "BestResultText", "GemsResultText", "RestartButton",
-                           "RestartText", "UpgradesButton", "UpgradesText")]}], bg=(236, 196, 150))
-    shop_objs, shop_insts = build_shop()
-    shop = scene_json("Shop", shop_objs, shop_insts, [comment("The shop screen's events are the external events "
-                      "\"ShopScreen\"."), link("ShopScreen")], [layer("")],
-                      [var(k, v) for k, v in {**{"Lv_" + k: 0 for k in DATA["Upgrades"]}, "TotalGems": 0,
-                                               "ShopTime": 0, "Purchases": 0}.items()], [], bg=(34, 40, 42))
+                           "RestartText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
+                        {"name": "SwapUI", "objects": [{"name": n} for n in ("SwapText", "SkipButton", "SkipText")]}],
+                       bg=(236, 196, 150))
     return {
         "firstLayout": "Game",
         "gdVersion": {"build": 285, "major": 5, "minor": 6, "revision": 0},
@@ -1430,11 +1540,10 @@ def build_project():
         "resources": {"resources": build_resources()},
         "objects": [], "objectsFolderStructure": {"folderName": "__ROOT", "children": []}, "objectsGroups": [],
         "variables": global_variables(),
-        "layouts": [scene, shop],
+        "layouts": [scene],
         "externalEvents": [{"associatedLayout": "Game", "lastChangeTimeStamp": 0, "name": n, "events": f()}
                            for n, f in SYSTEMS]
-                          + [{"associatedLayout": "Shop", "lastChangeTimeStamp": 0, "name": "ShopScreen",
-                              "events": shop_events()}],
+,
         "tests": [], "eventsFunctionsExtensions": [], "externalLayouts": [],
     }
 

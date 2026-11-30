@@ -23,7 +23,7 @@ OWNER_BG = os.path.join(ROOT, "art", "backgrounds")
 
 def save(img, name):
     os.makedirs(OUT, exist_ok=True)
-    if os.path.exists(os.path.join(OWNER_BG, name)) or os.path.exists(os.path.join(ROOT, "art", "tower", name)):
+    if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles")):
         return  # the owner's own art (art/backgrounds/) is used instead; build_project.py copies it in
     img.save(os.path.join(OUT, name))
 
@@ -435,6 +435,8 @@ def main():
         save(cloud(f), "cloud_%d.png" % f)
     save(ground(), "ground.png")
     save(sky(), "sky.png")
+    save(Image.new("RGBA", (8, 8), (20, 24, 30, 220)), "xp_back.png")
+    save(Image.new("RGBA", (8, 8), (150, 240, 110, 255)), "xp_fill.png")
     seed = rgba(12, 12)
     sd = ImageDraw.Draw(seed)
     sd.line([(6, 11), (6, 7)], fill=(90, 170, 60, 200)); sd.point((5, 7), fill=(140, 220, 90, 220)); sd.point((7, 6), fill=(140, 220, 90, 220))

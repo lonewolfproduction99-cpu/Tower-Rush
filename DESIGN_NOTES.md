@@ -34,3 +34,12 @@ Notes for building it:
 - More materials and map colours will be added: one more sample on `art/formations/material_reference.png` (drawing colours on top, map colour below), plus an entry in `data/game_data.json` > `Materials` (Char, HP, MapColor, DebrisColor, Tile).
 - One drawing or map can already mix any number of materials: each 12 x 12 piece gets its own material.
 - Current strengths: glass 1, wood 1, concrete 2, metal 3 shots (stone 1, hardstone 3 are unused).
+
+## Gem ideas (Nov 2026, to workshop)
+
+Level-ups replaced the upgrade shop, so gems need a new use. Options:
+- **Cosmetics:** tower skins (paint jobs, plate styles), turret skins, bullet tracers, track trails, crosshairs. No effect on difficulty.
+- **Run starters:** spend gems before a run for a head start, e.g. "start at level 2", "start with one random active", or "one free reroll of the level-up cards".
+- **Rerolls during a run:** a REROLL button on the level-up cards costing a few gems.
+- **Revive:** once per run, pay gems to push the gas back when it catches you.
+- **Permanent unlocks of new perks:** new actives and passives join the level-up pool once bought (keeps a long-term goal without making runs easier directly).

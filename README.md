@@ -20,7 +20,8 @@ All gameplay is **native GDevelop events**, with no JavaScript blocks. Each syst
 
 | External events | Owns (scene variables) | Does |
 |---|---|---|
-| `UpgradeManager` | Lv_<Upgrade>, Damage, FireRate, Spread, TowerSpeed, PickupRadius | loads the bought levels; sets the stats the other systems read |
+| `UpgradeManager` | Damage, FireRate, Spread, TowerSpeed, PickupRadius | the stats, from this run's perk levels |
+| `LevelSystem` | XP, Level, Paused, cards, Lv_<Upgrade>, PowerLv_<Power>, Slot1..3 | XP from broken pieces, level-up pause and perk choice, active slots, swapping |
 | `RunManager` | State, Dt, StartX, Distance, BestDistance, OverTime | start, frame time, distance, game over, best distance (storage), restart |
 | `RegionManager` | Region, RegionCloudSpeed, RegionGemChance, RegionBannerTime | regions by distance: gas speed, gem chance, sky tint, banner |
 | `ObstacleGenerator` | NextFormationX, FormationCount, LastFormation, Shape… | picks and builds formations ahead of the camera, hides gems in them, removes cells left behind |
@@ -77,7 +78,6 @@ tools/export.sh <extracted GDevelop-5-5.6.285-linux.zip folder> docs   # needs x
 node tools/test/play.js docs test-output                                 # needs Playwright + Chromium
 node tools/test/play.js docs test-output art                             # every art formation: slices, cracks, passable
 node tools/test/play.js docs test-output gems                            # Phase 2 gem checks
-node tools/test/play.js docs test-output shop                            # Phase 3 shop checks
 node tools/test/play.js docs test-output power                           # Phase 3 power-up checks
 node tools/test/play.js docs test-output phase4                          # Phase 4 materials and regions
 ```
@@ -138,22 +138,16 @@ Put the owner's tower frames in `art/tower/` as `tower_0.png`, `tower_1.png`, �
   - With chance `ClusterChance` the next obstacle follows right behind.
 - **Gem art:** `gem_common/rare/legendary.png` (12 × 12, loose gem, origin centre) and `gem_mark_*.png` (8 × 8, the glint on a piece) are placeholders.
 
-## Shop and upgrades (Phase 3, part 1)
+## Levels and perks (replaces the upgrade shop)
 
-- **Getting there:** the game-over panel has **RESTART** and **UPGRADES**. UPGRADES opens the `Shop` scene (its events are the external events `ShopScreen`), and **PLAY** starts a new run.
-- **The upgrades:** the global variable `Upgrades` lists them in shop order. Each has `Label`, `Stat` (the scene variable it sets), `Unit`, `Values` (level 0..5) and `Costs` (price of the next level).
-
-  | Upgrade | Level 0 → 5 | Prices |
-  |---|---|---|
-  | Gun damage | 1 → 3 per shot | 20, 50, 110, 220, 400 |
-  | Fire rate | 6 → 12 shots/s | 15, 40, 90, 180, 350 |
-  | Accuracy | 3° → 0° spread | 10, 30, 70, 150, 300 |
-  | Track speed | 85 → 112 px/s | 25, 60, 130, 260, 500 |
-  | Gem magnet | 90 → 240 px | 10, 25, 60, 120, 240 |
-
-- **Starting spread:** the gun starts with ±3° of spread (each bullet's angle is the turret's ± up to `Spread`), so Accuracy has something to improve.
-- **Saving:** levels are saved in storage `TowerRush` / `Up_<Upgrade>`, gems in `TotalGems`.
-- **Power-ups:** see below.
+- **XP:** every broken piece gives XP equal to its strength (glass 1, concrete 2, metal 3, reinforced 6; partly drawn pieces 1). ObstacleGrid counts `BrokenHP`.
+- **Level up:** when the bar (under the HUD) is full, the run **pauses** and three random cards from the global `Perks` are offered. Tap one or press 1–3.
+  - **Passives** (up to level 5): gun damage, fire rate, accuracy, track speed, gem magnet. They raise the levels `Lv_<Upgrade>` of the `Upgrades` table, whose `Values` give the stats.
+  - **Actives** (up to level 3): ram, rockets, laser. The first pick puts it in a free slot, as a button at the bottom (keys 1–3 fire the slots). Picking it again cuts its recharge by `ActiveLevelCooldownCut` (20 %) per level.
+  - **Swapping:** with every slot full (`ActiveSlots` 3), a new active shows "tap a button below to replace it", or SKIP.
+- **Per run:** everything (level, perks, actives) resets each run.
+- **Settings:** `Tuning.XPBase` 25 (first level), `XPGrowth` 1.3 (each next level needs 30 % more), `XPPerHP` 1, `StartActives` (test only: start with all actives).
+- **Gems:** still collected and banked at game over, for a future use (see DESIGN_NOTES.md).
 
 ## Power-ups (Phase 3, part 2)
 
@@ -193,3 +187,13 @@ Not handled yet: tapping a power button with a second finger while the first hol
 ## Playtest mode (no saving)
 
 `Tuning.SaveProgress` is **0** for now. The first scene of a session wipes the storage `TowerRush`: upgrades, gems, best distance and aim offset. Within the session, restarts and the shop work as usual; after a reload everything starts fresh. Set it to 1 to keep progress between sessions. Test: `node tools/test/play.js docs out nosave` (4 checks); the shop test sets SaveProgress 1 because it seeds saved gems.
+
+## Code-built buildings and your tiles
+
+- **Tiles:** your 12 × 12 material tiles are in `art/tiles/tile_<material>.png`; the original sheet is in `art/tiles/originals/`. The build copies them over the placeholders. New materials: Plaster `L` and Plastic `T` (1 shot), Brick `B`, Rubber `U` and Sandbag `S` (2), Girder `I` (3).
+- **Generator:** `python3 tools/generate_buildings.py` designs 26 buildings per zone from rules: houses, shacks, apartment towers, barricades, bunkers, cars with a fuel tank, rubble piles, vine ruins.
+  - Later zones use stronger materials and wider buildings (zone 1: 4–7 pieces wide, mostly 1-shot; zone 5: 8–12 wide, concrete, brick, metal and girder frames).
+  - Each building's lane cost is fitted to its zone's budget: 12–32, 21–42, 32–55, 49–65, 56–85 shots. If a design misses, its whole ground floor switches material; if none fits, the design is dropped.
+  - The rules live in `ZONES` in that script; output is `data/generated_formations.json` (fixed seed, so the same buildings each rebuild).
+- **Region sets:** each region spawns from `RegionDecks[region]`: its generated buildings, plus the owner's hand-drawn formations whose difficulty fits that zone (twice, so they show up often). The first two obstacles of a run come from the easy zone-1 set.
+- **Tests:** `levels` (7 checks: XP, pause and cards, choosing, actives in slots, swapping, reset) and `zones` (each region spawns from its own set).

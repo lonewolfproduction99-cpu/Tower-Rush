@@ -42,7 +42,13 @@
     "ExplosionDamage": 6,
     "FractureReach": 30,
     "RegrowTime": 3,
-    "SaveProgress": 0
+    "SaveProgress": 0,
+    "XPBase": 25,
+    "XPGrowth": 1.3,
+    "XPPerHP": 1,
+    "ActiveSlots": 3,
+    "StartActives": 0,
+    "ActiveLevelCooldownCut": 0.2
   },
   "Materials": {
     "Stone": {
@@ -124,6 +130,48 @@
       "Tile": "tile_core.png",
       "MapColor": "#008000",
       "DebrisColor": "160;230;90"
+    },
+    "Plaster": {
+      "Char": "L",
+      "HP": 1,
+      "Tile": "tile_plaster.png",
+      "MapColor": "#ffffff",
+      "DebrisColor": "215;208;194"
+    },
+    "Plastic": {
+      "Char": "T",
+      "HP": 1,
+      "Tile": "tile_plastic.png",
+      "MapColor": "#0080ff",
+      "DebrisColor": "210;184;71"
+    },
+    "Brick": {
+      "Char": "B",
+      "HP": 2,
+      "Tile": "tile_brick.png",
+      "MapColor": "#ff6666",
+      "DebrisColor": "152;78;51"
+    },
+    "Rubber": {
+      "Char": "U",
+      "HP": 2,
+      "Tile": "tile_rubber.png",
+      "MapColor": "#6600cc",
+      "DebrisColor": "60;60;60"
+    },
+    "Sandbag": {
+      "Char": "S",
+      "HP": 2,
+      "Tile": "tile_sandbag.png",
+      "MapColor": "#ffcc99",
+      "DebrisColor": "170;151;112"
+    },
+    "Girder": {
+      "Char": "I",
+      "HP": 3,
+      "Tile": "tile_girder.png",
+      "MapColor": "#804000",
+      "DebrisColor": "126;52;66"
     }
   },
   "Formations": [
@@ -391,6 +439,64 @@
       "CloudSpeed": 68,
       "GemChance": 1.0,
       "Tint": "240;205;205"
+    }
+  ],
+  "Perks": [
+    {
+      "Name": "GUN DAMAGE",
+      "Kind": "passive",
+      "Key": "Damage",
+      "Max": 5,
+      "Desc": "more damage per shot"
+    },
+    {
+      "Name": "FIRE RATE",
+      "Kind": "passive",
+      "Key": "FireRate",
+      "Max": 5,
+      "Desc": "more shots per second"
+    },
+    {
+      "Name": "ACCURACY",
+      "Kind": "passive",
+      "Key": "Accuracy",
+      "Max": 5,
+      "Desc": "less bullet spread"
+    },
+    {
+      "Name": "TRACK SPEED",
+      "Kind": "passive",
+      "Key": "TrackSpeed",
+      "Max": 5,
+      "Desc": "drive faster"
+    },
+    {
+      "Name": "GEM MAGNET",
+      "Kind": "passive",
+      "Key": "PickupRadius",
+      "Max": 5,
+      "Desc": "pull gems from further away"
+    },
+    {
+      "Name": "RAM",
+      "Kind": "active",
+      "Key": "Ram",
+      "Max": 3,
+      "Desc": "plough crushes low pieces as you drive"
+    },
+    {
+      "Name": "ROCKETS",
+      "Kind": "active",
+      "Key": "Salvo",
+      "Max": 3,
+      "Desc": "a salvo of exploding rockets"
+    },
+    {
+      "Name": "LASER",
+      "Kind": "active",
+      "Key": "Laser",
+      "Max": 3,
+      "Desc": "a beam that cuts through anything"
     }
   ]
 }

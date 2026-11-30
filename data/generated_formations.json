@@ -1,0 +1,2292 @@
+{
+ "_about": "Written by tools/generate_buildings.py: do not edit by hand, edit the rules there.",
+ "Zones": [
+  {
+   "Name": "Rocky Wasteland",
+   "Budget": [
+    12,
+    32
+   ]
+  },
+  {
+   "Name": "Scrap Fields",
+   "Budget": [
+    20,
+    42
+   ]
+  },
+  {
+   "Name": "Crystal Badlands",
+   "Budget": [
+    30,
+    55
+   ]
+  },
+  {
+   "Name": "Toxic Expanse",
+   "Budget": [
+    40,
+    68
+   ]
+  },
+  {
+   "Name": "Fracture Zone",
+   "Budget": [
+    50,
+    85
+   ]
+  }
+ ],
+ "Formations": [
+  {
+   "Name": "gen_z1_house_00",
+   "Rows": [
+    ".##.",
+    "####",
+    "WWWW",
+    "WGGW",
+    "WGGW",
+    "WWWW",
+    "WWWW",
+    "WGGW",
+    "WWWW",
+    "WWWW",
+    "WTTW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z1_shack_01",
+   "Rows": [
+    "W##.",
+    "WWWW",
+    "WGGW",
+    "WWWW",
+    "WWWW",
+    "WWWW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 23
+  },
+  {
+   "Name": "gen_z1_house_02",
+   "Rows": [
+    "..##..",
+    ".####.",
+    "######",
+    "LLLWTL",
+    "LGGWWL",
+    "LGGWTL"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 30
+  },
+  {
+   "Name": "gen_z1_shack_03",
+   "Rows": [
+    "W##.",
+    "TTTT",
+    "TGGT",
+    "TTTT",
+    "TTTT",
+    "TTTT"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 23
+  },
+  {
+   "Name": "gen_z1_rubble_04",
+   "Rows": [
+    "...L...",
+    ".#####.",
+    "#W#WW#L",
+    "#WWTLWW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 20
+  },
+  {
+   "Name": "gen_z1_rubble_05",
+   "Rows": [
+    ".W#.",
+    ".W#.",
+    "####",
+    "LLWW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 12
+  },
+  {
+   "Name": "gen_z1_rubble_06",
+   "Rows": [
+    "..W#..",
+    "..#L..",
+    "..#L..",
+    "#WW##W",
+    "LLWLLW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 18
+  },
+  {
+   "Name": "gen_z1_barricade_07",
+   "Rows": [
+    ".TTT",
+    "TTTT",
+    "TTTT",
+    "TUTT"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 16
+  },
+  {
+   "Name": "gen_z1_shack_08",
+   "Rows": [
+    "WW#.",
+    "TTTT",
+    "TGGT",
+    "TTTT",
+    "TTTT",
+    "TTTT",
+    "TTTT",
+    "TTTT",
+    "TTTT"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z1_shack_09",
+   "Rows": [
+    "WW#W.",
+    "LLLLL",
+    "LGGLL",
+    "LLLLL",
+    "LLLLL",
+    "LLLLL"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 29
+  },
+  {
+   "Name": "gen_z1_rubble_10",
+   "Rows": [
+    "...L...",
+    "..#L#..",
+    ".#LWWL.",
+    "LWLLLT#",
+    "WWLWWWW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 23
+  },
+  {
+   "Name": "gen_z1_house_11",
+   "Rows": [
+    "WWWW",
+    "WWWW",
+    "WGGW",
+    "WGGW",
+    "WWWW",
+    "WWWW",
+    "WTWW",
+    "WTTW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z1_house_12",
+   "Rows": [
+    "####",
+    "####",
+    "#GG#",
+    "#GG#",
+    "####",
+    "####",
+    "#TW#",
+    "#TW#",
+    "#TW#"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z1_barricade_13",
+   "Rows": [
+    "WW.W.",
+    "WWWWW",
+    "WWWWU"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 14
+  },
+  {
+   "Name": "gen_z1_house_14",
+   "Rows": [
+    "....",
+    ".##.",
+    "####",
+    "####",
+    "#GG#",
+    "#GG#",
+    "####",
+    "#WW#",
+    "#TT#",
+    "#WW#"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z1_rubble_15",
+   "Rows": [
+    "..L..",
+    "..L..",
+    ".W##.",
+    "WW#WL",
+    "LLWLW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 15
+  },
+  {
+   "Name": "gen_z1_rubble_16",
+   "Rows": [
+    "...#...",
+    "..#W#..",
+    "..WWW..",
+    ".#WLW#.",
+    "W#W##W#"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 19
+  },
+  {
+   "Name": "gen_z1_rubble_17",
+   "Rows": [
+    ".##.",
+    ".#W.",
+    ".WW.",
+    ".#W.",
+    "##W#",
+    "##WL"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 16
+  },
+  {
+   "Name": "gen_z1_shack_18",
+   "Rows": [
+    "WW#W",
+    "WWWW",
+    "WGGW",
+    "WWWW",
+    "WWWW",
+    "WWWW",
+    "WWWW",
+    "WWWW",
+    "WWWW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z1_shack_19",
+   "Rows": [
+    "W##.",
+    "WWWW",
+    "WGGW",
+    "WWWW",
+    "WWWW",
+    "WWWW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 23
+  },
+  {
+   "Name": "gen_z1_house_20",
+   "Rows": [
+    "#####",
+    "#####",
+    "#GG##",
+    "#WW##",
+    "#WT##",
+    "#WT##"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 30
+  },
+  {
+   "Name": "gen_z1_barricade_21",
+   "Rows": [
+    ".TTT",
+    "TTTT",
+    "TTTT",
+    "TTTT",
+    "TTTT",
+    "TUTT"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 24
+  },
+  {
+   "Name": "gen_z1_house_22",
+   "Rows": [
+    ".WW.",
+    "WWWW",
+    "WWWW",
+    "WGGW",
+    "WTWW",
+    "WTTW",
+    "WWTW"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 26
+  },
+  {
+   "Name": "gen_z1_rubble_23",
+   "Rows": [
+    ".L#.",
+    ".W#.",
+    ".WL.",
+    ".L#.",
+    ".##.",
+    "W#W#"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 14
+  },
+  {
+   "Name": "gen_z1_rubble_24",
+   "Rows": [
+    ".WWT#.",
+    ".##TL.",
+    "#LLWLL"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 14
+  },
+  {
+   "Name": "gen_z1_rubble_25",
+   "Rows": [
+    "..##..",
+    "..LL..",
+    "..#L..",
+    ".LWLW.",
+    "LWWWWW",
+    "LLWWW#"
+   ],
+   "Region": 0,
+   "Weight": 1,
+   "LaneShots": 22
+  },
+  {
+   "Name": "gen_z2_rubble_00",
+   "Rows": [
+    ".C#LLCC.",
+    ".#WCLLL.",
+    "LW#T##UC"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 26
+  },
+  {
+   "Name": "gen_z2_house_01",
+   "Rows": [
+    "..WW..",
+    ".WWWW.",
+    "WWWWWW",
+    "######",
+    "#GG#G#",
+    "#GG#G#",
+    "######",
+    "######",
+    "#GG#G#",
+    "#GG#G#",
+    "##TW##",
+    "##WW##",
+    "#GWTG#"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z2_shack_02",
+   "Rows": [
+    "MMWWM.",
+    "TTTTTT",
+    "TGGTTT",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z2_shack_03",
+   "Rows": [
+    "CCWW.",
+    "TTTTT",
+    "TGGTT",
+    "TTTTT",
+    "TTTTT",
+    "TTTTT",
+    "TTTTT",
+    "TTTTT"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 35
+  },
+  {
+   "Name": "gen_z2_rubble_04",
+   "Rows": [
+    "...WW...",
+    "...LC...",
+    "...WW...",
+    ".##WLWL.",
+    ".CWC#CC.",
+    "WLWWW#LC"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 32
+  },
+  {
+   "Name": "gen_z2_house_05",
+   "Rows": [
+    "..C..",
+    ".CCC.",
+    "CCCCC",
+    "LLLLL",
+    "LGGLL",
+    "LGGLL",
+    "LLLLL",
+    "LLLLL",
+    "LGGLL",
+    "LGGLL",
+    "LLLLL",
+    "LTWLL",
+    "LTTLL",
+    "LTWLL"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 35
+  },
+  {
+   "Name": "gen_z2_barricade_06",
+   "Rows": [
+    "......",
+    "SSSSSS",
+    "SSSSSS"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 24
+  },
+  {
+   "Name": "gen_z2_barricade_07",
+   "Rows": [
+    ".T.TT.",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 21
+  },
+  {
+   "Name": "gen_z2_rubble_08",
+   "Rows": [
+    "...WC...",
+    "..LWLL..",
+    "..CL#T..",
+    ".WL#WWC.",
+    "##WW#WLW"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 27
+  },
+  {
+   "Name": "gen_z2_barricade_09",
+   "Rows": [
+    "...CC",
+    "CCCCC",
+    "CCCCC",
+    "CCCCC"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 34
+  },
+  {
+   "Name": "gen_z2_rubble_10",
+   "Rows": [
+    "...MW...",
+    "...CL...",
+    "..CL##..",
+    ".LWLWC#.",
+    "LLLWL##W",
+    "WWW#L##C"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 36
+  },
+  {
+   "Name": "gen_z2_barricade_11",
+   "Rows": [
+    "WW.W.W",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWUWWW"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 35
+  },
+  {
+   "Name": "gen_z2_rubble_12",
+   "Rows": [
+    "...L#...",
+    "..LWLC..",
+    "..#WL#..",
+    "#TTCWWLW",
+    "#WWL#WCW"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 29
+  },
+  {
+   "Name": "gen_z2_rubble_13",
+   "Rows": [
+    "...W...",
+    "...#...",
+    "..C#C..",
+    "..CWW..",
+    ".W#C##.",
+    "MWL##WL"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 26
+  },
+  {
+   "Name": "gen_z2_barricade_14",
+   "Rows": [
+    "TT.T.",
+    "TTTTT",
+    "TTTTT",
+    "TTTTT",
+    "UTTTT"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 24
+  },
+  {
+   "Name": "gen_z2_rubble_15",
+   "Rows": [
+    "..C..",
+    "..C..",
+    "..C..",
+    "CCCLL",
+    "CCCCL"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 23
+  },
+  {
+   "Name": "gen_z2_barricade_16",
+   "Rows": [
+    "...C.C",
+    "CCCCCC",
+    "CCCCCC"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z2_barricade_17",
+   "Rows": [
+    "..TTT.",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT",
+    "TUTTTT"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z2_rubble_18",
+   "Rows": [
+    "..U..",
+    "..W..",
+    "..#..",
+    "WCCWC",
+    "CCCCC"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 22
+  },
+  {
+   "Name": "gen_z2_house_19",
+   "Rows": [
+    ".CCCC.",
+    "LLLLLL",
+    "LLLLLL",
+    "LGGLGL",
+    "LGGLGL",
+    "LLTTLL",
+    "LLWWLL",
+    "LGWWGL"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z2_barricade_20",
+   "Rows": [
+    "LL.LLL",
+    "LLLLLL",
+    "LLLLLL",
+    "LLLLLL"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 23
+  },
+  {
+   "Name": "gen_z2_rubble_21",
+   "Rows": [
+    "..CC..",
+    "..TC..",
+    "..WC..",
+    ".WCCC.",
+    "CCCC#C"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z2_barricade_22",
+   "Rows": [
+    "S..SS",
+    "SSSSS",
+    "SSSSS",
+    "SSSSS"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 36
+  },
+  {
+   "Name": "gen_z2_shack_23",
+   "Rows": [
+    "CMMCM.",
+    "WWWWWW",
+    "WGGWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z2_house_24",
+   "Rows": [
+    "..W..",
+    ".WWW.",
+    "WWWWW",
+    "LLLLL",
+    "LGGLL",
+    "LGGLL",
+    "LLLLL",
+    "LLLLL",
+    "LGGLL",
+    "LGGLL",
+    "LLLLL",
+    "LWTLL",
+    "LTTLL",
+    "LTWLL"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 35
+  },
+  {
+   "Name": "gen_z2_rubble_25",
+   "Rows": [
+    "...#...",
+    "..##C..",
+    ".#CCL#.",
+    "WWLWLW#",
+    "LC##WCL"
+   ],
+   "Region": 1,
+   "Weight": 1,
+   "LaneShots": 28
+  },
+  {
+   "Name": "gen_z3_barricade_00",
+   "Rows": [
+    "C..CCC",
+    "CCCCCC",
+    "CCCUCC"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 32
+  },
+  {
+   "Name": "gen_z3_car_01",
+   "Rows": [
+    "..CCCCC..",
+    ".CGGCGGC.",
+    "XCCCCCCCC",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_house_02",
+   "Rows": [
+    ".MMMMM.",
+    "MMMMMMM",
+    "CCCCCCC",
+    "CGGCGGC",
+    "CGGCGGC",
+    "WWWWWWW",
+    "WWWWWWW",
+    "WGGWGGW",
+    "WGGWGGW",
+    "WWWWWWW",
+    "WWWWWWW",
+    "WGGWWWW"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 49
+  },
+  {
+   "Name": "gen_z3_house_03",
+   "Rows": [
+    "MMMMMM",
+    "BBBBBB",
+    "BGGBGB",
+    "WGGWGW",
+    "WWWWWW",
+    "WWWWWW",
+    "WGGWGW",
+    "WGWWGW",
+    "WWWWWW",
+    "WWWWWW"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z3_bunker_04",
+   "Rows": [
+    "MCCMCCC",
+    "WCCWCCW",
+    "WWWWWWW",
+    "WGWGWGW",
+    "WWWWWWW",
+    "WWWWWWW"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 55
+  },
+  {
+   "Name": "gen_z3_house_05",
+   "Rows": [
+    "MMMMMMM",
+    "BBBBBBB",
+    "BGGBGGB",
+    "BGGBGGB",
+    "BBBBBBB",
+    "BBBBBBB",
+    "BGGBGGB",
+    "BGGBGGB",
+    "BBBBBBB",
+    "BBBBBBB",
+    "LGGLGGL",
+    "LGGLGGL",
+    "LLLLLLL",
+    "LLLLLLL",
+    "LWWLGGL",
+    "LWWLGGL",
+    "LWWLLLL"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 49
+  },
+  {
+   "Name": "gen_z3_barricade_06",
+   "Rows": [
+    ".C.C.C",
+    "CCCCCC",
+    "CCCCCC",
+    "CCCCCC"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z3_car_07",
+   "Rows": [
+    "..BBBBB..",
+    ".BGGBGGB.",
+    "XBBBBBBBB",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_car_08",
+   "Rows": [
+    "..BBBBB..",
+    ".BGGBGGB.",
+    "XBBBBBBBB",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_barricade_09",
+   "Rows": [
+    "...TT.",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT",
+    "TTTTTT"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 32
+  },
+  {
+   "Name": "gen_z3_bunker_10",
+   "Rows": [
+    "CCMCCC",
+    "LCCLCC",
+    "LLLLLL",
+    "LGLGLL",
+    "LLLLLL",
+    "LLLLLL"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 47
+  },
+  {
+   "Name": "gen_z3_bunker_11",
+   "Rows": [
+    "MCMMCM",
+    "SCCSCC",
+    "WWWWWW",
+    "WWWWWW",
+    "WGWGWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z3_car_12",
+   "Rows": [
+    "..BBBBB..",
+    ".BGGBGGB.",
+    "BBBBBBBBX",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_car_13",
+   "Rows": [
+    "..CCCCC..",
+    ".CGGCGGC.",
+    "XCCCCCCCC",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_car_14",
+   "Rows": [
+    "..BBBBB..",
+    ".BGGBGGB.",
+    "BBBBBBBBX",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_barricade_15",
+   "Rows": [
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWWWW",
+    "WWWUWW"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 37
+  },
+  {
+   "Name": "gen_z3_car_16",
+   "Rows": [
+    "..CCCCC..",
+    ".CGGCGGC.",
+    "XCCCCCCCC",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_bunker_17",
+   "Rows": [
+    "CMMCCC",
+    "WCCWCC",
+    "WWWWWW",
+    "WGWGWW",
+    "WWWWWW",
+    "WWWWWW"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 48
+  },
+  {
+   "Name": "gen_z3_house_18",
+   "Rows": [
+    ".BBBB.",
+    "BBBBBB",
+    "CCCCCC",
+    "CGGCGC",
+    "CGGCGC",
+    "CCCCCC",
+    "CCCCCC",
+    "CGGCGC",
+    "LGGLGL",
+    "LLLLLL",
+    "LLLLLL",
+    "LGGLGL",
+    "LGWWGL",
+    "LLWWLL",
+    "LLWWLL"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 42
+  },
+  {
+   "Name": "gen_z3_car_19",
+   "Rows": [
+    "..BBBBB..",
+    ".BGGBGGB.",
+    "XBBBBBBBB",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_car_20",
+   "Rows": [
+    "..BBBBB..",
+    ".BGGBGGB.",
+    "XBBBBBBBB",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_house_21",
+   "Rows": [
+    "..CC..",
+    ".CCCC.",
+    "CCCCCC",
+    "LLLLLL",
+    "LGGLGL",
+    "LGGLGL",
+    "LWWLLL",
+    "LWWLLL",
+    "LWWLGL"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 48
+  },
+  {
+   "Name": "gen_z3_bunker_22",
+   "Rows": [
+    "CCMCMC",
+    "LCCLCC",
+    "LLLLLL",
+    "LGLGLL",
+    "LLLLLL",
+    "LLLLLL"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 48
+  },
+  {
+   "Name": "gen_z3_car_23",
+   "Rows": [
+    "..CCCCC..",
+    ".CGGCGGC.",
+    "CCCCCCCCX",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z3_barricade_24",
+   "Rows": [
+    "CCC..C",
+    "CCCCCC",
+    "CCCCCC"
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 32
+  },
+  {
+   "Name": "gen_z3_car_25",
+   "Rows": [
+    "..BBBBB..",
+    ".BGGBGGB.",
+    "BBBBBBBBX",
+    ".UU...UU."
+   ],
+   "Region": 2,
+   "Weight": 1,
+   "LaneShots": 45
+  },
+  {
+   "Name": "gen_z4_vines_00",
+   "Rows": [
+    "BBBBBBBBB",
+    "VOVVVOVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 65
+  },
+  {
+   "Name": "gen_z4_car_01",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_house_02",
+   "Rows": [
+    "..MMMM..",
+    ".MMMMMM.",
+    "MMMMMMMM",
+    "CCCCCCCC",
+    "CGGCGGCC",
+    "CGGCGGCC",
+    "CCCCCCCC",
+    "CCCCCCCC",
+    "CGGCGGCC",
+    "CGGCGGCC",
+    "CCCCCCCC",
+    "CCCCCCCC",
+    "CGGCGGCC",
+    "CGGCGGCC",
+    "LLLLLLLL",
+    "LLLLLLLL",
+    "LGGLGGLL",
+    "LGGLGGLL",
+    "LLWWLLLL",
+    "LLWWLLLL",
+    "LGWWGGLL"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 56
+  },
+  {
+   "Name": "gen_z4_house_03",
+   "Rows": [
+    "CCCCCCCC",
+    "CCCCCCCC",
+    "CGGCGGCC",
+    "CGGCGGCC",
+    "CCCCCCCC",
+    "CCCCCCCC",
+    "CGGCGGCC",
+    "CGGCGGCC",
+    "CCCCCCCC",
+    "CCCCCCCC",
+    "CGGCGGCC",
+    "CGGCGGCC",
+    "LLLLLLLL",
+    "LLLLLLLL",
+    "LGGLGGLL",
+    "LGGLGGLL",
+    "LLLLLWWL",
+    "LLLLLWWL",
+    "LGGLGWWL"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 56
+  },
+  {
+   "Name": "gen_z4_car_04",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_car_05",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_car_06",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "XMMMMMMMM",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_car_07",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_vines_08",
+   "Rows": [
+    "BBBBBBB",
+    "VOVVVOV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 50
+  },
+  {
+   "Name": "gen_z4_bunker_09",
+   "Rows": [
+    "MMCCCMC",
+    "LCCLCCL",
+    "LLLLLLL",
+    "LLLLLLL",
+    "LGLGLGL",
+    "LLLLLLL",
+    "LLLLLLL",
+    "LLLLLLL"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 53
+  },
+  {
+   "Name": "gen_z4_vines_10",
+   "Rows": [
+    "BBBBBBBB",
+    "VOVVVOVV",
+    "BVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "BVVVVVVV",
+    "VVVVVVVV",
+    "BVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 58
+  },
+  {
+   "Name": "gen_z4_bunker_11",
+   "Rows": [
+    "MMCMCMC",
+    "SCCSCCS",
+    "WWWWWWW",
+    "WWWWWWW",
+    "WGWGWGW",
+    "WWWWWWW",
+    "WWWWWWW",
+    "WWWWWWW",
+    "WWWWWWW"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 49
+  },
+  {
+   "Name": "gen_z4_car_12",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "XMMMMMMMM",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_house_13",
+   "Rows": [
+    "BBBBBBB",
+    "BBBBBBB",
+    "BGGBGGB",
+    "BGGBGGB",
+    "BBBBBBB",
+    "BBBBBBB",
+    "BGGBGGB",
+    "BGGBGGB",
+    "BBBBBBB",
+    "BBBBBBB",
+    "BGGBGGB",
+    "WGGWGGW",
+    "WWWWWWW",
+    "WWWWWWW",
+    "WGGWGGW",
+    "WGWWGGW",
+    "WWWWWWW",
+    "WWWWWWW"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 49
+  },
+  {
+   "Name": "gen_z4_vines_14",
+   "Rows": [
+    "BBBBBBB",
+    "VOVVVOV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "BVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 50
+  },
+  {
+   "Name": "gen_z4_house_15",
+   "Rows": [
+    "CCCCCCCC",
+    "SSSSSSSS",
+    "SGGSGGSS",
+    "SGGSGGSS",
+    "SSSSSSSS",
+    "SSSSSSSS",
+    "SGGSGGSS",
+    "SGGSGGSS",
+    "SSSSSSSS",
+    "WWWWWWWW",
+    "WGGWGGWW",
+    "WGGWGGWW",
+    "WWWWWWWW",
+    "WWWWWWWW",
+    "WWWWGGWW",
+    "WWWWGGWW"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 56
+  },
+  {
+   "Name": "gen_z4_car_16",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_house_17",
+   "Rows": [
+    ".MMMMMMM.",
+    "MMMMMMMMM",
+    "SSSSSSSSS",
+    "SGGSGGSGS",
+    "SGGSGGSGS",
+    "SSSSSSSSS",
+    "SSSSSSSSS",
+    "SGGSGGSGS",
+    "SGGSGGSGS",
+    "SSSSSSSSS",
+    "SSSSSSSSS",
+    "SGGSGGSGS",
+    "LGGLGGLGL",
+    "LLLLLLLLL",
+    "LLLLLLLLL",
+    "LGGLGGLGL",
+    "LGWWGGLGL",
+    "LLWWLLLLL",
+    "LLWWLLLLL"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 63
+  },
+  {
+   "Name": "gen_z4_car_18",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z4_house_19",
+   "Rows": [
+    "BBBBBBBBB",
+    "BBBBBBBBB",
+    "BGGBGGBGB",
+    "BGGBGGBGB",
+    "BBBBBBBBB",
+    "BBBBBBBBB",
+    "BGGBGGBGB",
+    "BGGBGGBGB",
+    "BBBBBBBBB",
+    "BBBBBBBBB",
+    "LGGLGGLGL",
+    "LGGLGGLGL",
+    "LLLLLLLLL",
+    "LLLLLLLLL",
+    "LGWWGGLGL",
+    "LGWWGGLGL",
+    "LLWWLLLLL"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 63
+  },
+  {
+   "Name": "gen_z4_house_20",
+   "Rows": [
+    ".CCCCCCC.",
+    "CCCCCCCCC",
+    "BBBBBBBBB",
+    "BGGBGGBGB",
+    "BGGBGGBGB",
+    "BBBBBBBBB",
+    "BBBBBBBBB",
+    "BGGBGGBGB",
+    "BGGBGGBGB",
+    "BBBBBBBBB",
+    "LLLLLLLLL",
+    "LGGLGGLGL",
+    "LGGLGGLGL",
+    "LLLLLLLLL",
+    "LLLWWLLLL",
+    "LGGWWGLGL",
+    "LGGWWGLGL"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 63
+  },
+  {
+   "Name": "gen_z4_vines_21",
+   "Rows": [
+    "BBBBBBBB",
+    "VOVVVOVV",
+    "BVVVVVVV",
+    "VVVVVVVV",
+    "BVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "BVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "BVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "BVVVVVVV"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 57
+  },
+  {
+   "Name": "gen_z4_house_22",
+   "Rows": [
+    ".CCCCC.",
+    "CCCCCCC",
+    "CCCCCCC",
+    "CGGCGGC",
+    "CGGCGGC",
+    "CCCCCCC",
+    "CCCCCCC",
+    "CGGCGGC",
+    "CGGCGGC",
+    "CCCCCCC",
+    "CCCCCCC",
+    "WGGWGGW",
+    "WGGWGGW",
+    "WWWWWWW",
+    "WWWWWWW",
+    "WGGWWGW",
+    "WGGWWGW",
+    "WWWWWWW"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 49
+  },
+  {
+   "Name": "gen_z4_vines_23",
+   "Rows": [
+    "BBBBBBB",
+    "VOVVVOV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "BVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV",
+    "VVVVVVV"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 50
+  },
+  {
+   "Name": "gen_z4_vines_24",
+   "Rows": [
+    "BBBBBBBB",
+    "VOVVVOVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV",
+    "VVVVVVVV"
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 56
+  },
+  {
+   "Name": "gen_z4_car_25",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "XMMMMMMMM",
+    ".UU...UU."
+   ],
+   "Region": 3,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z5_tower_00",
+   "Rows": [
+    "..CCCCCC..",
+    "RCCCCCCCCR",
+    "RCCCCCCCCR",
+    "RCCCCCCCCR",
+    "RGGCGGCGGR",
+    "RGGCGGCGGR",
+    "RCCCCCCCCR",
+    "RCCCCCCCCR",
+    "RGGCGGCGGR",
+    "RGGCGGCGGR",
+    "RCCCCCCCCR",
+    "RCCCCCCCCR",
+    "RGGCGGCGGR",
+    "RGGCGGCGGR",
+    "RCCCCCCCCR",
+    "RCCCCCCCCR",
+    "RGGCGGCGGR",
+    "RGGCGGCGGR",
+    "LLLLLLLLLL",
+    "LLLLLLLLLL",
+    "LGGLGGLGGL",
+    "LGGLGGLGGL",
+    "LLLLLLWWLL",
+    "LLLLLLWWLL",
+    "LGGLGGWWGL"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 70
+  },
+  {
+   "Name": "gen_z5_house_01",
+   "Rows": [
+    "CCCCCCCC",
+    "BBBBBBBB",
+    "BGGBGGBB",
+    "BGGBGGBB",
+    "BBBBBBBB",
+    "BBBBBBBB",
+    "BGGBGGBB",
+    "BGGBGGBB",
+    "BBBBBBBB",
+    "BBBBBBBB",
+    "BGGBGGBB",
+    "BGGBGGBB",
+    "BBBBBBBB",
+    "BBBBBBBB",
+    "LGGLGGLL",
+    "LGGLGGLL",
+    "LLLLLLLL",
+    "LLLLLLLL",
+    "LGGLGWWL",
+    "LGGLGWWL",
+    "LLLLLWWL"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 56
+  },
+  {
+   "Name": "gen_z5_vines_02",
+   "Rows": [
+    "BBBBBBBBBBBB",
+    "VOVVVOVVVOVV",
+    "VVVVVVVVVVVV",
+    "BVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "BVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "VVVVVVVVVVVV",
+    "VVVVVVVVVVVV"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 85
+  },
+  {
+   "Name": "gen_z5_car_03",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "XMMMMMMMM",
+    ".UU...UU."
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z5_car_04",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z5_tower_05",
+   "Rows": [
+    "MMMMMMMMM",
+    "RCCCCCCCR",
+    "RGGCGGCGR",
+    "RGGCGGCGR",
+    "RCCCCCCCR",
+    "RCCCCCCCR",
+    "RGGCGGCGR",
+    "RGGCGGCGR",
+    "RCCCCCCCR",
+    "RCCCCCCCR",
+    "RGGCGGCGR",
+    "RGGCGGCGR",
+    "WWWWWWWWW",
+    "WWWWWWWWW",
+    "WGGWGGWGW",
+    "WGGWGGWGW",
+    "WWWWWWWWW",
+    "WWWWWWWWW",
+    "WGGWWWWGW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 63
+  },
+  {
+   "Name": "gen_z5_vines_06",
+   "Rows": [
+    "BBBBBBBBB",
+    "VOVVVOVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 64
+  },
+  {
+   "Name": "gen_z5_tower_07",
+   "Rows": [
+    "..IIII..",
+    "RIIIIIIR",
+    "RIIIIIIR",
+    "RCCCCCCR",
+    "RGGCGGCR",
+    "RGGCGGCR",
+    "RCCCCCCR",
+    "LLLLLLLL",
+    "LGGLGGLL",
+    "LGGLGGLL",
+    "LLLLLLLL",
+    "LWWLLLLL",
+    "GWWLGGLL",
+    "FWWLGGLL"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 56
+  },
+  {
+   "Name": "gen_z5_house_08",
+   "Rows": [
+    "CCCCCCCCCCC",
+    "MMMMMMMMMMM",
+    "MGGMGGMGGMM",
+    "MGGMGGMGGMM",
+    "MMMMMMMMMMM",
+    "MMMMMMMMMMM",
+    "MGGMGGMGGMM",
+    "MGGMGGMGGMM",
+    "MMMMMMMMMMM",
+    "MMMMMMMMMMM",
+    "MGGMGGMGGMM",
+    "MGGMGGMGGMM",
+    "MMMMMMMMMMM",
+    "MMMMMMMMMMM",
+    "MGGMGGMGGMM",
+    "MGGMGGMGGMM",
+    "MMMMMMMMMMM",
+    "MMMMMMMMMMM",
+    "WGGWGGWGGWW",
+    "WGGWGGWGGWW",
+    "WWWWWWWWWWW",
+    "WWWWWWWWWWW",
+    "WGGWWWWGGWW",
+    "WGGWWWWGGWW",
+    "WWWWWWWWWWW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 77
+  },
+  {
+   "Name": "gen_z5_house_09",
+   "Rows": [
+    "..MMMMM..",
+    ".MMMMMMM.",
+    "MMMMMMMMM",
+    "BBBBBBBBB",
+    "BGGBGGBGB",
+    "BGGBGGBGB",
+    "BBBBBBBBB",
+    "BBBBBBBBB",
+    "BGGBGGBGB",
+    "BGGBGGBGB",
+    "BBBBBBBBB",
+    "BBBBBBBBB",
+    "BGGBGGBGB",
+    "BGGBGGBGB",
+    "BBBBBBBBB",
+    "BBBBBBBBB",
+    "WGGWGGWGW",
+    "WGGWGGWGW",
+    "WWWWWWWWW",
+    "WWWWWWWWW",
+    "WGGWWWWGW",
+    "WGGWWWWGW",
+    "WWWWWWWWW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 63
+  },
+  {
+   "Name": "gen_z5_house_10",
+   "Rows": [
+    "IIIIIIIIIII",
+    "CCCCCCCCCCC",
+    "CGGCGGCGGCC",
+    "CGGCGGCGGCC",
+    "CCCCCCCCCCC",
+    "CCCCCCCCCCC",
+    "CGGCGGCGGCC",
+    "WGGWGGWGGWW",
+    "WWWWWWWWWWW",
+    "WWWWWWWWWWW",
+    "WGGWGGWGGWW",
+    "WWWWGGWGGWW",
+    "WWWWWWWWWWW",
+    "WWWWWWWWWWW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 77
+  },
+  {
+   "Name": "gen_z5_tower_11",
+   "Rows": [
+    "CCCCCCCC",
+    "IBBBBBBI",
+    "IGGBGGBI",
+    "IGGBGGBI",
+    "IBBBBBBI",
+    "IBBBBBBI",
+    "IGGBGGBI",
+    "IGGBGGBI",
+    "IBBBBBBI",
+    "IBBBBBBI",
+    "IGGBGGBI",
+    "IGGBGGBI",
+    "ILLLLLLI",
+    "ILLLLLLI",
+    "IGGLGGLI",
+    "IGGLGGLI",
+    "ILLLLWWI",
+    "ILLLLWWI",
+    "IGGLGWWI"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 84
+  },
+  {
+   "Name": "gen_z5_vines_12",
+   "Rows": [
+    "BBBBBBBBBB",
+    "VOVVVOVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV",
+    "BVVVVVVVVV",
+    "BVVVVVVVVV",
+    "VVVVVVVVVV",
+    "VVVVVVVVVV"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 72
+  },
+  {
+   "Name": "gen_z5_car_13",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z5_tower_14",
+   "Rows": [
+    ".CCCCCCCC.",
+    "RCCCCCCCCR",
+    "RMMMMMMMMR",
+    "RGGMGGMGGR",
+    "RGGMGGMGGR",
+    "RMMMMMMMMR",
+    "RMMMMMMMMR",
+    "RGGMGGMGGR",
+    "RGGMGGMGGR",
+    "LLLLLLLLLL",
+    "LLLLLLLLLL",
+    "LGGLGGLGGL",
+    "LGGLGGLGGL",
+    "LLLLLLLWWL",
+    "LLLLLLLWWL",
+    "LGGLGGLWWL"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 70
+  },
+  {
+   "Name": "gen_z5_car_15",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "XMMMMMMMM",
+    ".UU...UU."
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z5_tower_16",
+   "Rows": [
+    "..CCCC..",
+    "RCCCCCCR",
+    "RCCCCCCR",
+    "RBBBBBBR",
+    "RGGBGGBR",
+    "RGGBGGBR",
+    "RBBBBBBR",
+    "RBBBBBBR",
+    "RGGBGGBR",
+    "RGGBGGBR",
+    "RBBBBBBR",
+    "LLLLLLLL",
+    "LGGLGGLL",
+    "LGGLGGLL",
+    "LLLLLLLL",
+    "LLLLWWLL",
+    "GGGLWWLL",
+    "FGGLWWLL"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 56
+  },
+  {
+   "Name": "gen_z5_vines_17",
+   "Rows": [
+    "BBBBBBBBB",
+    "VOVVVOVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "BVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 66
+  },
+  {
+   "Name": "gen_z5_bunker_18",
+   "Rows": [
+    "MMCCMMCMMM",
+    "WCCWCCWCCW",
+    "WWWWWWWWWW",
+    "WWWWWWWWWW",
+    "WGWGWGWGWW",
+    "WWWWWWWWWW",
+    "WWWWWWWWWW",
+    "WWWWWWWWWW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 76
+  },
+  {
+   "Name": "gen_z5_vines_19",
+   "Rows": [
+    "BBBBBBBBBBB",
+    "VOVVVOVVVOV",
+    "BVVVVVVVVVV",
+    "BVVVVVVVVVV",
+    "VVVVVVVVVVV",
+    "VVVVVVVVVVV",
+    "VVVVVVVVVVV",
+    "BVVVVVVVVVV",
+    "BVVVVVVVVVV",
+    "VVVVVVVVVVV",
+    "VVVVVVVVVVV",
+    "VVVVVVVVVVV"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 79
+  },
+  {
+   "Name": "gen_z5_vines_20",
+   "Rows": [
+    "BBBBBBBBB",
+    "VOVVVOVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "VVVVVVVVV",
+    "BVVVVVVVV",
+    "BVVVVVVVV",
+    "VVVVVVVVV"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 65
+  },
+  {
+   "Name": "gen_z5_car_21",
+   "Rows": [
+    "..MMMMM..",
+    ".MGGMGGM.",
+    "MMMMMMMMX",
+    ".UU...UU."
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 61
+  },
+  {
+   "Name": "gen_z5_bunker_22",
+   "Rows": [
+    "MCMCMMCCC",
+    "LCCLCCLCC",
+    "LLLLLLLLL",
+    "LLLLLLLLL",
+    "LGLGLGLGL",
+    "LLLLLLLLL",
+    "LLLLLLLLL",
+    "LLLLLLLLL"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 69
+  },
+  {
+   "Name": "gen_z5_tower_23",
+   "Rows": [
+    "MMMMMMMMMMMM",
+    "RBBBBBBBBBBR",
+    "RGGBGGBGGBGR",
+    "RGGBGGBGGBGR",
+    "RBBBBBBBBBBR",
+    "RBBBBBBBBBBR",
+    "RGGBGGBGGBGR",
+    "RGGBGGBGGBGR",
+    "RBBBBBBBBBBR",
+    "RBBBBBBBBBBR",
+    "RGGBGGBGGBGR",
+    "RGGBGGBGGBGR",
+    "RBBBBBBBBBBR",
+    "RBBBBBBBBBBR",
+    "RGGBGGBGGBGR",
+    "WGGWGGWGGWGW",
+    "WWWWWWWWWWWW",
+    "WWWWWWWWWWWW",
+    "WGGWGGWGGWGW",
+    "WGGWGWWGGWGW",
+    "WWWWWWWWWWWW",
+    "WWWWWWWWWWWW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 84
+  },
+  {
+   "Name": "gen_z5_house_24",
+   "Rows": [
+    "..MMMMMMMM..",
+    ".MMMMMMMMMM.",
+    "MMMMMMMMMMMM",
+    "CCCCCCCCCCCC",
+    "CGGCGGCGGCGC",
+    "CGGCGGCGGCGC",
+    "CCCCCCCCCCCC",
+    "CCCCCCCCCCCC",
+    "CGGCGGCGGCGC",
+    "CGGCGGCGGCGC",
+    "CCCCCCCCCCCC",
+    "CCCCCCCCCCCC",
+    "CGGCGGCGGCGC",
+    "CGGCGGCGGCGC",
+    "CCCCCCCCCCCC",
+    "CCCCCCCCCCCC",
+    "CGGCGGCGGCGC",
+    "CGGCGGCGGCGC",
+    "CCCCCCCCCCCC",
+    "WWWWWWWWWWWW",
+    "WGGWGGWGGWGW",
+    "WGGWGGWGGWGW",
+    "WWWWWWWWWWWW",
+    "WWWWWWWWWWWW",
+    "WGGWWWWGGWGW",
+    "WGGWWWWGGWGW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 84
+  },
+  {
+   "Name": "gen_z5_bunker_25",
+   "Rows": [
+    "CCCCCCMCC",
+    "WCCWCCWCC",
+    "WWWWWWWWW",
+    "WGWGWGWGW",
+    "WWWWWWWWW",
+    "WWWWWWWWW",
+    "WWWWWWWWW"
+   ],
+   "Region": 4,
+   "Weight": 1,
+   "LaneShots": 79
+  }
+ ]
+}

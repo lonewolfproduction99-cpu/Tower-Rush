@@ -65,6 +65,13 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Text-grid formations (data `Formations`) come first in the game's list; art formations follow. In tests, use `artIndex(name)`. Weight 0 keeps a formation out of both decks.
 - Test `phase4` (10 checks).
 
+## Levels, generated buildings (Nov 2026)
+
+- The upgrade shop and Shop scene are gone. Level-ups (LevelSystem) give per-run perks; Paused=1 makes RunManager set Dt to 0. Firing and power activation check Paused.
+- Actives live in Slot1..3 (power number = position in PowerUps + 1). Buttons follow the slots; `eff_cooldown()` scales by PowerLv.
+- Formations order: test text grids, generated buildings (`data/generated_formations.json`), art. Tests use `artBase()` / `artIndex()`. `openGame` defaults `XPBase` to 999999 (no level-ups) unless a test passes it.
+- Owner tiles: `art/tiles/tile_*.png` (protected, copied by the build).
+
 ## Gotchas
 
 - The tower's collision mask is x 8..52, y 16..96 of the 60×96 sprite (origin 30,96). Its back edge (Tower.X−22) is hard-coded in the cloud events and the test; its front edge (+22) in the test's lane helpers.

@@ -10,7 +10,7 @@ const fs = require('fs');
 
 const DOCS = path.resolve(process.argv[2] || 'docs');
 const OUT = path.resolve(process.argv[3] || 'test-output');
-const SCENARIO = process.argv[4] || 'phase1'; // phase1 | art | gems | shop | power | phase4 | nosave
+const SCENARIO = process.argv[4] || 'phase1'; // phase1 | art | gems | power | phase4 | nosave | levels | zones
 const PORT = 8790 + Math.floor(Math.random() * 100);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -90,6 +90,7 @@ async function waitFor(page, pred, timeoutMs, stepMs = 100) {
 // work through whatever obstacle art there is (difficulty is not what they check).
 const TEST_GAP = 900;
 async function openGame(browser, opts = {}, testFormation = -1, gap = 0, tuning = {}, storage = null) {
+  tuning = { XPBase: 999999, ...tuning }; // level-up pauses only in the tests about them
   const ctx = await browser.newContext({ viewport: { width: 540, height: 960 }, ...opts });
   const page = await ctx.newPage();
   const errors = [];
@@ -100,7 +101,7 @@ async function openGame(browser, opts = {}, testFormation = -1, gap = 0, tuning 
   await page.addInitScript(HOOK);
   if (storage) await page.addInitScript((st) => { if (!sessionStorage.getItem('seeded')) {
     localStorage.setItem('GDJS_TowerRush', JSON.stringify(st)); sessionStorage.setItem('seeded', '1'); } }, storage);
-  if (testFormation >= 0 || gap || Object.keys(tuning).length) {
+  {
     // Same as setting Tuning.TestFormation (and CloudStartGap) in GDevelop.
     await page.route('**/data.js', async (route) => {
       const res = await route.fetch();
@@ -267,7 +268,7 @@ async function gemScenario(browser) {
     `panel "${g6.result}", total ${g6.total}`);
   await page.screenshot({ path: path.join(OUT, 'gems_3_game_over.png') });
   await wait(300);
-  await page.mouse.move(160, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
+  await page.mouse.move(270, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
   await waitFor(page, (s) => s.state === 'Run' && s.time < 2, 5000);
   await wait(300);
   const g7 = await gemState();
@@ -277,88 +278,12 @@ async function gemScenario(browser) {
   await ctx.close();
 }
 
-// Phase 3: the shop. Seeded gems, game over, UPGRADES, buy levels, PLAY, upgrades applied in the game.
-async function shopScenario(browser) {
-  const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
-  const up = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Upgrades;
-  const idx = artIndex('owner_rubble_01');
-  const { ctx, page, errors } = await openGame(browser, {}, idx, 250, { ClusterChance: 0, GemChance: 0, SaveProgress: 1 },
-    { TotalGems: { value: 300 } });
-  const scene = () => page.evaluate(() => { const s = window.__scene; if (!s) return null;
-    const v = (n) => s.getVariables().has(n) ? s.getVariables().get(n).getAsNumber() : null;
-    const texts = (o) => s.getObjects(o).map((t) => ({ row: t.getVariables().get('Row').getAsNumber(), text: t.getText() })).sort((a, b) => a.row - b.row);
-    return { name: s.getName(), gems: v('TotalGems'), lv: { Damage: v('Lv_Damage'), FireRate: v('Lv_FireRate'), Accuracy: v('Lv_Accuracy'),
-        TrackSpeed: v('Lv_TrackSpeed'), PickupRadius: v('Lv_PickupRadius') },
-      stats: { Damage: v('Damage'), FireRate: v('FireRate'), Spread: v('Spread'), TowerSpeed: v('TowerSpeed'), PickupRadius: v('PickupRadius') },
-      names: s.getName() === 'Shop' ? texts('RowName') : [], info: s.getName() === 'Shop' ? texts('RowInfo') : [],
-      prices: s.getName() === 'Shop' ? texts('BuyText') : [], msg: s.getName() === 'Shop' ? s.getObjects('ShopMessage')[0].getText() : '',
-      storage: localStorage.getItem('GDJS_TowerRush') }; });
-  const tap = async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(80); await page.mouse.up(); await wait(250); };
-  const so = await waitFor(page, (s) => s.state === 'Over', 30000, 200);
-  const g0 = await scene();
-  check('S0', 'Base stats before any upgrade', g0.stats.Damage === 1 && g0.stats.FireRate === 6 && g0.stats.Spread === 3 && g0.stats.TowerSpeed === 85 && g0.stats.PickupRadius === 90,
-    JSON.stringify(g0.stats));
-  await wait(700);
-  await tap(380, 547); // UPGRADES on the game-over panel
-  let sh = null; for (let i = 0; i < 30; i++) { sh = await scene(); if (sh && sh.name === 'Shop') break; await wait(150); }
-  await wait(500);
-  sh = await scene();
-  await page.screenshot({ path: path.join(OUT, 'shop_1.png') });
-  check('S1', 'UPGRADES opens the shop with every upgrade, its level, effect and price',
-    sh.name === 'Shop' && sh.gems === 300 && sh.names.length === 5 && sh.names[0].text.indexOf('LV 0/5') >= 0 &&
-    sh.info[0].text.indexOf('>') >= 0 && sh.prices[0].text === up.Damage.Costs[0] + ' GEMS',
-    `${sh.name}: gems ${sh.gems}; "${sh.names[0] && sh.names[0].text}" / "${sh.info[0] && sh.info[0].text}" / "${sh.prices[0] && sh.prices[0].text}"`);
-  const buy = async (row) => tap(352 + 75, 200 + row * 124 + 26 + 29);
-  await buy(0); let a = await scene();
-  check('S2', 'Buying a level takes its price and raises the level', a.lv.Damage === 1 && a.gems === 300 - up.Damage.Costs[0] && a.msg.indexOf('upgraded') >= 0,
-    `damage level ${a.lv.Damage}, gems ${a.gems}, message "${a.msg}"`);
-  await buy(0); await buy(0); await buy(0); a = await scene();
-  const spent = up.Damage.Costs[0] + up.Damage.Costs[1] + up.Damage.Costs[2];
-  check('S3', 'A level that costs more than you have is refused', a.lv.Damage === 3 && a.gems === 300 - spent && a.msg === 'Not enough gems',
-    `damage level ${a.lv.Damage}, gems ${a.gems} (spent ${spent}), price now ${a.prices[0].text}, message "${a.msg}"`);
-  await buy(2); a = await scene();
-  const saved = JSON.parse(a.storage || '{}');
-  check('S4', 'Levels and gems are saved', saved.Up_Damage && saved.Up_Damage.value === 3 && saved.Up_Accuracy && saved.Up_Accuracy.value === 1 &&
-    saved.TotalGems.value === a.gems, `storage ${a.storage}`);
-  await page.screenshot({ path: path.join(OUT, 'shop_2_bought.png') });
-  await tap(270, 876); // PLAY
-  let gm = null; for (let i = 0; i < 30; i++) { gm = await scene(); if (gm && gm.name === 'Game') break; await wait(150); }
-  await wait(400);
-  gm = await scene();
-  const want = { Damage: up.Damage.Values[3], Spread: up.Accuracy.Values[1] };
-  check('S5', 'PLAY starts a run with the upgraded stats', gm.name === 'Game' && gm.stats.Damage === want.Damage && gm.stats.Spread === want.Spread &&
-    gm.stats.FireRate === up.FireRate.Values[0], `stats ${JSON.stringify(gm.stats)}; expected damage ${want.Damage}, spread ${want.Spread}`);
-  // Spread: fire into open air (up and back) and record each new bullet's angle against the turret's.
-  const sa = await snapshot(page); const air = toScreen(sa, sa.pivotX - 80, sa.pivotY - 220);
-  await page.mouse.move(air.x, air.y); await wait(400);
-  const angles = page.evaluate(() => new Promise((resolve) => { const s = window.__scene, seen = new Set(), out = [];
-    const iv = setInterval(() => { s.getObjects('Bullet').forEach((b) => { if (!seen.has(b)) { seen.add(b);
-      out.push(b.getAngle() - s.getVariables().get('TurretAngle').getAsNumber()); } }); }, 1);
-    setTimeout(() => { clearInterval(iv); resolve(out); }, 2500); }));
-  await page.mouse.down(); await wait(2000); await page.mouse.up();
-  const devs = await angles;
-  // In play: damage 2 breaks a 2-HP concrete piece with every hit; bullets spread within the accuracy.
-  await waitFor(page, (s) => s && s.blocked === 1, 20000);
-  const sn = await snapshot(page); const c0 = (await cellsInPath(page))[0]; const pt = toScreen(sn, c0.x, c0.y);
-  await page.mouse.move(pt.x, pt.y); await wait(250);
-  const b0 = await snapshot(page);
-  await page.mouse.down(); await wait(1500); await page.mouse.up(); await wait(200);
-  const b1 = await snapshot(page);
-  const maxDev = devs.length ? Math.max(...devs.map(Math.abs)) : 0;
-  check('S6', 'Gun damage 2: every hit breaks a 2-shot concrete piece', b1.hits - b0.hits >= 3 && b1.destroyed - b0.destroyed === b1.hits - b0.hits,
-    `${b1.hits - b0.hits} hits, ${b1.destroyed - b0.destroyed} pieces broken`);
-  check('S7', 'Bullets spread within the accuracy (2.4 deg at level 1)', devs.length >= 3 && maxDev <= want.Spread + 0.01 && maxDev > 0,
-    `${devs.length} bullets seen at spawn, largest deviation ${maxDev.toFixed(2)} deg`);
-  check('S8', 'No script errors in the shop run', errors.length === 0, errors.slice(0, 3).join(' | '));
-  await ctx.close();
-}
-
 // Phase 3: power-ups. Ram, rocket salvo and laser, fired from the bottom buttons (and a key).
 async function powerScenario(browser) {
   const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
   const P = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).PowerUps;
   const idx = artIndex('owner_rubble_01');
-  const { ctx, page, errors } = await openGame(browser, {}, idx, 900, { ClusterChance: 0, GemChance: 0, GapMin: 300, GapMax: 300 });
+  const { ctx, page, errors } = await openGame(browser, {}, idx, 900, { ClusterChance: 0, GemChance: 0, GapMin: 300, GapMax: 300, StartActives: 1 });
   const ps = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
     return { ram: v('Ram_Time'), ramCool: v('Ram_Cool'), salvoCool: v('Salvo_Cool'), laser: v('Laser_Time'), laserCool: v('Laser_Cool'),
       used: v('PowerUsed'), rockets: v('RocketsFired'), blasts: v('Blasts'), destroyed: v('CellsDestroyed'), shots: v('ShotsFired'),
@@ -580,7 +505,7 @@ async function noSaveScenario(browser) {
   await waitFor(page, (s) => s.state === 'Over', 40000, 250);
   await wait(800);
   const b = await st();
-  await page.mouse.move(160, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
+  await page.mouse.move(270, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
   await waitFor(page, (s) => s && s.state === 'Run' && s.time < 2, 5000);
   await wait(300);
   const c = await st();
@@ -596,11 +521,131 @@ async function noSaveScenario(browser) {
   await ctx.close();
 }
 
+// In-run levels: XP from broken pieces, a paused choice of three perks, actives in slots, swapping, reset per run.
+async function levelScenario(browser) {
+  const G = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8'));
+  const { ctx, page, errors } = await openGame(browser, {}, artIndex('owner_rubble_01'), 900, { ClusterChance: 0, GemChance: 0, XPBase: 40, XPGrowth: 1 });
+  const lv = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+    const vis = (o) => s.getObjects(o).filter((x) => !x.isHidden()).length;
+    const names = s.getObjects('PerkName').filter((x) => !x.isHidden()).map((x) => ({ row: x.getVariables().get('Row').getAsNumber(), text: x.getText() })).sort((a, b) => a.row - b.row);
+    return { xp: v('XP'), next: v('XPNext'), level: v('Level'), paused: v('Paused'), broken: v('BrokenHP'), ups: v('LevelUps'),
+      cards: [v('Card0'), v('Card1'), v('Card2')], names, panel: vis('LevelPanel'), swapUI: vis('SwapText'), swaps: v('Swaps'),
+      slots: [v('Slot1'), v('Slot2'), v('Slot3')], buttons: vis('PowerButton'),
+      lv: { Damage: v('Lv_Damage'), FireRate: v('Lv_FireRate'), Accuracy: v('Lv_Accuracy'), TrackSpeed: v('Lv_TrackSpeed'), PickupRadius: v('Lv_PickupRadius'),
+        Ram: v('PowerLv_Ram'), Salvo: v('PowerLv_Salvo'), Laser: v('PowerLv_Laser') },
+      x: s.getObjects('Tower')[0].getX(), cloud: v('CloudX'), shots: v('ShotsFired'), ram: v('Ram_Time') }; });
+  const tap = async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(80); await page.mouse.up(); await wait(200); };
+  const card = (c) => ({ x: 270, y: 382 + 120 * c });
+  const fill = () => page.evaluate(() => { const v = window.__scene.getVariables(); v.get('XP').setNumber(v.get('XPNext').getAsNumber()); });
+  // L1: XP = strength of the broken pieces
+  const sb = await waitFor(page, (s) => s.blocked === 1, 20000);
+  const c0 = (await cellsInPath(page))[0]; const p0 = toScreen(sb, c0.x, c0.y);
+  const a0 = await lv();
+  await page.mouse.move(p0.x, p0.y); await wait(200); await page.mouse.down(); await wait(900); await page.mouse.up(); await wait(200);
+  const a1 = await lv();
+  check('L1', 'Breaking pieces fills XP by their strength', a1.broken > a0.broken && a1.xp - a0.xp === a1.broken - a0.broken && a1.paused === 0,
+    `strength broken ${a1.broken - a0.broken}, XP ${a0.xp} -> ${a1.xp} of ${a1.next}`);
+  // L2: a full bar pauses the run and offers three different perks
+  await page.mouse.move(p0.x, p0.y); await page.mouse.down();
+  await fill(); await wait(400);
+  const b0 = await lv(); await wait(900); const b1 = await lv();
+  await page.mouse.up();
+  await page.screenshot({ path: path.join(OUT, 'levels_1_choice.png') });
+  const valid = b1.cards.every((c) => c >= 0 && c < G.Perks.length) && new Set(b1.cards).size === 3;
+  check('L2', 'A full XP bar pauses everything and shows three different perks',
+    b1.paused === 1 && b1.level === 2 && b1.panel === 1 && valid && b1.names.length === 3 &&
+    Math.abs(b1.x - b0.x) < 0.01 && Math.abs(b1.cloud - b0.cloud) < 0.01 && b1.shots === b0.shots,
+    `level ${b1.level}, cards ${b1.names.map((n) => '"' + n.text + '"').join(', ')}; while paused: tower moved ${(b1.x - b0.x).toFixed(2)}, gas ${(b1.cloud - b0.cloud).toFixed(2)}, shots ${b1.shots - b0.shots} (fire held)`);
+  // L3: choose the first card
+  const chosen = G.Perks[b1.cards[0]];
+  await tap(card(0).x, card(0).y);
+  const c1 = await lv();
+  const applied = chosen.Kind === 'passive' ? c1.lv[chosen.Key] === 1 : c1.slots.includes(Object.keys(G.PowerUps).indexOf(chosen.Key) + 1);
+  check('L3', 'Tapping a card applies it and the run carries on', c1.paused === 0 && c1.panel === 0 && applied,
+    `chose ${chosen.Name} (${chosen.Kind}): applied ${applied}, slots ${c1.slots}`);
+  // L4: keep levelling, always taking an active when one is offered: they fill the slots as buttons
+  for (let i = 0; i < 25; i++) {
+    const st = await lv(); if (st.slots.every((x) => x > 0)) break;
+    await fill(); await wait(500);
+    const t = await lv(); if (!t.paused) continue;
+    const pick = t.cards.findIndex((c) => G.Perks[c].Kind === 'active' && G.Perks[c].Key && t.lv[G.Perks[c].Key] === 0);
+    await tap(card(Math.max(0, pick)).x, card(Math.max(0, pick)).y);
+  }
+  const d1 = await lv();
+  await page.screenshot({ path: path.join(OUT, 'levels_2_actives.png') });
+  const ramSlot = d1.slots.indexOf(1);
+  if (ramSlot >= 0) { await tap(22 + 75 + ramSlot * 172, 922); }
+  const d2 = await lv();
+  check('L4', 'Chosen actives fill the slots as buttons, and a button fires its power',
+    d1.slots.every((x) => x > 0) && d1.buttons === 3 && new Set(d1.slots).size === 3 && (ramSlot < 0 || d2.ram > 0),
+    `slots ${d1.slots} (1 ram, 2 rockets, 3 laser), buttons shown ${d1.buttons}; ram fired from slot ${ramSlot + 1}: ${d2.ram > 0}`);
+  // L5: all slots full and a new active offered -> swap. (Set up: laser dropped, ram put in its slot too.)
+  await page.evaluate(() => { const v = window.__scene.getVariables(); const li = [1, 2, 3].find((j) => v.get('Slot' + j).getAsNumber() === 3);
+    v.get('Slot' + li).setNumber(1); v.get('PowerLv_Laser').setNumber(0); window.__laserSlot = li; });
+  let e1 = null;
+  for (let i = 0; i < 30; i++) {
+    await fill(); await wait(500);
+    const t = await lv(); if (!t.paused) continue;
+    const li = t.cards.findIndex((c) => G.Perks[c].Key === 'Laser');
+    if (li >= 0) { await tap(card(li).x, card(li).y); e1 = await lv(); break; }
+    const other = t.cards.findIndex((c) => G.Perks[c].Kind === 'passive');
+    await tap(card(Math.max(0, other)).x, card(Math.max(0, other)).y);
+  }
+  await page.screenshot({ path: path.join(OUT, 'levels_3_swap.png') });
+  const slotJ = await page.evaluate(() => window.__laserSlot);
+  if (e1) await tap(22 + 75 + (slotJ - 1) * 172, 922);
+  const e2 = await lv();
+  check('L5', 'With every slot full, a new active asks which button to replace',
+    e1 && e1.paused === 1 && e1.swapUI === 1 && e2.paused === 0 && e2.slots[slotJ - 1] === 3 && e2.lv.Laser === 1 && e2.swaps === 1,
+    e1 ? `swap prompt shown ${e1.swapUI === 1}; slot ${slotJ} now ${e2.slots[slotJ - 1]} (laser), swaps ${e2.swaps}` : 'laser was never offered');
+  // L6: a new run starts from level 1 with nothing
+  await page.evaluate(() => { const v = window.__scene.getVariables(); v.get('CloudX').setNumber(window.__scene.getObjects('Tower')[0].getX()); });
+  await waitFor(page, (s) => s.state === 'Over', 8000, 200);
+  await wait(800);
+  await page.mouse.move(270, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
+  await waitFor(page, (s) => s && s.state === 'Run' && s.time < 2, 5000);
+  await wait(300);
+  const f1 = await lv();
+  check('L6', 'Levels, perks and actives reset for the next run', f1.level === 1 && f1.xp === 0 && f1.slots.every((x) => x === 0) &&
+    Object.values(f1.lv).every((x) => x === 0) && f1.buttons === 0, `level ${f1.level}, slots ${f1.slots}, perk levels ${JSON.stringify(f1.lv)}`);
+  check('L7', 'No script errors (levels)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+// Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
+// Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
+async function zoneScenario(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 540, height: 960 } });
+  const page = await ctx.newPage(); const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.addInitScript(`(function h(){ if (window.gdjs && gdjs.registerRuntimeScenePostEventsCallback) { gdjs.registerRuntimeScenePostEventsCallback(s => {
+      window.__scene = s; const v = s.getVariables(); const n = v.get('FormationCount').getAsNumber();
+      window.__seq = window.__seq || []; if (n > window.__seq.length) window.__seq.push({ i: v.get('FormationIndex').getAsNumber(), region: v.get('Region').getAsNumber() });
+      s.getObjects('Cell').forEach(c => c.deleteFromScene()); }); } else setTimeout(h, 2); })();`);
+  await page.route('**/data.js', async (route) => { const res = await route.fetch(); let body = await res.text();
+    for (const [a, b] of [[300, 60], [700, 120], [1200, 180], [1800, 240]]) body = body.replace('"name":"Start","type":"number","value":' + a, '"name":"Start","type":"number","value":' + b);
+    body = body.replace(/"name":"CloudStartGap","type":"number","value":\d+/, '"name":"CloudStartGap","type":"number","value":99999');
+    body = body.replace(/"name":"XPBase","type":"number","value":[0-9.]+/, '"name":"XPBase","type":"number","value":999999');
+    await route.fulfill({ response: res, body }); });
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const t0 = Date.now();
+  while (Date.now() - t0 < 90000) { const n = await page.evaluate(() => (window.__seq || []).length); if (n >= 40) break; await wait(500); }
+  const seq = await page.evaluate(() => window.__seq);
+  const decks = await page.evaluate(() => { const g = window.__scene.getGame().getVariables().get('RegionDecks'); const out = [];
+    for (let r = 0; r < g.getChildrenCount(); r++) { const d = g.getChild(String(r)); const a = []; for (let i = 0; i < d.getChildrenCount(); i++) a.push(d.getChild(String(i)).getAsNumber()); out.push(a); } return out; });
+  const inDeck = seq.filter((x) => decks[x.region].includes(x.i)).length;
+  const regions = [...new Set(seq.map((x) => x.region))];
+  check('Z1', 'Each region spawns buildings from its own zone set', seq.length >= 20 && inDeck === seq.length && regions.length >= 4,
+    `${seq.length} buildings, ${inDeck} from their region's set, regions reached ${regions.join(',')}`);
+  check('Z1e', 'No script errors (zones)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 // Whole-object pixel art formations (tools/import_formations.py): pictures sliced into cells.
 async function artScenario(browser) {
   const names = await (async () => {
     const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
-    const base = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Formations.length;
+    const base = artBase();
     return d.map((f, i) => ({ name: f.Name, index: base + i, texture: f.Texture,
       solid: f.Rows.join('').replace(/\./g, '').length }));
   })();
@@ -683,10 +728,11 @@ async function artScenario(browser) {
   try {
     if (SCENARIO === 'art') await artScenario(browser);
     else if (SCENARIO === 'gems') await gemScenario(browser);
-    else if (SCENARIO === 'shop') await shopScenario(browser);
     else if (SCENARIO === 'power') await powerScenario(browser);
     else if (SCENARIO === 'phase4') await phase4Scenario(browser);
     else if (SCENARIO === 'nosave') await noSaveScenario(browser);
+    else if (SCENARIO === 'levels') await levelScenario(browser);
+    else if (SCENARIO === 'zones') await zoneScenario(browser);
     else { await aimChecks(browser); await phase1(browser); }
   } catch (e) {
     console.error(e);
@@ -740,7 +786,7 @@ async function aimChecks(browser) {
     let sa = await snapshot(page);
     const expected = Math.atan2(sa.aimY - sa.pivotY, sa.aimX - sa.pivotX) * 180 / Math.PI;
     check(3, 'Mouse aiming works (screen to world, turret follows)',
-      Math.abs(sa.aimX - (sa.camX - 270) - p.x) < 3 && Math.abs(sa.aimY - p.y) < 2 &&
+      Math.abs(sa.aimX - (sa.camX - 270) - p.x) < 5 && Math.abs(sa.aimY - p.y) < 2 && // < one frame of camera travel
       Math.abs(sa.turretAngle - expected) < 1 && sa.inputTouch === 0,
       `aim (${sa.aimX.toFixed(0)},${sa.aimY.toFixed(0)}), turret ${sa.turretAngle.toFixed(1)} deg, expected ${expected.toFixed(1)}`);
 
@@ -756,10 +802,17 @@ async function aimChecks(browser) {
   await ctx.close();
 }
 
-// Index in the game's Formations list of an art formation (the text-grid ones, e.g. test-only, come first).
+// The game's Formations list: test-only text grids, then the generated buildings, then the owner's art.
+function artBase() {
+  const tests = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Formations.length;
+  const gp = path.join(DOCS, '..', 'data', 'generated_formations.json');
+  return tests + (fs.existsSync(gp) ? JSON.parse(fs.readFileSync(gp, 'utf8')).Formations.length : 0);
+}
+
+// Index in the game's Formations list of an art formation.
 function artIndex(name) {
   const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
-  const base = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Formations.length;
+  const base = artBase();
   const i = d.findIndex((f) => f.Name === name);
   return i < 0 ? -1 : base + i;
 }
@@ -767,7 +820,7 @@ function artIndex(name) {
 let LIGHT = -1;
 function lightestFormation() {
   const d = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'art_formations.json'), 'utf8'));
-  const base = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Formations.length;
+  const base = artBase();
   // The art formation with the fewest shots in the tower's lane (bottom 7 rows), unless LIGHT_FORMATION names one.
   const mats = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Materials;
   const tun = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Tuning;
@@ -796,7 +849,9 @@ async function phase1(browser) {
       `(${((s1.cloudX - s0.cloudX) / (s1.time - s0.time)).toFixed(0)} px/s)`);
     await page.screenshot({ path: path.join(OUT, '01_start.png') });
     // Arrive at the first formation (Gate) without shooting.
-    let sb = await waitFor(page, (s) => s.blocked === 1, 20000);
+    await waitFor(page, (s) => s.blocked === 1, 20000);
+    await wait(200); // the first contact can be one sticking-out piece; let it settle against the wall
+    let sb = await snapshot(page);
     await wait(700);
     let sb2 = await snapshot(page);
     check(2, 'Tower stops at a solid obstacle', sb.blocked === 1 && Math.abs(sb2.towerX - sb.towerX) < 0.5,
@@ -934,7 +989,7 @@ async function phase1(browser) {
       `shots ${shotsAtDeath} -> ${so2.shots}`);
 
     // Restart through the button.
-    await page.mouse.move(160, 547);
+    await page.mouse.move(270, 547);
     await page.mouse.down(); await wait(80); await page.mouse.up();
     const sr = await waitFor(page, (s) => s.state === 'Run' && s.time < 2, 5000);
     check(13, 'Restart resets the run', sr.state === 'Run' && sr.distance < 3 && sr.towerX < 200 &&

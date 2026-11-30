@@ -53,7 +53,7 @@ Full guide: **[art/formations/README.md](art/formations/README.md)**.
 - **Cells:** every cell is its own 12 × 12 `Cell` object (a tiled sprite) with its own collision box. A destroyed cell stops blocking at once.
   - A text-grid cell shows its material's tile. An art cell shows its slice of the picture through its X/Y offset.
   - Damage is a `Crack` overlay linked to the cell (GDevelop's Linked objects).
-- **Tower:** the collision mask is the chassis, 44 × 80 px. Each frame the tower moves and, if it overlaps a cell, moves back. A step is at most about 4 px, so it can't skip through a cell.
+- **Tower:** the collision mask runs from the back of the chassis to the front of the tracks (the build measures the front from `tower_0.png`, so pieces on the bottom rows are never hidden behind the tracks), 80 px high. Pieces it is stuck against blink red. Each frame the tower moves and, if it overlaps a cell, moves back. A step is at most about 4 px, so it can't skip through a cell.
   - It fits an opening at least **7 cells (84 px)** high. A 6-cell opening blocks it; the play-test checks both with a test-only piece.
 - **Bullets:** each frame a ray is cast for the distance the bullet travels. Only the first cell on that ray is hit.
   - A new bullet starts at the turret pivot, and its first ray covers the barrel. So it appears at the muzzle and still hits a cell touching the barrel.
@@ -90,7 +90,7 @@ Keep each file name and pixel size and the project needs no change. The files ar
 
 | File | Size | Origin / notes |
 |---|---|---|
-| `tower_0.png`, `tower_1.png` | 60 × 96 | origin bottom-centre (30, 96); collision mask x 8–52, y 16–96; turret mount point `TurretMount` (18, 10) by default, movable; two track frames |
+| `tower_0.png`, `tower_1.png` | 60 × 96 | origin bottom-centre (30, 96); collision mask x 8 to the front of the tracks (measured from the art), y 16–96; turret mount point `TurretMount` (18, 10) by default, movable; two track frames |
 | `turret.png` | 44 × 16 | pivot (8, 8), muzzle (42, 8), barrel points right |
 | `tile_stone.png`, `tile_hard.png`, `tile_concrete.png`, `tile_metal.png` | 12 × 12 | material tiles for text-grid formations |
 | `crack_1.png`, `crack_2.png` | 12 × 12 | transparent crack overlays (damaged, badly damaged), shared by all materials |
@@ -212,7 +212,7 @@ Not handled yet: tapping a power button with a second finger while the first hol
 | Active | What it does | Perks |
 |---|---|---|
 | OVERDRIVE | for its duration the gun fires `FireMult` (2) times as fast and does +`DamageBonus` (1) damage | duration 5 / 6.5 / 8 / 10 s; recharge 20 / 16.5 / 13.5 / 11 s |
-| GAS BLOWER | shoves the gas cloud back (shown as "GAS -15 m") | push 150 / 200 / 260 / 330 px; recharge 25 / 21 / 17.5 / 14 s |
+| GAS BLOWER | shoves the gas cloud back (shown as "GAS -15 m") | push 15 / 20 / 26 / 33 m; recharge 25 / 21 / 17.5 / 14 s |
 | SHOCKWAVE | a blast just ahead of the tower: `Damage` (3) to every piece within the radius | radius 70 / 90 / 110 / 130 px; recharge 16 / 13 / 10.5 / 8.5 s |
 
 **Only code-built buildings now:** the owner's earlier hand-drawn obstacles are retired (`art/formations/retired/`) and no longer spawn. Every obstacle comes from `tools/generate_buildings.py` and the owner's material tiles.

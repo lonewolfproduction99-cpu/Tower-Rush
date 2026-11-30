@@ -10,6 +10,10 @@ const fs = require('fs');
 
 const DOCS = path.resolve(process.argv[2] || 'docs');
 const OUT = path.resolve(process.argv[3] || 'test-output');
+// Front edge of the tower's collision box relative to its X (measured from the tower art by the build).
+const FRONT = (() => { const proj = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'game', 'TowerRush.json'), 'utf8'));
+  const tw = proj.layouts[0].objects.find((o) => o.name === 'Tower');
+  return Math.max(...tw.animations[0].directions[0].sprites[0].customCollisionMask[0].map((p) => p.x)) - 30; })();
 const SCENARIO = process.argv[4] || 'phase1'; // phase1 | art | gems | power | phase4 | nosave | levels | zones
 const PORT = 8790 + Math.floor(Math.random() * 100);
 fs.mkdirSync(OUT, { recursive: true });
@@ -59,15 +63,15 @@ async function snapshot(page) {
 
 async function cellsInPath(page) {
   // Surviving cells in the tower's lane (they block it), nearest first.
-  return page.evaluate(() => {
+  return page.evaluate((FRONT) => {
     const s = window.__scene;
     const t = s.getObjects('Tower')[0];
-    const front = t.getX() + 22, top = t.getY() - 80;
+    const front = t.getX() + FRONT, top = t.getY() - 80; // front of the collision box (getAABB is the whole picture)
     return s.getObjects('Cell')
       .filter((c) => c.getY() + 12 > top && c.getX() + 12 > front - 1 && c.getX() < front + 400)
       .map((c) => ({ x: c.getX() + 6, y: c.getY() + 6 }))
       .sort((a, b) => (a.x - b.x) || (b.y - a.y));
-  });
+  }, FRONT);
 }
 
 function toScreen(snap, wx, wy) {
@@ -203,7 +207,9 @@ async function gemScenario(browser) {
     `${g0.marks} gem marks on screen (3 per formation forced by the test), ${g0.gemCells} cells hold a gem, every mark sits on its cell: ${g0.markOnCell}`);
   await page.screenshot({ path: path.join(OUT, 'gems_1_embedded.png') });
   // Break a visible cell WITHOUT a gem: nothing may be awarded or released.
-  let tg = (await targets()).filter((c) => !c.gem)[0];
+  const tgAll = await targets(); // prefer a piece with no gem piece beside it (bullet spread can clip a neighbour)
+  let tg = tgAll.filter((c) => !c.gem && !tgAll.some((d) => d.gem && Math.abs(d.x - c.x) <= 24 && Math.abs(d.y - c.y) <= 24))[0]
+    || tgAll.filter((c) => !c.gem)[0];
   const runBefore = g0.run;
   let p = toScreen(s0, tg.x, tg.y);
   await page.mouse.move(p.x, p.y); await wait(250);
@@ -337,7 +343,7 @@ async function powerScenario(browser) {
   await run(['Laser'], async (page, ps, tap) => {
     const sb0 = await waitFor(page, (s) => s.blocked === 1, 20000);
     const pile = await page.evaluate((fx) => window.__scene.getObjects('Cell').filter((c) => c.getX() >= fx - 1 && c.getX() < fx + 100)
-      .map((c) => ({ x: c.getX() + 6, y: c.getY() + 6 })), sb0.towerX + 22);
+      .map((c) => ({ x: c.getX() + 6, y: c.getY() + 6 })), sb0.towerX + FRONT);
     const tx = pile.reduce((m, c) => m + c.x, 0) / pile.length, ty = Math.max(...pile.map((c) => c.y)) - 6;
     const p = toScreen(sb0, tx, ty); await page.mouse.move(p.x, p.y); await wait(400);
     const l0 = await ps(); await page.keyboard.press('1'); await wait(600); const l1 = await ps();
@@ -355,8 +361,8 @@ async function powerScenario(browser) {
     check('P8', 'OVERDRIVE doubles the fire rate and adds damage while it runs', o1.od > 0 && o1.fire === o0.fire * P.Overdrive.FireMult && o1.dmg === o0.dmg + P.Overdrive.DamageBonus,
       `fire rate ${o0.fire} -> ${o1.fire}, damage ${o0.dmg} -> ${o1.dmg}`);
     const w0 = await ps(); await tap(btn(1).x, btn(1).y); await wait(100); const w1 = await ps();
-    check('P9', 'GAS BLOWER pushes the gas cloud back', w0.cloud - w1.cloud >= M.BlowerPush.Values[0] - 30 && w1.gap > w0.gap + 100,
-      `gas x ${w0.cloud.toFixed(0)} -> ${w1.cloud.toFixed(0)} (gap ${w0.gap.toFixed(0)} -> ${w1.gap.toFixed(0)} px; push ${M.BlowerPush.Values[0]}, the gas creeps on meanwhile)`);
+    check('P9', 'GAS BLOWER pushes the gas cloud back', w0.cloud - w1.cloud >= M.BlowerPush.Values[0] * G0.Tuning.PixelsPerMeter - 30 && w1.gap > w0.gap + 100,
+      `gas x ${w0.cloud.toFixed(0)} -> ${w1.cloud.toFixed(0)} (gap ${w0.gap.toFixed(0)} -> ${w1.gap.toFixed(0)} px; push ${M.BlowerPush.Values[0]} m, the gas creeps on meanwhile)`);
     await waitFor(page, (q) => q.blocked === 1, 20000); await wait(200);
     const t = await ps(); const cx = t.x + 40, cy = t.y - 42, R = M.ShockRadius.Values[0];
     const inRange = () => page.evaluate(([cx, cy, R]) => window.__scene.getObjects('Cell')
@@ -433,7 +439,7 @@ async function phase4Scenario(browser) {
   {
     const { ctx, page, errors } = await openGame(browser, {}, fi('test_growth'), 900, { ClusterChance: 0, GemChance: 0 });
     const sb = await waitFor(page, (s) => s.blocked === 1, 20000);
-    const front = sb.towerX + 22 + 60;
+    const front = sb.towerX + FRONT + 60;
     const count = () => page.evaluate((fx) => window.__scene.getObjects('Cell').filter((c) => c.getX() < fx && c.getVariables().get('Material').getAsString() === 'Growth').length, front);
     const n0 = await count();
     let t = await visibleOf(page, 'Growth', front);
@@ -881,6 +887,14 @@ async function phase1(browser) {
     let sb2 = await snapshot(page);
     check(2, 'Tower stops at a solid obstacle', sb.blocked === 1 && Math.abs(sb2.towerX - sb.towerX) < 0.5,
       `blocked at x=${sb.towerX.toFixed(1)}, ${sb2.towerX.toFixed(1)} after 0.7s; cells in lane: ${(await cellsInPath(page)).length}`);
+    const blink = await page.evaluate((FRONT) => { const s = window.__scene; const t = s.getObjects('Tower')[0];
+      const fx = t.getX() + FRONT;
+      const touching = s.getObjects('Cell').filter((c) => c.getX() <= fx + 3 && c.getX() + 12 >= fx - 1 && c.getY() + 12 > t.getY() - 80);
+      return { blinks: s.getVariables().get('BlockBlinks').getAsNumber(), touching: touching.length,
+        trackFront: fx, firstCell: Math.min(...touching.map((c) => c.getX())) }; }, FRONT);
+    check(2.1, 'The pieces the tower is stuck on blink red and are not hidden under the tracks',
+      blink.blinks > 0 && blink.touching > 0 && blink.firstCell >= blink.trackFront - 0.5,
+      `blinks ${blink.blinks}; ${blink.touching} pieces at the front; nearest piece x ${blink.firstCell.toFixed(1)}, front of the tracks ${blink.trackFront.toFixed(1)}`);
     check(10.1, 'Cloud keeps moving while the tower is blocked', sb2.cloudX > sb.cloudX + 10,
       `cloud +${(sb2.cloudX - sb.cloudX).toFixed(0)} px while blocked`);
     await page.screenshot({ path: path.join(OUT, '02_blocked_gate.png') });
@@ -940,29 +954,29 @@ async function phase1(browser) {
 
     // Clearance (any obstacle art): a test-only cell is placed just ahead of the tower in open ground.
     // Its bottom 84 px above the ground (a 7-cell opening) must not block; 72 px (6 cells) must.
-    const place = (row) => page.evaluate((row) => {
+    const place = (row) => page.evaluate(([row, FRONT]) => {
       const s = window.__scene; const t = s.getObjects('Tower')[0];
       const c = s.createObject('Cell');
-      c.setPosition(t.getX() + 22 + 24, 800 - 12 * (row + 1));
+      c.setPosition(t.getX() + FRONT + 24, 800 - 12 * (row + 1));
       c.getVariables().get('HP').setNumber(999); c.getVariables().get('MaxHP').setNumber(999);
       window.__testCell = c;
       return { x: c.getX(), top: c.getY(), bottom: c.getY() + 12 };
-    }, row);
+    }, [row, FRONT]);
     const unplace = () => page.evaluate(() => { window.__testCell.deleteFromScene(); window.__testCell = null; });
     const high = await place(7);
     await wait(1200);
     let sk = await snapshot(page);
-    const passedUnder = sk.towerX - 22 > high.x + 12 || (sk.blocked === 0 && sk.towerX + 22 > high.x + 12);
+    const passedUnder = sk.towerX - 22 > high.x + 12 || (sk.blocked === 0 && sk.towerX + FRONT > high.x + 12);
     await unplace();
     check(9.1, 'Tower passes under a piece whose bottom is 84 px up (7-cell opening)', passedUnder && sk.state === 'Run',
-      `piece y ${high.top}-${high.bottom}; tower front ${(sk.towerX + 22).toFixed(0)} vs piece right edge ${high.x + 12}, blocked ${sk.blocked}`);
+      `piece y ${high.top}-${high.bottom}; tower front ${(sk.towerX + FRONT).toFixed(0)} vs piece right edge ${high.x + 12}, blocked ${sk.blocked}`);
     const low = await place(6);
     sk = await waitFor(page, (s) => s.blocked === 1, 3000, 50);
     await wait(400);
     const sk2 = await snapshot(page);
     check(9, 'Tower cannot pass an opening that is too small (6 cells = 72 px)',
-      sk2.blocked === 1 && sk2.towerX + 22 <= low.x + 0.5,
-      `piece y ${low.top}-${low.bottom} (opening 72 px); tower stopped with its front at ${(sk2.towerX + 22).toFixed(1)}, piece at ${low.x}`);
+      sk2.blocked === 1 && sk2.towerX + FRONT <= low.x + 0.5,
+      `piece y ${low.top}-${low.bottom} (opening 72 px); tower stopped with its front at ${(sk2.towerX + FRONT).toFixed(1)}, piece at ${low.x}`);
     await page.screenshot({ path: path.join(OUT, '05_too_small.png') });
     await unplace();
     await wait(600);

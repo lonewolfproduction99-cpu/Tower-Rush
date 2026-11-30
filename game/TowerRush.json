@@ -6129,7 +6129,7 @@
       {
        "name": "Unit",
        "type": "string",
-       "value": " px"
+       "value": " m"
       },
       {
        "name": "Values",
@@ -6137,19 +6137,19 @@
        "children": [
         {
          "type": "number",
-         "value": 150
+         "value": 15
         },
         {
          "type": "number",
-         "value": 200
+         "value": 20
         },
         {
          "type": "number",
-         "value": 260
+         "value": 26
         },
         {
          "type": "number",
-         "value": 330
+         "value": 33
         }
        ]
       }
@@ -7081,6 +7081,11 @@
     },
     {
      "name": "ModLv_ShockRecharge",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BlockBlinks",
      "type": "number",
      "value": 0
     },
@@ -8609,11 +8614,11 @@
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 96
              },
              {
@@ -8651,11 +8656,11 @@
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 96
              },
              {
@@ -8693,11 +8698,11 @@
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 96
              },
              {
@@ -8735,11 +8740,11 @@
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 16
              },
              {
-              "x": 52,
+              "x": 58,
               "y": 96
              },
              {
@@ -18562,7 +18567,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" px > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" px\""
+            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
            ]
           }
          ],
@@ -23035,7 +23040,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" px > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" px\""
+            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
            ]
           }
          ],
@@ -27508,7 +27513,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" px > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" px\""
+            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
            ]
           }
          ],
@@ -44652,7 +44657,7 @@
          "parameters": [
           "GasPushTotal",
           "+",
-          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])"
+          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
          ]
         },
         {
@@ -44769,7 +44774,7 @@
          "parameters": [
           "GasPushTotal",
           "+",
-          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])"
+          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
          ]
         },
         {
@@ -44921,7 +44926,7 @@
          "parameters": [
           "GasPushTotal",
           "+",
-          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])"
+          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
          ]
         },
         {
@@ -45038,7 +45043,7 @@
          "parameters": [
           "GasPushTotal",
           "+",
-          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])"
+          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
          ]
         },
         {
@@ -45190,7 +45195,7 @@
          "parameters": [
           "GasPushTotal",
           "+",
-          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])"
+          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
          ]
         },
         {
@@ -45307,7 +45312,7 @@
          "parameters": [
           "GasPushTotal",
           "+",
-          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])"
+          "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
          ]
         },
         {
@@ -46134,7 +46139,7 @@
          "parameters": [
           "Ram",
           "=",
-          "Tower.X() + 22",
+          "Tower.X() + 28",
           "=",
           "GlobalVariable(Tuning.GroundY) - GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])"
          ]
@@ -53184,7 +53189,7 @@
            "parameters": [
             "Regrowth.X()",
             "<",
-            "Tower.X() + 21.5"
+            "Tower.X() + 27.5"
            ]
           },
           {
@@ -53847,7 +53852,82 @@
          ]
         }
        ],
-       "events": []
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Comment",
+         "color": {
+          "b": 109,
+          "g": 230,
+          "r": 255,
+          "textB": 0,
+          "textG": 0,
+          "textR": 0
+         },
+         "comment": "The pieces holding the tower up blink red, so a single leftover piece is easy to spot (ObstacleGrid's hit-flash timer turns them back)."
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "sin(TimeFromStart() * 10)",
+            ">",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TiledSpriteObject::SetColor"
+           },
+           "parameters": [
+            "Cell",
+            "\"255;110;90\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "ResetObjectTimer"
+           },
+           "parameters": [
+            "Cell",
+            "\"flash\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberObjectVariable"
+           },
+           "parameters": [
+            "Cell",
+            "Flash",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "BlockBlinks",
+            "+",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
       },
       {
        "type": "BuiltinCommonInstructions::Standard",

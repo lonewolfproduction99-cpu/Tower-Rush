@@ -43,6 +43,21 @@ ALL_FORMATIONS = [dict(f, Texture="") for f in DATA["Formations"]] + GEN_FORMATI
 META = json.load(open(os.path.join(ROOT, "tools", "gd", "instructions.json")))
 T = DATA["Tuning"]
 MOUNT = DATA.get("TowerArt", {}).get("TurretMount", [30, 10])
+
+
+def _tower_front():
+    """Local x just past the frontmost drawn pixel of the tower (tracks included): the collision box ends there,
+    so the tower stops before its tracks can cover the piece it is stuck on."""
+    path = os.path.join(ROOT, "art", "tower", "tower_0.png")
+    if not os.path.exists(path):
+        return 52
+    im = Image.open(path).convert("RGBA")
+    xs = [x for y in range(16, im.height) for x in range(im.width) if im.getpixel((x, y))[3] > 0]
+    return max(xs) + 1 if xs else 52
+
+
+TOWER_FRONT_LOCAL = _tower_front()
+FRONT = TOWER_FRONT_LOCAL - 30  # front edge of the collision box, relative to Tower.X() (the bottom-centre origin)
 _ns = uuid.UUID("6c1d7b8e-2f0a-4e55-9a3b-1f4d2c7e9b10")
 
 
@@ -627,7 +642,8 @@ def power_ups():
         if k == "Salvo":
             start += [setv("Salvo_Left", "=", mod("SalvoRockets")), setv("Salvo_Timer", "=", "0")]
         if k == "Blower":
-            start += [setv("GasPushTotal", "+", mod("BlowerPush")), setv("BlowerUses", "+", "1")]
+            start += [setv("GasPushTotal", "+", "%s * %s" % (mod("BlowerPush"), tune("PixelsPerMeter"))),
+                      setv("BlowerUses", "+", "1")]
         if k == "Shock":
             start += [setv("Shock_Fire", "=", "1")]
         ready = [iss("State", q("Run")), isv("Paused", "=", "0"), isv(k + "_Cool", "<=", "0")]
@@ -644,7 +660,7 @@ def power_ups():
         out.append(group("Ram: a plough on the tower front crushes the low cells it touches", [
             ev([isv("Ram_Time", ">", "0"), iss("State", q("Run"))], [
                 A("Show", "Ram"),
-                set_xy("Ram", "Tower.X() + 22", "%s - %s" % (GROUND, mod("RamSize"))),
+                set_xy("Ram", "Tower.X() + %d" % FRONT, "%s - %s" % (GROUND, mod("RamSize"))),
                 A("ResizableCapability::ResizableBehavior::SetSize", "Ram", "Resizable", pu("Ram", "Reach"), mod("RamSize")),
             ], [
                 ev([C("CollisionNP", "Ram", "Cell", "")], [setov("Cell", "HP", "-", "%s * %s" % (mod("RamDamage"), DT))]),
@@ -781,6 +797,15 @@ def tower_controller():
             ev([C("CollisionNP", "Tower", "Cell", "")], [
                 A("MettreX", "Tower", "-", V("TowerStep")),
                 setv("Blocked", "=", "1"),
+            ], [
+                comment("The pieces holding the tower up blink red, so a single leftover piece is easy to spot "
+                        "(ObstacleGrid's hit-flash timer turns them back)."),
+                ev([cmp("sin(TimeFromStart() * 10)", ">", "0")], [
+                    A("TiledSpriteObject::SetColor", "Cell", q("255;110;90")),
+                    A("ResetObjectTimer", "Cell", q("flash")),
+                    setov("Cell", "Flash", "=", "1"),
+                    setv("BlockBlinks", "+", "1"),
+                ]),
             ]),
             ev([isv("Blocked", "=", "0")],
                [A("AnimatableCapability::AnimatableBehavior::PlayAnimation", "Tower", "Animation")]),
@@ -939,7 +964,7 @@ def regrowth_events():
                                  setv("RegrowBlocked", "=", "0")], [
             ev([C("StringObjectVariable", "Cell", "Material", "=", q("Core")),
                 isov("Cell", "Batch", "=", "Regrowth.Variable(Batch)")], [setv("CoreAlive", "=", "1")]),
-            ev([cmp("Regrowth.X() + 12", ">", "Tower.X() - 22"), cmp("Regrowth.X()", "<", "Tower.X() + 21.5"),
+            ev([cmp("Regrowth.X() + 12", ">", "Tower.X() - 22"), cmp("Regrowth.X()", "<", "Tower.X() + %s" % (FRONT - 0.5)),
                 cmp("Regrowth.Y() + 12", ">", "Tower.Y() - 80")], [setv("RegrowBlocked", "=", "1")]),
             ev([isov("Regrowth", "Life", ">", tune("RegrowTime")), isv("CoreAlive", "=", "0")],
                [A("Delete", "Regrowth")]),
@@ -1250,7 +1275,7 @@ SYSTEMS = [
 SCENE_VARS = {
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
     **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
-    "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "BlowerUses": 0,
+    "BlockBlinks": 0, "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "BlowerUses": 0,
     "XP": 0, "Level": 1, "XPNext": 25, "Paused": 0, "LevelTime": 0, "LevelUps": 0, "Card0": -1, "Card1": -1, "Card2": -1,
     "PickR": 0, "PickOk": 0, "PickDone": 0, "Chosen": -1, "Applied": 1, "SwapPending": 0, "Swaps": 0,
     "Slot1": 0, "Slot2": 0, "Slot3": 0, "BrokenHP": 0, "LastBrokenHP": 0,
@@ -1345,7 +1370,7 @@ def tower_frames():
 
 
 def build_objects():
-    tower_mask = [(8, 16), (52, 16), (52, 96), (8, 96)]
+    tower_mask = [(8, 16), (TOWER_FRONT_LOCAL, 16), (TOWER_FRONT_LOCAL, 96), (8, 96)]
     cell = tiled("Cell", "tile_stone.png", 12, 12)
     cell["variables"] = [var(k, v) for k, v in {"HP": 1, "MaxHP": 1, "Material": "Stone", "Flash": 0, "Stage": 0,
                                                  "HasCrack": 0, "Batch": 0, "Gem": 0, "FormIdx": 0, "Regrown": 0, "SliceX": 0, "SliceY": 0}.items()]

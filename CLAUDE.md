@@ -76,7 +76,9 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 
 ## Gotchas
 
-- The tower's collision mask is x 8..52, y 16..96 of the 60×96 sprite (origin 30,96). Its back edge (Tower.X−22) is hard-coded in the cloud events and the test; its front edge (+22) in the test's lane helpers.
+- The tower's collision mask is x 8..front, y 16..96 of the 60×96 sprite (origin 30,96). The front is measured by the build from the track art in `art/tower/tower_0.png` (now local x 58, so `FRONT` = Tower.X+28), so the bottom pieces it stops at stay visible. The test reads `FRONT` from the built mask. `getAABB()` gives the whole picture box (X+30), not the mask, so don't use it for the front. Its back edge (Tower.X−22) is hard-coded in the cloud events and the test.
+- Pieces the tower is pushing against blink red (TowerController, `BlockBlinks` counts it for the test).
+- Blower push is in metres in data (`Mods.BlowerPush`, Unit " m"); the code multiplies by `Tuning.PixelsPerMeter`.
 - The turret pivot is the sprite point `TurretMount` (events use `Tower.PointX/PointY("TurretMount")`), set at build time from `TowerArt.TurretMount` in data (default 18,10: the 34 px barrel, held level, ends at the chassis front x=52). Bullets are z 22, above the tower; they ray-cast only against Cell, never the tower.
 - Play-test timing: the gas gives about 7 s of slack at the first wall. Extra steps while blocked there make later checks fail because the run ends, so put new checks before the wall or in their own run.
 - The clearance needed is 7 cells. Rows are 12 px from GroundY=800, and the chassis top is at 720.

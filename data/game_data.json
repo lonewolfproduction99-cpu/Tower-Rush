@@ -823,12 +823,12 @@
       "For": "Blower",
       "Name": "STRONGER BLOWER",
       "Desc": "pushes the gas further back",
-      "Unit": " px",
+      "Unit": " m",
       "Values": [
-        150,
-        200,
-        260,
-        330
+        15,
+        20,
+        26,
+        33
       ]
     },
     "BlowerRecharge": {

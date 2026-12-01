@@ -6151,7 +6151,7 @@
       {
        "name": "Desc",
        "type": "string",
-       "value": "the plough covers more of the tower"
+       "value": "the plough covers more of the tower (up to half)"
       },
       {
        "name": "Unit",
@@ -6168,19 +6168,19 @@
         },
         {
          "type": "number",
-         "value": 36
+         "value": 28
         },
         {
          "type": "number",
-         "value": 50
+         "value": 35
         },
         {
          "type": "number",
-         "value": 64
+         "value": 41
         },
         {
          "type": "number",
-         "value": 84
+         "value": 48
         }
        ]
       }
@@ -22326,7 +22326,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough covers more of the tower: \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
+            "\"the plough covers more of the tower (up to half): \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -30564,7 +30564,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough covers more of the tower: \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
+            "\"the plough covers more of the tower (up to half): \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -38802,7 +38802,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough covers more of the tower: \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
+            "\"the plough covers more of the tower (up to half): \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
            ]
           }
          ],

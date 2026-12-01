@@ -126,7 +126,7 @@ No generative AI is used in the game's art or sound. Each file is one of:
 - CC BY needs credit: the in-game **CREDITS** button (game-over screen) lists every author and licence.
 - Sounds play from the `AudioSystem` events: each listens to a counter another system keeps (shots, broken pieces, blasts, gems, level-ups, regions, each power's `Used_<Power>`). The **SOUND** button in the top bar mutes everything (saved). Test: `audio` (6 checks).
 
-Redraw guides for every remaining placeholder (grouped by canvas size, Pixilart max 512 × 512): `art/templates/redraw/` (`*_guide.png` to look at, `*_template.png` at 1× to draw over), made by `tools/make_redraw_templates.py`. Growing pieces (ram, saw) are one frame per perk level on a sheet; panels and buttons become 9-slice.
+Redraw guides for every remaining placeholder (grouped by canvas size, Pixilart max 512 × 512): `art/templates/redraw/` (`*_guide.png` to look at, `*_trace.png` at 1× with the current drawing faded to trace over, `*_template.png` guide marks only), made by `tools/make_redraw_templates.py`. Growing pieces (ram, saw) are one frame per perk level on a sheet; panels and buttons become 9-slice.
 
 Still code-drawn (no fitting human-made art found): the gas cloud, cracks, debris chips, the ram plough, the saw blade, the drill, the mortar shell, the magnet ring, the regrowth seed, the bullet tracer, the panels and buttons, and plain colour shapes (XP bar, recharge shade, warning edge, slow tint).
 
@@ -161,7 +161,7 @@ Put the owner's tower frames in `art/tower/` as `tower_0.png`, `tower_1.png`, �
   - **Passives** (up to 5 levels): gun damage, fire rate, accuracy, track speed, gem magnet (`Upgrades` table).
   - **Actives** (6): ram, rockets, laser, overdrive, gas blower, shockwave. Taking one puts it in a free slot (bottom buttons, keys 1–3 fire the slots). With every slot full, a new active asks which button to replace, or SKIP.
   - **Active perks** (global `Mods`), offered only once you own that active:
-    - **Ram:** size (22 px, just the tracks, up to 84 px, the whole tower), duration, damage, recharge.
+    - **Ram:** size (22 px, just the tracks, up to 48 px, half the tower), duration, damage, recharge.
     - **Rockets:** more rockets, bigger blasts, recharge.
     - **Laser:** duration, wider beam, recharge.
     - **Overdrive:** duration, recharge.

@@ -49,6 +49,8 @@ def guide(frames, cw, ch, scale, title, notes, marks=(), labels=None):
     """frames: list of (reference image or None) drawn in cw x ch slots side by side. marks: (kind, args) drawn in
     canvas pixels on every frame."""
     n = len(frames)
+    global _LAST
+    _LAST = (frames, cw, ch, labels)
     W, H = cw * n * scale, ch * scale
     pad, head = 24, 70
     note_h = 26 * len(notes) + 16
@@ -134,10 +136,32 @@ def nine_ref(name, b=12):
     return out
 
 
+def faded(f, alpha=0.5):
+    f = f.copy()
+    a = f.getchannel("A").point(lambda v: int(v * alpha))
+    f.putalpha(a)
+    return f
+
+
 def save(name, sheet, tpl):
+    """Writes the guide (enlarged), the template (1x, guide marks only) and the trace reference(s): the exact canvas
+    with the current drawing at half opacity under the guide marks, to import as a layer and trace over."""
     os.makedirs(OUT, exist_ok=True)
     sheet.save(os.path.join(OUT, name + "_guide.png"))
     tpl.save(os.path.join(OUT, name + "_template.png"))
+    frames, cw, ch, labels = _LAST
+    if tpl.width >= cw * len(frames):  # one sheet: every frame in its slot
+        tr = Image.new("RGBA", tpl.size, (0, 0, 0, 0))
+        for i, f in enumerate(frames):
+            tr.alpha_composite(faded(f), (i * cw, ch - f.height))
+        tr.alpha_composite(tpl)
+        tr.save(os.path.join(OUT, name + "_trace.png"))
+    else:  # separate canvases: one trace file each
+        for i, f in enumerate(frames):
+            tr = Image.new("RGBA", tpl.size, (0, 0, 0, 0))
+            tr.alpha_composite(faded(f), (0, ch - f.height))
+            tr.alpha_composite(tpl)
+            tr.save(os.path.join(OUT, "%s_%s_trace.png" % (name, labels[i] if labels else i)))
 
 
 def main():
@@ -166,17 +190,18 @@ def main():
          template(16, 6, 2, marks=[("dot", (15, 3, RED))]))
     # ---- 84 tall: ram (5 sizes, 16 wide each), drill (4 spin frames, 14 wide each)
     ram = img("power_ram.png")
-    sizes = [22, 36, 50, 64, 84]
+    sizes = [22, 28, 35, 41, 48]  # Mods.RamSize: the tracks at first, half the tower (48 of 96 px) at most
     ram_frames = [ram.resize((16, h), Image.NEAREST) for h in sizes]
-    save("C_ram_80x84", guide(ram_frames, 16, 84, 8, "Ram plough: 80 x 84 sheet (five 16 x 84 frames)",
-                              ["One frame per RAM SIZE perk level: plough heights 22, 36, 50, 64, 84 px.",
+    save("C_ram_80x48", guide(ram_frames, 16, 48, 10, "Ram plough: 80 x 48 sheet (five 16 x 48 frames)",
+                              ["One frame per RAM SIZE perk level: plough heights 22, 28, 35, 41, 48 px.",
+                               "48 px = half the tower's height (96 px), the most it ever covers.",
                                "Each plough stands on the BOTTOM edge (green line = the ground).",
                                "Leave the space above each plough empty (see-through).",
                                "The LEFT edge bolts onto the front of your tracks; the blade faces right.",
                                "The game shows the frame that matches the player's perk level (no stretching)."],
-                              marks=[("hline", (84, GREEN)), ("vline", (0, BLUE))],
+                              marks=[("hline", (48, GREEN)), ("vline", (0, BLUE))],
                               labels=["%d px" % h for h in sizes]),
-         template(16, 84, 5, marks=[("hline", (83, GREEN))]))
+         template(16, 48, 5, marks=[("hline", (47, GREEN))]))
     d0, d1 = img("power_drill_0.png"), img("power_drill_1.png")
     save("C_drill_56x84", guide([d0, d1, d0, d1], 14, 84, 8, "Drill: 56 x 84 sheet (four 14 x 84 spin frames)",
                                 ["The drill covers the tower's full height; its LEFT edge touches the tower front.",

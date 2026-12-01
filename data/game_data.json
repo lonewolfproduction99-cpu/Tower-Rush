@@ -632,7 +632,7 @@
       "Key": "RamSize",
       "For": "Ram",
       "Max": 4,
-      "Desc": "the plough covers more of the tower"
+      "Desc": "the plough covers more of the tower (up to half)"
     },
     {
       "Name": "RAM DURATION",
@@ -895,14 +895,14 @@
     "RamSize": {
       "For": "Ram",
       "Name": "RAM SIZE",
-      "Desc": "the plough covers more of the tower",
+      "Desc": "the plough covers more of the tower (up to half)",
       "Unit": " px",
       "Values": [
         22,
-        36,
-        50,
-        64,
-        84
+        28,
+        35,
+        41,
+        48
       ]
     },
     "RamDuration": {

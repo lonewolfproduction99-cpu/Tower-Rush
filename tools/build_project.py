@@ -821,7 +821,7 @@ def turret_controller():
     maxdown = tune("TurretMaxDown")
     return [
         comment("TURRET CONTROLLER - owns: PivotX/Y, AimX/Y, TargetAngle, TurretAngle, InputTouch, "
-                "LastTouchTime, HasAimed, Firing, FireCooldown, AimOffset, ShotsFired.\n"
+                "LastTouchTime, HasAimed, AimHeld, AimFollow, Firing, FireCooldown, AimOffset, ShotsFired.\n"
                 "Mouse: the cursor is the aim point, hold the left button to fire.\n"
                 "Touch: press anywhere below the top bar and drag; the aim point is AimOffset px above the finger "
                 "so the target stays visible (change it with the AIM button, saved in storage).\n"
@@ -859,8 +859,15 @@ def turret_controller():
             comment("CursorX/CursorY of the base layer are world coordinates: they already include the "
                     "camera scroll, so the aim stays exact while the world moves."),
             ev([], [setv("PivotX", "=", pivot_x), setv("PivotY", "=", pivot_y)]),
-            comment("Taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."),
-            ev([cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [
+            comment("AimHeld: a press that STARTED in the play area keeps aiming and firing wherever the finger "
+                    "goes (into the button strip or the top bar) until it is lifted, so low shots work."),
+            ev([C("HasAnyTouchOrMouseStarted"), cmp('CursorY("UI", 0)', ">", "96"),
+                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [setv("AimHeld", "=", "1")]),
+            ev([C("MouseButtonFromTextPressed", q("Left"), inv=True)], [setv("AimHeld", "=", "0")]),
+            comment("Otherwise taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."),
+            ev([cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [setv("AimFollow", "=", "1")]),
+            ev([isv("AimHeld", "=", "1")], [setv("AimFollow", "=", "1")]),
+            ev([isv("AimFollow", "=", "1")], [setv("AimFollow", "=", "0"),
                 setv("AimX", "=", 'CursorX("", 0)'),
                 setv("AimY", "=", 'CursorY("", 0) - Variable(AimOffset) * Variable(InputTouch)'),
             ]),
@@ -885,8 +892,7 @@ def turret_controller():
         ]),
         group("Fire", [
             ev([], [setv("Firing", "=", "0"), setv("FireCooldown", "-", DT)]),
-            ev([iss("State", q("Run")), isv("HasAimed", "=", "1"), C("MouseButtonFromTextPressed", q("Left")),
-                cmp('CursorY("UI", 0)', ">", "96"), cmp('CursorY("UI", 0)', "<", tune("ButtonStripY")),
+            ev([iss("State", q("Run")), isv("HasAimed", "=", "1"), isv("AimHeld", "=", "1"),
                 isv("Laser_Time", "<=", "0"), isv("Paused", "=", "0")], [setv("Firing", "=", "1")]),
             ev([isv("Firing", "=", "0"), isv("FireCooldown", "<", "0")], [setv("FireCooldown", "=", "0")]),
             ev([isv("Firing", "=", "1"), isv("FireCooldown", "<=", "0")], [
@@ -1284,7 +1290,7 @@ SCENE_VARS = {
     "SpawnX": 0, "FormationArt": 0, "Idx": 0, "Col": 0, "Row": 0, "Ch": "", "CellsSpawned": 0,
     "TowerStep": 0, "Blocked": 0,
     "PivotX": 0, "PivotY": 0, "AimX": 0, "AimY": 0, "TargetAngle": 0, "TurretAngle": 0, "InputTouch": 0,
-    "LastTouchTime": -10, "HasAimed": 0, "Firing": 0, "FireCooldown": 0, "AimOffset": 0, "ShotsFired": 0,
+    "LastTouchTime": -10, "HasAimed": 0, "AimHeld": 0, "AimFollow": 0, "Firing": 0, "FireCooldown": 0, "AimOffset": 0, "ShotsFired": 0,
     "BulletStep": 0, "BulletHit": 0, "HitX": 0, "HitY": 0, "ShotsHit": 0,
     "CellsDestroyed": 0, "CloudX": 0, "CloudGap": 0, "LastFormation": -1,
     "GemsToPlace": 0, "GemPlaced": 0, "GemRoll": 0, "GemType": 0, "GemsReleased": 0,

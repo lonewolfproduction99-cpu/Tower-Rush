@@ -77,6 +77,7 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 ## Gotchas
 
 - The tower's collision mask is x 8..front, y 16..96 of the 60×96 sprite (origin 30,96). The front is measured by the build from the track art in `art/tower/tower_0.png` (now local x 58, so `FRONT` = Tower.X+28), so the bottom pieces it stops at stay visible. The test reads `FRONT` from the built mask. `getAABB()` gives the whole picture box (X+30), not the mask, so don't use it for the front. Its back edge (Tower.X−22) is hard-coded in the cloud events and the test.
+- Firing needs `AimHeld` (TurretController): set when a press starts between the top bar and `ButtonStripY`, cleared on release, so a drag into the button strip keeps aiming and firing (tests 4.4 and 4.5).
 - Pieces the tower is pushing against blink red (TowerController, `BlockBlinks` counts it for the test).
 - Blower push is in metres in data (`Mods.BlowerPush`, Unit " m"); the code multiplies by `Tuning.PixelsPerMeter`.
 - The turret pivot is the sprite point `TurretMount` (events use `Tower.PointX/PointY("TurretMount")`), set at build time from `TowerArt.TurretMount` in data (default 18,10: the 34 px barrel, held level, ends at the chassis front x=52). Bullets are z 22, above the tower; they ray-cast only against Cell, never the tower.

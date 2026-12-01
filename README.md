@@ -11,7 +11,7 @@ A portrait-mode (540 × 960) side-scrolling arcade game made with **GDevelop 5**
 - **In GDevelop:** File > Open project > `game/TowerRush.json`, then press Preview.
 
 Controls:
-- **Phone:** press anywhere below the top bar and drag to aim. The turret fires while your finger is down. The crosshair sits 80 px above your finger so the target stays visible. Tap **AIM +80** to change that offset (0 to 160, saved).
+- **Phone:** press anywhere below the top bar and drag to aim. The turret fires while your finger is down. The crosshair sits 80 px above your finger so the target stays visible. Tap **AIM +80** to change that offset (0 to 160, saved). Once a press has started in the play area, you can slide your finger down over the power buttons (to aim at the bottom rows) and it keeps aiming and firing until you lift it. A press that starts on the button strip only works the buttons.
 - **PC:** the mouse aims. Hold the left button to fire. On the game-over screen, **R** or **Space** restarts.
 
 ## How the project is organised

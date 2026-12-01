@@ -7375,6 +7375,16 @@
      "value": 0
     },
     {
+     "name": "AimHeld",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "AimFollow",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Firing",
      "type": "number",
      "value": 0
@@ -40336,7 +40346,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "TURRET CONTROLLER - owns: PivotX/Y, AimX/Y, TargetAngle, TurretAngle, InputTouch, LastTouchTime, HasAimed, Firing, FireCooldown, AimOffset, ShotsFired.\nMouse: the cursor is the aim point, hold the left button to fire.\nTouch: press anywhere below the top bar and drag; the aim point is AimOffset px above the finger so the target stays visible (change it with the AIM button, saved in storage).\nThe turret pivots on the Tower sprite's point TurretMount (move it in the sprite editor to match the art). The turret and bullets never collide with the tower: bullets only ray-cast against Cells and are drawn above the tower. The angle is kept between straight left (-180), up, and TurretMaxDown (88 = almost straight down, in front), turning through the top only."
+     "comment": "TURRET CONTROLLER - owns: PivotX/Y, AimX/Y, TargetAngle, TurretAngle, InputTouch, LastTouchTime, HasAimed, AimHeld, AimFollow, Firing, FireCooldown, AimOffset, ShotsFired.\nMouse: the cursor is the aim point, hold the left button to fire.\nTouch: press anywhere below the top bar and drag; the aim point is AimOffset px above the finger so the target stays visible (change it with the AIM button, saved in storage).\nThe turret pivots on the Tower sprite's point TurretMount (move it in the sprite editor to match the art). The turret and bullets never collide with the tower: bullets only ray-cast against Cells and are drawn above the tower. The angle is kept between straight left (-180), up, and TurretMaxDown (88 = almost straight down, in front), turning through the top only."
     },
     {
      "type": "BuiltinCommonInstructions::Group",
@@ -40793,7 +40803,98 @@
         "textG": 0,
         "textR": 0
        },
-       "comment": "Taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."
+       "comment": "AimHeld: a press that STARTED in the play area keeps aiming and firing wherever the finger goes (into the button strip or the top bar) until it is lifted, so low shots work."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "HasAnyTouchOrMouseStarted"
+         },
+         "parameters": [
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "CursorY(\"UI\", 0)",
+          ">",
+          "96"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "CursorY(\"UI\", 0)",
+          "<",
+          "GlobalVariable(Tuning.ButtonStripY)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimHeld",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": true,
+          "value": "MouseButtonFromTextPressed"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimHeld",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Otherwise taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."
       },
       {
        "type": "BuiltinCommonInstructions::Standard",
@@ -40811,6 +40912,77 @@
         }
        ],
        "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimFollow",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "AimHeld",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimFollow",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "AimFollow",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimFollow",
+          "=",
+          "0"
+         ]
+        },
         {
          "type": {
           "inverted": false,
@@ -41102,33 +41274,12 @@
         {
          "type": {
           "inverted": false,
-          "value": "MouseButtonFromTextPressed"
+          "value": "NumberVariable"
          },
          "parameters": [
-          "",
-          "\"Left\""
-         ]
-        },
-        {
-         "type": {
-          "inverted": false,
-          "value": "BuiltinCommonInstructions::CompareNumbers"
-         },
-         "parameters": [
-          "CursorY(\"UI\", 0)",
-          ">",
-          "96"
-         ]
-        },
-        {
-         "type": {
-          "inverted": false,
-          "value": "BuiltinCommonInstructions::CompareNumbers"
-         },
-         "parameters": [
-          "CursorY(\"UI\", 0)",
-          "<",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "AimHeld",
+          "=",
+          "1"
          ]
         },
         {

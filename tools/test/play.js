@@ -1074,6 +1074,22 @@ async function phase1(browser) {
     let t3 = await snapshot(page);
     check(4.3, 'AIM button changes the touch offset without firing', t3.aimOffset === t2.aimOffset + 40 && t3.shots === shotsBefore,
       `offset ${t2.aimOffset} -> ${t3.aimOffset}, shots ${shotsBefore} -> ${t3.shots}`);
+    // Low shots: a press that starts in the play area keeps aiming and firing when the finger slides down into
+    // the button strip (aiming at the bottom rows puts the finger there because of the aim offset).
+    const stripY = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).Tuning.ButtonStripY;
+    await touch('touchStart', 300, 600); await wait(200);
+    await touch('touchMove', 300, stripY + 30); await wait(400);
+    let t4 = await snapshot(page);
+    await touch('touchEnd'); await wait(300);
+    check(4.4, 'A drag from the play area into the button strip keeps aiming and firing',
+      t4.firing === 1 && Math.abs(t4.aimY - (stripY + 30 - t4.aimOffset)) < 2,
+      `finger y ${stripY + 30} (strip starts ${stripY}): firing ${t4.firing}, aim y ${t4.aimY.toFixed(0)} = finger - ${t4.aimOffset}`);
+    const shots5 = (await snapshot(page)).shots;
+    await touch('touchStart', 20, stripY + 40); await wait(400);
+    let t5 = await snapshot(page);
+    await touch('touchEnd'); await wait(200);
+    check(4.5, 'A press that starts in the button strip does not fire', t5.firing === 0 && t5.shots === shots5,
+      `firing ${t5.firing}, shots ${shots5} -> ${t5.shots}`);
     check(15.2, 'No script errors in the touch run', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }

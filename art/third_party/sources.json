@@ -1,0 +1,109 @@
+{
+  "_about": "Human-made third-party art and sound used in the game. Every pack is CC0 or CC-BY, downloaded with its licence; tools/import_third_party.py turns these originals into the game's files and writes CREDITS.md. Only packs published before AI image generators were common (or by long-standing artists) were picked, and none says it was AI-made.",
+  "packs": {
+    "game-icons": {
+      "title": "game-icons.net icons",
+      "authors": "Delapouite and Lorc",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://game-icons.net",
+      "attribution_required": true,
+      "used_for": "the pictures on the 12 power buttons",
+      "files": {
+        "delapouite_plow.svg": "https://game-icons.net/1x1/delapouite/plow.html",
+        "lorc_missile-swarm.svg": "https://game-icons.net/1x1/lorc/missile-swarm.html",
+        "lorc_laser-blast.svg": "https://game-icons.net/1x1/lorc/laser-blast.html",
+        "delapouite_speedometer.svg": "https://game-icons.net/1x1/delapouite/speedometer.html",
+        "lorc_wind-slap.svg": "https://game-icons.net/1x1/lorc/wind-slap.html",
+        "lorc_sonic-boom.svg": "https://game-icons.net/1x1/lorc/sonic-boom.html",
+        "delapouite_mortar.svg": "https://game-icons.net/1x1/delapouite/mortar.html",
+        "lorc_circular-sawblade.svg": "https://game-icons.net/1x1/lorc/circular-sawblade.html",
+        "delapouite_drill.svg": "https://game-icons.net/1x1/delapouite/drill.html",
+        "lorc_magnet.svg": "https://game-icons.net/1x1/lorc/magnet.html",
+        "lorc_hourglass.svg": "https://game-icons.net/1x1/lorc/hourglass.html",
+        "delapouite_delivery-drone.svg": "https://game-icons.net/1x1/delapouite/delivery-drone.html"
+      },
+      "credit": "Power icons: Delapouite & Lorc, game-icons.net (CC BY 3.0)"
+    },
+    "ansimuz-explosions": {
+      "title": "Animated Explosions",
+      "authors": "Luis Zuno (ansimuz)",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/animated-explosions",
+      "published": "2015-03-18",
+      "attribution_required": false,
+      "used_for": "explosions (rockets, mortar, shockwave) and bullet hit puffs",
+      "credit": "Explosions: ansimuz (CC0)"
+    },
+    "master484-bullets": {
+      "title": "Bullet Collection 1",
+      "authors": "Master484",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/bullet-collection-1-m484",
+      "published": "2013-10-03",
+      "attribution_required": false,
+      "used_for": "the rocket",
+      "credit": "Rocket: Master484 (CC0)"
+    },
+    "mishonis-tanks": {
+      "title": "Tileset and assets for a Scorched Earth type game",
+      "authors": "mishonis",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/tileset-and-assets-for-a-scorched-earth-type-game",
+      "published": "2011-02-10",
+      "attribution_required": false,
+      "used_for": "the turret barrel (lengthened by repeating its middle columns)",
+      "credit": "Turret barrel: mishonis (CC0)"
+    },
+    "software-atelier-gems": {
+      "title": "Gems (from AntumDeluge's CC0 Gem Icons collection)",
+      "authors": "software_atelier",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/cc0-gem-icons",
+      "published": "2020-12-03",
+      "attribution_required": false,
+      "used_for": "the three gem kinds (loose and embedded)",
+      "credit": "Gems: software_atelier (CC0)"
+    },
+    "kenney-crosshairs": {
+      "title": "Crosshair Pack",
+      "authors": "Kenney",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/crosshair-pack-200%C3%97",
+      "published": "2018-05-17",
+      "attribution_required": false,
+      "used_for": "the crosshair",
+      "credit": "Crosshair: Kenney (CC0)"
+    },
+    "zisongbr-muzzle-flash": {
+      "title": "16 Toon Muzzle Flash",
+      "authors": "zisongbr",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/16-toon-muzzle-flash",
+      "published": "2017-08-06",
+      "attribution_required": false,
+      "used_for": "the muzzle flash",
+      "credit": "Muzzle flash: zisongbr (CC0)"
+    },
+    "knik1985-drone": {
+      "title": "Pixel Drone",
+      "authors": "knik1985",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/pixel-drone",
+      "published": "2022-02-01",
+      "attribution_required": false,
+      "used_for": "the turret drone (animated propellers)",
+      "credit": "Drone: knik1985 (CC0)"
+    },
+    "rawdanitsu-beams": {
+      "title": "Lasers and beams",
+      "authors": "Rawdanitsu",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/lasers-and-beams",
+      "published": "2013-09-14",
+      "attribution_required": false,
+      "used_for": "the laser beam",
+      "credit": "Laser: Rawdanitsu (CC0)"
+    }
+  }
+}

@@ -23,7 +23,7 @@ OWNER_BG = os.path.join(ROOT, "art", "backgrounds")
 
 def save(img, name):
     os.makedirs(OUT, exist_ok=True)
-    if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles")):
+    if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles", "third_party/game")):
         return  # the owner's own art (art/backgrounds/) is used instead; build_project.py copies it in
     img.save(os.path.join(OUT, name))
 
@@ -495,6 +495,9 @@ def main():
     ImageDraw.Draw(row).rectangle([0, 0, 499, 109], fill=(20, 22, 26, 225), outline=(110, 120, 120, 255), width=3)
     save(row, "panel_row.png")
     save(panel(), "panel.png")
+    solid = rgba(440, 300)
+    ImageDraw.Draw(solid).rectangle([0, 0, 439, 299], fill=(20, 18, 24, 255), outline=(230, 190, 90, 255), width=4)
+    save(solid, "panel_solid.png")
     print("placeholders written to", os.path.relpath(OUT, ROOT))
 
 

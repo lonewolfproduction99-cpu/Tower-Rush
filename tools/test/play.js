@@ -567,6 +567,41 @@ async function phase4Scenario(browser) {
 }
 
 // Playtest mode (Tuning.SaveProgress 0): saved progress is wiped at the start of a session, kept within it.
+// Sound: effects follow the game's counters, music on channel 0, the SOUND button mutes; credits on the game-over screen.
+async function audioScenario(browser) {
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 160, { ClusterChance: 0 });
+  const st = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+    const sm = s.getGame().getSoundManager();
+    const live = (a) => (a || []).filter((x) => x && !x.stopped && !x._stopped).length;
+    return { muted: v('Muted'), volume: sm.getGlobalVolume(), shots: v('ShotsFired'), heardShots: v('Heard_ShotsFired'),
+      sounds: (sm._freeSounds || []).length, music: !!(sm._musics && sm._musics[0]), musicName: sm._musics && sm._musics[0] ? (sm._musics[0]._howl ? sm._musics[0]._howl._src : '') : '',
+      state: s.getVariables().get('State').getAsString(), credits: v('CreditsOpen'), creditsShown: !s.getObjects('CreditsPanel')[0].isHidden(),
+      text: s.getObjects('SoundText')[0].getText() }; });
+  await page.mouse.click(270, 500); // a first tap (browsers start audio only after one)
+  await wait(400);
+  const a0 = await st();
+  check('A1', 'The run music plays on channel 0', a0.music && /music_run/.test(a0.musicName), `music ${a0.music} ${a0.musicName}`);
+  await page.mouse.move(380, 700); await page.mouse.down(); await wait(800); await page.mouse.up();
+  const a1 = await st();
+  check('A2', 'Shooting plays the shot sound (the audio system heard the shots)',
+    a1.shots > a0.shots && a1.heardShots === a1.shots && a1.sounds > 0, `shots ${a0.shots} -> ${a1.shots}, heard ${a1.heardShots}, sound objects ${a1.sounds}`);
+  await page.mouse.click(325, 39); await wait(200); const m1 = await st();
+  await page.mouse.click(325, 39); await wait(200); const m2 = await st();
+  check('A3', 'The SOUND button mutes and unmutes everything (without firing)',
+    m1.muted === 1 && m1.volume === 0 && m1.text === 'MUTED' && m2.muted === 0 && m2.volume === 100 && m2.shots === a1.shots,
+    `muted ${m1.muted} (volume ${m1.volume}, "${m1.text}"), then ${m2.muted} (volume ${m2.volume}); shots ${a1.shots} -> ${m2.shots}`);
+  await waitFor(page, (s) => s.state === 'Over', 40000, 250); await wait(900);
+  const o = await st();
+  check('A4', 'Game over switches to the wasteland theme', /music_over/.test(o.musicName), o.musicName);
+  await page.mouse.click(270, 635); await wait(300); const c1 = await st();
+  await page.screenshot({ path: path.join(OUT, 'audio_credits.png') });
+  await page.mouse.click(270, 547); await wait(300); const c2 = await st();
+  check('A5', 'CREDITS opens the credits; the next tap closes them without restarting',
+    c1.creditsShown && !c2.creditsShown && c2.state === 'Over', `shown ${c1.creditsShown}, after a tap on RESTART's spot: shown ${c2.creditsShown}, state ${c2.state}`);
+  check('A6', 'No script errors in the audio run', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 async function noSaveScenario(browser) {
   const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 },
     { TotalGems: { value: 500 }, Up_Damage: { value: 3 }, Best: { value: 999 }, AimOffset: { value: 160 } });
@@ -822,6 +857,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'nosave') await noSaveScenario(browser);
     else if (SCENARIO === 'levels') await levelScenario(browser);
     else if (SCENARIO === 'zones') await zoneScenario(browser);
+    else if (SCENARIO === 'audio') await audioScenario(browser);
     else { await aimChecks(browser); await phase1(browser); }
   } catch (e) {
     console.error(e);

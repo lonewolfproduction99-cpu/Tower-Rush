@@ -183,7 +183,33 @@ V = "Variable(%s)".__mod__
 # The owner's backgrounds (art/backgrounds/sky.png, hills.png, ground.png) replace the placeholders.
 # The owner's tower (art/tower/tower_0.png, tower_1.png, ... and turret.png) likewise.
 # ... and the owner's material tiles (art/tiles/tile_<material>.png, 12 x 12).
-for _f in (glob.glob(os.path.join(ROOT, "art", "backgrounds", "*.png")) + glob.glob(os.path.join(ROOT, "art", "tower", "*.png"))
+for _f in glob.glob(os.path.join(ROOT, "art", "third_party_audio", "game", "*.mp3")):
+    import shutil
+    shutil.copyfile(_f, os.path.join(GAME, "assets", os.path.basename(_f)))
+
+
+def _credits_text():
+    path = os.path.join(ROOT, "data", "credits.json")
+    lines = json.load(open(path))["Lines"] if os.path.exists(path) else []
+    out = ["CREDITS", "", "Art: the owner (tower, tiles, sky, ground)."]
+    for ln in lines:  # wrap to the panel width
+        words, cur = ln.split(), ""
+        for w in words:
+            if len(cur) + len(w) + 1 > 54:
+                out.append(cur); cur = "  " + w
+            else:
+                cur = (cur + " " + w).strip() if cur else w
+        out.append(cur)
+    out += ["", "Full list with links: CREDITS.md", "", "Tap anywhere to close"]
+    return "\n".join(out)
+
+
+CREDITS_TEXT = _credits_text()
+
+# Human-made third-party art (art/third_party/game/, made by tools/import_third_party.py) replaces placeholders;
+# the owner's own art below is copied last, so it always wins.
+for _f in (glob.glob(os.path.join(ROOT, "art", "third_party", "game", "*.png"))
+           + glob.glob(os.path.join(ROOT, "art", "backgrounds", "*.png")) + glob.glob(os.path.join(ROOT, "art", "tower", "*.png"))
            + glob.glob(os.path.join(ROOT, "art", "tiles", "tile_*.png"))):
     import shutil
     shutil.copyfile(_f, os.path.join(GAME, "assets", os.path.basename(_f)))
@@ -193,6 +219,26 @@ def img_size(name):
     """Size of an image in game/assets (backgrounds adapt to whatever size the owner draws)."""
     return Image.open(os.path.join(GAME, "assets", name)).size
 
+
+def anim(base, ext="png"):
+    """The frames base_0.png, base_1.png ... if the art has them (third-party animations), else [base.png]."""
+    fs = []
+    while os.path.exists(os.path.join(GAME, "assets", "%s_%d.%s" % (base, len(fs), ext))):
+        fs.append("%s_%d.%s" % (base, len(fs), ext))
+    return fs or ["%s.%s" % (base, ext)]
+
+
+def centre(name):
+    w, h = img_size(name)
+    return (w // 2, h // 2)
+
+
+BLAST_LIFE = 0.48   # seconds an explosion shows (its animation is spread over this)
+SPARK_LIFE = 0.12   # a bullet's hit puff
+# The turret rotates around its pivot; the placeholder (44 x 16) has a round mount at (8, 8), the human-made
+# barrel (mishonis, 36 x 7) pivots at its breech. Either way the muzzle is 34 px from the pivot.
+TURRET_PIVOT = (8, 8) if img_size("turret.png") == (44, 16) else (1, img_size("turret.png")[1] // 2)
+DRONE_W, DRONE_H = img_size(anim("power_drone")[0])
 
 GROUND_W, GROUND_H = img_size("ground.png")
 FAR_W, FAR_H = img_size("hills.png")
@@ -256,7 +302,7 @@ def run_manager():
         group("Restart", [
             comment("Restart reloads the scene, which resets every run variable and object. The short delay "
                     "stops the finger that was firing when the cloud hit from pressing Restart by accident."),
-            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"),
+            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), isv("CreditsOpen", "=", "0"),
                 C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RestartButton")],
                [A("Scene", q("Game"), "no")]),
             ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), C("KeyFromTextJustPressed", q("r"))],
@@ -640,7 +686,7 @@ def power_ups():
     for k, v in POWERS:
         num = str(POWER_ORDER.index(k) + 1)
         start = [setv(k + "_Cool", "=", eff_cooldown(k)), setv(k + "_Time", "=", duration(k)),
-                 setv("PowerUsed", "+", "1")]
+                 setv("PowerUsed", "+", "1"), setv("Used_" + k, "+", "1")]
         if k == "Salvo":
             start += [setv("Salvo_Left", "=", mod("SalvoRockets")), setv("Salvo_Timer", "=", "0")]
         if k == "Blower":
@@ -721,8 +767,8 @@ def power_ups():
             ev([C("PosY", "Rocket", "<", "-60")], [A("Delete", "Rocket")]),
             ev([], [setov("Blast", "Life", "+", DT),
                     A("OpacityCapability::OpacityBehavior::SetValue", "Blast", "Opacity", "=",
-                      "255 * (1 - Blast.Variable(Life) / 0.35)")]),
-            ev([isov("Blast", "Life", ">", "0.35")], [A("Delete", "Blast")]),
+                      "255 * min(1, (%s - Blast.Variable(Life)) / 0.15)" % BLAST_LIFE)]),
+            ev([isov("Blast", "Life", ">", str(BLAST_LIFE))], [A("Delete", "Blast")]),
         ]))
     if "Laser" in POWER_KEYS:
         out.append(group("Laser: a beam along the aim that cuts every cell it touches, any material", [
@@ -860,15 +906,16 @@ def power_ups():
         out.append(group("Turret drone: hovers over the tower and shoots the nearest piece ahead (main-gun bullets)", [
             ev([isv("Drone_Time", ">", "0"), iss("State", q("Run"))], [
                 A("Show", "Drone"),
-                set_xy("Drone", "Tower.X() - 14", "Tower.Y() - 128 + sin(TimeFromStart() * 4) * 5"),
+                set_xy("Drone", "Tower.X() - %d" % (DRONE_W // 2 + 4), "Tower.Y() - %d + sin(TimeFromStart() * 4) * 5" % (100 + DRONE_H)),
                 setv("Drone_Timer", "-", DT),
             ], [
                 ev([isv("Drone_Timer", "<=", "0"),
                     C("PosX", "Cell", ">", "Tower.X()"), C("PosX", "Cell", "<", "Tower.X() + %s" % pu("Drone", "Range")),
                     C("PickNearest", "Cell", "Tower.X() + %d" % FRONT, "%s - 40" % GROUND)], [
                     setv("Drone_Timer", "=", "1 / %s" % mod("DroneRate")),
-                    A("Create", "Bullet", "Drone.X() + 16", "Drone.Y() + 14", q("")),
-                    A("SetAngle", "Bullet", "=", "ToDeg(atan2(Cell.Y() + 6 - Drone.Y() - 14, Cell.X() + 6 - Drone.X() - 16))"),
+                    A("Create", "Bullet", "Drone.X() + %d" % (DRONE_W // 2), "Drone.Y() + %d" % (DRONE_H - 6), q("")),
+                    A("SetAngle", "Bullet", "=", "ToDeg(atan2(Cell.Y() + 6 - Drone.Y() - %d, Cell.X() + 6 - Drone.X() - %d))"
+                      % (DRONE_H - 6, DRONE_W // 2)),
                     setov("Bullet", "Extra", "=", "0"),
                     A("SetZOrder", "Bullet", "=", "22"),
                     setv("DroneShots", "+", "1"),
@@ -1238,7 +1285,7 @@ def obstacle_grid():
             ]),
             ev([isov("Debris", "Life", ">", "0.7")], [A("Delete", "Debris")]),
             ev([C("PosY", "Debris", ">", GROUND)], [A("Delete", "Debris")]),
-            ev([isov("Spark", "Life", ">", "0.07")], [A("Delete", "Spark")]),
+            ev([isov("Spark", "Life", ">", str(SPARK_LIFE))], [A("Delete", "Spark")]),
         ]),
     ]
 
@@ -1406,17 +1453,113 @@ def camera_and_hud():
     ]
 
 
+# Sound effects (art/third_party_audio/game/sfx_<name>.mp3) and the volume each plays at.
+SFX_VOLUME = {"shoot": 22, "break": 30, "boom": 60, "rocket": 45, "mortar": 55, "laser": 55, "ram": 55, "drill": 55,
+              "saw": 55, "overdrive": 55, "blower": 55, "shock": 70, "magnet": 60, "slow": 60, "drone": 35, "gem": 45,
+              "levelup": 70, "pick": 55, "region": 60, "gameover": 70}
+POWER_SFX = {"Ram": "ram", "Laser": "laser", "Overdrive": "overdrive", "Blower": "blower", "Shock": "shock",
+             "Saw": "saw", "Drill": "drill", "Magnet": "magnet", "Slow": "slow"}  # Salvo/Mortar: per shot; Drone: loop
+HAS_AUDIO = os.path.exists(os.path.join(ROOT, "art", "third_party_audio", "game", "sfx_shoot.mp3"))
+
+
+def sfx(name):
+    return A("PlaySound", "sfx_%s.mp3" % name, "no", str(SFX_VOLUME[name]), "1")
+
+
+def heard(counter, name, throttle=None):
+    """Play a sound when another system's counter goes up (AudioSystem keeps its own Heard_<counter>)."""
+    conds = [cmp(V(counter), ">", V("Heard_" + counter))]
+    if throttle:
+        conds.append(isv("SndGap_" + counter, "<=", "0"))
+    acts = [setv("Heard_" + counter, "=", V(counter)), sfx(name)]
+    if throttle:
+        acts.append(setv("SndGap_" + counter, "=", str(throttle)))
+    out = [ev(conds, acts)]
+    if throttle:
+        out.insert(0, ev([], [setv("SndGap_" + counter, "-", "TimeDelta()")]))
+    return out
+
+
+AUDIO_COUNTERS = ["ShotsFired", "CellsDestroyed", "RocketsFired", "ShellsFired", "Blasts", "MortarBlasts", "Explosions",
+                  "GemsCollected", "LevelUps", "Region"] + ["Used_" + k for k in POWER_SFX]
+
+
+def audio_system():
+    if not HAS_AUDIO:
+        return [comment("AUDIO SYSTEM - no sound files yet (art/third_party_audio/game).")]
+    out = [
+        comment("AUDIO SYSTEM - owns: Muted, Heard_<counter>, SndGap_<counter>, WasPaused, OverSound, CreditsOpen and "
+                "the SoundButton, SoundText, CreditsButton, CreditsText and CreditsPanel objects.\n"
+                "It only listens: every sound plays when a counter that another system keeps goes up (shots, broken "
+                "pieces, blasts, gems, level-ups, regions, each power's Used_<Power>). Music: Act of War during the "
+                "run, Iron Wasteland on the game-over screen (both by Alexandr Zhelanov, CC BY). Sound effects: "
+                "Juhani Junkala's 512 retro sound effects (CC0). The SOUND button mutes everything (saved)."),
+        ev([C("SceneJustBegins")], [setv("CreditsOpen", "=", "0"), A("Hide", "CreditsUI")] +
+           [setv("Heard_" + c, "=", V(c)) for c in AUDIO_COUNTERS], [
+            ev([C("GroupExists", q("TowerRush"), q("Muted"))],
+               [A("ReadNumberFromStorage", q("TowerRush"), q("Muted"), "Muted")]),
+            ev([], [A("PlayMusicOnChannel", "music_run.mp3", "0", "yes", "45", "1")]),
+        ]),
+        group("Mute (SOUND button in the top bar)", [
+            ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SoundButton")],
+               [setv("Muted", "=", "1 - Variable(Muted)"),
+                A("EcrireFichierExp", q("TowerRush"), q("Muted"), V("Muted"))]),
+            ev([isv("Muted", "=", "1")], [A("SetGlobalVolume", "=", "0"), set_text("SoundText", q("MUTED"))]),
+            ev([isv("Muted", "=", "0")], [A("SetGlobalVolume", "=", "100"), set_text("SoundText", q("SOUND"))]),
+        ]),
+        group("Sound effects", sum([
+            heard("ShotsFired", "shoot", 0.07),
+            heard("CellsDestroyed", "break", 0.06),
+            heard("RocketsFired", "rocket"),
+            heard("ShellsFired", "mortar"),
+            heard("Blasts", "boom", 0.08), heard("MortarBlasts", "boom", 0.08), heard("Explosions", "boom", 0.08),
+            heard("GemsCollected", "gem", 0.05),
+            heard("LevelUps", "levelup"),
+            heard("Region", "region"),
+        ] + [heard("Used_" + k, n) for k, n in POWER_SFX.items() if k in POWER_KEYS], []) + [
+            comment("A level-up card was chosen: the pause ends."),
+            ev([isv("WasPaused", "=", "1"), isv("Paused", "=", "0"), iss("State", q("Run"))], [sfx("pick")]),
+            ev([], [setv("WasPaused", "=", V("Paused"))]),
+        ]),
+        group("Turret drone hum (a loop while it flies)", [
+            ev([isv("Drone_Time", ">", "0"), iss("State", q("Run")), isv("DroneHum", "=", "0")],
+               [A("PlaySoundOnChannel", "sfx_drone.mp3", "2", "yes", str(SFX_VOLUME["drone"]), "1"), setv("DroneHum", "=", "1")]),
+            ev([isv("DroneHum", "=", "1"), isv("Drone_Time", "<=", "0")], [A("StopSoundCanal", "2"), setv("DroneHum", "=", "0")]),
+            ev([isv("DroneHum", "=", "1"), iss("State", q("Over"))], [A("StopSoundCanal", "2"), setv("DroneHum", "=", "0")]),
+        ]),
+        group("Game over: a shutdown sound, then the wasteland theme", [
+            ev([iss("State", q("Over")), isv("OverSound", "=", "0")], [
+                setv("OverSound", "=", "1"), sfx("gameover"),
+                A("PlayMusicOnChannel", "music_over.mp3", "0", "yes", "45", "1")]),
+        ]),
+        group("Credits (game-over screen)", [
+            ev([iss("State", q("Over")), isv("CreditsOpen", "=", "0"), isv("OverTime", ">", "0.5"),
+                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "CreditsButton")],
+               [setv("CreditsOpen", "=", "2"), A("Show", "CreditsUI")]),
+            comment("Opening takes this frame's tap; the next tap anywhere closes it."),
+            ev([isv("CreditsOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left"))],
+               [setv("CreditsOpen", "=", "3"), A("Hide", "CreditsUI")]),
+            ev([isv("CreditsOpen", "=", "2")], [setv("CreditsOpen", "=", "1")]),
+            ev([isv("CreditsOpen", "=", "3")], [setv("CreditsOpen", "=", "0")]),
+        ]),
+    ]
+    return out
+
+
 SYSTEMS = [
     ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller),
     ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", obstacle_grid),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
-    ("CameraAndHUD", camera_and_hud),
+    ("CameraAndHUD", camera_and_hud), ("AudioSystem", audio_system),
 ]
 
 SCENE_VARS = {
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
     **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
+    **{"Heard_" + c: 0 for c in AUDIO_COUNTERS}, **{"SndGap_" + c: 0 for c in AUDIO_COUNTERS},
+    **{"Used_" + k: 0 for k in DATA["PowerUps"]},
+    "Muted": 0, "WasPaused": 0, "OverSound": 0, "CreditsOpen": 0, "DroneHum": 0,
     "BlockBlinks": 0, "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "Mortar_Left": 0, "Mortar_Timer": 0, "MortarTX": 0, "MortarTY": 0,
     "ShellsFired": 0, "MortarBlasts": 0, "Booms": 0, "Saw_Fire": 0, "SawsThrown": 0, "SawSpeed": 0, "MagnetPulses": 0,
     "MagnetPulsesApplied": 0, "Magnet_Fire": 0, "GemsMagnetised": 0, "Drone_Timer": 0, "DroneShots": 0, "BlowerUses": 0,
@@ -1477,12 +1620,13 @@ def frame(image, origin=(0, 0), points=None, mask=None, center=None):
             "customCollisionMask": [[{"x": x, "y": y} for x, y in mask]] if mask else []}
 
 
-def sprite(name, animations, variables=None, loop_time=None, **frame_kw):
-    """animations: [(name, [images])]. loop_time: seconds per frame for looping animations."""
+def sprite(name, animations, variables=None, loop_time=None, frame_time=None, **frame_kw):
+    """animations: [(name, [images])]. loop_time: seconds per frame for looping animations; frame_time: the same
+    for an animation played once (it stops on its last frame)."""
     o = base_obj(name, "Sprite", variables)
     o.update({"adaptCollisionMaskAutomatically": False, "updateIfNotVisible": False, "animations": [
         {"name": an, "useMultipleDirections": False,
-         "directions": [{"looping": loop_time is not None, "timeBetweenFrames": loop_time or 1,
+         "directions": [{"looping": loop_time is not None, "timeBetweenFrames": loop_time or frame_time or 1,
                          "sprites": [frame(img, **frame_kw) for img in imgs]}]}
         for an, imgs in animations]})
     return o
@@ -1522,9 +1666,9 @@ def build_objects():
         sprite("Tower", [("Drive", tower_frames())], loop_time=DATA.get("TowerArt", {}).get("TrackFrameTime", 0.09),
                origin=(30, 96),
                mask=tower_mask, points={"TurretMount": tuple(MOUNT)}),
-        sprite("Turret", [("Idle", ["turret.png"])], origin=(8, 8), points={"Muzzle": (42, 8)}),
+        sprite("Turret", [("Idle", ["turret.png"])], origin=TURRET_PIVOT, points={"Muzzle": (TURRET_PIVOT[0] + 34, TURRET_PIVOT[1])}),
         sprite("Bullet", [("Fly", ["bullet.png"])], {"Extra": 0}, origin=(11, 2)),
-        sprite("MuzzleFlash", [("Flash", ["muzzle_flash.png"])], origin=(0, 8)),
+        sprite("MuzzleFlash", [("Flash", ["muzzle_flash.png"])], origin=(0, img_size("muzzle_flash.png")[1] // 2)),
         cell,
         sprite("Crack", [("Crack1", ["crack_1.png"]), ("Crack2", ["crack_2.png"])]),
         sprite("Ram", [("Idle", ["power_ram.png"])]),
@@ -1541,15 +1685,17 @@ def build_objects():
         text("SkipText", 22, "255;255;255", "SKIP"),
         sprite("Regrowth", [("Seed", ["regrowth.png"])], {"Batch": 0, "FormIdx": 0, "SliceX": 0, "SliceY": 0, "Life": 0}),
         text("RegionBanner", 30, "255;225;150", "ROCKY WASTELAND"),
-        sprite("Rocket", [("Fly", ["power_rocket.png"])], {"Extra": 0}, origin=(13, 3)),
-        sprite("Blast", [("Boom", ["power_blast.png"])], {"Life": 0}, origin=(32, 32)),
+        sprite("Rocket", [("Fly", ["power_rocket.png"])], {"Extra": 0},
+               origin=(img_size("power_rocket.png")[0] - 1, img_size("power_rocket.png")[1] // 2)),
+        sprite("Blast", [("Boom", anim("power_blast"))], {"Life": 0}, frame_time=BLAST_LIFE / len(anim("power_blast")),
+               origin=centre(anim("power_blast")[0])),
         # Rotates around its start (the centre point), not its middle: the beam leaves the muzzle.
         sprite("LaserBeam", [("Beam", ["power_laser.png"])], origin=(0, 4), center=(0, 4)),
         sprite("Shell", [("Fly", ["power_shell.png"])], {"SX": 0, "SY": 0, "TX": 0, "TY": 0, "T": 0}, origin=(5, 5)),
         sprite("SawBlade", [("Spin", ["power_saw.png"])], {"Dist": 0}),
         sprite("Drill", [("Spin0", ["power_drill_0.png"]), ("Spin1", ["power_drill_1.png"])]),
         sprite("Pulse", [("Ring", ["power_pulse.png"])], {"Life": 0}),
-        sprite("Drone", [("Hover", ["power_drone.png"])]),
+        sprite("Drone", [("Hover", anim("power_drone"))], loop_time=0.06),
         sprite("SlowTint", [("Idle", ["slow_tint.png"])]),
         sprite("PowerButton", [(k, ["power_button_%s.png" % k.lower()]) for k in DATA["PowerUps"]], {"Row": 0}),
         sprite("PowerShade", [("Idle", ["power_shade.png"])], {"Row": 0}),
@@ -1558,7 +1704,8 @@ def build_objects():
         sprite("GemMark", [(n, ["gem_mark_%s.png" % n.lower()]) for n, _ in GEM_TYPES]),
         dict(text("GemPopup", 24, "120;230;255", "+1"), variables=[var("Life", 0)]),
         sprite("Debris", [("Chip", ["debris.png"])], {"VX": 0, "VY": 0, "Life": 0}, origin=(2, 2)),
-        sprite("Spark", [("Hit", ["spark.png"])], {"Life": 0}, origin=(5, 5)),
+        sprite("Spark", [("Hit", anim("spark"))], {"Life": 0}, frame_time=SPARK_LIFE / len(anim("spark")),
+               origin=centre(anim("spark")[0])),
         sprite("Crosshair", [("Aim", ["crosshair.png"])], origin=(16, 16)),
         sprite("Cloud", [("Roll", ["cloud_0.png", "cloud_1.png", "cloud_2.png"])], loop_time=0.22, origin=(600, 0)),
         tiled("Ground", "ground.png", 540, GROUND_H),
@@ -1580,6 +1727,12 @@ def build_objects():
         text("BestResultText", 26, "255;225;150", "BEST 0 m"),
         sprite("RestartButton", [("Idle", ["button.png"])]),
         text("RestartText", 28, "40;24;8", "RESTART", outline=False),
+        sprite("SoundButton", [("Idle", ["button_small.png"])]),
+        text("SoundText", 20, string="SOUND"),
+        sprite("CreditsButton", [("Idle", ["button_small.png"])]),
+        text("CreditsTitle", 22, string="CREDITS"),
+        sprite("CreditsPanel", [("Idle", ["panel_solid.png"])]),
+        text("CreditsText", 15, "235;235;225", CREDITS_TEXT, bold=False),
 
     ]
 
@@ -1630,6 +1783,12 @@ def build_instances():
         inst("GemsResultText", 110, 474, 11, "UI"),
         inst("RestartButton", 150, 515, 11, "UI", w=240, h=64),
         inst("RestartText", 210, 530, 12, "UI"),
+        inst("SoundButton", 284, 14, 5, "UI", w=82, h=50),
+        inst("SoundText", 292, 26, 6, "UI"),
+        inst("CreditsButton", 195, 612, 11, "UI", w=150, h=46),
+        inst("CreditsTitle", 226, 622, 12, "UI"),
+        inst("CreditsPanel", 14, 150, 60, "UI", w=512, h=450),
+        inst("CreditsText", 30, 168, 61, "UI"),
     ]
 
 
@@ -1678,6 +1837,11 @@ def build_resources():
         n = os.path.basename(f)
         res.append({"file": "assets/" + n, "kind": "image", "metadata": "", "name": n, "smoothed": False,
                     "userAdded": True})
+    for f in sorted(glob.glob(os.path.join(GAME, "assets", "*.mp3"))):
+        n = os.path.basename(f)
+        music = n.startswith("music_")
+        res.append({"file": "assets/" + n, "kind": "audio", "metadata": "", "name": n, "preloadAsMusic": music,
+                    "preloadAsSound": not music, "preloadInCache": False, "userAdded": True})
     return res
 
 
@@ -1747,7 +1911,8 @@ def build_project():
                        [var(k, v) for k, v in SCENE_VARS.items()],
                        [{"name": "GameOverUI", "objects": [{"name": n} for n in (
                            "Panel", "GameOverTitle", "ResultText", "BestResultText", "GemsResultText", "RestartButton",
-                           "RestartText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
+                           "RestartText", "CreditsButton", "CreditsTitle")]},
+                        {"name": "CreditsUI", "objects": [{"name": n} for n in ("CreditsPanel", "CreditsText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
                         {"name": "SwapUI", "objects": [{"name": n} for n in ("SwapText", "SkipButton", "SkipText")]}],
                        bg=(236, 196, 150))
     return {

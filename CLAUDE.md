@@ -52,11 +52,11 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 
 ## Power-ups
 
-- System order: UpgradeManager, RunManager, ObstacleGenerator, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD.
+- System order: UpgradeManager, RunManager, RegionManager, LevelSystem, ObstacleGenerator, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD, AudioSystem.
 - Damage sources only lower `Cell.HP`; `break_children()` in ObstacleGrid does the breaking.
 - Sprites rotate around their **centre point**, not the origin. A long rotated sprite (LaserBeam) needs a custom centre at its start (`frame(center=...)`).
 - Keyboard digit keys are `Num1`..`Num9` in GDevelop.
-- Test `power` (7 checks). A mouse moved outside the 540 × 960 viewport doesn't update the aim, so aim at on-screen points.
+- Test `power` (23 checks; P11–P16 are mortar, saw, drill, magnet, slow, drone). A mouse moved outside the 540 × 960 viewport doesn't update the aim, so aim at on-screen points.
 
 ## Phase 4
 
@@ -73,6 +73,14 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Owner tiles: `art/tiles/tile_*.png` (protected, copied by the build).
 - Perks: kinds passive / active (Max 1) / mod (`Mods.<Power><Stat>`, offered only once that active is owned). `mod(name)` and `eff_cooldown()` / `duration()` read them. `LevelCap` stops level-ups.
 - The owner's hand-drawn obstacles are retired (`art/formations/retired/`); only generated buildings spawn. Tests use `genIndex(prefix)`; `test_low` is a 2-row test pile.
+
+## Third-party art and sound (Dec 2026)
+
+- Human-made CC0 / CC BY packs: originals + `sources.json` in `art/third_party/` and `art/third_party_audio/`. `tools/import_third_party.py` writes `art/third_party/game/*.png` (placeholder names), `CREDITS.md` and `data/credits.json`. The build copies third-party art, then the owner's art (owner wins). `make_placeholders.py` skips names that exist there.
+- Animated third-party sprites use frames `<name>_0.png, _1.png ...`; `anim(base)` in the build picks them up (Blast, Spark, Drone).
+- Picks: OpenGameArt items published before AI image tools were common (2011–2022), or by long-standing artists; game-icons.net for the power icons. Kenney's site and GitHub are blocked here; OpenGameArt and game-icons.net work. SVGs render with `pip install cairosvg`.
+- `AudioSystem` (last system) only listens to other systems' counters (`Heard_<counter>`); powers count `Used_<Power>`. Sound files are mp3 (iPhone Safari). Music on channel 0, drone hum loops on sound channel 2. Test `audio`.
+- CC BY (game-icons, Zhelanov's music) needs the in-game CREDITS screen (game-over panel) to stay.
 
 ## Gotchas
 

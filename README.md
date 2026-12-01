@@ -91,12 +91,12 @@ Keep each file name and pixel size and the project needs no change. The files ar
 | File | Size | Origin / notes |
 |---|---|---|
 | `tower_0.png`, `tower_1.png` | 60 × 96 | origin bottom-centre (30, 96); collision mask x 8 to the front of the tracks (measured from the art), y 16–96; turret mount point `TurretMount` (18, 10) by default, movable; two track frames |
-| `turret.png` | 44 × 16 | pivot (8, 8), muzzle (42, 8), barrel points right |
+| `turret.png` | any (now 36 × 7, mishonis's barrel) | barrel points right; the pivot is the left end at mid-height, the muzzle 34 px from it (the 44 × 16 placeholder pivots at (8, 8)) |
 | `tile_stone.png`, `tile_hard.png`, `tile_concrete.png`, `tile_metal.png` | 12 × 12 | material tiles for text-grid formations |
 | `crack_1.png`, `crack_2.png` | 12 × 12 | transparent crack overlays (damaged, badly damaged), shared by all materials |
 | `art/formations/*.png` | any | whole destructible objects: see [art/formations/README.md](art/formations/README.md) |
 | `bullet.png` | 12 × 4 | origin at the tip (11, 2) |
-| `muzzle_flash.png` | 20 × 16 | origin (0, 8) |
+| `muzzle_flash.png` | any (now 24 × 12) | origin at its left end, mid-height |
 | `cloud_0..2.png` | 600 × 960 | origin at the right edge (600, 0); the right edge is the deadly front |
 | `sky.png` | 540 × 960 | the whole screen; doesn't move (its own layer `Sky`) |
 | `hills.png` | any width × any height (540 × 300 suggested) | far skyline; repeats sideways, scrolls at 30 % (parallax); its bottom 20 px sit behind the ground |
@@ -115,7 +115,19 @@ Guides for all of these are in `art/templates/`. The backgrounds take whatever s
 
 ## Asset provenance
 
-All art in this repository is currently **code-drawn placeholder art**: `tools/make_placeholders.py` draws it with Pillow, using no generative AI. That includes `art/formations/placeholder_*`.
+No generative AI is used in the game's art or sound. Each file is one of:
+- **the owner's art** (tower, material tiles, sky, ground: `art/tower`, `art/tiles`, `art/backgrounds`);
+- **human-made third-party art and sound** (CC0 or CC BY, see below and [CREDITS.md](CREDITS.md));
+- **code-drawn placeholders** (`tools/make_placeholders.py`, drawn with Pillow), for what has no human-made replacement yet.
+
+### Third-party art and sound
+
+- The originals and their sources are in `art/third_party/<pack>/` and `art/third_party/sources.json` (art), `art/third_party_audio/sources.json` (sound; `junkala-512/files.txt` says which original each effect is).
+- `python3 tools/import_third_party.py` turns them into game files (`art/third_party/game/`, same names as the placeholders) and writes `CREDITS.md` plus `data/credits.json`. The build copies them in; the owner's art is copied last and always wins.
+- CC BY needs credit: the in-game **CREDITS** button (game-over screen) lists every author and licence.
+- Sounds play from the `AudioSystem` events: each listens to a counter another system keeps (shots, broken pieces, blasts, gems, level-ups, regions, each power's `Used_<Power>`). The **SOUND** button in the top bar mutes everything (saved). Test: `audio` (6 checks).
+
+Still code-drawn (no fitting human-made art found): the gas cloud, cracks, debris chips, the far hills layer, the ram plough, the saw blade, the drill, the mortar shell, the magnet ring, the regrowth seed, the bullet tracer, the panels and buttons, and plain colour shapes (XP bar, recharge shade, warning edge, slow tint).
 
 Slicing your own drawings into cells (`tools/import_formations.py`) only cuts and copies your pixels. It doesn't generate or change any art.
 
@@ -214,5 +226,13 @@ Not handled yet: tapping a power button with a second finger while the first hol
 | OVERDRIVE | for its duration the gun fires `FireMult` (2) times as fast and does +`DamageBonus` (1) damage | duration 5 / 6.5 / 8 / 10 s; recharge 20 / 16.5 / 13.5 / 11 s |
 | GAS BLOWER | shoves the gas cloud back (shown as "GAS -15 m") | push 15 / 20 / 26 / 33 m; recharge 25 / 21 / 17.5 / 14 s |
 | SHOCKWAVE | a blast just ahead of the tower: `Damage` (3) to every piece within the radius | radius 70 / 90 / 110 / 130 px; recharge 16 / 13 / 10.5 / 8.5 s |
+| MORTAR | shells arc over the buildings and burst on the crosshair (where it was when you tapped), `Damage` (5) within the blast | shells 3 / 4 / 5 / 6; blast 44 / 52 / 60 / 70 px; recharge 20 / 17 / 14 / 11.5 s |
+| SAW BLADE | a blade rolls along the ground from the tower front, cutting a low tunnel; it slows while it grinds | size 48 / 60 / 72 / 84 px (84 = the tower's height); range 40 / 55 / 70 / 90 m; recharge 18 / 15 / 12.5 / 10 s |
+| DRILL | for its duration a drill on the front bores at the tower's full height, but the tower drives at `SpeedMult` (60 %) | duration 4 / 5 / 6.5 / 8 s; power 25 / 35 / 50 / 70 HP/s; recharge 22 / 18 / 15 / 12 s |
+| MAGNET PULSE | every loose gem within reach (either side) flies to the tower | reach 30 / 45 / 60 m; recharge 20 / 16 / 13 / 10 s |
+| TIME SLOW | the gas crawls for a few seconds (the screen goes blue) | duration 4 / 5 / 6.5 / 8 s; gas speed 35 / 20 / 10 %; recharge 24 / 20 / 16.5 / 13 s |
+| TURRET DRONE | a drone hovers over the tower and shoots the nearest piece in the tower's way (main-gun bullets and damage) | duration 8 / 10 / 12.5 / 15 s; fire rate 3 / 4 / 5.5 / 7 /s; recharge 24 / 20 / 16.5 / 13 s |
+
+Twelve actives share three slots. Tests: `power` P11–P16.
 
 **Only code-built buildings now:** the owner's earlier hand-drawn obstacles are retired (`art/formations/retired/`) and no longer spawn. Every obstacle comes from `tools/generate_buildings.py` and the owner's material tiles.

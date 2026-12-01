@@ -1,0 +1,37 @@
+{
+  "_about": "Human-made third-party sound and music. The game's files are in game/ (mp3, converted with ffmpeg from the originals at the links below); junkala-512/files.txt says which original each sound effect came from.",
+  "packs": {
+    "junkala-512": {
+      "title": "The Essential Retro Video Game Sound Effects Collection [512 sounds]",
+      "authors": "Juhani Junkala (SubspaceAudio)",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+      "published": "2016-04-07",
+      "attribution_required": false,
+      "used_for": "all sound effects",
+      "credit": "Sound effects: Juhani Junkala (CC0)"
+    },
+    "zhelanov-act-of-war": {
+      "title": "Act of War",
+      "authors": "Alexandr Zhelanov",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://opengameart.org/content/act-of-war",
+      "published": "2016-01-23",
+      "attribution_required": true,
+      "used_for": "the music during a run",
+      "credit": "Music 'Act of War': Alexandr Zhelanov (CC BY 3.0)"
+    },
+    "zhelanov-iron-wasteland": {
+      "title": "Iron Wasteland",
+      "authors": "Alexandr Zhelanov",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://opengameart.org/content/iron-wasteland",
+      "published": "2020-01-14",
+      "attribution_required": true,
+      "used_for": "the music on the game-over screen",
+      "credit": "Music 'Iron Wasteland': Alexandr Zhelanov (CC BY 4.0)"
+    }
+  }
+}

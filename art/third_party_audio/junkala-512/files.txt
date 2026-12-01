@@ -1,0 +1,20 @@
+shoot <- Weapons/Single Shot Sounds/sfx_weapon_singleshot11.wav
+break <- General Sounds/Impacts/sfx_sounds_impact3.wav
+boom <- Explosions/Short/sfx_exp_short_hard2.wav
+rocket <- Weapons/Grenade Whistles/sfx_wpn_missilelaunch.wav
+mortar <- Weapons/Cannon/sfx_wpn_cannon4.wav
+laser <- Weapons/Lasers/sfx_wpn_laser5.wav
+ram <- General Sounds/Weird Sounds/sfx_sound_mechanicalnoise4.wav
+drill <- General Sounds/Weird Sounds/sfx_sound_mechanicalnoise1.wav
+saw <- General Sounds/Weird Sounds/sfx_sound_mechanicalnoise3.wav
+overdrive <- General Sounds/Weird Sounds/sfx_sound_poweron.wav
+blower <- General Sounds/Weird Sounds/sfx_sound_vaporizing.wav
+shock <- Explosions/Medium Length/sfx_exp_medium1.wav
+magnet <- Movement/Portals and Transitions/sfx_movement_portal5.wav
+slow <- General Sounds/Weird Sounds/sfx_sound_shutdown1.wav
+drone <- Movement/Vehicles/sfx_vehicle_helicopterloop1.wav
+gem <- General Sounds/Coins/sfx_coin_single1.wav
+levelup <- General Sounds/Fanfares/sfx_sounds_fanfare1.wav
+pick <- General Sounds/Menu Sounds/sfx_menu_select1.wav
+region <- General Sounds/Fanfares/sfx_sounds_fanfare3.wav
+gameover <- General Sounds/Weird Sounds/sfx_sound_shutdown2.wav

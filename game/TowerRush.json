@@ -238,10 +238,82 @@
     "userAdded": true
    },
    {
+    "file": "assets/panel_solid.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "panel_solid.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/power_blast.png",
     "kind": "image",
     "metadata": "",
     "name": "power_blast.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_0.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_0.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_1.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_1.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_2.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_2.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_3.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_3.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_4.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_4.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_5.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_5.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_6.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_6.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_blast_7.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_blast_7.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -366,6 +438,46 @@
     "userAdded": true
    },
    {
+    "file": "assets/power_drone_0.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_drone_0.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_drone_1.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_drone_1.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_drone_2.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_drone_2.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_drone_3.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_drone_3.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_drone_4.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_drone_4.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/power_laser.png",
     "kind": "image",
     "metadata": "",
@@ -450,6 +562,38 @@
     "kind": "image",
     "metadata": "",
     "name": "spark.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/spark_0.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "spark_0.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/spark_1.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "spark_1.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/spark_2.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "spark_2.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/spark_3.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "spark_3.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -651,6 +795,226 @@
     "metadata": "",
     "name": "xp_fill.png",
     "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/music_over.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "music_over.mp3",
+    "preloadAsMusic": true,
+    "preloadAsSound": false,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/music_run.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "music_run.mp3",
+    "preloadAsMusic": true,
+    "preloadAsSound": false,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_blower.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_blower.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_boom.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_boom.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_break.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_break.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_drill.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_drill.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_drone.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_drone.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_gameover.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_gameover.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_gem.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_gem.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_laser.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_laser.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_levelup.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_levelup.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_magnet.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_magnet.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_mortar.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_mortar.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_overdrive.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_overdrive.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_pick.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_pick.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_ram.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_ram.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_region.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_region.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_rocket.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_rocket.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_saw.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_saw.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_shock.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_shock.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_shoot.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_shoot.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_slow.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_slow.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
     "userAdded": true
    }
   ]
@@ -8033,6 +8397,23 @@
       },
       {
        "name": "RestartText"
+      },
+      {
+       "name": "CreditsButton"
+      },
+      {
+       "name": "CreditsTitle"
+      }
+     ]
+    },
+    {
+     "name": "CreditsUI",
+     "objects": [
+      {
+       "name": "CreditsPanel"
+      },
+      {
+       "name": "CreditsText"
       }
      ]
     },
@@ -8319,6 +8700,281 @@
     },
     {
      "name": "ModLv_DroneRecharge",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_ShotsFired",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_CellsDestroyed",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_RocketsFired",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_ShellsFired",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Blasts",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_MortarBlasts",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Explosions",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_GemsCollected",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_LevelUps",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Region",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Ram",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Laser",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Overdrive",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Blower",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Shock",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Saw",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Drill",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Magnet",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_Used_Slow",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_ShotsFired",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_CellsDestroyed",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_RocketsFired",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_ShellsFired",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Blasts",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_MortarBlasts",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Explosions",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_GemsCollected",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_LevelUps",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Region",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Ram",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Laser",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Overdrive",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Blower",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Shock",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Saw",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Drill",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Magnet",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_Used_Slow",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Ram",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Salvo",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Laser",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Overdrive",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Blower",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Shock",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Mortar",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Saw",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Drill",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Magnet",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Slow",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Used_Drone",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Muted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "WasPaused",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "OverSound",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "CreditsOpen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DroneHum",
      "type": "number",
      "value": 0
     },
@@ -10000,6 +10656,102 @@
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 50,
+     "width": 82,
+     "layer": "UI",
+     "locked": false,
+     "name": "SoundButton",
+     "persistentUuid": "fc2a3b14-680c-547e-b348-8931ba750141",
+     "x": 284,
+     "y": 14,
+     "zOrder": 5,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "SoundText",
+     "persistentUuid": "db6c2498-095a-5b08-91bd-898bf2038d70",
+     "x": 292,
+     "y": 26,
+     "zOrder": 6,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 46,
+     "width": 150,
+     "layer": "UI",
+     "locked": false,
+     "name": "CreditsButton",
+     "persistentUuid": "cfe1b68c-b27f-5cab-bb99-4bc5785f41ff",
+     "x": 195,
+     "y": 612,
+     "zOrder": 11,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "CreditsTitle",
+     "persistentUuid": "b20a0c61-ec01-5304-9400-2c6a080405c8",
+     "x": 226,
+     "y": 622,
+     "zOrder": 12,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 450,
+     "width": 512,
+     "layer": "UI",
+     "locked": false,
+     "name": "CreditsPanel",
+     "persistentUuid": "47c94032-6044-5c2f-848c-1831e65a4a9d",
+     "x": 14,
+     "y": 150,
+     "zOrder": 60,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "CreditsText",
+     "persistentUuid": "5417a998-9e04-50ef-ad96-4c445911414e",
+     "x": 30,
+     "y": 168,
+     "zOrder": 61,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
     }
    ],
    "objects": [
@@ -10221,14 +10973,14 @@
            "points": [
             {
              "name": "Muzzle",
-             "x": 42,
-             "y": 8
+             "x": 35,
+             "y": 3
             }
            ],
            "originPoint": {
             "name": "origine",
-            "x": 8,
-            "y": 8
+            "x": 1,
+            "y": 3
            },
            "centerPoint": {
             "automatic": true,
@@ -10318,7 +11070,7 @@
            "originPoint": {
             "name": "origine",
             "x": 0,
-            "y": 8
+            "y": 6
            },
            "centerPoint": {
             "automatic": true,
@@ -11064,8 +11816,8 @@
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 13,
-            "y": 3
+            "x": 12,
+            "y": 5
            },
            "centerPoint": {
             "automatic": true,
@@ -11104,11 +11856,130 @@
        "directions": [
         {
          "looping": false,
-         "timeBetweenFrames": 1,
+         "timeBetweenFrames": 0.06,
          "sprites": [
           {
            "hasCustomCollisionMask": false,
-           "image": "power_blast.png",
+           "image": "power_blast_0.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 32,
+            "y": 32
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_blast_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 32,
+            "y": 32
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_blast_2.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 32,
+            "y": 32
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_blast_3.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 32,
+            "y": 32
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_blast_4.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 32,
+            "y": 32
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_blast_5.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 32,
+            "y": 32
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_blast_6.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 32,
+            "y": 32
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_blast_7.png",
            "points": [],
            "originPoint": {
             "name": "origine",
@@ -11422,12 +12293,80 @@
        "useMultipleDirections": false,
        "directions": [
         {
-         "looping": false,
-         "timeBetweenFrames": 1,
+         "looping": true,
+         "timeBetweenFrames": 0.06,
          "sprites": [
           {
            "hasCustomCollisionMask": false,
-           "image": "power_drone.png",
+           "image": "power_drone_0.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_drone_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_drone_2.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_drone_3.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_drone_4.png",
            "points": [],
            "originPoint": {
             "name": "origine",
@@ -12254,16 +13193,67 @@
        "directions": [
         {
          "looping": false,
-         "timeBetweenFrames": 1,
+         "timeBetweenFrames": 0.03,
          "sprites": [
           {
            "hasCustomCollisionMask": false,
-           "image": "spark.png",
+           "image": "spark_0.png",
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 5,
-            "y": 5
+            "x": 8,
+            "y": 8
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "spark_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 8,
+            "y": 8
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "spark_2.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 8,
+            "y": 8
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "spark_3.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 8,
+            "y": 8
            },
            "centerPoint": {
             "automatic": true,
@@ -12971,6 +13961,225 @@
       "lineHeight": 0,
       "color": "40;24;8"
      }
+    },
+    {
+     "assetStoreId": "",
+     "name": "SoundButton",
+     "persistentUuid": "d0b027b4-0378-572f-9957-bc3e9f72092a",
+     "type": "Sprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "adaptCollisionMaskAutomatically": false,
+     "updateIfNotVisible": false,
+     "animations": [
+      {
+       "name": "Idle",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "button_small.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "assetStoreId": "",
+     "name": "SoundText",
+     "persistentUuid": "af7ce8f0-069e-5059-bae2-98822a8431b0",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "SOUND",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 20,
+      "lineHeight": 0,
+      "color": "255;255;255"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "CreditsButton",
+     "persistentUuid": "7994f531-303a-5da7-a375-161ec8c52f5c",
+     "type": "Sprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "adaptCollisionMaskAutomatically": false,
+     "updateIfNotVisible": false,
+     "animations": [
+      {
+       "name": "Idle",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "button_small.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "assetStoreId": "",
+     "name": "CreditsTitle",
+     "persistentUuid": "5b8dd99a-c47f-51ba-a31b-552cd47ae74d",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "CREDITS",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 22,
+      "lineHeight": 0,
+      "color": "255;255;255"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "CreditsPanel",
+     "persistentUuid": "fc8c5483-5c1e-5634-947e-763a24e3257f",
+     "type": "Sprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "adaptCollisionMaskAutomatically": false,
+     "updateIfNotVisible": false,
+     "animations": [
+      {
+       "name": "Idle",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "panel_solid.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "assetStoreId": "",
+     "name": "CreditsText",
+     "persistentUuid": "5b50134c-c59c-5fdd-9ff7-d65dcddd7e01",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": false,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "CREDITS\n\nArt: the owner (tower, tiles, sky, ground).\nPower icons: Delapouite & Lorc, game-icons.net (CC BY\n  3.0)\nExplosions: ansimuz (CC0)\nRocket: Master484 (CC0)\nTurret barrel: mishonis (CC0)\nGems: software_atelier (CC0)\nCrosshair: Kenney (CC0)\nMuzzle flash: zisongbr (CC0)\nDrone: knik1985 (CC0)\nLaser: Rawdanitsu (CC0)\nSound effects: Juhani Junkala (CC0)\nMusic 'Act of War': Alexandr Zhelanov (CC BY 3.0)\nMusic 'Iron Wasteland': Alexandr Zhelanov (CC BY 4.0)\n\nFull list with links: CREDITS.md\n\nTap anywhere to close",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 15,
+      "lineHeight": 0,
+      "color": "235;235;225"
+     }
     }
    ],
    "objectsFolderStructure": {
@@ -13143,6 +14352,24 @@
      },
      {
       "objectName": "RestartText"
+     },
+     {
+      "objectName": "SoundButton"
+     },
+     {
+      "objectName": "SoundText"
+     },
+     {
+      "objectName": "CreditsButton"
+     },
+     {
+      "objectName": "CreditsTitle"
+     },
+     {
+      "objectName": "CreditsPanel"
+     },
+     {
+      "objectName": "CreditsText"
      }
     ]
    },
@@ -13249,6 +14476,13 @@
       "includeConfig": 0
      },
      "target": "CameraAndHUD"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
+     "target": "AudioSystem"
     }
    ],
    "layers": [
@@ -14128,6 +15362,17 @@
           "OverTime",
           ">",
           "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "0"
          ]
         },
         {
@@ -60236,6 +61481,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Ram",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -60328,6 +61584,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Ram",
           "+",
           "1"
          ]
@@ -60461,6 +61728,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Ram",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -60553,6 +61831,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Ram",
           "+",
           "1"
          ]
@@ -60686,6 +61975,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Ram",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -60778,6 +62078,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Ram",
           "+",
           "1"
          ]
@@ -60930,6 +62241,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Salvo",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Salvo_Left",
           "=",
           "GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])"
@@ -61037,6 +62359,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Salvo",
           "+",
           "1"
          ]
@@ -61189,6 +62522,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Salvo",
           "+",
           "1"
          ]
@@ -61316,6 +62660,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Salvo",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Salvo_Left",
           "=",
           "GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])"
@@ -61468,6 +62823,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Salvo",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Salvo_Left",
           "=",
           "GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])"
@@ -61575,6 +62941,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Salvo",
           "+",
           "1"
          ]
@@ -61742,6 +63119,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Laser",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -61834,6 +63222,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Laser",
           "+",
           "1"
          ]
@@ -61967,6 +63366,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Laser",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -62059,6 +63469,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Laser",
           "+",
           "1"
          ]
@@ -62192,6 +63613,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Laser",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -62284,6 +63716,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Laser",
           "+",
           "1"
          ]
@@ -62429,6 +63872,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Overdrive",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -62521,6 +63975,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Overdrive",
           "+",
           "1"
          ]
@@ -62654,6 +64119,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Overdrive",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -62746,6 +64222,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Overdrive",
           "+",
           "1"
          ]
@@ -62879,6 +64366,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Overdrive",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -62971,6 +64469,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Overdrive",
           "+",
           "1"
          ]
@@ -63123,6 +64632,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Blower",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "GasPushTotal",
           "+",
           "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
@@ -63230,6 +64750,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Blower",
           "+",
           "1"
          ]
@@ -63392,6 +64923,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Blower",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "GasPushTotal",
           "+",
           "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
@@ -63499,6 +65041,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Blower",
           "+",
           "1"
          ]
@@ -63661,6 +65214,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Blower",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "GasPushTotal",
           "+",
           "GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)]) * GlobalVariable(Tuning.PixelsPerMeter)"
@@ -63768,6 +65332,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Blower",
           "+",
           "1"
          ]
@@ -63942,6 +65517,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Shock",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Shock_Fire",
           "=",
           "1"
@@ -64038,6 +65624,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Shock",
           "+",
           "1"
          ]
@@ -64189,6 +65786,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Shock",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Shock_Fire",
           "=",
           "1"
@@ -64285,6 +65893,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Shock",
           "+",
           "1"
          ]
@@ -64436,6 +66055,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Shock",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Shock_Fire",
           "=",
           "1"
@@ -64532,6 +66162,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Shock",
           "+",
           "1"
          ]
@@ -64695,6 +66336,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Mortar",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Mortar_Left",
           "=",
           "GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])"
@@ -64824,6 +66476,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Mortar",
           "+",
           "1"
          ]
@@ -65008,6 +66671,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Mortar",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Mortar_Left",
           "=",
           "GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])"
@@ -65137,6 +66811,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Mortar",
           "+",
           "1"
          ]
@@ -65321,6 +67006,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Mortar",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Mortar_Left",
           "=",
           "GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])"
@@ -65450,6 +67146,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Mortar",
           "+",
           "1"
          ]
@@ -65646,6 +67353,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Saw",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Saw_Fire",
           "=",
           "1"
@@ -65742,6 +67460,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Saw",
           "+",
           "1"
          ]
@@ -65893,6 +67622,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Saw",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Saw_Fire",
           "=",
           "1"
@@ -65989,6 +67729,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Saw",
           "+",
           "1"
          ]
@@ -66140,6 +67891,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Saw",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Saw_Fire",
           "=",
           "1"
@@ -66236,6 +67998,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Saw",
           "+",
           "1"
          ]
@@ -66392,6 +68165,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drill",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -66484,6 +68268,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drill",
           "+",
           "1"
          ]
@@ -66617,6 +68412,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drill",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -66709,6 +68515,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drill",
           "+",
           "1"
          ]
@@ -66842,6 +68659,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drill",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -66934,6 +68762,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drill",
           "+",
           "1"
          ]
@@ -67086,6 +68925,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Magnet",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "MagnetPulses",
           "+",
           "1"
@@ -67193,6 +69043,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Magnet",
           "+",
           "1"
          ]
@@ -67355,6 +69216,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Magnet",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "MagnetPulses",
           "+",
           "1"
@@ -67462,6 +69334,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Magnet",
           "+",
           "1"
          ]
@@ -67624,6 +69507,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Magnet",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "MagnetPulses",
           "+",
           "1"
@@ -67731,6 +69625,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Magnet",
           "+",
           "1"
          ]
@@ -67898,6 +69803,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Slow",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -67990,6 +69906,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Slow",
           "+",
           "1"
          ]
@@ -68123,6 +70050,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Slow",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -68215,6 +70153,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Slow",
           "+",
           "1"
          ]
@@ -68348,6 +70297,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Slow",
+          "+",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -68440,6 +70400,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Slow",
           "+",
           "1"
          ]
@@ -68592,6 +70563,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Drone",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Drone_Timer",
           "=",
           "0"
@@ -68688,6 +70670,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drone",
           "+",
           "1"
          ]
@@ -68839,6 +70832,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Drone",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Drone_Timer",
           "=",
           "0"
@@ -68935,6 +70939,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drone",
           "+",
           "1"
          ]
@@ -69086,6 +71101,17 @@
           "value": "SetNumberVariable"
          },
          "parameters": [
+          "Used_Drone",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
           "Drone_Timer",
           "=",
           "0"
@@ -69182,6 +71208,17 @@
          },
          "parameters": [
           "PowerUsed",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Used_Drone",
           "+",
           "1"
          ]
@@ -69874,7 +71911,7 @@
           "Blast",
           "Opacity",
           "=",
-          "255 * (1 - Blast.Variable(Life) / 0.35)"
+          "255 * min(1, (0.48 - Blast.Variable(Life)) / 0.15)"
          ]
         }
        ],
@@ -69892,7 +71929,7 @@
           "Blast",
           "Life",
           ">",
-          "0.35"
+          "0.48"
          ]
         }
        ],
@@ -71350,9 +73387,9 @@
          "parameters": [
           "Drone",
           "=",
-          "Tower.X() - 14",
+          "Tower.X() - 30",
           "=",
-          "Tower.Y() - 128 + sin(TimeFromStart() * 4) * 5"
+          "Tower.Y() - 166 + sin(TimeFromStart() * 4) * 5"
          ]
         },
         {
@@ -71437,8 +73474,8 @@
            "parameters": [
             "",
             "Bullet",
-            "Drone.X() + 16",
-            "Drone.Y() + 14",
+            "Drone.X() + 26",
+            "Drone.Y() + 60",
             "\"\""
            ]
           },
@@ -71450,7 +73487,7 @@
            "parameters": [
             "Bullet",
             "=",
-            "ToDeg(atan2(Cell.Y() + 6 - Drone.Y() - 14, Cell.X() + 6 - Drone.X() - 16))"
+            "ToDeg(atan2(Cell.Y() + 6 - Drone.Y() - 60, Cell.X() + 6 - Drone.X() - 26))"
            ]
           },
           {
@@ -82073,7 +84110,7 @@
           "Spark",
           "Life",
           ">",
-          "0.07"
+          "0.12"
          ]
         }
        ],
@@ -83785,6 +85822,2101 @@
          },
          "parameters": [
           "HintText"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
+   "name": "AudioSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "AUDIO SYSTEM - owns: Muted, Heard_<counter>, SndGap_<counter>, WasPaused, OverSound, CreditsOpen and the SoundButton, SoundText, CreditsButton, CreditsText and CreditsPanel objects.\nIt only listens: every sound plays when a counter that another system keeps goes up (shots, broken pieces, blasts, gems, level-ups, regions, each power's Used_<Power>). Music: Act of War during the run, Iron Wasteland on the game-over screen (both by Alexandr Zhelanov, CC BY). Sound effects: Juhani Junkala's 512 retro sound effects (CC0). The SOUND button mutes everything (saved)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SceneJustBegins"
+       },
+       "parameters": [
+        ""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "CreditsOpen",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "CreditsUI"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_ShotsFired",
+        "=",
+        "Variable(ShotsFired)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_CellsDestroyed",
+        "=",
+        "Variable(CellsDestroyed)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_RocketsFired",
+        "=",
+        "Variable(RocketsFired)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_ShellsFired",
+        "=",
+        "Variable(ShellsFired)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Blasts",
+        "=",
+        "Variable(Blasts)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_MortarBlasts",
+        "=",
+        "Variable(MortarBlasts)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Explosions",
+        "=",
+        "Variable(Explosions)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_GemsCollected",
+        "=",
+        "Variable(GemsCollected)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_LevelUps",
+        "=",
+        "Variable(LevelUps)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Region",
+        "=",
+        "Variable(Region)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Ram",
+        "=",
+        "Variable(Used_Ram)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Laser",
+        "=",
+        "Variable(Used_Laser)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Overdrive",
+        "=",
+        "Variable(Used_Overdrive)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Blower",
+        "=",
+        "Variable(Used_Blower)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Shock",
+        "=",
+        "Variable(Used_Shock)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Saw",
+        "=",
+        "Variable(Used_Saw)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Drill",
+        "=",
+        "Variable(Used_Drill)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Magnet",
+        "=",
+        "Variable(Used_Magnet)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_Used_Slow",
+        "=",
+        "Variable(Used_Slow)"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "GroupExists"
+         },
+         "parameters": [
+          "\"TowerRush\"",
+          "\"Muted\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ReadNumberFromStorage"
+         },
+         "parameters": [
+          "\"TowerRush\"",
+          "\"Muted\"",
+          "",
+          "Muted"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlayMusicOnChannel"
+         },
+         "parameters": [
+          "",
+          "music_run.mp3",
+          "0",
+          "yes",
+          "45",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Mute (SOUND button in the top bar)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "SoundButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Muted",
+          "=",
+          "1 - Variable(Muted)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "EcrireFichierExp"
+         },
+         "parameters": [
+          "\"TowerRush\"",
+          "\"Muted\"",
+          "Variable(Muted)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Muted",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetGlobalVolume"
+         },
+         "parameters": [
+          "",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "SoundText",
+          "Text",
+          "=",
+          "\"MUTED\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Muted",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetGlobalVolume"
+         },
+         "parameters": [
+          "",
+          "=",
+          "100"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "SoundText",
+          "Text",
+          "=",
+          "\"SOUND\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Sound effects",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_ShotsFired",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(ShotsFired)",
+          ">",
+          "Variable(Heard_ShotsFired)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SndGap_ShotsFired",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_ShotsFired",
+          "=",
+          "Variable(ShotsFired)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_shoot.mp3",
+          "no",
+          "22",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_ShotsFired",
+          "=",
+          "0.07"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_CellsDestroyed",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(CellsDestroyed)",
+          ">",
+          "Variable(Heard_CellsDestroyed)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SndGap_CellsDestroyed",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_CellsDestroyed",
+          "=",
+          "Variable(CellsDestroyed)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_break.mp3",
+          "no",
+          "30",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_CellsDestroyed",
+          "=",
+          "0.06"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(RocketsFired)",
+          ">",
+          "Variable(Heard_RocketsFired)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_RocketsFired",
+          "=",
+          "Variable(RocketsFired)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_rocket.mp3",
+          "no",
+          "45",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(ShellsFired)",
+          ">",
+          "Variable(Heard_ShellsFired)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_ShellsFired",
+          "=",
+          "Variable(ShellsFired)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_mortar.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_Blasts",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Blasts)",
+          ">",
+          "Variable(Heard_Blasts)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SndGap_Blasts",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Blasts",
+          "=",
+          "Variable(Blasts)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_boom.mp3",
+          "no",
+          "60",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_Blasts",
+          "=",
+          "0.08"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_MortarBlasts",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(MortarBlasts)",
+          ">",
+          "Variable(Heard_MortarBlasts)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SndGap_MortarBlasts",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_MortarBlasts",
+          "=",
+          "Variable(MortarBlasts)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_boom.mp3",
+          "no",
+          "60",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_MortarBlasts",
+          "=",
+          "0.08"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_Explosions",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Explosions)",
+          ">",
+          "Variable(Heard_Explosions)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SndGap_Explosions",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Explosions",
+          "=",
+          "Variable(Explosions)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_boom.mp3",
+          "no",
+          "60",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_Explosions",
+          "=",
+          "0.08"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_GemsCollected",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(GemsCollected)",
+          ">",
+          "Variable(Heard_GemsCollected)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SndGap_GemsCollected",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_GemsCollected",
+          "=",
+          "Variable(GemsCollected)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_gem.mp3",
+          "no",
+          "45",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "SndGap_GemsCollected",
+          "=",
+          "0.05"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(LevelUps)",
+          ">",
+          "Variable(Heard_LevelUps)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_LevelUps",
+          "=",
+          "Variable(LevelUps)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_levelup.mp3",
+          "no",
+          "70",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Region)",
+          ">",
+          "Variable(Heard_Region)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Region",
+          "=",
+          "Variable(Region)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_region.mp3",
+          "no",
+          "60",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Ram)",
+          ">",
+          "Variable(Heard_Used_Ram)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Ram",
+          "=",
+          "Variable(Used_Ram)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_ram.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Laser)",
+          ">",
+          "Variable(Heard_Used_Laser)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Laser",
+          "=",
+          "Variable(Used_Laser)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_laser.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Overdrive)",
+          ">",
+          "Variable(Heard_Used_Overdrive)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Overdrive",
+          "=",
+          "Variable(Used_Overdrive)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_overdrive.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Blower)",
+          ">",
+          "Variable(Heard_Used_Blower)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Blower",
+          "=",
+          "Variable(Used_Blower)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_blower.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Shock)",
+          ">",
+          "Variable(Heard_Used_Shock)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Shock",
+          "=",
+          "Variable(Used_Shock)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_shock.mp3",
+          "no",
+          "70",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Saw)",
+          ">",
+          "Variable(Heard_Used_Saw)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Saw",
+          "=",
+          "Variable(Used_Saw)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_saw.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Drill)",
+          ">",
+          "Variable(Heard_Used_Drill)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Drill",
+          "=",
+          "Variable(Used_Drill)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_drill.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Magnet)",
+          ">",
+          "Variable(Heard_Used_Magnet)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Magnet",
+          "=",
+          "Variable(Used_Magnet)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_magnet.mp3",
+          "no",
+          "60",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Used_Slow)",
+          ">",
+          "Variable(Heard_Used_Slow)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_Used_Slow",
+          "=",
+          "Variable(Used_Slow)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_slow.mp3",
+          "no",
+          "60",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "A level-up card was chosen: the pause ends."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "WasPaused",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_pick.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "WasPaused",
+          "=",
+          "Variable(Paused)"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Turret drone hum (a loop while it flies)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Drone_Time",
+          ">",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DroneHum",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySoundOnChannel"
+         },
+         "parameters": [
+          "",
+          "sfx_drone.mp3",
+          "2",
+          "yes",
+          "35",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DroneHum",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DroneHum",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Drone_Time",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StopSoundCanal"
+         },
+         "parameters": [
+          "",
+          "2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DroneHum",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DroneHum",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StopSoundCanal"
+         },
+         "parameters": [
+          "",
+          "2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DroneHum",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Game over: a shutdown sound, then the wasteland theme",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "OverSound",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "OverSound",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_gameover.mp3",
+          "no",
+          "70",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlayMusicOnChannel"
+         },
+         "parameters": [
+          "",
+          "music_over.mp3",
+          "0",
+          "yes",
+          "45",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Credits (game-over screen)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "OverTime",
+          ">",
+          "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "CreditsButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "CreditsUI",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Opening takes this frame's tap; the next tap anywhere closes it."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "3"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "CreditsUI"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "2"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "3"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "0"
          ]
         }
        ],

@@ -126,6 +126,8 @@ No generative AI is used in the game's art or sound. Each file is one of:
 - CC BY needs credit: the in-game **CREDITS** button (game-over screen) lists every author and licence.
 - Sounds play from the `AudioSystem` events: each listens to a counter another system keeps (shots, broken pieces, blasts, gems, level-ups, regions, each power's `Used_<Power>`). The **SOUND** button in the top bar mutes everything (saved). Test: `audio` (6 checks).
 
+Redraw guides for every remaining placeholder (grouped by canvas size, Pixilart max 512 × 512): `art/templates/redraw/` (`*_guide.png` to look at, `*_template.png` at 1× to draw over), made by `tools/make_redraw_templates.py`. Growing pieces (ram, saw) are one frame per perk level on a sheet; panels and buttons become 9-slice.
+
 Still code-drawn (no fitting human-made art found): the gas cloud, cracks, debris chips, the ram plough, the saw blade, the drill, the mortar shell, the magnet ring, the regrowth seed, the bullet tracer, the panels and buttons, and plain colour shapes (XP bar, recharge shade, warning edge, slow tint).
 
 Slicing your own drawings into cells (`tools/import_formations.py`) only cuts and copies your pixels. It doesn't generate or change any art.

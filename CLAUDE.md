@@ -81,6 +81,7 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Picks: OpenGameArt items published before AI image tools were common (2011–2022), or by long-standing artists; game-icons.net for the power icons. Kenney's site and GitHub are blocked here; OpenGameArt and game-icons.net work. SVGs render with `pip install cairosvg`.
 - `AudioSystem` (last system) only listens to other systems' counters (`Heard_<counter>`); powers count `Used_<Power>`. Sound files are mp3 (iPhone Safari). Music on channel 0, drone hum loops on sound channel 2. Test `audio`.
 - CC BY (game-icons, Zhelanov's music) needs the in-game CREDITS screen (game-over panel) to stay.
+- Owner UI art in `art/ui/` (protected, copied last). `panel_9slice.png` (48 x 48, 13 px border) drives every panel through `panel()` as a PanelSprite (tiled); `ptext()` switches panel text to dark ink when the panel middle is light.
 
 ## Gotchas
 

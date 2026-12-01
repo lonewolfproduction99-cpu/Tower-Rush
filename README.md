@@ -115,7 +115,7 @@ Guides for all of these are in `art/templates/`. The backgrounds take whatever s
 ## Asset provenance
 
 No generative AI is used in the game's art or sound. Each file is one of:
-- **the owner's art** (tower, material tiles, sky, ground: `art/tower`, `art/tiles`, `art/backgrounds`);
+- **the owner's art** (tower, material tiles, sky, ground, the 9-slice panel: `art/tower`, `art/tiles`, `art/backgrounds`, `art/ui`);
 - **human-made third-party art and sound** (CC0 or CC BY, see below and [CREDITS.md](CREDITS.md));
 - **code-drawn placeholders** (`tools/make_placeholders.py`, drawn with Pillow), for what has no human-made replacement yet.
 

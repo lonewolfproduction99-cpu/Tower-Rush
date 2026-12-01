@@ -222,6 +222,14 @@
     "userAdded": true
    },
    {
+    "file": "assets/panel_9slice.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "panel_9slice.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/panel_row.png",
     "kind": "image",
     "metadata": "",
@@ -10455,9 +10463,9 @@
     },
     {
      "angle": 0,
-     "customSize": false,
-     "height": 0,
-     "width": 0,
+     "customSize": true,
+     "height": 300,
+     "width": 440,
      "layer": "UI",
      "locked": false,
      "name": "Panel",
@@ -10653,9 +10661,9 @@
      "layer": "UI",
      "locked": false,
      "name": "CreditsText",
-     "persistentUuid": "5417a998-9e04-50ef-ad96-4c445911414e",
-     "x": 30,
-     "y": 168,
+     "persistentUuid": "851ecf4e-7ab4-5e8d-9d53-e600b4b7dccf",
+     "x": 36,
+     "y": 172,
      "zOrder": 61,
      "numberProperties": [],
      "stringProperties": [],
@@ -11299,43 +11307,18 @@
      "assetStoreId": "",
      "name": "LevelPanel",
      "persistentUuid": "43832b9c-6b16-5997-aae1-441601927c66",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "panel.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "panel_9slice.png",
+     "width": 480,
+     "height": 460,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -11347,7 +11330,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -11365,14 +11348,14 @@
       "verticalTextAlignment": "top",
       "characterSize": 30,
       "lineHeight": 0,
-      "color": "170;255;140"
+      "color": "40;100;20"
      }
     },
     {
      "assetStoreId": "",
      "name": "PerkCard",
      "persistentUuid": "97d12588-60c7-5e97-80ca-4caffd5e5da6",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [
       {
        "name": "Row",
@@ -11382,39 +11365,14 @@
      ],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "panel_row.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "panel_9slice.png",
+     "width": 440,
+     "height": 104,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -11432,7 +11390,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -11450,7 +11408,7 @@
       "verticalTextAlignment": "top",
       "characterSize": 24,
       "lineHeight": 0,
-      "color": "255;255;255"
+      "color": "28;22;16"
      }
     },
     {
@@ -11469,7 +11427,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -11487,7 +11445,7 @@
       "verticalTextAlignment": "top",
       "characterSize": 18,
       "lineHeight": 0,
-      "color": "200;235;150"
+      "color": "45;85;25"
      }
     },
     {
@@ -13483,7 +13441,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -13501,7 +13459,7 @@
       "verticalTextAlignment": "top",
       "characterSize": 22,
       "lineHeight": 0,
-      "color": "120;230;255"
+      "color": "20;90;140"
      }
     },
     {
@@ -13654,43 +13612,18 @@
      "assetStoreId": "",
      "name": "Panel",
      "persistentUuid": "1bf6c368-b7f7-50be-bef1-4027c904a73f",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "panel.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "panel_9slice.png",
+     "width": 440,
+     "height": 300,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -13702,7 +13635,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -13720,7 +13653,7 @@
       "verticalTextAlignment": "top",
       "characterSize": 44,
       "lineHeight": 0,
-      "color": "160;230;80"
+      "color": "50;110;20"
      }
     },
     {
@@ -13733,7 +13666,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -13751,7 +13684,7 @@
       "verticalTextAlignment": "top",
       "characterSize": 30,
       "lineHeight": 0,
-      "color": "255;255;255"
+      "color": "28;22;16"
      }
     },
     {
@@ -13764,7 +13697,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -13782,7 +13715,7 @@
       "verticalTextAlignment": "top",
       "characterSize": 26,
       "lineHeight": 0,
-      "color": "255;225;150"
+      "color": "130;70;10"
      }
     },
     {
@@ -14008,43 +13941,18 @@
      "assetStoreId": "",
      "name": "CreditsPanel",
      "persistentUuid": "fc8c5483-5c1e-5634-947e-763a24e3257f",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "panel_solid.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "panel_9slice.png",
+     "width": 512,
+     "height": 450,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -14056,7 +13964,7 @@
      "behaviors": [],
      "content": {
       "bold": false,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -14074,7 +13982,7 @@
       "verticalTextAlignment": "top",
       "characterSize": 15,
       "lineHeight": 0,
-      "color": "235;235;225"
+      "color": "28;22;16"
      }
     }
    ],

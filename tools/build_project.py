@@ -209,7 +209,7 @@ CREDITS_TEXT = _credits_text()
 # Human-made third-party art (art/third_party/game/, made by tools/import_third_party.py) replaces placeholders;
 # the owner's own art below is copied last, so it always wins.
 for _f in (glob.glob(os.path.join(ROOT, "art", "third_party", "game", "*.png"))
-           + glob.glob(os.path.join(ROOT, "art", "backgrounds", "*.png")) + glob.glob(os.path.join(ROOT, "art", "tower", "*.png"))
+           + glob.glob(os.path.join(ROOT, "art", "backgrounds", "*.png")) + glob.glob(os.path.join(ROOT, "art", "ui", "*.png")) + glob.glob(os.path.join(ROOT, "art", "tower", "*.png"))
            + glob.glob(os.path.join(ROOT, "art", "tiles", "tile_*.png"))):
     import shutil
     shutil.copyfile(_f, os.path.join(GAME, "assets", os.path.basename(_f)))
@@ -1625,6 +1625,39 @@ def sprite(name, animations, variables=None, loop_time=None, frame_time=None, **
     return o
 
 
+# The owner's 9-slice panel (art/ui/panel_9slice.png, 48 x 48): corners stay as drawn, edges and middle repeat.
+PANEL9 = os.path.exists(os.path.join(ROOT, "art", "ui", "panel_9slice.png"))
+PANEL9_BORDER = 13  # the owner's light middle starts 13 px in
+
+
+def _panel_is_light():
+    if not PANEL9:
+        return False
+    r, g, b, a = Image.open(os.path.join(ROOT, "art", "ui", "panel_9slice.png")).convert("RGBA").getpixel((24, 24))
+    return (r + g + b) / 3 > 140
+
+
+PANEL_LIGHT = _panel_is_light()
+
+
+def ptext(name, size, dark_colour, light_colour, string="", bold=True):
+    """Text that sits on a panel: dark ink without an outline on a light panel middle, else the bright colour."""
+    if PANEL_LIGHT:
+        return text(name, size, dark_colour, string, bold=bold, outline=False)
+    return text(name, size, light_colour, string, bold=bold)
+
+
+def panel(name, fallback_image, w, h, variables=None):
+    """A panel of any size: the owner's 9-slice art if there is one, else the placeholder sprite."""
+    if not PANEL9:
+        return sprite(name, [("Idle", [fallback_image])], variables)
+    o = base_obj(name, "PanelSpriteObject::PanelSprite", variables)
+    b = PANEL9_BORDER
+    o.update({"texture": "panel_9slice.png", "width": w, "height": h, "leftMargin": b, "topMargin": b,
+              "rightMargin": b, "bottomMargin": b, "tiled": True})
+    return o
+
+
 def tiled(name, image, w, h):
     o = base_obj(name, "TiledSpriteObject::TiledSprite")
     o.update({"texture": image, "width": w, "height": h})
@@ -1668,11 +1701,11 @@ def build_objects():
         sprite("XPBack", [("Idle", ["xp_back.png"])]),
         sprite("XPFill", [("Idle", ["xp_fill.png"])]),
         text("LevelText", 20, "170;255;140", "LV 1"),
-        sprite("LevelPanel", [("Idle", ["panel.png"])]),
-        text("LevelTitle", 30, "170;255;140", "LEVEL UP!"),
-        sprite("PerkCard", [("Idle", ["panel_row.png"])], {"Row": 0}),
-        dict(text("PerkName", 24, "255;255;255", "PERK"), variables=[var("Row", 0)]),
-        dict(text("PerkDesc", 18, "200;235;150", "what it does"), variables=[var("Row", 0)]),
+        panel("LevelPanel", "panel.png", 480, 460),
+        ptext("LevelTitle", 30, "40;100;20", "170;255;140", "LEVEL UP!"),
+        panel("PerkCard", "panel_row.png", 440, 104, {"Row": 0}),
+        dict(ptext("PerkName", 24, "28;22;16", "255;255;255", "PERK"), variables=[var("Row", 0)]),
+        dict(ptext("PerkDesc", 18, "45;85;25", "200;235;150", "what it does"), variables=[var("Row", 0)]),
         text("SwapText", 24, "255;225;150", "All slots full: tap a button below\nto replace it with the new active"),
         sprite("SkipButton", [("Idle", ["button_small.png"])]),
         text("SkipText", 22, "255;255;255", "SKIP"),
@@ -1708,23 +1741,23 @@ def build_objects():
         text("BestText", 20, "255;225;150", "BEST 0 m"),
         text("GasText", 20, "200;235;150", "GAS"),
         text("GemText", 20, "120;230;255", "GEMS 0"),
-        text("GemsResultText", 22, "120;230;255", "GEMS +0"),
+        ptext("GemsResultText", 22, "20;90;140", "120;230;255", "GEMS +0"),
         sprite("OffsetButton", [("Idle", ["button_small.png"])]),
         text("OffsetText", 20, string="AIM +80"),
         text("HintText", 22, "255;255;255", "Hold and drag to aim and fire\nMouse: aim, hold left button"),
         sprite("WarningEdge", [("Idle", ["warning_edge.png"])]),
-        sprite("Panel", [("Idle", ["panel.png"])]),
-        text("GameOverTitle", 44, "160;230;80", "ENGULFED!"),
-        text("ResultText", 30, string="DISTANCE 0 m"),
-        text("BestResultText", 26, "255;225;150", "BEST 0 m"),
+        panel("Panel", "panel.png", 440, 300),
+        ptext("GameOverTitle", 44, "50;110;20", "160;230;80", "ENGULFED!"),
+        ptext("ResultText", 30, "28;22;16", "255;255;255", "DISTANCE 0 m"),
+        ptext("BestResultText", 26, "130;70;10", "255;225;150", "BEST 0 m"),
         sprite("RestartButton", [("Idle", ["button.png"])]),
         text("RestartText", 28, "40;24;8", "RESTART", outline=False),
         sprite("SoundButton", [("Idle", ["button_small.png"])]),
         text("SoundText", 20, string="SOUND"),
         sprite("CreditsButton", [("Idle", ["button_small.png"])]),
         text("CreditsTitle", 22, string="CREDITS"),
-        sprite("CreditsPanel", [("Idle", ["panel_solid.png"])]),
-        text("CreditsText", 15, "235;235;225", CREDITS_TEXT, bold=False),
+        panel("CreditsPanel", "panel_solid.png", 512, 450),
+        ptext("CreditsText", 15, "28;22;16", "235;235;225", CREDITS_TEXT, bold=False),
 
     ]
 
@@ -1767,7 +1800,7 @@ def build_instances():
         inst("OffsetButton", 374, 14, 5, "UI"),
         inst("OffsetText", 398, 26, 6, "UI"),
         inst("HintText", 70, 820, 5, "UI"),
-        inst("Panel", 50, 300, 10, "UI"),
+        inst("Panel", 50, 300, 10, "UI", w=440, h=300),
         inst("GameOverTitle", 150, 330, 11, "UI"),
         inst("ResultText", 110, 395, 11, "UI"),
         inst("BestResultText", 110, 436, 11, "UI"),
@@ -1779,7 +1812,7 @@ def build_instances():
         inst("CreditsButton", 195, 612, 11, "UI", w=150, h=46),
         inst("CreditsTitle", 226, 622, 12, "UI"),
         inst("CreditsPanel", 14, 150, 60, "UI", w=512, h=450),
-        inst("CreditsText", 30, 168, 61, "UI"),
+        inst("CreditsText", 36, 172, 61, "UI"),
     ]
 
 

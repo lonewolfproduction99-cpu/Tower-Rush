@@ -26,7 +26,7 @@ def save(img, name):
     third = os.path.join(ROOT, "art", "third_party", "game")
     if os.path.exists(os.path.join(third, name.replace(".png", "_0.png"))):
         return  # replaced by human-made animation frames (power_blast_0.png ...)
-    if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles", "third_party/game")):
+    if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles", "ui", "third_party/game")):
         return  # the owner's own art (art/backgrounds/) is used instead; build_project.py copies it in
     img.save(os.path.join(OUT, name))
 

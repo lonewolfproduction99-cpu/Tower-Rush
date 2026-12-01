@@ -251,12 +251,6 @@ gdjs.GameCode.GDGroundObjects3= [];
 gdjs.GameCode.GDGroundObjects4= [];
 gdjs.GameCode.GDGroundObjects5= [];
 gdjs.GameCode.GDGroundObjects6= [];
-gdjs.GameCode.GDHillsObjects1= [];
-gdjs.GameCode.GDHillsObjects2= [];
-gdjs.GameCode.GDHillsObjects3= [];
-gdjs.GameCode.GDHillsObjects4= [];
-gdjs.GameCode.GDHillsObjects5= [];
-gdjs.GameCode.GDHillsObjects6= [];
 gdjs.GameCode.GDSkyObjects1= [];
 gdjs.GameCode.GDSkyObjects2= [];
 gdjs.GameCode.GDSkyObjects3= [];
@@ -23480,7 +23474,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_hard.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_concrete.png", runtimeScene);
 }
 }
 }
@@ -23524,7 +23518,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_hard.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_concrete.png", runtimeScene);
 }
 }
 }
@@ -23568,7 +23562,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_concrete.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_metal.png", runtimeScene);
 }
 }
 }
@@ -23612,7 +23606,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_concrete.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_metal.png", runtimeScene);
 }
 }
 }
@@ -23656,7 +23650,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_metal.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_glass.png", runtimeScene);
 }
 }
 }
@@ -23700,7 +23694,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_metal.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_glass.png", runtimeScene);
 }
 }
 }
@@ -23744,7 +23738,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_glass.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_wood.png", runtimeScene);
 }
 }
 }
@@ -23788,7 +23782,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_glass.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_wood.png", runtimeScene);
 }
 }
 }
@@ -23832,7 +23826,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_wood.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_explosive.png", runtimeScene);
 }
 }
 }
@@ -23876,7 +23870,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_wood.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_explosive.png", runtimeScene);
 }
 }
 }
@@ -23920,7 +23914,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_explosive.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_fracture.png", runtimeScene);
 }
 }
 }
@@ -23964,7 +23958,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_explosive.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_fracture.png", runtimeScene);
 }
 }
 }
@@ -24008,7 +24002,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_fracture.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_reinforced.png", runtimeScene);
 }
 }
 }
@@ -24052,7 +24046,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_fracture.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_reinforced.png", runtimeScene);
 }
 }
 }
@@ -24096,7 +24090,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_reinforced.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_growth.png", runtimeScene);
 }
 }
 }
@@ -24140,7 +24134,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_reinforced.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_growth.png", runtimeScene);
 }
 }
 }
@@ -24184,7 +24178,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_growth.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_core.png", runtimeScene);
 }
 }
 }
@@ -24228,7 +24222,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_growth.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_core.png", runtimeScene);
 }
 }
 }
@@ -24272,7 +24266,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_core.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plaster.png", runtimeScene);
 }
 }
 }
@@ -24316,7 +24310,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_core.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plaster.png", runtimeScene);
 }
 }
 }
@@ -24360,7 +24354,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plaster.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plastic.png", runtimeScene);
 }
 }
 }
@@ -24404,7 +24398,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plaster.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plastic.png", runtimeScene);
 }
 }
 }
@@ -24448,7 +24442,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plastic.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_brick.png", runtimeScene);
 }
 }
 }
@@ -24492,7 +24486,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_plastic.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_brick.png", runtimeScene);
 }
 }
 }
@@ -24536,7 +24530,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_brick.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_rubber.png", runtimeScene);
 }
 }
 }
@@ -24580,7 +24574,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_brick.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_rubber.png", runtimeScene);
 }
 }
 }
@@ -24624,7 +24618,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_rubber.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_sandbag.png", runtimeScene);
 }
 }
 }
@@ -24668,7 +24662,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_rubber.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_sandbag.png", runtimeScene);
 }
 }
 }
@@ -24712,7 +24706,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_sandbag.png", runtimeScene);
+    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_girder.png", runtimeScene);
 }
 }
 }
@@ -24756,50 +24750,6 @@ if (isConditionTrue_0) {
 gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
 
 {for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_sandbag.png", runtimeScene);
-}
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(162).getAsNumber() == 1);
-}
-if (isConditionTrue_0) {
-/* Reuse gdjs.GameCode.GDCellObjects4 */
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(10)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(164)) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(11)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(165)) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")));
-}
-}
-}
-
-}
-
-
-};gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
-gdjs.GameCode.eventsList144 = function(runtimeScene) {
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(162).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
-
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
     gdjs.GameCode.GDCellObjects5[i].setTexture("tile_girder.png", runtimeScene);
 }
 }
@@ -24830,51 +24780,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
-gdjs.GameCode.eventsList145 = function(runtimeScene) {
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(162).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-gdjs.copyArray(gdjs.GameCode.GDCellObjects4, gdjs.GameCode.GDCellObjects5);
-
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects5.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects5[i].setTexture("tile_girder.png", runtimeScene);
-}
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(162).getAsNumber() == 1);
-}
-if (isConditionTrue_0) {
-/* Reuse gdjs.GameCode.GDCellObjects4 */
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(10)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(164)) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(11)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(165)) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")));
-}
-}
-}
-
-}
-
-
-};gdjs.GameCode.eventsList146 = function(runtimeScene) {
+};gdjs.GameCode.eventsList144 = function(runtimeScene) {
 
 {
 
@@ -24944,98 +24850,6 @@ gdjs.GameCode.eventsList113(runtimeScene);} //End of subevents
 
 let isConditionTrue_0 = false;
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(166).getAsString() == "H");
-}
-if (isConditionTrue_0) {
-gdjs.GameCode.GDCellObjects4.length = 0;
-
-{gdjs.evtTools.object.createObjectOnScene(runtimeScene, gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(161)) + gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(164)) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")) - (gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(160)) - gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(165))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")), "");
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(2)).setString("Hardstone");
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(1)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(1).getChild("Hardstone").getChild("HP")));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(0)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(1).getChild("Hardstone").getChild("HP")));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(6)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(156)));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(8)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(157)));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].setZOrder(10);
-}
-}
-{runtimeScene.getScene().getVariables().getFromIndex(167).add(1);
-}
-
-{ //Subevents
-gdjs.GameCode.eventsList114(runtimeScene);} //End of subevents
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(166).getAsString() == "h");
-}
-if (isConditionTrue_0) {
-gdjs.GameCode.GDCellObjects4.length = 0;
-
-{gdjs.evtTools.object.createObjectOnScene(runtimeScene, gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(161)) + gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(164)) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")) - (gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(160)) - gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(165))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CellSize")), "");
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(2)).setString("Hardstone");
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(1)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PartialHP")));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(0)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PartialHP")));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(6)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(156)));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].returnVariable(gdjs.GameCode.GDCellObjects4[i].getVariables().getFromIndex(8)).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(157)));
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDCellObjects4.length ;i < len;++i) {
-    gdjs.GameCode.GDCellObjects4[i].setZOrder(10);
-}
-}
-{runtimeScene.getScene().getVariables().getFromIndex(167).add(1);
-}
-
-{ //Subevents
-gdjs.GameCode.eventsList115(runtimeScene);} //End of subevents
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(166).getAsString() == "C");
 }
 if (isConditionTrue_0) {
@@ -25071,7 +24885,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList116(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList114(runtimeScene);} //End of subevents
 }
 
 }
@@ -25117,7 +24931,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList117(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList115(runtimeScene);} //End of subevents
 }
 
 }
@@ -25163,7 +24977,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList118(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList116(runtimeScene);} //End of subevents
 }
 
 }
@@ -25209,7 +25023,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList119(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList117(runtimeScene);} //End of subevents
 }
 
 }
@@ -25255,7 +25069,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList120(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList118(runtimeScene);} //End of subevents
 }
 
 }
@@ -25301,7 +25115,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList121(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList119(runtimeScene);} //End of subevents
 }
 
 }
@@ -25347,7 +25161,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList122(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList120(runtimeScene);} //End of subevents
 }
 
 }
@@ -25393,7 +25207,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList123(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList121(runtimeScene);} //End of subevents
 }
 
 }
@@ -25439,7 +25253,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList124(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList122(runtimeScene);} //End of subevents
 }
 
 }
@@ -25485,7 +25299,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList125(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList123(runtimeScene);} //End of subevents
 }
 
 }
@@ -25531,7 +25345,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList126(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList124(runtimeScene);} //End of subevents
 }
 
 }
@@ -25577,7 +25391,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList127(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList125(runtimeScene);} //End of subevents
 }
 
 }
@@ -25623,7 +25437,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList128(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList126(runtimeScene);} //End of subevents
 }
 
 }
@@ -25669,7 +25483,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList129(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList127(runtimeScene);} //End of subevents
 }
 
 }
@@ -25715,7 +25529,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList130(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList128(runtimeScene);} //End of subevents
 }
 
 }
@@ -25761,7 +25575,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList131(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList129(runtimeScene);} //End of subevents
 }
 
 }
@@ -25807,7 +25621,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList132(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList130(runtimeScene);} //End of subevents
 }
 
 }
@@ -25853,7 +25667,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList133(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList131(runtimeScene);} //End of subevents
 }
 
 }
@@ -25899,7 +25713,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList134(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList132(runtimeScene);} //End of subevents
 }
 
 }
@@ -25945,7 +25759,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList135(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList133(runtimeScene);} //End of subevents
 }
 
 }
@@ -25991,7 +25805,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList136(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList134(runtimeScene);} //End of subevents
 }
 
 }
@@ -26037,7 +25851,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList137(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList135(runtimeScene);} //End of subevents
 }
 
 }
@@ -26083,7 +25897,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList138(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList136(runtimeScene);} //End of subevents
 }
 
 }
@@ -26129,7 +25943,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList139(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList137(runtimeScene);} //End of subevents
 }
 
 }
@@ -26175,7 +25989,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList140(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList138(runtimeScene);} //End of subevents
 }
 
 }
@@ -26221,7 +26035,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList141(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList139(runtimeScene);} //End of subevents
 }
 
 }
@@ -26267,7 +26081,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList142(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList140(runtimeScene);} //End of subevents
 }
 
 }
@@ -26313,7 +26127,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList143(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList141(runtimeScene);} //End of subevents
 }
 
 }
@@ -26359,7 +26173,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList144(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList142(runtimeScene);} //End of subevents
 }
 
 }
@@ -26405,7 +26219,7 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList145(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList143(runtimeScene);} //End of subevents
 }
 
 }
@@ -26425,13 +26239,13 @@ let isConditionTrue_0 = false;
 }
 
 
-};gdjs.GameCode.eventsList147 = function(runtimeScene) {
+};gdjs.GameCode.eventsList145 = function(runtimeScene) {
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDGemMarkObjects4Objects = Hashtable.newFrom({"GemMark": gdjs.GameCode.GDGemMarkObjects4});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDGemMarkObjects4Objects = Hashtable.newFrom({"GemMark": gdjs.GameCode.GDGemMarkObjects4});
-gdjs.GameCode.eventsList148 = function(runtimeScene) {
+gdjs.GameCode.eventsList146 = function(runtimeScene) {
 
 {
 
@@ -26617,7 +26431,7 @@ gdjs.GameCode.GDGemMarkObjects4.length = 0;
 }
 
 
-};gdjs.GameCode.eventsList149 = function(runtimeScene) {
+};gdjs.GameCode.eventsList147 = function(runtimeScene) {
 
 {
 
@@ -26634,14 +26448,14 @@ if (true)
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList148(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList146(runtimeScene);} //Subevents end.
 }
 }
 
 }
 
 
-};gdjs.GameCode.eventsList150 = function(runtimeScene) {
+};gdjs.GameCode.eventsList148 = function(runtimeScene) {
 
 {
 
@@ -26655,13 +26469,13 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList149(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList147(runtimeScene);} //End of subevents
 }
 
 }
 
 
-};gdjs.GameCode.eventsList151 = function(runtimeScene) {
+};gdjs.GameCode.eventsList149 = function(runtimeScene) {
 
 {
 
@@ -26678,7 +26492,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList152 = function(runtimeScene) {
+};gdjs.GameCode.eventsList150 = function(runtimeScene) {
 
 {
 
@@ -26786,7 +26600,7 @@ if (true)
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList146(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList144(runtimeScene);} //Subevents end.
 }
 }
 
@@ -26796,14 +26610,14 @@ gdjs.GameCode.eventsList146(runtimeScene);} //Subevents end.
 {
 
 
-gdjs.GameCode.eventsList147(runtimeScene);
+gdjs.GameCode.eventsList145(runtimeScene);
 }
 
 
 {
 
 
-gdjs.GameCode.eventsList150(runtimeScene);
+gdjs.GameCode.eventsList148(runtimeScene);
 }
 
 
@@ -26820,13 +26634,13 @@ let isConditionTrue_0 = false;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList151(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList149(runtimeScene);} //End of subevents
 }
 
 }
 
 
-};gdjs.GameCode.eventsList153 = function(runtimeScene) {
+};gdjs.GameCode.eventsList151 = function(runtimeScene) {
 
 {
 
@@ -26840,13 +26654,13 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList152(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList150(runtimeScene);} //End of subevents
 }
 
 }
 
 
-};gdjs.GameCode.eventsList154 = function(runtimeScene) {
+};gdjs.GameCode.eventsList152 = function(runtimeScene) {
 
 {
 
@@ -26923,7 +26737,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList155 = function(runtimeScene) {
+};gdjs.GameCode.eventsList153 = function(runtimeScene) {
 
 {
 
@@ -26940,7 +26754,7 @@ if (isConditionTrue_0) {
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDOffsetButtonObjects2Objects = Hashtable.newFrom({"OffsetButton": gdjs.GameCode.GDOffsetButtonObjects2});
-gdjs.GameCode.eventsList156 = function(runtimeScene) {
+gdjs.GameCode.eventsList154 = function(runtimeScene) {
 
 {
 
@@ -26969,7 +26783,7 @@ let isConditionTrue_0 = false;
 }
 
 
-};gdjs.GameCode.eventsList157 = function(runtimeScene) {
+};gdjs.GameCode.eventsList155 = function(runtimeScene) {
 
 {
 
@@ -26982,7 +26796,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList155(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList153(runtimeScene);} //End of subevents
 }
 
 }
@@ -27009,7 +26823,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList156(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList154(runtimeScene);} //End of subevents
 }
 
 }
@@ -27030,7 +26844,7 @@ gdjs.copyArray(runtimeScene.getObjects("OffsetText"), gdjs.GameCode.GDOffsetText
 }
 
 
-};gdjs.GameCode.eventsList158 = function(runtimeScene) {
+};gdjs.GameCode.eventsList156 = function(runtimeScene) {
 
 {
 
@@ -27112,7 +26926,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList159 = function(runtimeScene) {
+};gdjs.GameCode.eventsList157 = function(runtimeScene) {
 
 {
 
@@ -27307,7 +27121,7 @@ gdjs.copyArray(runtimeScene.getObjects("Turret"), gdjs.GameCode.GDTurretObjects1
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDBulletObjects2Objects = Hashtable.newFrom({"Bullet": gdjs.GameCode.GDBulletObjects2});
-gdjs.GameCode.eventsList160 = function(runtimeScene) {
+gdjs.GameCode.eventsList158 = function(runtimeScene) {
 
 {
 
@@ -27472,7 +27286,7 @@ if (isConditionTrue_0) {
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
-gdjs.GameCode.eventsList161 = function(runtimeScene) {
+gdjs.GameCode.eventsList159 = function(runtimeScene) {
 
 {
 
@@ -27771,6 +27585,646 @@ if (isConditionTrue_0) {
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
 {runtimeScene.getScene().getVariables().getFromIndex(88).add(1);
+}
+}
+
+}
+
+
+};gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
+gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
+gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
+gdjs.GameCode.eventsList160 = function(runtimeScene) {
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
+    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 0 ) {
+        isConditionTrue_0 = true;
+        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
+        ++k;
+    }
+}
+gdjs.GameCode.GDPowerButtonObjects2.length = k;
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 2);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 2);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+}
+}
+
+}
+
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
+    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 1 ) {
+        isConditionTrue_0 = true;
+        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
+        ++k;
+    }
+}
+gdjs.GameCode.GDPowerButtonObjects2.length = k;
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 2);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 2);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+}
+}
+
+}
+
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
+    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 2 ) {
+        isConditionTrue_0 = true;
+        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
+        ++k;
+    }
+}
+gdjs.GameCode.GDPowerButtonObjects2.length = k;
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 2);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 2);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+}
+}
+
+}
+
+
+};gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
+gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
+gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
+gdjs.GameCode.eventsList161 = function(runtimeScene) {
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
+    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 0 ) {
+        isConditionTrue_0 = true;
+        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
+        ++k;
+    }
+}
+gdjs.GameCode.GDPowerButtonObjects2.length = k;
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 3);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 3);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+}
+}
+
+}
+
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
+    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 1 ) {
+        isConditionTrue_0 = true;
+        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
+        ++k;
+    }
+}
+gdjs.GameCode.GDPowerButtonObjects2.length = k;
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 3);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 3);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+}
+}
+
+}
+
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
+    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 2 ) {
+        isConditionTrue_0 = true;
+        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
+        ++k;
+    }
+}
+gdjs.GameCode.GDPowerButtonObjects2.length = k;
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 3);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 3);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
+}
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+}
+}
+}
+}
+}
+if (isConditionTrue_0) {
+{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
 }
 }
 
@@ -27804,7 +28258,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 2);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 4);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -27820,7 +28274,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
 }
 }
 }
@@ -27830,17 +28284,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
 }
 }
 
@@ -27855,7 +28305,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 2);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 4);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -27867,24 +28317,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
 }
 }
 
@@ -27913,7 +28359,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 2);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 4);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -27929,7 +28375,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
 }
 }
 }
@@ -27939,17 +28385,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
 }
 }
 
@@ -27964,7 +28406,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 2);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 4);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -27976,24 +28418,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
 }
 }
 
@@ -28022,7 +28460,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 2);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 4);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28038,7 +28476,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
 }
 }
 }
@@ -28048,17 +28486,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
 }
 }
 
@@ -28073,7 +28507,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 2);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 4);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28085,24 +28519,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(226).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(226).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(23)))));
+{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(214).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Salvo").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(89).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(249).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SalvoRockets").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(21)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(250).setNumber(0);
+{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
 }
 }
 
@@ -28136,7 +28566,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 3);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 5);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28152,7 +28582,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
 }
 }
 }
@@ -28162,13 +28592,17 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
 }
 }
 
@@ -28183,7 +28617,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 3);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 5);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28195,20 +28629,24 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
 }
 }
 
@@ -28237,7 +28675,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 3);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 5);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28253,7 +28691,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
 }
 }
 }
@@ -28263,13 +28701,17 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
 }
 }
 
@@ -28284,7 +28726,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 3);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 5);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28296,20 +28738,24 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
 }
 }
 
@@ -28338,7 +28784,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 3);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 5);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28354,7 +28800,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
 }
 }
 }
@@ -28364,13 +28810,17 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
 }
 }
 
@@ -28385,7 +28835,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 3);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 5);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28397,20 +28847,24 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(227).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(227).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(26)))));
+{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(215).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("LaserDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(24)))));
+{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(90).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
 }
 }
 
@@ -28444,7 +28898,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 4);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 6);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28460,7 +28914,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
 }
 }
 }
@@ -28470,13 +28924,15 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
+{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
+{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
 }
 }
 
@@ -28491,7 +28947,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 4);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 6);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28503,20 +28959,22 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
+{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
+{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
 }
 }
 
@@ -28545,7 +29003,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 4);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 6);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28561,7 +29019,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
 }
 }
 }
@@ -28571,13 +29029,15 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
+{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
+{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
 }
 }
 
@@ -28592,7 +29052,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 4);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 6);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28604,20 +29064,22 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
+{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
+{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
 }
 }
 
@@ -28646,7 +29108,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 4);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 6);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28662,7 +29124,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
 }
 }
 }
@@ -28672,13 +29134,15 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
+{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
+{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
 }
 }
 
@@ -28693,7 +29157,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 4);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 6);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28705,20 +29169,22 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(228).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(228).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(28)))));
+{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(216).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("OverdriveDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(27)))));
+{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(91).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
 }
 }
 
@@ -28752,7 +29218,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 5);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 7);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28768,7 +29234,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
 }
 }
 }
@@ -28778,17 +29244,21 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
+{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
 }
 }
 
@@ -28803,7 +29273,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 5);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 7);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28815,24 +29285,28 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
+{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
 }
 }
 
@@ -28861,7 +29335,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 5);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 7);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28877,7 +29351,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
 }
 }
 }
@@ -28887,17 +29361,21 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
+{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
 }
 }
 
@@ -28912,7 +29390,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 5);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 7);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28924,24 +29402,28 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
+{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
 }
 }
 
@@ -28970,7 +29452,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 5);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 7);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -28986,7 +29468,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
 }
 }
 }
@@ -28996,17 +29478,21 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
+{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
 }
 }
 
@@ -29021,7 +29507,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 5);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 7);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29033,24 +29519,28 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(229).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(229).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(30)))));
+{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(217).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Blower").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(92).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(106).add(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("BlowerPush").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(29)))) * gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("PixelsPerMeter")));
+{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(127).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
+}
+{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
 }
 }
 
@@ -29084,7 +29574,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 6);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 8);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29100,7 +29590,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
 }
 }
 }
@@ -29110,15 +29600,15 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
+{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
 }
 }
 
@@ -29133,7 +29623,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 6);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 8);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29145,22 +29635,22 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
+{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
 }
 }
 
@@ -29189,7 +29679,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 6);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 8);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29205,7 +29695,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
 }
 }
 }
@@ -29215,15 +29705,15 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
+{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
 }
 }
 
@@ -29238,7 +29728,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 6);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 8);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29250,22 +29740,22 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
+{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
 }
 }
 
@@ -29294,7 +29784,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 6);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 8);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29310,7 +29800,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
 }
 }
 }
@@ -29320,15 +29810,15 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
+{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
 }
 }
 
@@ -29343,7 +29833,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 6);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 8);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29355,22 +29845,22 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(230).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(230).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("ShockRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(32)))));
+{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(218).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Shock").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(93).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(109).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
 }
 }
 
@@ -29404,7 +29894,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 7);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 9);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29420,7 +29910,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
 }
 }
 }
@@ -29430,21 +29920,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
+{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
+{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
 }
 }
 
@@ -29459,7 +29941,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 7);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 9);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29471,28 +29953,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
+{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
+{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
 }
 }
 
@@ -29521,7 +29995,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 7);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 9);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29537,7 +30011,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
 }
 }
 }
@@ -29547,21 +30021,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
+{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
+{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
 }
 }
 
@@ -29576,7 +30042,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 7);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 9);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29588,28 +30054,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
+{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
+{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
 }
 }
 
@@ -29638,7 +30096,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 7);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 9);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29654,7 +30112,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
 }
 }
 }
@@ -29664,21 +30122,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
+{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
+{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
 }
 }
 
@@ -29693,7 +30143,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 7);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 9);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29705,28 +30155,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(231).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(231).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(35)))));
+{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(219).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Mortar").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(94).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(111).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MortarShells").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(33)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(112).setNumber(0);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(113).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(172)));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(114).setNumber(Math.min(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(173))));
+{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
 }
 }
 
@@ -29760,7 +30202,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 8);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 10);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29776,7 +30218,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
 }
 }
 }
@@ -29786,15 +30228,17 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
+{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
 }
 }
 
@@ -29809,7 +30253,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 8);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 10);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29821,22 +30265,24 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
+{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
 }
 }
 
@@ -29865,7 +30311,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 8);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 10);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29881,7 +30327,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
 }
 }
 }
@@ -29891,15 +30337,17 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
+{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
 }
 }
 
@@ -29914,7 +30362,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 8);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 10);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29926,22 +30374,24 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
+{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
 }
 }
 
@@ -29970,7 +30420,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 8);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 10);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -29986,7 +30436,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
 }
 }
 }
@@ -29996,15 +30446,17 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
+{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
 }
 }
 
@@ -30019,7 +30471,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 8);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 10);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -30031,22 +30483,24 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(232).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(232).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(38)))));
+{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(220).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Saw").getChild("Duration")));
+{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(95).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(118).setNumber(1);
+{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
+}
+{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
 }
 }
 
@@ -30080,7 +30534,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 9);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 11);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -30096,7 +30550,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
 }
 }
 }
@@ -30106,13 +30560,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
+{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
+{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
 }
 }
 
@@ -30127,7 +30581,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 9);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 11);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -30139,20 +30593,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
+{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
+{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
 }
 }
 
@@ -30181,7 +30635,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 9);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 11);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -30197,7 +30651,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
 }
 }
 }
@@ -30207,13 +30661,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
+{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
+{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
 }
 }
 
@@ -30228,7 +30682,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 9);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 11);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -30240,20 +30694,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
+{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
+{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
 }
 }
 
@@ -30282,7 +30736,7 @@ for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
 gdjs.GameCode.GDPowerButtonObjects2.length = k;
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 9);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 11);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -30298,7 +30752,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
 }
 }
 }
@@ -30308,13 +30762,13 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
+{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
+{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
 }
 }
 
@@ -30329,7 +30783,7 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 9);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 11);
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
@@ -30341,20 +30795,20 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(233).getAsNumber() <= 0);
+{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
 }
 }
 }
 }
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(233).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(41)))));
+{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
 }
-{runtimeScene.getScene().getVariables().getFromIndex(221).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("DrillDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(39)))));
+{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
 }
 {runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
 }
-{runtimeScene.getScene().getVariables().getFromIndex(96).add(1);
+{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
 }
 }
 
@@ -30365,646 +30819,6 @@ if (isConditionTrue_0) {
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
 gdjs.GameCode.eventsList170 = function(runtimeScene) {
-
-{
-
-gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
-    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 0 ) {
-        isConditionTrue_0 = true;
-        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
-        ++k;
-    }
-}
-gdjs.GameCode.GDPowerButtonObjects2.length = k;
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 10);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 10);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
-}
-}
-
-}
-
-
-{
-
-gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
-    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 1 ) {
-        isConditionTrue_0 = true;
-        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
-        ++k;
-    }
-}
-gdjs.GameCode.GDPowerButtonObjects2.length = k;
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 10);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 10);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
-}
-}
-
-}
-
-
-{
-
-gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
-    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 2 ) {
-        isConditionTrue_0 = true;
-        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
-        ++k;
-    }
-}
-gdjs.GameCode.GDPowerButtonObjects2.length = k;
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 10);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 10);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(234).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(234).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("MagnetRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(43)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(222).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Magnet").getChild("Duration")));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(97).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(121).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(123).setNumber(1);
-}
-}
-
-}
-
-
-};gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
-gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
-gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
-gdjs.GameCode.eventsList171 = function(runtimeScene) {
-
-{
-
-gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
-    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 0 ) {
-        isConditionTrue_0 = true;
-        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
-        ++k;
-    }
-}
-gdjs.GameCode.GDPowerButtonObjects2.length = k;
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 11);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num1");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(144).getAsNumber() == 11);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
-}
-}
-
-}
-
-
-{
-
-gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
-    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 1 ) {
-        isConditionTrue_0 = true;
-        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
-        ++k;
-    }
-}
-gdjs.GameCode.GDPowerButtonObjects2.length = k;
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 11);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num2");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(145).getAsNumber() == 11);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
-}
-}
-
-}
-
-
-{
-
-gdjs.copyArray(runtimeScene.getObjects("PowerButton"), gdjs.GameCode.GDPowerButtonObjects2);
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.cursorOnObject(gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects, runtimeScene, true, false);
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-for (var i = 0, k = 0, l = gdjs.GameCode.GDPowerButtonObjects2.length;i<l;++i) {
-    if ( gdjs.GameCode.GDPowerButtonObjects2[i].getVariableNumber(gdjs.GameCode.GDPowerButtonObjects2[i].getVariables().getFromIndex(0)) == 2 ) {
-        isConditionTrue_0 = true;
-        gdjs.GameCode.GDPowerButtonObjects2[k] = gdjs.GameCode.GDPowerButtonObjects2[i];
-        ++k;
-    }
-}
-gdjs.GameCode.GDPowerButtonObjects2.length = k;
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 11);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (gdjs.evtTools.input.getCursorY(runtimeScene, "UI", 0) >= gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ButtonStripY")));
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
-}
-}
-
-}
-
-
-{
-
-
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.input.wasKeyJustPressed(runtimeScene, "Num3");
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(146).getAsNumber() == 11);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(149).getAsString() == "Run");
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(131).getAsNumber() == 0);
-}
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(235).getAsNumber() <= 0);
-}
-}
-}
-}
-}
-if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(235).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowRecharge").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(46)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(223).setNumber(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SlowDuration").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(44)))));
-}
-{runtimeScene.getScene().getVariables().getFromIndex(251).add(1);
-}
-{runtimeScene.getScene().getVariables().getFromIndex(98).add(1);
-}
-}
-
-}
-
-
-};gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
-gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
-gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPowerButtonObjects2Objects = Hashtable.newFrom({"PowerButton": gdjs.GameCode.GDPowerButtonObjects2});
-gdjs.GameCode.eventsList172 = function(runtimeScene) {
 
 {
 
@@ -31323,7 +31137,7 @@ if (isConditionTrue_0) {
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDRamObjects2Objects = Hashtable.newFrom({"Ram": gdjs.GameCode.GDRamObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects2Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects2});
-gdjs.GameCode.eventsList173 = function(runtimeScene) {
+gdjs.GameCode.eventsList171 = function(runtimeScene) {
 
 {
 
@@ -31344,7 +31158,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList174 = function(runtimeScene) {
+};gdjs.GameCode.eventsList172 = function(runtimeScene) {
 
 {
 
@@ -31375,7 +31189,7 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects2);
 }
 
 { //Subevents
-gdjs.GameCode.eventsList173(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList171(runtimeScene);} //End of subevents
 }
 
 }
@@ -31400,7 +31214,7 @@ gdjs.copyArray(runtimeScene.getObjects("Ram"), gdjs.GameCode.GDRamObjects1);
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDRocketObjects2Objects = Hashtable.newFrom({"Rocket": gdjs.GameCode.GDRocketObjects2});
-gdjs.GameCode.eventsList175 = function(runtimeScene) {
+gdjs.GameCode.eventsList173 = function(runtimeScene) {
 
 {
 
@@ -31442,7 +31256,7 @@ gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDBlastObjects4Objects = Hashtable.ne
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDBlastObjects4Objects = Hashtable.newFrom({"Blast": gdjs.GameCode.GDBlastObjects4});
-gdjs.GameCode.eventsList176 = function(runtimeScene) {
+gdjs.GameCode.eventsList174 = function(runtimeScene) {
 
 {
 
@@ -31467,7 +31281,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList177 = function(runtimeScene) {
+};gdjs.GameCode.eventsList175 = function(runtimeScene) {
 
 {
 
@@ -31543,7 +31357,7 @@ gdjs.GameCode.GDBlastObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList176(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList174(runtimeScene);} //End of subevents
 }
 
 }
@@ -31572,7 +31386,7 @@ gdjs.copyArray(gdjs.GameCode.GDRocketObjects3, gdjs.GameCode.GDRocketObjects4);
 }
 
 
-};gdjs.GameCode.eventsList178 = function(runtimeScene) {
+};gdjs.GameCode.eventsList176 = function(runtimeScene) {
 
 {
 
@@ -31591,7 +31405,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList175(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList173(runtimeScene);} //End of subevents
 }
 
 }
@@ -31625,7 +31439,7 @@ if (true) {
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList177(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList175(runtimeScene);} //Subevents end.
 }
 }
 
@@ -31728,7 +31542,7 @@ if (isConditionTrue_0) {
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDLaserBeamObjects2Objects = Hashtable.newFrom({"LaserBeam": gdjs.GameCode.GDLaserBeamObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects2Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects2});
-gdjs.GameCode.eventsList179 = function(runtimeScene) {
+gdjs.GameCode.eventsList177 = function(runtimeScene) {
 
 {
 
@@ -31749,7 +31563,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList180 = function(runtimeScene) {
+};gdjs.GameCode.eventsList178 = function(runtimeScene) {
 
 {
 
@@ -31783,7 +31597,7 @@ gdjs.copyArray(runtimeScene.getObjects("LaserBeam"), gdjs.GameCode.GDLaserBeamOb
 }
 
 { //Subevents
-gdjs.GameCode.eventsList179(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList177(runtimeScene);} //End of subevents
 }
 
 }
@@ -31811,7 +31625,7 @@ gdjs.copyArray(runtimeScene.getObjects("LaserBeam"), gdjs.GameCode.GDLaserBeamOb
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects1Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects1});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects1Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects1});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDBlastObjects1Objects = Hashtable.newFrom({"Blast": gdjs.GameCode.GDBlastObjects1});
-gdjs.GameCode.eventsList181 = function(runtimeScene) {
+gdjs.GameCode.eventsList179 = function(runtimeScene) {
 
 {
 
@@ -31836,7 +31650,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList182 = function(runtimeScene) {
+};gdjs.GameCode.eventsList180 = function(runtimeScene) {
 
 {
 
@@ -31865,14 +31679,14 @@ gdjs.GameCode.GDBlastObjects1.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList181(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList179(runtimeScene);} //End of subevents
 }
 
 }
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDGemPopupObjects1Objects = Hashtable.newFrom({"GemPopup": gdjs.GameCode.GDGemPopupObjects1});
-gdjs.GameCode.eventsList183 = function(runtimeScene) {
+gdjs.GameCode.eventsList181 = function(runtimeScene) {
 
 {
 
@@ -31912,7 +31726,7 @@ gdjs.GameCode.GDGemPopupObjects1.length = 0;
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDShellObjects2Objects = Hashtable.newFrom({"Shell": gdjs.GameCode.GDShellObjects2});
-gdjs.GameCode.eventsList184 = function(runtimeScene) {
+gdjs.GameCode.eventsList182 = function(runtimeScene) {
 
 {
 
@@ -31961,7 +31775,7 @@ gdjs.GameCode.GDShellObjects2.length = 0;
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects3Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects3});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects3Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects3});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDBlastObjects3Objects = Hashtable.newFrom({"Blast": gdjs.GameCode.GDBlastObjects3});
-gdjs.GameCode.eventsList185 = function(runtimeScene) {
+gdjs.GameCode.eventsList183 = function(runtimeScene) {
 
 {
 
@@ -31986,7 +31800,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList186 = function(runtimeScene) {
+};gdjs.GameCode.eventsList184 = function(runtimeScene) {
 
 {
 
@@ -32027,13 +31841,13 @@ gdjs.GameCode.GDBlastObjects3.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList185(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList183(runtimeScene);} //End of subevents
 }
 
 }
 
 
-};gdjs.GameCode.eventsList187 = function(runtimeScene) {
+};gdjs.GameCode.eventsList185 = function(runtimeScene) {
 
 {
 
@@ -32052,7 +31866,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList184(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList182(runtimeScene);} //End of subevents
 }
 
 }
@@ -32084,7 +31898,7 @@ if (true) {
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList186(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList184(runtimeScene);} //Subevents end.
 }
 }
 
@@ -32094,7 +31908,7 @@ gdjs.GameCode.eventsList186(runtimeScene);} //Subevents end.
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDSawBladeObjects2Objects = Hashtable.newFrom({"SawBlade": gdjs.GameCode.GDSawBladeObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDSawBladeObjects4Objects = Hashtable.newFrom({"SawBlade": gdjs.GameCode.GDSawBladeObjects4});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
-gdjs.GameCode.eventsList188 = function(runtimeScene) {
+gdjs.GameCode.eventsList186 = function(runtimeScene) {
 
 {
 
@@ -32168,7 +31982,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList189 = function(runtimeScene) {
+};gdjs.GameCode.eventsList187 = function(runtimeScene) {
 
 {
 
@@ -32216,7 +32030,7 @@ if (true) {
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList188(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList186(runtimeScene);} //Subevents end.
 }
 }
 
@@ -32250,7 +32064,7 @@ if (isConditionTrue_0) {
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDDrillObjects2Objects = Hashtable.newFrom({"Drill": gdjs.GameCode.GDDrillObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects2Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects2});
-gdjs.GameCode.eventsList190 = function(runtimeScene) {
+gdjs.GameCode.eventsList188 = function(runtimeScene) {
 
 {
 
@@ -32271,7 +32085,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList191 = function(runtimeScene) {
+};gdjs.GameCode.eventsList189 = function(runtimeScene) {
 
 {
 
@@ -32306,7 +32120,7 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects2);
 }
 
 { //Subevents
-gdjs.GameCode.eventsList190(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList188(runtimeScene);} //End of subevents
 }
 
 }
@@ -32331,7 +32145,7 @@ gdjs.copyArray(runtimeScene.getObjects("Drill"), gdjs.GameCode.GDDrillObjects1);
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDPulseObjects2Objects = Hashtable.newFrom({"Pulse": gdjs.GameCode.GDPulseObjects2});
-gdjs.GameCode.eventsList192 = function(runtimeScene) {
+gdjs.GameCode.eventsList190 = function(runtimeScene) {
 
 {
 
@@ -32410,7 +32224,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList193 = function(runtimeScene) {
+};gdjs.GameCode.eventsList191 = function(runtimeScene) {
 
 {
 
@@ -32459,7 +32273,7 @@ gdjs.copyArray(runtimeScene.getObjects("SlowTint"), gdjs.GameCode.GDSlowTintObje
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects2Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDBulletObjects2Objects = Hashtable.newFrom({"Bullet": gdjs.GameCode.GDBulletObjects2});
-gdjs.GameCode.eventsList194 = function(runtimeScene) {
+gdjs.GameCode.eventsList192 = function(runtimeScene) {
 
 {
 
@@ -32524,7 +32338,7 @@ gdjs.GameCode.GDBulletObjects2.length = 0;
 }
 
 
-};gdjs.GameCode.eventsList195 = function(runtimeScene) {
+};gdjs.GameCode.eventsList193 = function(runtimeScene) {
 
 {
 
@@ -32553,7 +32367,7 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects2);
 }
 
 { //Subevents
-gdjs.GameCode.eventsList194(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList192(runtimeScene);} //End of subevents
 }
 
 }
@@ -32577,7 +32391,7 @@ gdjs.copyArray(runtimeScene.getObjects("Drone"), gdjs.GameCode.GDDroneObjects1);
 }
 
 
-};gdjs.GameCode.eventsList196 = function(runtimeScene) {
+};gdjs.GameCode.eventsList194 = function(runtimeScene) {
 
 {
 
@@ -38175,7 +37989,7 @@ if (isConditionTrue_0) {
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDSparkObjects3Objects = Hashtable.newFrom({"Spark": gdjs.GameCode.GDSparkObjects3});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCrackObjects4Objects = Hashtable.newFrom({"Crack": gdjs.GameCode.GDCrackObjects4});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCrackObjects3Objects = Hashtable.newFrom({"Crack": gdjs.GameCode.GDCrackObjects3});
-gdjs.GameCode.eventsList197 = function(runtimeScene) {
+gdjs.GameCode.eventsList195 = function(runtimeScene) {
 
 {
 
@@ -38244,7 +38058,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList198 = function(runtimeScene) {
+};gdjs.GameCode.eventsList196 = function(runtimeScene) {
 
 {
 
@@ -38280,13 +38094,13 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList197(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList195(runtimeScene);} //End of subevents
 }
 
 }
 
 
-};gdjs.GameCode.eventsList199 = function(runtimeScene) {
+};gdjs.GameCode.eventsList197 = function(runtimeScene) {
 
 {
 
@@ -38322,7 +38136,7 @@ gdjs.GameCode.GDSparkObjects3.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList198(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList196(runtimeScene);} //End of subevents
 }
 
 }
@@ -38352,7 +38166,7 @@ gdjs.copyArray(gdjs.GameCode.GDBulletObjects2, gdjs.GameCode.GDBulletObjects3);
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDSparkObjects2Objects = Hashtable.newFrom({"Spark": gdjs.GameCode.GDSparkObjects2});
-gdjs.GameCode.eventsList200 = function(runtimeScene) {
+gdjs.GameCode.eventsList198 = function(runtimeScene) {
 
 {
 
@@ -38466,7 +38280,7 @@ if (isConditionTrue_0) {
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects3Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects3});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects3Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects3});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDBlastObjects3Objects = Hashtable.newFrom({"Blast": gdjs.GameCode.GDBlastObjects3});
-gdjs.GameCode.eventsList201 = function(runtimeScene) {
+gdjs.GameCode.eventsList199 = function(runtimeScene) {
 
 {
 
@@ -38492,7 +38306,7 @@ if (isConditionTrue_0) {
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects3Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects3});
-gdjs.GameCode.eventsList202 = function(runtimeScene) {
+gdjs.GameCode.eventsList200 = function(runtimeScene) {
 
 {
 
@@ -38560,7 +38374,7 @@ if (isConditionTrue_0) {
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCrackObjects3Objects = Hashtable.newFrom({"Crack": gdjs.GameCode.GDCrackObjects3});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDGemObjects3Objects = Hashtable.newFrom({"Gem": gdjs.GameCode.GDGemObjects3});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDGemMarkObjects4Objects = Hashtable.newFrom({"GemMark": gdjs.GameCode.GDGemMarkObjects4});
-gdjs.GameCode.eventsList203 = function(runtimeScene) {
+gdjs.GameCode.eventsList201 = function(runtimeScene) {
 
 {
 
@@ -38660,9 +38474,9 @@ if (isConditionTrue_0) {
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDDebrisObjects4Objects = Hashtable.newFrom({"Debris": gdjs.GameCode.GDDebrisObjects4});
-gdjs.GameCode.eventsList204 = function(runtimeScene) {
+gdjs.GameCode.eventsList202 = function(runtimeScene) {
 
-};gdjs.GameCode.eventsList205 = function(runtimeScene) {
+};gdjs.GameCode.eventsList203 = function(runtimeScene) {
 
 {
 
@@ -38697,7 +38511,7 @@ gdjs.GameCode.GDBlastObjects3.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList201(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList199(runtimeScene);} //End of subevents
 }
 
 }
@@ -38730,7 +38544,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList202(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList200(runtimeScene);} //End of subevents
 }
 
 }
@@ -38847,7 +38661,7 @@ gdjs.GameCode.GDGemObjects3.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList203(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList201(runtimeScene);} //End of subevents
 }
 
 }
@@ -38906,7 +38720,7 @@ gdjs.copyArray(gdjs.GameCode.GDCellObjects2, gdjs.GameCode.GDCellObjects3);
 }
 
 
-};gdjs.GameCode.eventsList206 = function(runtimeScene) {
+};gdjs.GameCode.eventsList204 = function(runtimeScene) {
 
 {
 
@@ -38926,14 +38740,14 @@ if (true) {
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList205(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList203(runtimeScene);} //Subevents end.
 }
 }
 
 }
 
 
-};gdjs.GameCode.eventsList207 = function(runtimeScene) {
+};gdjs.GameCode.eventsList205 = function(runtimeScene) {
 
 {
 
@@ -38952,14 +38766,14 @@ gdjs.GameCode.GDCellObjects1.length = k;
 if (isConditionTrue_0) {
 
 { //Subevents
-gdjs.GameCode.eventsList206(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList204(runtimeScene);} //End of subevents
 }
 
 }
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects4Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects4});
-gdjs.GameCode.eventsList208 = function(runtimeScene) {
+gdjs.GameCode.eventsList206 = function(runtimeScene) {
 
 {
 
@@ -38975,7 +38789,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList209 = function(runtimeScene) {
+};gdjs.GameCode.eventsList207 = function(runtimeScene) {
 
 {
 
@@ -39150,13 +38964,13 @@ gdjs.GameCode.GDCellObjects4.length = 0;
 }
 
 { //Subevents
-gdjs.GameCode.eventsList208(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList206(runtimeScene);} //End of subevents
 }
 
 }
 
 
-};gdjs.GameCode.eventsList210 = function(runtimeScene) {
+};gdjs.GameCode.eventsList208 = function(runtimeScene) {
 
 {
 
@@ -39180,7 +38994,7 @@ if (true) {
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList209(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList207(runtimeScene);} //Subevents end.
 }
 }
 
@@ -39212,7 +39026,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList211 = function(runtimeScene) {
+};gdjs.GameCode.eventsList209 = function(runtimeScene) {
 
 {
 
@@ -39254,7 +39068,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList212 = function(runtimeScene) {
+};gdjs.GameCode.eventsList210 = function(runtimeScene) {
 
 {
 
@@ -39361,7 +39175,7 @@ if (isConditionTrue_0) {
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDTowerObjects2Objects = Hashtable.newFrom({"Tower": gdjs.GameCode.GDTowerObjects2});
 gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCellObjects2Objects = Hashtable.newFrom({"Cell": gdjs.GameCode.GDCellObjects2});
-gdjs.GameCode.eventsList213 = function(runtimeScene) {
+gdjs.GameCode.eventsList211 = function(runtimeScene) {
 
 {
 
@@ -39391,7 +39205,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList214 = function(runtimeScene) {
+};gdjs.GameCode.eventsList212 = function(runtimeScene) {
 
 {
 
@@ -39412,7 +39226,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList213(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList211(runtimeScene);} //End of subevents
 }
 
 }
@@ -39455,7 +39269,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList215 = function(runtimeScene) {
+};gdjs.GameCode.eventsList213 = function(runtimeScene) {
 
 {
 
@@ -39471,7 +39285,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList216 = function(runtimeScene) {
+};gdjs.GameCode.eventsList214 = function(runtimeScene) {
 
 {
 
@@ -39496,7 +39310,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList217 = function(runtimeScene) {
+};gdjs.GameCode.eventsList215 = function(runtimeScene) {
 
 {
 
@@ -39528,14 +39342,14 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList216(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList214(runtimeScene);} //End of subevents
 }
 
 }
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDGemPopupObjects3Objects = Hashtable.newFrom({"GemPopup": gdjs.GameCode.GDGemPopupObjects3});
-gdjs.GameCode.eventsList218 = function(runtimeScene) {
+gdjs.GameCode.eventsList216 = function(runtimeScene) {
 
 {
 
@@ -39564,7 +39378,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList217(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList215(runtimeScene);} //End of subevents
 }
 
 }
@@ -39714,7 +39528,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList219 = function(runtimeScene) {
+};gdjs.GameCode.eventsList217 = function(runtimeScene) {
 
 {
 
@@ -39759,7 +39573,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList220 = function(runtimeScene) {
+};gdjs.GameCode.eventsList218 = function(runtimeScene) {
 
 {
 
@@ -39809,7 +39623,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList221 = function(runtimeScene) {
+};gdjs.GameCode.eventsList219 = function(runtimeScene) {
 
 {
 
@@ -39840,7 +39654,7 @@ gdjs.copyArray(runtimeScene.getObjects("GemsResultText"), gdjs.GameCode.GDGemsRe
 }
 
 
-};gdjs.GameCode.eventsList222 = function(runtimeScene) {
+};gdjs.GameCode.eventsList220 = function(runtimeScene) {
 
 {
 
@@ -39941,7 +39755,7 @@ gdjs.copyArray(runtimeScene.getObjects("HintText"), gdjs.GameCode.GDHintTextObje
 }
 
 
-};gdjs.GameCode.eventsList223 = function(runtimeScene) {
+};gdjs.GameCode.eventsList221 = function(runtimeScene) {
 
 {
 
@@ -39970,7 +39784,7 @@ let isConditionTrue_0 = false;
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDSoundButtonObjects2Objects = Hashtable.newFrom({"SoundButton": gdjs.GameCode.GDSoundButtonObjects2});
-gdjs.GameCode.eventsList224 = function(runtimeScene) {
+gdjs.GameCode.eventsList222 = function(runtimeScene) {
 
 {
 
@@ -40033,7 +39847,7 @@ gdjs.copyArray(runtimeScene.getObjects("SoundText"), gdjs.GameCode.GDSoundTextOb
 }
 
 
-};gdjs.GameCode.eventsList225 = function(runtimeScene) {
+};gdjs.GameCode.eventsList223 = function(runtimeScene) {
 
 {
 
@@ -40509,7 +40323,7 @@ let isConditionTrue_0 = false;
 }
 
 
-};gdjs.GameCode.eventsList226 = function(runtimeScene) {
+};gdjs.GameCode.eventsList224 = function(runtimeScene) {
 
 {
 
@@ -40582,7 +40396,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList227 = function(runtimeScene) {
+};gdjs.GameCode.eventsList225 = function(runtimeScene) {
 
 {
 
@@ -40609,7 +40423,7 @@ if (isConditionTrue_0) {
 
 
 };gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDCreditsButtonObjects2Objects = Hashtable.newFrom({"CreditsButton": gdjs.GameCode.GDCreditsButtonObjects2});
-gdjs.GameCode.eventsList228 = function(runtimeScene) {
+gdjs.GameCode.eventsList226 = function(runtimeScene) {
 
 {
 
@@ -40712,7 +40526,7 @@ if (isConditionTrue_0) {
 }
 
 
-};gdjs.GameCode.eventsList229 = function(runtimeScene) {
+};gdjs.GameCode.eventsList227 = function(runtimeScene) {
 
 {
 
@@ -40980,14 +40794,28 @@ gdjs.GameCode.eventsList110(runtimeScene);
 {
 
 
-gdjs.GameCode.eventsList153(runtimeScene);
+gdjs.GameCode.eventsList151(runtimeScene);
 }
 
 
 {
 
 
-gdjs.GameCode.eventsList154(runtimeScene);
+gdjs.GameCode.eventsList152(runtimeScene);
+}
+
+
+{
+
+
+gdjs.GameCode.eventsList155(runtimeScene);
+}
+
+
+{
+
+
+gdjs.GameCode.eventsList156(runtimeScene);
 }
 
 
@@ -41002,20 +40830,6 @@ gdjs.GameCode.eventsList157(runtimeScene);
 
 
 gdjs.GameCode.eventsList158(runtimeScene);
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList159(runtimeScene);
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList160(runtimeScene);
 }
 
 
@@ -41116,6 +40930,20 @@ let isConditionTrue_0 = false;
 {
 
 
+gdjs.GameCode.eventsList159(runtimeScene);
+}
+
+
+{
+
+
+gdjs.GameCode.eventsList160(runtimeScene);
+}
+
+
+{
+
+
 gdjs.GameCode.eventsList161(runtimeScene);
 }
 
@@ -41186,13 +41014,6 @@ gdjs.GameCode.eventsList170(runtimeScene);
 {
 
 
-gdjs.GameCode.eventsList171(runtimeScene);
-}
-
-
-{
-
-
 gdjs.GameCode.eventsList172(runtimeScene);
 }
 
@@ -41200,7 +41021,7 @@ gdjs.GameCode.eventsList172(runtimeScene);
 {
 
 
-gdjs.GameCode.eventsList174(runtimeScene);
+gdjs.GameCode.eventsList176(runtimeScene);
 }
 
 
@@ -41221,14 +41042,14 @@ gdjs.GameCode.eventsList180(runtimeScene);
 {
 
 
-gdjs.GameCode.eventsList182(runtimeScene);
+gdjs.GameCode.eventsList181(runtimeScene);
 }
 
 
 {
 
 
-gdjs.GameCode.eventsList183(runtimeScene);
+gdjs.GameCode.eventsList185(runtimeScene);
 }
 
 
@@ -41249,6 +41070,13 @@ gdjs.GameCode.eventsList189(runtimeScene);
 {
 
 
+gdjs.GameCode.eventsList190(runtimeScene);
+}
+
+
+{
+
+
 gdjs.GameCode.eventsList191(runtimeScene);
 }
 
@@ -41256,21 +41084,7 @@ gdjs.GameCode.eventsList191(runtimeScene);
 {
 
 
-gdjs.GameCode.eventsList192(runtimeScene);
-}
-
-
-{
-
-
 gdjs.GameCode.eventsList193(runtimeScene);
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList195(runtimeScene);
 }
 
 
@@ -41315,7 +41129,7 @@ gdjs.copyArray(runtimeScene.getObjects("SlowTint"), gdjs.GameCode.GDSlowTintObje
 {
 
 
-gdjs.GameCode.eventsList196(runtimeScene);
+gdjs.GameCode.eventsList194(runtimeScene);
 }
 
 
@@ -41347,7 +41161,7 @@ if (true) {
 }
 
 { //Subevents: 
-gdjs.GameCode.eventsList199(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList197(runtimeScene);} //Subevents end.
 }
 }
 
@@ -41357,14 +41171,28 @@ gdjs.GameCode.eventsList199(runtimeScene);} //Subevents end.
 {
 
 
-gdjs.GameCode.eventsList200(runtimeScene);
+gdjs.GameCode.eventsList198(runtimeScene);
 }
 
 
 {
 
 
-gdjs.GameCode.eventsList207(runtimeScene);
+gdjs.GameCode.eventsList205(runtimeScene);
+}
+
+
+{
+
+
+gdjs.GameCode.eventsList208(runtimeScene);
+}
+
+
+{
+
+
+gdjs.GameCode.eventsList209(runtimeScene);
 }
 
 
@@ -41372,20 +41200,6 @@ gdjs.GameCode.eventsList207(runtimeScene);
 
 
 gdjs.GameCode.eventsList210(runtimeScene);
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList211(runtimeScene);
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList212(runtimeScene);
 }
 
 
@@ -41408,7 +41222,7 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects1);
 }
 
 { //Subevents
-gdjs.GameCode.eventsList214(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList212(runtimeScene);} //End of subevents
 }
 
 }
@@ -41423,7 +41237,7 @@ isConditionTrue_0 = gdjs.evtTools.runtimeScene.sceneJustBegins(runtimeScene);
 if (isConditionTrue_0) {
 
 { //Subevents
-gdjs.GameCode.eventsList215(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList213(runtimeScene);} //End of subevents
 }
 
 }
@@ -41443,7 +41257,7 @@ let isConditionTrue_0 = false;
 if (true) {
 
 { //Subevents: 
-gdjs.GameCode.eventsList218(runtimeScene);} //Subevents end.
+gdjs.GameCode.eventsList216(runtimeScene);} //Subevents end.
 }
 }
 
@@ -41462,7 +41276,7 @@ if (isConditionTrue_0) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList219(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList217(runtimeScene);} //End of subevents
 }
 
 }
@@ -41498,14 +41312,14 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.GameCode.eventsList220(runtimeScene);
+gdjs.GameCode.eventsList218(runtimeScene);
 }
 
 
 {
 
 
-gdjs.GameCode.eventsList221(runtimeScene);
+gdjs.GameCode.eventsList219(runtimeScene);
 }
 
 
@@ -41646,7 +41460,6 @@ if (isConditionTrue_0) {
 let isConditionTrue_0 = false;
 {
 gdjs.copyArray(runtimeScene.getObjects("Ground"), gdjs.GameCode.GDGroundObjects1);
-gdjs.copyArray(runtimeScene.getObjects("Hills"), gdjs.GameCode.GDHillsObjects1);
 gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects1);
 {gdjs.evtTools.camera.setCameraX(runtimeScene, (( gdjs.GameCode.GDTowerObjects1.length === 0 ) ? 0 :gdjs.GameCode.GDTowerObjects1[0].getPointX("")) + gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("CameraLead")), "", 0);
 }
@@ -41659,14 +41472,6 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects1);
     gdjs.GameCode.GDGroundObjects1[i].setXOffset(gdjs.evtTools.camera.getCameraX(runtimeScene, "", 0) - 270);
 }
 }
-{for(var i = 0, len = gdjs.GameCode.GDHillsObjects1.length ;i < len;++i) {
-    gdjs.GameCode.GDHillsObjects1[i].setPosition(gdjs.evtTools.camera.getCameraX(runtimeScene, "", 0) - 270,gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")) + 20 - 260);
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDHillsObjects1.length ;i < len;++i) {
-    gdjs.GameCode.GDHillsObjects1[i].setXOffset(gdjs.evtTools.camera.getCameraX(runtimeScene, "", 0) * 0.3);
-}
-}
 }
 
 }
@@ -41675,29 +41480,7 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects1);
 {
 
 
-let isConditionTrue_0 = false;
-isConditionTrue_0 = false;
-isConditionTrue_0 = gdjs.evtTools.runtimeScene.sceneJustBegins(runtimeScene);
-if (isConditionTrue_0) {
-isConditionTrue_0 = false;
-{isConditionTrue_0 = (gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("ShowFarLayer")) == 0);
-}
-}
-if (isConditionTrue_0) {
-gdjs.copyArray(runtimeScene.getObjects("Hills"), gdjs.GameCode.GDHillsObjects1);
-{for(var i = 0, len = gdjs.GameCode.GDHillsObjects1.length ;i < len;++i) {
-    gdjs.GameCode.GDHillsObjects1[i].hide();
-}
-}
-}
-
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList222(runtimeScene);
+gdjs.GameCode.eventsList220(runtimeScene);
 }
 
 
@@ -41759,9 +41542,23 @@ for(var i = 0, len = gdjs.GameCode.GDCreditsTextObjects1.length ;i < len;++i) {
 }
 
 { //Subevents
-gdjs.GameCode.eventsList223(runtimeScene);} //End of subevents
+gdjs.GameCode.eventsList221(runtimeScene);} //End of subevents
 }
 
+}
+
+
+{
+
+
+gdjs.GameCode.eventsList222(runtimeScene);
+}
+
+
+{
+
+
+gdjs.GameCode.eventsList223(runtimeScene);
 }
 
 
@@ -41783,20 +41580,6 @@ gdjs.GameCode.eventsList225(runtimeScene);
 
 
 gdjs.GameCode.eventsList226(runtimeScene);
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList227(runtimeScene);
-}
-
-
-{
-
-
-gdjs.GameCode.eventsList228(runtimeScene);
 }
 
 
@@ -42039,12 +41822,6 @@ gdjs.GameCode.GDGroundObjects3.length = 0;
 gdjs.GameCode.GDGroundObjects4.length = 0;
 gdjs.GameCode.GDGroundObjects5.length = 0;
 gdjs.GameCode.GDGroundObjects6.length = 0;
-gdjs.GameCode.GDHillsObjects1.length = 0;
-gdjs.GameCode.GDHillsObjects2.length = 0;
-gdjs.GameCode.GDHillsObjects3.length = 0;
-gdjs.GameCode.GDHillsObjects4.length = 0;
-gdjs.GameCode.GDHillsObjects5.length = 0;
-gdjs.GameCode.GDHillsObjects6.length = 0;
 gdjs.GameCode.GDSkyObjects1.length = 0;
 gdjs.GameCode.GDSkyObjects2.length = 0;
 gdjs.GameCode.GDSkyObjects3.length = 0;
@@ -42178,7 +41955,7 @@ gdjs.GameCode.GDCreditsTextObjects4.length = 0;
 gdjs.GameCode.GDCreditsTextObjects5.length = 0;
 gdjs.GameCode.GDCreditsTextObjects6.length = 0;
 
-gdjs.GameCode.eventsList229(runtimeScene);
+gdjs.GameCode.eventsList227(runtimeScene);
 gdjs.GameCode.GDTowerObjects1.length = 0;
 gdjs.GameCode.GDTowerObjects2.length = 0;
 gdjs.GameCode.GDTowerObjects3.length = 0;
@@ -42413,12 +42190,6 @@ gdjs.GameCode.GDGroundObjects3.length = 0;
 gdjs.GameCode.GDGroundObjects4.length = 0;
 gdjs.GameCode.GDGroundObjects5.length = 0;
 gdjs.GameCode.GDGroundObjects6.length = 0;
-gdjs.GameCode.GDHillsObjects1.length = 0;
-gdjs.GameCode.GDHillsObjects2.length = 0;
-gdjs.GameCode.GDHillsObjects3.length = 0;
-gdjs.GameCode.GDHillsObjects4.length = 0;
-gdjs.GameCode.GDHillsObjects5.length = 0;
-gdjs.GameCode.GDHillsObjects6.length = 0;
 gdjs.GameCode.GDSkyObjects1.length = 0;
 gdjs.GameCode.GDSkyObjects2.length = 0;
 gdjs.GameCode.GDSkyObjects3.length = 0;

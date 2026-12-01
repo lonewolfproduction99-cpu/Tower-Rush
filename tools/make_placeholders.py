@@ -23,6 +23,9 @@ OWNER_BG = os.path.join(ROOT, "art", "backgrounds")
 
 def save(img, name):
     os.makedirs(OUT, exist_ok=True)
+    third = os.path.join(ROOT, "art", "third_party", "game")
+    if os.path.exists(os.path.join(third, name.replace(".png", "_0.png"))):
+        return  # replaced by human-made animation frames (power_blast_0.png ...)
     if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles", "third_party/game")):
         return  # the owner's own art (art/backgrounds/) is used instead; build_project.py copies it in
     img.save(os.path.join(OUT, name))
@@ -93,7 +96,7 @@ def muzzle():
     return im
 
 
-TILE_COLORS = {"stone": (128, 116, 104), "hard": (82, 86, 102), "concrete": (150, 150, 146), "metal": (120, 70, 50),
+TILE_COLORS = {"stone": (128, 116, 104), "concrete": (150, 150, 146), "metal": (120, 70, 50),
                "glass": (63, 86, 92), "wood": (140, 99, 58),
                "explosive": (200, 50, 40), "fracture": (190, 150, 100), "reinforced": (70, 64, 70),
                "growth": (70, 150, 60), "core": (150, 230, 90)}
@@ -183,58 +186,8 @@ def crack(stage):
 
 # ------------------------------------------------------------------ example formation art (PLACEHOLDERS)
 # Stand-ins for the owner's pixel art, to show the "draw a whole object" pipeline (tools/import_formations.py).
-def ruin():
-    """A ruined two-storey building, 120 x 252, open ground floor 7 cells (84 px) high."""
-    w, h = 120, 252
-    im, mp = rgba(w, h), Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d, m = ImageDraw.Draw(im), ImageDraw.Draw(mp)
-    conc, conc_d, conc_l = (150, 150, 146, 255), (104, 104, 100, 255), (178, 176, 168, 255)
-    grey, red = (128, 128, 128, 255), (255, 0, 0, 255)
-    # back wall (right) full height with a jagged top
-    d.rectangle([108, 40, 119, 251], fill=conc_d)
-    m.rectangle([108, 40, 119, 251], fill=grey)
-    # front wall (left): broken at the bottom (rubble gap 4 cells high), jagged top
-    d.rectangle([0, 72, 11, 203], fill=conc)
-    m.rectangle([0, 72, 11, 203], fill=grey)
-    # floor slabs (metal-reinforced): above the ground floor and between storeys
-    for y in (156, 84):
-        d.rectangle([0, y, 119, y + 11], fill=(110, 76, 58, 255))
-        d.line([(0, y + 5), (119, y + 5)], fill=(70, 40, 30, 255))
-        m.rectangle([0, y, 119, y + 11], fill=red)
-    # upper storey walls with window holes
-    d.rectangle([12, 96, 107, 155], fill=conc_l)
-    m.rectangle([12, 96, 107, 155], fill=grey)
-    for x in (24, 60):
-        d.rectangle([x, 108, x + 23, 143], fill=(0, 0, 0, 0))
-        m.rectangle([x, 108, x + 23, 143], fill=(0, 0, 0, 0))
-    # jagged broken top
-    for x in range(0, w, 12):
-        top = 40 + (x * 37 % 48)
-        d.rectangle([x, 30, x + 11, top], fill=(0, 0, 0, 0))
-        m.rectangle([x, 30, x + 11, top], fill=(0, 0, 0, 0))
-    d.rectangle([0, 0, w - 1, 39], fill=(0, 0, 0, 0))
-    m.rectangle([0, 0, w - 1, 39], fill=(0, 0, 0, 0))
-    # rubble pile at the foot of the front wall
-    d.polygon([(0, 251), (0, 230), (8, 222), (18, 236), (22, 251)], fill=(120, 116, 108, 255))
-    m.polygon([(0, 251), (0, 230), (8, 222), (18, 236), (22, 251)], fill=grey)
-    # cracks and grime
-    rnd = random.Random(11)
-    for _ in range(140):
-        x, y = rnd.randint(0, w - 1), rnd.randint(0, h - 1)
-        if im.getpixel((x, y))[3]:
-            d.point((x, y), fill=(90, 88, 84, 255))
-    return im, mp
 
 
-def boulder():
-    """A 72 x 48 boulder, all stone."""
-    im = rgba(72, 48)
-    d = ImageDraw.Draw(im)
-    d.polygon([(4, 47), (0, 30), (10, 12), (28, 2), (50, 4), (66, 16), (71, 34), (66, 47)],
-              fill=(132, 118, 98, 255), outline=(70, 60, 48, 255))
-    d.polygon([(14, 16), (28, 8), (44, 10), (30, 20)], fill=(166, 150, 126, 255))
-    d.line([(30, 24), (40, 34), (38, 44)], fill=(80, 68, 54, 255))
-    return im
 
 
 def debris():
@@ -304,23 +257,6 @@ def ground():
     return im
 
 
-def hills():
-    w, h = 256, 260
-    im = rgba(w, h)
-    d = ImageDraw.Draw(im)
-    pts = [(0, h)]
-    for x in range(0, w + 1, 8):
-        y = 120 + 40 * math.sin(x / w * 2 * math.pi) + 22 * math.sin(x / w * 6 * math.pi + 1)
-        pts.append((x, int(y) // 4 * 4))
-    pts.append((w, h))
-    d.polygon(pts, fill=(176, 120, 96, 255))
-    pts2 = [(0, h)]
-    for x in range(0, w + 1, 8):
-        y = 180 + 26 * math.sin(x / w * 4 * math.pi + 2)
-        pts2.append((x, int(y) // 4 * 4))
-    pts2.append((w, h))
-    d.polygon(pts2, fill=(150, 98, 80, 255))
-    return im
 
 
 GEM_COLORS = {"common": ((90, 220, 110), (40, 120, 60)), "rare": ((80, 170, 255), (30, 70, 160)),
@@ -487,7 +423,6 @@ def main():
     for k in GEM_COLORS:
         save(gem(k, 12), "gem_%s.png" % k)
         save(gem(k, 8), "gem_mark_%s.png" % k)
-    save(hills(), "hills.png")
     save(button(240, 72, (230, 170, 60, 255), (110, 70, 20, 255)), "button.png")
     save(button(150, 50, (60, 70, 90, 220), (20, 24, 34, 255)), "button_small.png")
     save(warning_edge(), "warning_edge.png")

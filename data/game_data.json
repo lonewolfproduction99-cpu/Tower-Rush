@@ -22,7 +22,6 @@
     "PixelsPerMeter": 10,
     "MaxFrameTime": 0.05,
     "TestFormation": -1,
-    "ShowFarLayer": 0,
     "PartialHP": 1,
     "EasyStart": 2,
     "EasyLaneShots": 40,
@@ -57,13 +56,6 @@
       "Tile": "tile_stone.png",
       "MapColor": "#8c7a64",
       "DebrisColor": "150;136;120"
-    },
-    "Hardstone": {
-      "Char": "H",
-      "HP": 3,
-      "Tile": "tile_hard.png",
-      "MapColor": "#3c4664",
-      "DebrisColor": "100;104;120"
     },
     "Concrete": {
       "Char": "C",

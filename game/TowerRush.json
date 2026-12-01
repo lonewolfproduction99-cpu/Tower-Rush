@@ -206,14 +206,6 @@
     "userAdded": true
    },
    {
-    "file": "assets/hills.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "hills.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
     "file": "assets/muzzle_flash.png",
     "kind": "image",
     "metadata": "",
@@ -242,14 +234,6 @@
     "kind": "image",
     "metadata": "",
     "name": "panel_solid.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
-    "file": "assets/power_blast.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "power_blast.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -430,14 +414,6 @@
     "userAdded": true
    },
    {
-    "file": "assets/power_drone.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "power_drone.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
     "file": "assets/power_drone_0.png",
     "kind": "image",
     "metadata": "",
@@ -558,14 +534,6 @@
     "userAdded": true
    },
    {
-    "file": "assets/spark.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "spark.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
     "file": "assets/spark_0.png",
     "kind": "image",
     "metadata": "",
@@ -658,14 +626,6 @@
     "kind": "image",
     "metadata": "",
     "name": "tile_growth.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
-    "file": "assets/tile_hard.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "tile_hard.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -1136,11 +1096,6 @@
      "value": -1
     },
     {
-     "name": "ShowFarLayer",
-     "type": "number",
-     "value": 0
-    },
-    {
      "name": "PartialHP",
      "type": "number",
      "value": 1
@@ -1304,37 +1259,6 @@
        "name": "DebrisColor",
        "type": "string",
        "value": "150;136;120"
-      }
-     ]
-    },
-    {
-     "name": "Hardstone",
-     "type": "structure",
-     "children": [
-      {
-       "name": "Char",
-       "type": "string",
-       "value": "H"
-      },
-      {
-       "name": "HP",
-       "type": "number",
-       "value": 3
-      },
-      {
-       "name": "Tile",
-       "type": "string",
-       "value": "tile_hard.png"
-      },
-      {
-       "name": "MapColor",
-       "type": "string",
-       "value": "#3c4664"
-      },
-      {
-       "name": "DebrisColor",
-       "type": "string",
-       "value": "100;104;120"
       }
      ]
     },
@@ -9754,22 +9678,6 @@
     {
      "angle": 0,
      "customSize": true,
-     "height": 260,
-     "width": 540,
-     "layer": "",
-     "locked": false,
-     "name": "Hills",
-     "persistentUuid": "c47ae843-382d-5d20-94bf-f5e9045044fc",
-     "x": 0,
-     "y": 560,
-     "zOrder": -10,
-     "numberProperties": [],
-     "stringProperties": [],
-     "initialVariables": []
-    },
-    {
-     "angle": 0,
-     "customSize": true,
      "height": 162,
      "width": 540,
      "layer": "",
@@ -13401,18 +13309,6 @@
     },
     {
      "assetStoreId": "",
-     "name": "Hills",
-     "persistentUuid": "eed1dbae-295a-5a35-8165-ea1e12e768cc",
-     "type": "TiledSpriteObject::TiledSprite",
-     "variables": [],
-     "effects": [],
-     "behaviors": [],
-     "texture": "hills.png",
-     "width": 540,
-     "height": 260
-    },
-    {
-     "assetStoreId": "",
      "name": "Sky",
      "persistentUuid": "c1a56174-73e3-5bac-add4-134784bae4fb",
      "type": "Sprite",
@@ -14301,9 +14197,6 @@
      },
      {
       "objectName": "Ground"
-     },
-     {
-      "objectName": "Hills"
      },
      {
       "objectName": "Sky"
@@ -52354,7 +52247,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "OBSTACLE GENERATOR - owns: NextFormationX, FormationCount, FormationIndex, Shape, ShapeW, ShapeRows, SpawnX, Idx, Col, Row, Ch, CellsSpawned.\nFormations are text grids in the global variable Formations (one string per formation, rows separated by |, top row first, the bottom row sits on the ground). Each character is a cell: a material's Char (# Stone, H Hardstone, C Concrete, M Metal, G Glass, W Wood), . empty. A lower-case letter is a partly drawn square of that material: Tuning.PartialHP (1) shot whatever the material.\nCell is a 12 x 12 tiled sprite. Text-grid formations show their material's tile; art formations (Texture set, made by tools/import_formations.py from whole pixel-art pictures) show their own 12 x 12 slice of the picture: the cell's X/Y offset is its column/row times 12."
+     "comment": "OBSTACLE GENERATOR - owns: NextFormationX, FormationCount, FormationIndex, Shape, ShapeW, ShapeRows, SpawnX, Idx, Col, Row, Ch, CellsSpawned.\nFormations are text grids in the global variable Formations (one string per formation, rows separated by |, top row first, the bottom row sits on the ground). Each character is a cell: a material's Char (# Stone, C Concrete, M Metal, G Glass, W Wood, ...), . empty. A lower-case letter is a partly drawn square of that material: Tuning.PartialHP (1) shot whatever the material.\nCell is a 12 x 12 tiled sprite. Text-grid formations show their material's tile; art formations (Texture set, made by tools/import_formations.py from whole pixel-art pictures) show their own 12 x 12 slice of the picture: the cell's X/Y offset is its column/row times 12."
     },
     {
      "type": "BuiltinCommonInstructions::Group",
@@ -52931,382 +52824,6 @@
                "parameters": [
                 "Cell",
                 "tile_stone.png",
-                ""
-               ]
-              }
-             ],
-             "events": []
-            },
-            {
-             "type": "BuiltinCommonInstructions::Standard",
-             "conditions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "NumberVariable"
-               },
-               "parameters": [
-                "FormationArt",
-                "=",
-                "1"
-               ]
-              }
-             ],
-             "actions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "SetNumberObjectVariable"
-               },
-               "parameters": [
-                "Cell",
-                "SliceX",
-                "=",
-                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
-               ]
-              },
-              {
-               "type": {
-                "inverted": false,
-                "value": "SetNumberObjectVariable"
-               },
-               "parameters": [
-                "Cell",
-                "SliceY",
-                "=",
-                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
-               ]
-              }
-             ],
-             "events": []
-            }
-           ]
-          },
-          {
-           "type": "BuiltinCommonInstructions::Standard",
-           "conditions": [
-            {
-             "type": {
-              "inverted": false,
-              "value": "StringVariable"
-             },
-             "parameters": [
-              "Ch",
-              "=",
-              "\"H\""
-             ]
-            }
-           ],
-           "actions": [
-            {
-             "type": {
-              "inverted": false,
-              "value": "Create"
-             },
-             "parameters": [
-              "",
-              "Cell",
-              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
-              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
-              "\"\""
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetStringObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "Material",
-              "=",
-              "\"Hardstone\""
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "MaxHP",
-              "=",
-              "GlobalVariable(Materials.Hardstone.HP)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "HP",
-              "=",
-              "GlobalVariable(Materials.Hardstone.HP)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "Batch",
-              "=",
-              "Variable(FormationCount)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "FormIdx",
-              "=",
-              "Variable(FormationIndex)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetZOrder"
-             },
-             "parameters": [
-              "Cell",
-              "=",
-              "10"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberVariable"
-             },
-             "parameters": [
-              "CellsSpawned",
-              "+",
-              "1"
-             ]
-            }
-           ],
-           "events": [
-            {
-             "type": "BuiltinCommonInstructions::Standard",
-             "conditions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "NumberVariable"
-               },
-               "parameters": [
-                "FormationArt",
-                "=",
-                "0"
-               ]
-              }
-             ],
-             "actions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "TiledSpriteObject::SetImageFromResource"
-               },
-               "parameters": [
-                "Cell",
-                "tile_hard.png",
-                ""
-               ]
-              }
-             ],
-             "events": []
-            },
-            {
-             "type": "BuiltinCommonInstructions::Standard",
-             "conditions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "NumberVariable"
-               },
-               "parameters": [
-                "FormationArt",
-                "=",
-                "1"
-               ]
-              }
-             ],
-             "actions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "SetNumberObjectVariable"
-               },
-               "parameters": [
-                "Cell",
-                "SliceX",
-                "=",
-                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
-               ]
-              },
-              {
-               "type": {
-                "inverted": false,
-                "value": "SetNumberObjectVariable"
-               },
-               "parameters": [
-                "Cell",
-                "SliceY",
-                "=",
-                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
-               ]
-              }
-             ],
-             "events": []
-            }
-           ]
-          },
-          {
-           "type": "BuiltinCommonInstructions::Standard",
-           "conditions": [
-            {
-             "type": {
-              "inverted": false,
-              "value": "StringVariable"
-             },
-             "parameters": [
-              "Ch",
-              "=",
-              "\"h\""
-             ]
-            }
-           ],
-           "actions": [
-            {
-             "type": {
-              "inverted": false,
-              "value": "Create"
-             },
-             "parameters": [
-              "",
-              "Cell",
-              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
-              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
-              "\"\""
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetStringObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "Material",
-              "=",
-              "\"Hardstone\""
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "MaxHP",
-              "=",
-              "GlobalVariable(Tuning.PartialHP)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "HP",
-              "=",
-              "GlobalVariable(Tuning.PartialHP)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "Batch",
-              "=",
-              "Variable(FormationCount)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberObjectVariable"
-             },
-             "parameters": [
-              "Cell",
-              "FormIdx",
-              "=",
-              "Variable(FormationIndex)"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetZOrder"
-             },
-             "parameters": [
-              "Cell",
-              "=",
-              "10"
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberVariable"
-             },
-             "parameters": [
-              "CellsSpawned",
-              "+",
-              "1"
-             ]
-            }
-           ],
-           "events": [
-            {
-             "type": "BuiltinCommonInstructions::Standard",
-             "conditions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "NumberVariable"
-               },
-               "parameters": [
-                "FormationArt",
-                "=",
-                "0"
-               ]
-              }
-             ],
-             "actions": [
-              {
-               "type": {
-                "inverted": false,
-                "value": "TiledSpriteObject::SetImageFromResource"
-               },
-               "parameters": [
-                "Cell",
-                "tile_hard.png",
                 ""
                ]
               }
@@ -85526,7 +85043,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "CAMERA AND HUD - reads the other systems' variables, owns nothing else.\nThe camera follows the tower horizontally with the tower in the left part of the screen (Tuning.CameraLead), so the next formations are visible. The ground and far hills are tiled sprites that follow the camera."
+     "comment": "CAMERA AND HUD - reads the other systems' variables, owns nothing else.\nThe camera follows the tower horizontally with the tower in the left part of the screen (Tuning.CameraLead), so the next formations are visible. The ground is a tiled sprite that follows the camera."
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -85555,7 +85072,7 @@
         "textG": 0,
         "textR": 0
        },
-       "comment": "Ground and far layer cover the screen and slide their picture: the ground moves with the world, the far layer at 30 % (parallax). Any image width tiles seamlessly."
+       "comment": "The ground covers the screen and slides its picture with the world. Any image width tiles seamlessly."
       },
       {
        "type": {
@@ -85579,79 +85096,6 @@
         "Ground",
         "=",
         "CameraX(\"\", 0) - 270"
-       ]
-      },
-      {
-       "type": {
-        "inverted": false,
-        "value": "SetXY"
-       },
-       "parameters": [
-        "Hills",
-        "=",
-        "CameraX(\"\", 0) - 270",
-        "=",
-        "GlobalVariable(Tuning.GroundY) + 20 - 260"
-       ]
-      },
-      {
-       "type": {
-        "inverted": false,
-        "value": "TiledSpriteObject::XOffset"
-       },
-       "parameters": [
-        "Hills",
-        "=",
-        "CameraX(\"\", 0) * 0.3"
-       ]
-      }
-     ],
-     "events": []
-    },
-    {
-     "type": "BuiltinCommonInstructions::Comment",
-     "color": {
-      "b": 109,
-      "g": 230,
-      "r": 255,
-      "textB": 0,
-      "textG": 0,
-      "textR": 0
-     },
-     "comment": "Tuning.ShowFarLayer = 0 hides the scrolling far skyline (when the sky picture has its own)."
-    },
-    {
-     "type": "BuiltinCommonInstructions::Standard",
-     "conditions": [
-      {
-       "type": {
-        "inverted": false,
-        "value": "SceneJustBegins"
-       },
-       "parameters": [
-        ""
-       ]
-      },
-      {
-       "type": {
-        "inverted": false,
-        "value": "BuiltinCommonInstructions::CompareNumbers"
-       },
-       "parameters": [
-        "GlobalVariable(Tuning.ShowFarLayer)",
-        "=",
-        "0"
-       ]
-      }
-     ],
-     "actions": [
-      {
-       "type": {
-        "inverted": false,
-        "value": "Hide"
-       },
-       "parameters": [
-        "Hills"
        ]
       }
      ],

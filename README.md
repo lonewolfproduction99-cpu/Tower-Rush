@@ -32,7 +32,7 @@ All gameplay is **native GDevelop events**, with no JavaScript blocks. Each syst
 | `ObstacleGrid` | CellsDestroyed + Cell variables | breaks every cell whose HP reached 0 (from any weapon): gem release, debris; hit flash, sparks |
 | `GemSystem` | RunGems, TotalGems, GemsCollected, GemsLost, GemsSaved | loose gems: fall, bounce, pickup radius, collection, saved total |
 | `CloudController` | CloudX, CloudGap | the pursuing cloud, catching the tower |
-| `CameraAndHUD` | — (reads only) | camera follow, ground and hills, HUD, warning |
+| `CameraAndHUD` | — (reads only) | camera follow, ground, HUD, warning |
 
 Only the system that owns a variable writes to it. The others only read it.
 
@@ -92,14 +92,13 @@ Keep each file name and pixel size and the project needs no change. The files ar
 |---|---|---|
 | `tower_0.png`, `tower_1.png` | 60 × 96 | origin bottom-centre (30, 96); collision mask x 8 to the front of the tracks (measured from the art), y 16–96; turret mount point `TurretMount` (18, 10) by default, movable; two track frames |
 | `turret.png` | any (now 36 × 7, mishonis's barrel) | barrel points right; the pivot is the left end at mid-height, the muzzle 34 px from it (the 44 × 16 placeholder pivots at (8, 8)) |
-| `tile_stone.png`, `tile_hard.png`, `tile_concrete.png`, `tile_metal.png` | 12 × 12 | material tiles for text-grid formations |
+| `tile_<material>.png` | 12 × 12 | material tiles (the owner's, in `art/tiles/`) |
 | `crack_1.png`, `crack_2.png` | 12 × 12 | transparent crack overlays (damaged, badly damaged), shared by all materials |
 | `art/formations/*.png` | any | whole destructible objects: see [art/formations/README.md](art/formations/README.md) |
 | `bullet.png` | 12 × 4 | origin at the tip (11, 2) |
 | `muzzle_flash.png` | any (now 24 × 12) | origin at its left end, mid-height |
 | `cloud_0..2.png` | 600 × 960 | origin at the right edge (600, 0); the right edge is the deadly front |
 | `sky.png` | 540 × 960 | the whole screen; doesn't move (its own layer `Sky`) |
-| `hills.png` | any width × any height (540 × 300 suggested) | far skyline; repeats sideways, scrolls at 30 % (parallax); its bottom 20 px sit behind the ground |
 | `ground.png` | any width × 160 (128 × 160 suggested) | the strip the tower drives on; its top edge is the ground line; repeats sideways |
 | `crosshair.png` | 32 × 32 | centred |
 
@@ -127,7 +126,7 @@ No generative AI is used in the game's art or sound. Each file is one of:
 - CC BY needs credit: the in-game **CREDITS** button (game-over screen) lists every author and licence.
 - Sounds play from the `AudioSystem` events: each listens to a counter another system keeps (shots, broken pieces, blasts, gems, level-ups, regions, each power's `Used_<Power>`). The **SOUND** button in the top bar mutes everything (saved). Test: `audio` (6 checks).
 
-Still code-drawn (no fitting human-made art found): the gas cloud, cracks, debris chips, the far hills layer, the ram plough, the saw blade, the drill, the mortar shell, the magnet ring, the regrowth seed, the bullet tracer, the panels and buttons, and plain colour shapes (XP bar, recharge shade, warning edge, slow tint).
+Still code-drawn (no fitting human-made art found): the gas cloud, cracks, debris chips, the ram plough, the saw blade, the drill, the mortar shell, the magnet ring, the regrowth seed, the bullet tracer, the panels and buttons, and plain colour shapes (XP bar, recharge shade, warning edge, slow tint).
 
 Slicing your own drawings into cells (`tools/import_formations.py`) only cuts and copies your pixels. It doesn't generate or change any art.
 

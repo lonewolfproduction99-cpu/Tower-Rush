@@ -180,7 +180,7 @@ def tune(key):
 V = "Variable(%s)".__mod__
 
 
-# The owner's backgrounds (art/backgrounds/sky.png, hills.png, ground.png) replace the placeholders.
+# The owner's backgrounds (art/backgrounds/sky.png, ground.png) replace the placeholders.
 # The owner's tower (art/tower/tower_0.png, tower_1.png, ... and turret.png) likewise.
 # ... and the owner's material tiles (art/tiles/tile_<material>.png, 12 x 12).
 for _f in glob.glob(os.path.join(ROOT, "art", "third_party_audio", "game", "*.mp3")):
@@ -241,8 +241,6 @@ TURRET_PIVOT = (8, 8) if img_size("turret.png") == (44, 16) else (1, img_size("t
 DRONE_W, DRONE_H = img_size(anim("power_drone")[0])
 
 GROUND_W, GROUND_H = img_size("ground.png")
-FAR_W, FAR_H = img_size("hills.png")
-FAR_SINK = 20  # px of the far layer hidden behind the ground strip
 DT = V("Dt")
 CAM_X = 'CameraX("", 0)'
 GROUND = tune("GroundY")
@@ -370,7 +368,7 @@ def obstacle_generator():
                 "ShapeRows, SpawnX, Idx, Col, Row, Ch, CellsSpawned.\n"
                 "Formations are text grids in the global variable Formations (one string per formation, rows "
                 "separated by |, top row first, the bottom row sits on the ground). Each character is a cell: "
-                "a material's Char (# Stone, H Hardstone, C Concrete, M Metal, G Glass, W Wood), . empty. A lower-case "
+                "a material's Char (# Stone, C Concrete, M Metal, G Glass, W Wood, ...), . empty. A lower-case "
                 "letter is a partly drawn square of that material: Tuning.PartialHP (1) shot whatever the material.\n"
                 "Cell is a 12 x 12 tiled sprite. Text-grid formations show their material's tile; art formations "
                 "(Texture set, made by tools/import_formations.py from whole pixel-art pictures) show their own "
@@ -1422,19 +1420,14 @@ def camera_and_hud():
     return [
         comment("CAMERA AND HUD - reads the other systems' variables, owns nothing else.\n"
                 "The camera follows the tower horizontally with the tower in the left part of the screen "
-                "(Tuning.CameraLead), so the next formations are visible. The ground and far hills are tiled "
-                "sprites that follow the camera."),
+                "(Tuning.CameraLead), so the next formations are visible. The ground is a tiled "
+                "sprite that follows the camera."),
         ev([], [
             A("SetCameraCenterX", "=", "Tower.X() + %s" % tune("CameraLead"), q(""), "0"),
-            comment("Ground and far layer cover the screen and slide their picture: the ground moves with the "
-                    "world, the far layer at 30 % (parallax). Any image width tiles seamlessly."),
+            comment("The ground covers the screen and slides its picture with the world. Any image width tiles seamlessly."),
             set_xy("Ground", "%s - 270" % CAM_X, GROUND),
             A("TiledSpriteObject::XOffset", "Ground", "=", "%s - 270" % CAM_X),
-            set_xy("Hills", "%s - 270" % CAM_X, "%s + %d - %d" % (GROUND, FAR_SINK, FAR_H)),
-            A("TiledSpriteObject::XOffset", "Hills", "=", "%s * 0.3" % CAM_X),
         ]),
-        comment("Tuning.ShowFarLayer = 0 hides the scrolling far skyline (when the sky picture has its own)."),
-        ev([C("SceneJustBegins"), cmp(tune("ShowFarLayer"), "=", "0")], [A("Hide", "Hills")]),
         group("HUD", [
             ev([], [
                 set_text("DistanceText", 'ToString(floor(Variable(Distance))) + " m"'),
@@ -1709,7 +1702,6 @@ def build_objects():
         sprite("Crosshair", [("Aim", ["crosshair.png"])], origin=(16, 16)),
         sprite("Cloud", [("Roll", ["cloud_0.png", "cloud_1.png", "cloud_2.png"])], loop_time=0.22, origin=(600, 0)),
         tiled("Ground", "ground.png", 540, GROUND_H),
-        tiled("Hills", "hills.png", 540, FAR_H),
         sprite("Sky", [("Idle", ["sky.png"])]),
         # UI layer
         text("DistanceText", 40, string="0 m"),
@@ -1749,7 +1741,6 @@ def build_instances():
     tx = T["TowerStartX"]
     return [
         inst("Sky", 0, 0, 0, "Sky"),
-        inst("Hills", 0, g + FAR_SINK - FAR_H, -10, w=540, h=FAR_H),
         inst("Ground", 0, g, 1, w=540, h=GROUND_H),
         inst("Tower", tx, g, 20),
         inst("Turret", tx + MOUNT[0] - 30, g - 96 + MOUNT[1], 23),

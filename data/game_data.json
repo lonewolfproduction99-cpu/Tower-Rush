@@ -428,6 +428,53 @@
       "Duration": 0,
       "Cooldown": 16,
       "Damage": 3
+    },
+    "Mortar": {
+      "Label": "MORTAR",
+      "Unlocked": 1,
+      "Duration": 0,
+      "Cooldown": 20,
+      "Interval": 0.25,
+      "Flight": 0.8,
+      "Arc": 220,
+      "Scatter": 18,
+      "Damage": 5
+    },
+    "Saw": {
+      "Label": "SAW BLADE",
+      "Unlocked": 1,
+      "Duration": 0,
+      "Cooldown": 18,
+      "Speed": 240,
+      "GrindSpeed": 70,
+      "Dps": 30
+    },
+    "Drill": {
+      "Label": "DRILL",
+      "Unlocked": 1,
+      "Duration": 4,
+      "Cooldown": 22,
+      "Reach": 14,
+      "SpeedMult": 0.6
+    },
+    "Magnet": {
+      "Label": "MAGNET PULSE",
+      "Unlocked": 1,
+      "Duration": 0,
+      "Cooldown": 20
+    },
+    "Slow": {
+      "Label": "TIME SLOW",
+      "Unlocked": 1,
+      "Duration": 4,
+      "Cooldown": 24
+    },
+    "Drone": {
+      "Label": "TURRET DRONE",
+      "Unlocked": 1,
+      "Duration": 8,
+      "Cooldown": 24,
+      "Range": 320
     }
   },
   "Regions": [
@@ -544,6 +591,48 @@
       "Key": "Shock",
       "Max": 1,
       "Desc": "blast everything just ahead of you"
+    },
+    {
+      "Name": "MORTAR",
+      "Kind": "active",
+      "Key": "Mortar",
+      "Max": 1,
+      "Desc": "shells arc over and smash the top floors"
+    },
+    {
+      "Name": "SAW BLADE",
+      "Kind": "active",
+      "Key": "Saw",
+      "Max": 1,
+      "Desc": "a blade rolls ahead cutting a low tunnel"
+    },
+    {
+      "Name": "DRILL",
+      "Kind": "active",
+      "Key": "Drill",
+      "Max": 1,
+      "Desc": "bores through at full height, but slower"
+    },
+    {
+      "Name": "MAGNET PULSE",
+      "Kind": "active",
+      "Key": "Magnet",
+      "Max": 1,
+      "Desc": "pulls every loose gem to you"
+    },
+    {
+      "Name": "TIME SLOW",
+      "Kind": "active",
+      "Key": "Slow",
+      "Max": 1,
+      "Desc": "the gas crawls for a few seconds"
+    },
+    {
+      "Name": "TURRET DRONE",
+      "Kind": "active",
+      "Key": "Drone",
+      "Max": 1,
+      "Desc": "a helper gun shoots the pieces in your way"
     },
     {
       "Name": "RAM SIZE",
@@ -670,6 +759,142 @@
       "Kind": "mod",
       "Key": "ShockRecharge",
       "For": "Shock",
+      "Max": 3,
+      "Desc": "ready again sooner"
+    },
+    {
+      "Name": "MORE SHELLS",
+      "Kind": "mod",
+      "Key": "MortarShells",
+      "For": "Mortar",
+      "Max": 3,
+      "Desc": "shells per barrage"
+    },
+    {
+      "Name": "BIGGER SHELLS",
+      "Kind": "mod",
+      "Key": "MortarBlast",
+      "For": "Mortar",
+      "Max": 3,
+      "Desc": "shell blast radius"
+    },
+    {
+      "Name": "MORTAR RECHARGE",
+      "Kind": "mod",
+      "Key": "MortarRecharge",
+      "For": "Mortar",
+      "Max": 3,
+      "Desc": "ready again sooner"
+    },
+    {
+      "Name": "BIGGER BLADE",
+      "Kind": "mod",
+      "Key": "SawSize",
+      "For": "Saw",
+      "Max": 3,
+      "Desc": "cuts a taller tunnel"
+    },
+    {
+      "Name": "SAW RANGE",
+      "Kind": "mod",
+      "Key": "SawRange",
+      "For": "Saw",
+      "Max": 3,
+      "Desc": "the blade rolls further"
+    },
+    {
+      "Name": "SAW RECHARGE",
+      "Kind": "mod",
+      "Key": "SawRecharge",
+      "For": "Saw",
+      "Max": 3,
+      "Desc": "ready again sooner"
+    },
+    {
+      "Name": "DRILL DURATION",
+      "Kind": "mod",
+      "Key": "DrillDuration",
+      "For": "Drill",
+      "Max": 3,
+      "Desc": "the drill runs longer"
+    },
+    {
+      "Name": "DRILL POWER",
+      "Kind": "mod",
+      "Key": "DrillPower",
+      "For": "Drill",
+      "Max": 3,
+      "Desc": "bores tougher pieces faster"
+    },
+    {
+      "Name": "DRILL RECHARGE",
+      "Kind": "mod",
+      "Key": "DrillRecharge",
+      "For": "Drill",
+      "Max": 3,
+      "Desc": "ready again sooner"
+    },
+    {
+      "Name": "MAGNET REACH",
+      "Kind": "mod",
+      "Key": "MagnetRadius",
+      "For": "Magnet",
+      "Max": 2,
+      "Desc": "pulls gems from further away"
+    },
+    {
+      "Name": "MAGNET RECHARGE",
+      "Kind": "mod",
+      "Key": "MagnetRecharge",
+      "For": "Magnet",
+      "Max": 3,
+      "Desc": "ready again sooner"
+    },
+    {
+      "Name": "LONGER SLOW",
+      "Kind": "mod",
+      "Key": "SlowDuration",
+      "For": "Slow",
+      "Max": 3,
+      "Desc": "time stays slow longer"
+    },
+    {
+      "Name": "DEEPER SLOW",
+      "Kind": "mod",
+      "Key": "SlowPower",
+      "For": "Slow",
+      "Max": 2,
+      "Desc": "gas speed while slowed"
+    },
+    {
+      "Name": "SLOW RECHARGE",
+      "Kind": "mod",
+      "Key": "SlowRecharge",
+      "For": "Slow",
+      "Max": 3,
+      "Desc": "ready again sooner"
+    },
+    {
+      "Name": "DRONE DURATION",
+      "Kind": "mod",
+      "Key": "DroneDuration",
+      "For": "Drone",
+      "Max": 3,
+      "Desc": "the drone stays longer"
+    },
+    {
+      "Name": "DRONE FIRE RATE",
+      "Kind": "mod",
+      "Key": "DroneRate",
+      "For": "Drone",
+      "Max": 3,
+      "Desc": "the drone shoots faster"
+    },
+    {
+      "Name": "DRONE RECHARGE",
+      "Kind": "mod",
+      "Key": "DroneRecharge",
+      "For": "Drone",
       "Max": 3,
       "Desc": "ready again sooner"
     }
@@ -865,6 +1090,208 @@
         13,
         10.5,
         8.5
+      ]
+    },
+    "MortarShells": {
+      "For": "Mortar",
+      "Name": "MORE SHELLS",
+      "Desc": "shells per barrage",
+      "Unit": "",
+      "Values": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "MortarBlast": {
+      "For": "Mortar",
+      "Name": "BIGGER SHELLS",
+      "Desc": "shell blast radius",
+      "Unit": " px",
+      "Values": [
+        44,
+        52,
+        60,
+        70
+      ]
+    },
+    "MortarRecharge": {
+      "For": "Mortar",
+      "Name": "MORTAR RECHARGE",
+      "Desc": "ready again sooner",
+      "Unit": " s",
+      "Values": [
+        20,
+        17,
+        14,
+        11.5
+      ]
+    },
+    "SawSize": {
+      "For": "Saw",
+      "Name": "BIGGER BLADE",
+      "Desc": "cuts a taller tunnel",
+      "Unit": " px",
+      "Values": [
+        48,
+        60,
+        72,
+        84
+      ]
+    },
+    "SawRange": {
+      "For": "Saw",
+      "Name": "SAW RANGE",
+      "Desc": "the blade rolls further",
+      "Unit": " m",
+      "Values": [
+        40,
+        55,
+        70,
+        90
+      ]
+    },
+    "SawRecharge": {
+      "For": "Saw",
+      "Name": "SAW RECHARGE",
+      "Desc": "ready again sooner",
+      "Unit": " s",
+      "Values": [
+        18,
+        15,
+        12.5,
+        10
+      ]
+    },
+    "DrillDuration": {
+      "For": "Drill",
+      "Name": "DRILL DURATION",
+      "Desc": "the drill runs longer",
+      "Unit": " s",
+      "Values": [
+        4,
+        5,
+        6.5,
+        8
+      ]
+    },
+    "DrillPower": {
+      "For": "Drill",
+      "Name": "DRILL POWER",
+      "Desc": "bores tougher pieces faster",
+      "Unit": "/s",
+      "Values": [
+        25,
+        35,
+        50,
+        70
+      ]
+    },
+    "DrillRecharge": {
+      "For": "Drill",
+      "Name": "DRILL RECHARGE",
+      "Desc": "ready again sooner",
+      "Unit": " s",
+      "Values": [
+        22,
+        18,
+        15,
+        12
+      ]
+    },
+    "MagnetRadius": {
+      "For": "Magnet",
+      "Name": "MAGNET REACH",
+      "Desc": "pulls gems from further away",
+      "Unit": " m",
+      "Values": [
+        30,
+        45,
+        60
+      ]
+    },
+    "MagnetRecharge": {
+      "For": "Magnet",
+      "Name": "MAGNET RECHARGE",
+      "Desc": "ready again sooner",
+      "Unit": " s",
+      "Values": [
+        20,
+        16,
+        13,
+        10
+      ]
+    },
+    "SlowDuration": {
+      "For": "Slow",
+      "Name": "LONGER SLOW",
+      "Desc": "time stays slow longer",
+      "Unit": " s",
+      "Values": [
+        4,
+        5,
+        6.5,
+        8
+      ]
+    },
+    "SlowPower": {
+      "For": "Slow",
+      "Name": "DEEPER SLOW",
+      "Desc": "gas speed while slowed",
+      "Unit": "%",
+      "Values": [
+        35,
+        20,
+        10
+      ]
+    },
+    "SlowRecharge": {
+      "For": "Slow",
+      "Name": "SLOW RECHARGE",
+      "Desc": "ready again sooner",
+      "Unit": " s",
+      "Values": [
+        24,
+        20,
+        16.5,
+        13
+      ]
+    },
+    "DroneDuration": {
+      "For": "Drone",
+      "Name": "DRONE DURATION",
+      "Desc": "the drone stays longer",
+      "Unit": " s",
+      "Values": [
+        8,
+        10,
+        12.5,
+        15
+      ]
+    },
+    "DroneRate": {
+      "For": "Drone",
+      "Name": "DRONE FIRE RATE",
+      "Desc": "the drone shoots faster",
+      "Unit": "/s",
+      "Values": [
+        3,
+        4,
+        5.5,
+        7
+      ]
+    },
+    "DroneRecharge": {
+      "For": "Drone",
+      "Name": "DRONE RECHARGE",
+      "Desc": "ready again sooner",
+      "Unit": " s",
+      "Values": [
+        24,
+        20,
+        16.5,
+        13
       ]
     }
   }

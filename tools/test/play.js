@@ -301,6 +301,10 @@ async function powerScenario(browser) {
         rockets: v('RocketsFired'), blasts: v('Blasts'), destroyed: v('CellsDestroyed'), shots: v('ShotsFired'), aimY: v('AimY'),
         x: s.getObjects('Tower')[0].getX(), y: s.getObjects('Tower')[0].getY(), fire: v('FireRate'), dmg: v('Damage'), od: v('Overdrive_Time'),
         cloud: v('CloudX'), gap: v('CloudGap'), shocks: v('Shocks'),
+        shells: v('ShellsFired'), mortarBlasts: v('MortarBlasts'), saws: v('SawsThrown'), sawsAlive: s.getObjects('SawBlade').length,
+        gemsGot: v('GemsCollected'), magnetised: v('GemsMagnetised'), droneShots: v('DroneShots'), speed: v('TowerSpeed'),
+        slow: v('Slow_Time'), drill: v('Drill_Time'), drillShown: !s.getObjects('Drill')[0].isHidden(),
+        droneShown: !s.getObjects('Drone')[0].isHidden(), tintShown: !s.getObjects('SlowTint')[0].isHidden(),
         ramShown: !s.getObjects('Ram')[0].isHidden(), beamShown: !s.getObjects('LaserBeam')[0].isHidden(),
         buttons: s.getObjects('PowerButton').filter((b) => !b.isHidden()).map((b) => ({ row: b.getVariables().get('Row').getAsNumber(), anim: b.getAnimationIndex ? b.getAnimationIndex() : b.getAnimation() })) }; });
     const tap = async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(80); await page.mouse.up(); await wait(120); };
@@ -371,6 +375,69 @@ async function powerScenario(browser) {
     await page.screenshot({ path: path.join(OUT, 'power_4_shock.png') });
     check('P10', 'SHOCKWAVE breaks every piece within its radius just ahead of the tower', k1.shocks === 1 && n0 > 0 && n1 === 0,
       `pieces within ${R} px of the blast: ${n0} before, ${n1} after`);
+  });
+  // MORTAR at the pile
+  await run(['Mortar'], async (page, ps, tap) => {
+    const sb = await waitFor(page, (s) => s.blocked === 1, 20000);
+    const lane = await cellsInPath(page); const mid = lane[Math.floor(lane.length / 2)];
+    const p = toScreen(sb, mid.x + 20, mid.y); await page.mouse.move(p.x, p.y); await wait(400);
+    const m0 = await ps(); await tap(btn(0).x, btn(0).y); await wait(700);
+    await page.screenshot({ path: path.join(OUT, 'power_5_mortar.png') });
+    await wait(1800); const m1 = await ps();
+    check('P11', 'MORTAR: shells arc onto the crosshair and burst, breaking pieces without the gun',
+      m1.shells - m0.shells === M.MortarShells.Values[0] && m1.mortarBlasts - m0.mortarBlasts === M.MortarShells.Values[0]
+        && m1.destroyed - m0.destroyed >= 6 && m1.shots === m0.shots,
+      `shells ${m1.shells - m0.shells}, bursts ${m1.mortarBlasts - m0.mortarBlasts}, pieces broken ${m1.destroyed - m0.destroyed}`);
+  });
+  // SAW BLADE through the low pile
+  await run(['Saw'], async (page, ps, tap) => {
+    await waitFor(page, (s) => s.blocked === 1, 20000);
+    const a0 = await ps(); await tap(btn(0).x, btn(0).y); await wait(500);
+    await page.screenshot({ path: path.join(OUT, 'power_6_saw.png') });
+    await wait(2500); const a1 = await ps();
+    check('P12', 'SAW BLADE rolls ahead cutting the low pile; the tower drives on without a shot',
+      a1.saws - a0.saws === 1 && a1.destroyed - a0.destroyed >= 12 && a1.x > a0.x + 60 && a1.shots === a0.shots,
+      `saws ${a1.saws - a0.saws}, pieces cut ${a1.destroyed - a0.destroyed}, tower x ${a0.x.toFixed(0)} -> ${a1.x.toFixed(0)}`);
+  });
+  // DRILL through the low pile, slower
+  await run(['Drill'], async (page, ps, tap) => {
+    await waitFor(page, (s) => s.blocked === 1, 20000);
+    const d0 = await ps(); await tap(btn(0).x, btn(0).y); await wait(300); const d1 = await ps();
+    await page.screenshot({ path: path.join(OUT, 'power_7_drill.png') });
+    await wait(2700); const d2 = await ps();
+    check('P13', 'DRILL bores through at full height while the tower drives slower',
+      d1.drill > 0 && d1.drillShown && Math.abs(d1.speed - d0.speed * P.Drill.SpeedMult) < 0.01 && d2.destroyed - d0.destroyed >= 10
+        && d2.x > d0.x + 40 && d2.shots === d0.shots,
+      `speed ${d0.speed} -> ${d1.speed}, pieces bored ${d2.destroyed - d0.destroyed}, tower x ${d0.x.toFixed(0)} -> ${d2.x.toFixed(0)}`);
+  });
+  // MAGNET PULSE, TIME SLOW, TURRET DRONE
+  await run(['Magnet', 'Slow', 'Drone'], async (page, ps, tap) => {
+    const R = M.MagnetRadius.Values[0] * G0.Tuning.PixelsPerMeter;
+    await page.evaluate((R) => { const s = window.__scene, t = s.getObjects('Tower')[0];
+      for (const dx of [R - 60, R + 140]) { const g = s.createObject('Gem'); g.setPosition(t.getX() + dx, 760);
+        g.getVariables().get('Value').setNumber(1); window['__gem' + (dx < R ? 'Near' : 'Far')] = g; } }, R);
+    await wait(500);
+    const g0 = await ps(); await tap(btn(0).x, btn(0).y); await wait(100);
+    await page.screenshot({ path: path.join(OUT, 'power_8_magnet.png') });
+    await wait(1400); const g1 = await ps();
+    const farLeft = await page.evaluate(() => window.__gemFar && window.__scene.getObjects('Gem').includes(window.__gemFar)
+      && window.__gemFar.getVariables().get('Magnet').getAsNumber() === 0);
+    check('P14', 'MAGNET PULSE pulls in a loose gem within its reach (but not one beyond it)',
+      g1.gemsGot - g0.gemsGot === 1 && g1.magnetised - g0.magnetised === 1 && farLeft,
+      `reach ${R} px: gems collected ${g1.gemsGot - g0.gemsGot}, pulled ${g1.magnetised - g0.magnetised}, far gem left alone ${farLeft}`);
+    const c0 = await ps(); await wait(1000); const c1 = await ps();
+    await tap(btn(1).x, btn(1).y); await wait(200); const c2 = await ps(); await wait(1000); const c3 = await ps();
+    await page.screenshot({ path: path.join(OUT, 'power_9_slow.png') });
+    const normal = c1.cloud - c0.cloud, slowed = c3.cloud - c2.cloud;
+    check('P15', 'TIME SLOW makes the gas crawl (and tints the screen)',
+      c2.slow > 0 && c2.tintShown && normal > 40 && slowed < normal * (M.SlowPower.Values[0] / 100 + 0.1),
+      `gas moved ${normal.toFixed(0)} px in 1 s normally, ${slowed.toFixed(0)} px slowed (${M.SlowPower.Values[0]}% speed)`);
+    await waitFor(page, (q) => q.blocked === 1, 20000);
+    const r0 = await ps(); await tap(btn(2).x, btn(2).y); await wait(2500); const r1 = await ps();
+    await page.screenshot({ path: path.join(OUT, 'power_10_drone.png') });
+    check('P16', 'TURRET DRONE shoots the pieces in the way on its own',
+      r1.droneShown && r1.droneShots - r0.droneShots >= 5 && r1.destroyed - r0.destroyed >= 2 && r1.shots === r0.shots,
+      `drone shots ${r1.droneShots - r0.droneShots}, pieces broken ${r1.destroyed - r0.destroyed}, gun shots ${r1.shots - r0.shots}`);
   });
 }
 

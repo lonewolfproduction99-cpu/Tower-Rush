@@ -449,6 +449,8 @@ def upgrade_manager():
         ev([isv("Overdrive_Time", ">", "0")], [
             setv("FireRate", "*", "GlobalVariable(PowerUps.Overdrive.FireMult)"),
             setv("Damage", "+", "GlobalVariable(PowerUps.Overdrive.DamageBonus)")]),
+        comment("The drill (an active power) slows the tower while it bores."),
+        ev([isv("Drill_Time", ">", "0")], [setv("TowerSpeed", "*", "GlobalVariable(PowerUps.Drill.SpeedMult)")]),
     ]
 
 
@@ -646,6 +648,15 @@ def power_ups():
                       setv("BlowerUses", "+", "1")]
         if k == "Shock":
             start += [setv("Shock_Fire", "=", "1")]
+        if k == "Mortar":
+            start += [setv("Mortar_Left", "=", mod("MortarShells")), setv("Mortar_Timer", "=", "0"),
+                      setv("MortarTX", "=", V("AimX")), setv("MortarTY", "=", "min(%s, Variable(AimY))" % GROUND)]
+        if k == "Saw":
+            start += [setv("Saw_Fire", "=", "1")]
+        if k == "Magnet":
+            start += [setv("MagnetPulses", "+", "1"), setv("Magnet_Fire", "=", "1")]
+        if k == "Drone":
+            start += [setv("Drone_Timer", "=", "0")]
         ready = [iss("State", q("Run")), isv("Paused", "=", "0"), isv(k + "_Cool", "<=", "0")]
         acts = []
         for j in range(1, slots + 1):
@@ -752,7 +763,121 @@ def power_ups():
                 setv("GasPushShown", "=", V("GasPushTotal")),
             ]),
         ]))
-    out.append(ev([iss("State", q("Over"))], [A("Hide", "LaserBeam"), A("Hide", "Ram")]))
+    if "Mortar" in POWER_KEYS:
+        out.append(group("Mortar: shells arc over the buildings and burst on the crosshair (where it was when fired)", [
+            ev([isv("Mortar_Left", ">", "0"), iss("State", q("Run"))], [setv("Mortar_Timer", "-", DT)], [
+                ev([isv("Mortar_Timer", "<=", "0")], [
+                    A("Create", "Shell", V("PivotX"), V("PivotY"), q("")),
+                    setov("Shell", "SX", "=", V("PivotX")), setov("Shell", "SY", "=", V("PivotY")),
+                    setov("Shell", "TX", "=", "Variable(MortarTX) + RandomFloatInRange(-%s, %s)"
+                          % (pu("Mortar", "Scatter"), pu("Mortar", "Scatter"))),
+                    setov("Shell", "TY", "=", "min(%s, Variable(MortarTY) + RandomFloatInRange(-%s, %s))"
+                          % (GROUND, pu("Mortar", "Scatter"), pu("Mortar", "Scatter"))),
+                    A("SetZOrder", "Shell", "=", "23"),
+                    setv("Mortar_Left", "-", "1"), setv("Mortar_Timer", "+", pu("Mortar", "Interval")),
+                    setv("ShellsFired", "+", "1"),
+                ]),
+            ]),
+            foreach("Shell", [], [
+                setov("Shell", "T", "+", "%s / %s" % (DT, pu("Mortar", "Flight"))),
+                set_xy("Shell", "Shell.Variable(SX) + (Shell.Variable(TX) - Shell.Variable(SX)) * min(1, Shell.Variable(T))",
+                       "Shell.Variable(SY) + (Shell.Variable(TY) - Shell.Variable(SY)) * min(1, Shell.Variable(T)) - "
+                       "%s * 4 * min(1, Shell.Variable(T)) * (1 - min(1, Shell.Variable(T)))" % pu("Mortar", "Arc")),
+                A("SetAngle", "Shell", "+", "720 * %s" % DT),
+            ], [
+                ev([isov("Shell", "T", ">=", "1")], [
+                    A("Create", "Blast", "Shell.Variable(TX)", "Shell.Variable(TY)", q("")),
+                    A("SetZOrder", "Blast", "=", "28"),
+                    A("ResizableCapability::ResizableBehavior::SetSize", "Blast", "Resizable",
+                      "%s * 2" % mod("MortarBlast"), "%s * 2" % mod("MortarBlast")),
+                    setv("MortarBlasts", "+", "1"), setv("Booms", "+", "1"),
+                    A("Delete", "Shell"),
+                ], [
+                    ev([C("PickAllInstances", "Cell"), C("Distance", "Cell", "Blast", mod("MortarBlast"))],
+                       [setov("Cell", "HP", "-", pu("Mortar", "Damage"))]),
+                ]),
+            ]),
+        ]))
+    if "Saw" in POWER_KEYS:
+        out.append(group("Saw blade: a blade rolls along the ground from the tower front, cutting a low tunnel", [
+            ev([isv("Saw_Fire", "=", "1")], [
+                setv("Saw_Fire", "=", "0"), setv("SawsThrown", "+", "1"),
+                A("Create", "SawBlade", "Tower.X() + %d" % FRONT, "%s - %s" % (GROUND, mod("SawSize")), q("")),
+                A("ResizableCapability::ResizableBehavior::SetSize", "SawBlade", "Resizable", mod("SawSize"), mod("SawSize")),
+                A("SetZOrder", "SawBlade", "=", "24"),
+            ]),
+            foreach("SawBlade", [], [setv("SawSpeed", "=", pu("Saw", "Speed"))], [
+                ev([C("CollisionNP", "SawBlade", "Cell", "")], [
+                    setov("Cell", "HP", "-", "%s * %s" % (pu("Saw", "Dps"), DT)),
+                    setv("SawSpeed", "=", pu("Saw", "GrindSpeed"))]),
+                ev([], [
+                    A("MettreX", "SawBlade", "+", "Variable(SawSpeed) * %s" % DT),
+                    setov("SawBlade", "Dist", "+", "Variable(SawSpeed) * %s" % DT),
+                    A("SetAngle", "SawBlade", "+", "900 * %s" % DT)]),
+                ev([isov("SawBlade", "Dist", ">", "%s * %s" % (mod("SawRange"), tune("PixelsPerMeter")))],
+                   [A("Delete", "SawBlade")]),
+            ]),
+            ev([C("PosX", "SawBlade", ">", "%s + 330" % CAM_X)], [A("Delete", "SawBlade")]),
+        ]))
+    if "Drill" in POWER_KEYS:
+        out.append(group("Drill: bores through the tower's whole height at its front (the tower slows, UpgradeManager)", [
+            ev([isv("Drill_Time", ">", "0"), iss("State", q("Run"))], [
+                A("Show", "Drill"),
+                set_xy("Drill", "Tower.X() + %d" % FRONT, "Tower.Y() - 84"),
+                A("ResizableCapability::ResizableBehavior::SetSize", "Drill", "Resizable", pu("Drill", "Reach"), "84"),
+                A("AnimatableCapability::AnimatableBehavior::SetIndex", "Drill", "Animation", "=",
+                  "mod(floor(TimeFromStart() * 20), 2)"),
+            ], [
+                ev([C("CollisionNP", "Drill", "Cell", "")], [setov("Cell", "HP", "-", "%s * %s" % (mod("DrillPower"), DT))]),
+            ]),
+            ev([isv("Drill_Time", "<=", "0")], [A("Hide", "Drill")]),
+        ]))
+    if "Magnet" in POWER_KEYS:
+        out.append(group("Magnet pulse: GemSystem pulls in the loose gems in reach (MagnetPulses); a ring shows it", [
+            ev([isv("Magnet_Fire", "=", "1")], [
+                setv("Magnet_Fire", "=", "0"),
+                A("Create", "Pulse", "Tower.X()", "Tower.Y() - 48", q("")),
+                A("SetZOrder", "Pulse", "=", "27"),
+            ]),
+            ev([], [setov("Pulse", "Life", "+", DT),
+                    A("ResizableCapability::ResizableBehavior::SetSize", "Pulse", "Resizable",
+                      "Pulse.Variable(Life) / 0.4 * %s * %s * 2" % (mod("MagnetRadius"), tune("PixelsPerMeter")),
+                      "Pulse.Variable(Life) / 0.4 * %s * %s * 2" % (mod("MagnetRadius"), tune("PixelsPerMeter"))),
+                    set_xy("Pulse", "Tower.X() - Pulse.Width() / 2", "Tower.Y() - 48 - Pulse.Height() / 2"),
+                    A("OpacityCapability::OpacityBehavior::SetValue", "Pulse", "Opacity", "=",
+                      "220 * (1 - Pulse.Variable(Life) / 0.4)")]),
+            ev([isov("Pulse", "Life", ">", "0.4")], [A("Delete", "Pulse")]),
+        ]))
+    if "Slow" in POWER_KEYS:
+        out.append(group("Time slow: CloudController slows the gas while Slow_Time runs; a blue tint shows it", [
+            ev([isv("Slow_Time", ">", "0"), iss("State", q("Run"))], [
+                A("Show", "SlowTint"),
+                A("OpacityCapability::OpacityBehavior::SetValue", "SlowTint", "Opacity", "=",
+                  "90 * min(1, Variable(Slow_Time) * 2)")]),
+            ev([isv("Slow_Time", "<=", "0")], [A("Hide", "SlowTint")]),
+        ]))
+    if "Drone" in POWER_KEYS:
+        out.append(group("Turret drone: hovers over the tower and shoots the nearest piece ahead (main-gun bullets)", [
+            ev([isv("Drone_Time", ">", "0"), iss("State", q("Run"))], [
+                A("Show", "Drone"),
+                set_xy("Drone", "Tower.X() - 14", "Tower.Y() - 128 + sin(TimeFromStart() * 4) * 5"),
+                setv("Drone_Timer", "-", DT),
+            ], [
+                ev([isv("Drone_Timer", "<=", "0"),
+                    C("PosX", "Cell", ">", "Tower.X()"), C("PosX", "Cell", "<", "Tower.X() + %s" % pu("Drone", "Range")),
+                    C("PickNearest", "Cell", "Tower.X() + %d" % FRONT, "%s - 40" % GROUND)], [
+                    setv("Drone_Timer", "=", "1 / %s" % mod("DroneRate")),
+                    A("Create", "Bullet", "Drone.X() + 16", "Drone.Y() + 14", q("")),
+                    A("SetAngle", "Bullet", "=", "ToDeg(atan2(Cell.Y() + 6 - Drone.Y() - 14, Cell.X() + 6 - Drone.X() - 16))"),
+                    setov("Bullet", "Extra", "=", "0"),
+                    A("SetZOrder", "Bullet", "=", "22"),
+                    setv("DroneShots", "+", "1"),
+                ]),
+            ]),
+            ev([isv("Drone_Time", "<=", "0")], [A("Hide", "Drone")]),
+        ]))
+    out.append(ev([iss("State", q("Over"))], [A("Hide", "LaserBeam"), A("Hide", "Ram"), A("Hide", "Drill"),
+                                              A("Hide", "Drone"), A("Hide", "SlowTint")]))
     btn = []
     for j in range(1, slots + 1):
         row = str(j - 1)
@@ -1166,6 +1291,13 @@ def gem_system():
                        "Gem.Y() + Variable(GemDY) / Variable(GemDist) * Variable(GemStep)"),
             ]),
         ]),
+        comment("Magnet pulse (PowerUps counts MagnetPulses): every loose gem within reach flies in."),
+        ev([cmp(V("MagnetPulses"), ">", V("MagnetPulsesApplied"))], [setv("MagnetPulsesApplied", "=", V("MagnetPulses"))], [
+            ev([C("PosX", "Gem", ">", "Tower.X() - %s * %s" % (mod("MagnetRadius"), tune("PixelsPerMeter"))),
+                C("PosX", "Gem", "<", "Tower.X() + %s * %s" % (mod("MagnetRadius"), tune("PixelsPerMeter")))],
+               [setov("Gem", "Magnet", "=", "1"), setov("Gem", "Speed", "=", tune("GemMagnetSpeed")),
+                setv("GemsMagnetised", "+", "1")]),
+        ]),
         ev([C("PosX", "Gem", "<", "%s - 330" % CAM_X)], [setv("GemsLost", "+", "1"), A("Delete", "Gem")]),
         group("Gem popups", [
             ev([], [setov("GemPopup", "Life", "+", DT),
@@ -1218,7 +1350,11 @@ def cloud_controller():
                 "Tuning.CloudSpeed all the time, whatever the tower does; it starts Tuning.CloudStartGap px "
                 "behind the back of the chassis. When it reaches the chassis the run ends."),
         ev([C("SceneJustBegins")], [setv("CloudX", "=", "Tower.X() - 22 - %s" % tune("CloudStartGap"))]),
-        ev([iss("State", q("Run"))], [setv("CloudX", "+", "%s * %s" % (V("RegionCloudSpeed"), DT))]),
+        ev([iss("State", q("Run")), isv("Slow_Time", "<=", "0")],
+           [setv("CloudX", "+", "%s * %s" % (V("RegionCloudSpeed"), DT))]),
+        comment("Time slow (PowerUps): the gas crawls at Mods.SlowPower % of its speed."),
+        ev([iss("State", q("Run")), isv("Slow_Time", ">", "0")],
+           [setv("CloudX", "+", "%s * %s / 100 * %s" % (V("RegionCloudSpeed"), mod("SlowPower"), DT))]),
         comment("The gas blower (PowerUps) adds to GasPushTotal; push the cloud back by what's new."),
         ev([cmp(V("GasPushTotal"), ">", V("GasPushApplied"))],
            [setv("CloudX", "-", "Variable(GasPushTotal) - Variable(GasPushApplied)"),
@@ -1281,7 +1417,9 @@ SYSTEMS = [
 SCENE_VARS = {
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
     **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
-    "BlockBlinks": 0, "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "BlowerUses": 0,
+    "BlockBlinks": 0, "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "Mortar_Left": 0, "Mortar_Timer": 0, "MortarTX": 0, "MortarTY": 0,
+    "ShellsFired": 0, "MortarBlasts": 0, "Booms": 0, "Saw_Fire": 0, "SawsThrown": 0, "SawSpeed": 0, "MagnetPulses": 0,
+    "MagnetPulsesApplied": 0, "Magnet_Fire": 0, "GemsMagnetised": 0, "Drone_Timer": 0, "DroneShots": 0, "BlowerUses": 0,
     "XP": 0, "Level": 1, "XPNext": 25, "Paused": 0, "LevelTime": 0, "LevelUps": 0, "Card0": -1, "Card1": -1, "Card2": -1,
     "PickR": 0, "PickOk": 0, "PickDone": 0, "Chosen": -1, "Applied": 1, "SwapPending": 0, "Swaps": 0,
     "Slot1": 0, "Slot2": 0, "Slot3": 0, "BrokenHP": 0, "LastBrokenHP": 0,
@@ -1407,6 +1545,12 @@ def build_objects():
         sprite("Blast", [("Boom", ["power_blast.png"])], {"Life": 0}, origin=(32, 32)),
         # Rotates around its start (the centre point), not its middle: the beam leaves the muzzle.
         sprite("LaserBeam", [("Beam", ["power_laser.png"])], origin=(0, 4), center=(0, 4)),
+        sprite("Shell", [("Fly", ["power_shell.png"])], {"SX": 0, "SY": 0, "TX": 0, "TY": 0, "T": 0}, origin=(5, 5)),
+        sprite("SawBlade", [("Spin", ["power_saw.png"])], {"Dist": 0}),
+        sprite("Drill", [("Spin0", ["power_drill_0.png"]), ("Spin1", ["power_drill_1.png"])]),
+        sprite("Pulse", [("Ring", ["power_pulse.png"])], {"Life": 0}),
+        sprite("Drone", [("Hover", ["power_drone.png"])]),
+        sprite("SlowTint", [("Idle", ["slow_tint.png"])]),
         sprite("PowerButton", [(k, ["power_button_%s.png" % k.lower()]) for k in DATA["PowerUps"]], {"Row": 0}),
         sprite("PowerShade", [("Idle", ["power_shade.png"])], {"Row": 0}),
         sprite("Gem", [(n, ["gem_%s.png" % n.lower()]) for n, _ in GEM_TYPES],
@@ -1512,7 +1656,8 @@ def power_instances():
             o["initialVariables"] = [var("Row", i)]
             o["persistentUuid"] = uid("power-%s-%d" % (o["name"], i))
         out += [b, sh]
-    out += [inst("Ram", -500, -500, 24), inst("LaserBeam", -500, -800, 24)]
+    out += [inst("Ram", -500, -500, 24), inst("LaserBeam", -500, -800, 24), inst("Drill", -500, -1100, 24),
+            inst("Drone", -500, -1400, 25), inst("SlowTint", 0, 0, 1, "UI", w=540, h=960)]
     return out
 
 

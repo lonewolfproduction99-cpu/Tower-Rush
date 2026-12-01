@@ -368,9 +368,49 @@ def power_art():
     d.rectangle([0, 2, 31, 5], fill=(255, 140, 150, 230))
     d.rectangle([0, 3, 31, 4], fill=(255, 255, 255, 255))
     out = {"power_ram.png": ram, "power_rocket.png": rocket, "power_blast.png": blast, "power_laser.png": laser}
+    shell = rgba(10, 10)
+    d = ImageDraw.Draw(shell)
+    d.ellipse([1, 1, 8, 8], fill=(70, 72, 60), outline=(20, 20, 16))
+    d.point((3, 3), fill=(150, 150, 130))
+    saw = rgba(48, 48)
+    d = ImageDraw.Draw(saw)
+    pts = []
+    for i in range(32):
+        r = 23 if i % 2 == 0 else 18
+        a = i * math.pi / 16
+        pts.append((24 + r * math.cos(a), 24 + r * math.sin(a)))
+    d.polygon(pts, fill=(185, 190, 195), outline=(70, 72, 76))
+    d.ellipse([16, 16, 31, 31], fill=(120, 124, 130), outline=(60, 60, 64))
+    d.ellipse([21, 21, 26, 26], fill=(40, 40, 44))
+    drills = []
+    for f in range(2):
+        im = rgba(14, 84)
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, 5, 83], fill=(90, 92, 96))
+        for y in range(-12, 84, 12):
+            yy = y + f * 6
+            d.polygon([(5, yy), (13, yy + 6), (5, yy + 12)], fill=(200, 190, 120), outline=(110, 100, 60))
+        drills.append(im)
+    pulse = rgba(64, 64)
+    d = ImageDraw.Draw(pulse)
+    d.ellipse([0, 0, 63, 63], outline=(120, 230, 255, 255), width=3)
+    d.ellipse([5, 5, 58, 58], outline=(120, 230, 255, 110), width=2)
+    drone = rgba(32, 20)
+    d = ImageDraw.Draw(drone)
+    d.rectangle([2, 0, 13, 2], fill=(60, 60, 60)); d.rectangle([18, 0, 29, 2], fill=(60, 60, 60))
+    d.rectangle([7, 2, 8, 6], fill=(60, 60, 60)); d.rectangle([23, 2, 24, 6], fill=(60, 60, 60))
+    d.rectangle([4, 6, 27, 14], fill=(170, 110, 60), outline=(60, 40, 20))
+    d.rectangle([14, 14, 22, 17], fill=(80, 80, 80))
+    d.point((10, 10), fill=(255, 60, 40))
+    out.update({"power_shell.png": shell, "power_saw.png": saw, "power_drill_0.png": drills[0],
+                "power_drill_1.png": drills[1], "power_pulse.png": pulse, "power_drone.png": drone,
+                "slow_tint.png": Image.new("RGBA", (8, 8), (60, 120, 255, 255))})
     for key, label, col in (("ram", "RAM", (150, 150, 140)), ("salvo", "ROCKETS", (220, 110, 50)),
                             ("laser", "LASER", (230, 60, 80)), ("overdrive", "OVERDRIVE", (240, 200, 60)),
-                            ("blower", "BLOWER", (120, 220, 120)), ("shock", "SHOCK", (110, 170, 255))):
+                            ("blower", "BLOWER", (120, 220, 120)), ("shock", "SHOCK", (110, 170, 255)),
+                            ("mortar", "MORTAR", (160, 150, 90)), ("saw", "SAW", (190, 195, 200)),
+                            ("drill", "DRILL", (200, 180, 90)), ("magnet", "MAGNET", (90, 210, 255)),
+                            ("slow", "SLOW", (120, 140, 255)), ("drone", "DRONE", (230, 140, 70))):
         b = rgba(150, 60)
         d = ImageDraw.Draw(b)
         d.rectangle([0, 0, 149, 59], fill=(30, 32, 36, 235), outline=col, width=3)

@@ -14,6 +14,8 @@ test -f "$WORK/build/index.html" || { echo "Export failed: no index.html"; exit 
 rm -rf "$ROOT/$OUT"
 mkdir -p "$ROOT/$OUT"
 cp -r "$WORK/build/." "$ROOT/$OUT/"
+# The Playgama Bridge reads its config next to index.html (written by build_project.py).
+if [ -f "$ROOT/game/playgama-bridge-config.json" ]; then cp "$ROOT/game/playgama-bridge-config.json" "$ROOT/$OUT/"; fi
 touch "$ROOT/$OUT/.nojekyll"
 rm -rf "$WORK"
 echo "Exported to $OUT ($(du -sh "$ROOT/$OUT" | cut -f1))"

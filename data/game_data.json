@@ -41,7 +41,7 @@
     "ExplosionDamage": 6,
     "FractureReach": 30,
     "RegrowTime": 3,
-    "SaveProgress": 0,
+    "SaveProgress": 1,
     "XPBase": 80,
     "XPGrowth": 1.3,
     "XPPerHP": 1,
@@ -1286,5 +1286,14 @@
         13
       ]
     }
+  },
+  "Platform": {
+    "Leaderboard": "best_distance",
+    "SaasPublicToken": "",
+    "SaasPlatforms": [
+      "playgama",
+      "crazy_games",
+      "qa_tool"
+    ]
   }
 }

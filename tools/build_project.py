@@ -86,6 +86,26 @@ def _instr(kind, name, params, inverted=False):
     return {"type": {"inverted": inverted, "value": name}, "parameters": full}
 
 
+# ---- Playgama Bridge (tools/vendor/playgama-bridge, MIT): its functions are registered like GDevelop's own,
+# so names and parameter counts are checked. Extension instructions take the scene first (code-only).
+VENDOR_BRIDGE = os.path.join(ROOT, "tools", "vendor", "playgama-bridge", "PlaygamaBridge.json")
+BRIDGE_EXT = json.load(open(VENDOR_BRIDGE, encoding="utf-8")) if os.path.exists(VENDOR_BRIDGE) else None
+if BRIDGE_EXT:
+    for _f in BRIDGE_EXT["eventsFunctions"]:
+        _k = {"Action": "A", "Condition": "C"}.get(_f["functionType"])
+        if _k:
+            META[_k + ":PlaygamaBridge::" + _f["name"]] = [{"type": "currentScene", "codeOnly": True, "extra": ""}] + [
+                {"type": _p["type"], "codeOnly": False, "extra": ""} for _p in _f.get("parameters", [])]
+
+
+def BC(name, *params, inv=False):
+    return _instr("C", "PlaygamaBridge::" + name, params, inv)
+
+
+def BA(name, *params):
+    return _instr("A", "PlaygamaBridge::" + name, params)
+
+
 def C(name, *params, inv=False):
     return _instr("C", name, params, inv)
 
@@ -345,6 +365,86 @@ CAM_X = 'CameraX("", 0)'
 GROUND = tune("GroundY")
 
 
+# Saved values: key in the platform storage -> the variable that holds it in a run (owned by that system).
+SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted")]
+
+
+def saved(key):
+    return "GlobalVariable(Save.%s)" % key
+
+
+def restore(key, var, default=None):
+    """Copy a loaded value into the system's own variable, once per scene, as soon as the save is loaded."""
+    acts = [setv(var, "=", saved(key)), setv("Restored_" + var, "=", "1")]
+    return ev([isv("SaveLoaded", "=", "1"), isv("Restored_" + var, "=", "0")], acts)
+
+
+def platform_bridge():
+    keys_get = [BA("AppendStorageDataGetRequest", q(k)) for k, _ in SAVE_KEYS]
+    keys_set = [BA("AppendStorageDataSetRequest", q(k), "ToString(%s)" % V(v)) for k, v in SAVE_KEYS]
+    changed = [ev([cmp(V(v), "!=", saved(k))], [setv("SaveDirty", "=", "1")]) for k, v in SAVE_KEYS]
+    loaded = [ev([BC("HasStorageData", q(k))], [setv("Save.%s" % k, "=", 'ToNumber(PlaygamaBridge::StorageData("%s"))' % k)])
+              for k, _ in SAVE_KEYS]
+    return [
+        comment("PLATFORM BRIDGE - owns: the global variables SaveLoaded, SaveAsked, BridgeOff, GameReadySent and Save "
+                "(the loaded/last saved values), and the scene variables BootTime, SaveSync, SaveDirty, PlatformMuted, "
+                "PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent.\n"
+                "Everything the platform (Playgama Bridge: Playgama, CrazyGames, ...) needs: the save is read once "
+                "per session through the Bridge storage, before the run starts (RunManager waits in State Boot); "
+                "each system copies its own value from Save when SaveLoaded is 1. Afterwards the save is written in "
+                "one request whenever one of those values changes (never every frame). Platform mute and pause "
+                "are followed (PlatformMuted, PlatformPaused). game_ready is sent once, when the first run "
+                "starts. With Tuning.SaveProgress = 0 (playtest) nothing is read or written."),
+        ev([], [setv("BootTime", "+", "TimeDelta()")]),
+        group("Load the save once per session", [
+            ev([isv("SaveLoaded", "=", "0"), isv("SaveAsked", "=", "0"), BC("IsInitialized")],
+               [setv("SaveAsked", "=", "1")], [
+                ev([cmp(tune("SaveProgress"), "=", "1")], keys_get + [BA("SendStorageDataGetRequest")]),
+                ev([cmp(tune("SaveProgress"), "=", "0")], [setv("SaveLoaded", "=", "1")]),
+            ]),
+            ev([BC("OnStorageDataGetRequestCompleted"), isv("SaveLoaded", "=", "0")], [setv("SaveLoaded", "=", "1")], loaded),
+            comment("If the Bridge never answers (no platform, a blocked script), play on without saving."),
+            ev([isv("SaveLoaded", "=", "0"), isv("BootTime", ">", "5")], [setv("SaveLoaded", "=", "1"), setv("BridgeOff", "=", "1")]),
+        ]),
+        group("Save when a saved value changes", [
+            comment("Systems copy their value on the frame SaveLoaded is seen; comparing starts the frame after."),
+            ev([isv("SaveLoaded", "=", "1")], [setv("SaveSync", "+", "1")]),
+            ev([isv("SaveSync", ">=", "3"), isv("BridgeOff", "=", "0"), cmp(tune("SaveProgress"), "=", "1"),
+                BC("IsInitialized")], [setv("SaveDirty", "=", "0")], changed + [
+                ev([isv("SaveDirty", "=", "1")], [setv("Save.%s" % k, "=", V(v)) for k, v in SAVE_KEYS] + keys_set
+                   + [BA("SendStorageDataSetRequest"), setv("SaveWrites", "+", "1")]),
+            ]),
+        ]),
+        group("Platform sound and pause (ads, hidden tabs, the platform's mute)", [
+            ev([BC("IsInitialized"), isv("AudioStateRead", "=", "0")], [setv("AudioStateRead", "=", "1"), setv("PlatformMuted", "=", "0")], [
+                ev([BC("PlatformIsAudioEnabled", inv=True)], [setv("PlatformMuted", "=", "1")]),
+                ev([BC("PlatformIsPaused")], [setv("PlatformPaused", "=", "1")]),
+            ]),
+            ev([BC("PlatformOnAudioStateChanged")], [setv("PlatformMuted", "=", "0")], [
+                ev([BC("PlatformIsAudioEnabled", inv=True)], [setv("PlatformMuted", "=", "1")]),
+            ]),
+            ev([BC("PlatformOnPauseStateChanged")], [setv("PlatformPaused", "=", "0")], [
+                ev([BC("PlatformIsPaused")], [setv("PlatformPaused", "=", "1")]),
+            ]),
+        ]),
+        group("Touch or desktop device (hints, the AIM button)", [
+            ev([C("SystemInfo::IsMobile")], [setv("TouchDevice", "=", "1")]),
+            ev([BC("IsInitialized")], [setv("TouchDevice", "=", "0")], [
+                ev([BC("IsMobile")], [setv("TouchDevice", "=", "1")]),
+                ev([BC("IsTablet")], [setv("TouchDevice", "=", "1")]),
+            ]),
+        ]),
+        group("Messages to the platform", [
+            ev([iss("State", q("Ready")), isv("GameReadySent", "=", "0"), BC("IsInitialized")],
+               [BA("SendMessage", q("GAME_READY")), setv("GameReadySent", "=", "1")]),
+            ev([iss("State", q("Run")), isv("LevelStartSent", "=", "0"), BC("IsInitialized")],
+               [BA("SendMessage", q("LEVEL_STARTED")), setv("LevelStartSent", "=", "1")]),
+            ev([iss("State", q("Over")), isv("LevelFailSent", "=", "0"), BC("IsInitialized")],
+               [BA("SendMessage", q("LEVEL_FAILED")), setv("LevelFailSent", "=", "1")]),
+        ]),
+    ]
+
+
 # ======================================================================= THE SYSTEMS
 def run_manager():
     return [
@@ -352,16 +452,20 @@ def run_manager():
                 "OverTime.\nStarts the run, ends it (GameOver is requested by CloudController through State), "
                 "saves the best distance (storage \"TowerRush\") and restarts the scene."),
         group("Start of the run", [
+            comment("The run waits in State Boot until the save is loaded (PlatformBridge), then starts."),
             ev([C("SceneJustBegins")], [
-                sets("State", q("Run")),
+                sets("State", q("Boot")),
                 setv("StartX", "=", "Tower.X()"),
                 setv("Distance", "=", "0"),
                 A("Hide", "GameOverUI"),
                 A("Hide", "MuzzleFlash"),
-            ], [
-                ev([C("GroupExists", q("TowerRush"), q("Best"))],
-                   [A("ReadNumberFromStorage", q("TowerRush"), q("Best"), "BestDistance")]),
             ]),
+            restore("best", "BestDistance"),
+            comment("Then it waits on screen (State Ready, nothing moves) until the first press in the play area: "
+                    "the player sees the road, the Bridge's loading screen has gone, and that press starts firing."),
+            ev([iss("State", q("Boot")), isv("SaveLoaded", "=", "1")], [sets("State", q("Ready"))]),
+            ev([iss("State", q("Ready")), C("HasAnyTouchOrMouseStarted"), cmp('CursorY("UI", 0)', ">", "96"),
+                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [sets("State", q("Run"))]),
         ]),
         group("Frame time", [
             comment("Dt is the frame time, capped so a slow frame can never make the tower or a bullet skip "
@@ -369,6 +473,10 @@ def run_manager():
             ev([], [setv("Dt", "=", "min(TimeDelta(), %s)" % tune("MaxFrameTime"))]),
             comment("A level-up choice pauses the run: nothing moves while Paused (LevelSystem) is 1."),
             ev([isv("Paused", "=", "1")], [setv("Dt", "=", "0")]),
+            comment("Nothing moves while booting or while the platform pauses the game (an ad, a hidden tab)."),
+            ev([iss("State", q("Boot"))], [setv("Dt", "=", "0")]),
+            ev([iss("State", q("Ready"))], [setv("Dt", "=", "0")]),
+            ev([isv("PlatformPaused", "=", "1")], [setv("Dt", "=", "0")]),
         ]),
         group("Distance (only forward progress counts)", [
             ev([iss("State", q("Run")),
@@ -387,7 +495,6 @@ def run_manager():
             ], [
                 ev([cmp("floor(%s)" % V("Distance"), ">", V("BestDistance"))], [
                     setv("BestDistance", "=", "floor(Variable(Distance))"),
-                    A("EcrireFichierExp", q("TowerRush"), q("Best"), V("BestDistance")),
                     set_text("BestResultText", '"NEW BEST!"'),
                 ]),
                 ev([cmp("floor(%s)" % V("Distance"), "<=", V("BestDistance"))], [
@@ -584,9 +691,6 @@ def upgrade_manager():
                 "perks, chosen on level-up (LevelSystem) and reset every run."),
         comment("Playtest mode: with Tuning.SaveProgress = 0 nothing is kept between sessions (the first scene of a "
                 "session wipes the storage TowerRush). Set it to 1 to keep the best distance and gems."),
-        ev([C("SceneJustBegins"), isv("SessionStarted", "=", "0")], [setv("SessionStarted", "=", "1")], [
-            ev([cmp(tune("SaveProgress"), "=", "0")], [A("DeleteFichier", q("TowerRush"))]),
-        ]),
         ev([], [setv(u["Stat"], "=", "GlobalVariable(Upgrades.%s.Values[Variable(Lv_%s)])" % (k, k)) for k, u in UPGRADES]),
         comment("Overdrive (an active power) boosts the gun while it runs."),
         ev([isv("Overdrive_Time", ">", "0")], [
@@ -1111,16 +1215,16 @@ def turret_controller():
                 "Cells and are drawn above the tower. The angle is kept between straight left (-180), up, and "
                 "TurretMaxDown (88 = almost straight down, in front), turning through the top only."),
         group("Settings", [
-            ev([C("SceneJustBegins")], [setv("AimOffset", "=", tune("AimOffsetDefault"))], [
-                ev([C("GroupExists", q("TowerRush"), q("AimOffset"))],
-                   [A("ReadNumberFromStorage", q("TowerRush"), q("AimOffset"), "AimOffset")]),
+            ev([C("SceneJustBegins")], [setv("AimOffset", "=", tune("AimOffsetDefault"))]),
+            comment("A saved offset (PlatformBridge loads it; 0 = never saved, keep the default)."),
+            ev([isv("SaveLoaded", "=", "1"), isv("Restored_AimOffset", "=", "0")], [setv("Restored_AimOffset", "=", "1")], [
+                ev([cmp(saved("aim"), ">", "0")], [setv("AimOffset", "=", saved("aim"))]),
             ]),
             ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "OffsetButton"),
                 iss("State", q("Run"))], [
                 setv("AimOffset", "+", tune("AimOffsetStep")),
             ], [
                 ev([isv("AimOffset", ">", tune("AimOffsetMax"))], [setv("AimOffset", "=", "0")]),
-                ev([], [A("EcrireFichierExp", q("TowerRush"), q("AimOffset"), V("AimOffset"))]),
             ]),
             ev([], [set_text("OffsetText", '"AIM +" + ToString(Variable(AimOffset))')]),
         ]),
@@ -1410,10 +1514,7 @@ def gem_system():
                 "A released gem pops out, falls and bounces on the ground. Once within Tuning.PickupRadius of the "
                 "tower's centre it flies to the tower and its value is added to the run (no tapping). Gems left "
                 "behind the screen are lost. At game over the run's gems are added to TotalGems (storage)."),
-        ev([C("SceneJustBegins")], [], [
-            ev([C("GroupExists", q("TowerRush"), q("TotalGems"))],
-               [A("ReadNumberFromStorage", q("TowerRush"), q("TotalGems"), "TotalGems")]),
-        ]),
+        restore("gems", "TotalGems"),
         foreach("Gem", [], [], [
             ev([isov("Gem", "Magnet", "=", "0")], [
                 setov("Gem", "VY", "+", "%s * %s" % (tune("GemGravity"), DT)),
@@ -1467,7 +1568,6 @@ def gem_system():
         group("Bank the run's gems at game over", [
             ev([iss("State", q("Over")), isv("GemsSaved", "=", "0")], [
                 setv("TotalGems", "+", V("RunGems")),
-                A("EcrireFichierExp", q("TowerRush"), q("TotalGems"), V("TotalGems")),
                 setv("GemsSaved", "=", "1"),
                 set_text("GemsResultText", '"GEMS  +" + ToString(Variable(RunGems)) + "   (TOTAL " + '
                                            'ToString(Variable(TotalGems)) + ")"'),
@@ -1559,7 +1659,12 @@ def camera_and_hud():
             ev([], [set_text("GemText", '"GEMS " + ToString(Variable(RunGems))')]),
             ev([isv("CloudGap", "<", warn)], [A("TextObject::ChangeColor", "GasText", q("255;80;60"))]),
             ev([isv("CloudGap", ">=", warn)], [A("TextObject::ChangeColor", "GasText", q("200;235;150"))]),
-            ev([isv("ShotsFired", ">", "0")], [A("Hide", "HintText")]),
+            comment("The start prompt names the controls of this device (no mouse hints on phones)."),
+            ev([isv("TouchDevice", "=", "1")], [set_text("HintText", q("TOUCH AND HOLD TO START\nDrag to aim, hold to fire"))]),
+            ev([isv("TouchDevice", "=", "0")], [set_text("HintText", q("CLICK AND HOLD TO START\nMove the mouse to aim, hold to fire"))]),
+            ev([], [set_xy("HintText", "270 - HintText.Width() / 2", "380")]),
+            ev([iss("State", q("Run"))], [A("Hide", "HintText")]),
+            ev([iss("State", q("Over"))], [A("Hide", "HintText")]),
         ]),
     ]
 
@@ -1607,16 +1712,21 @@ def audio_system():
                 "Juhani Junkala's 512 retro sound effects (CC0). The SOUND button mutes everything (saved)."),
         ev([C("SceneJustBegins")], [setv("CreditsOpen", "=", "0"), A("Hide", "CreditsUI")] +
            [setv("Heard_" + c, "=", V(c)) for c in AUDIO_COUNTERS], [
-            ev([C("GroupExists", q("TowerRush"), q("Muted"))],
-               [A("ReadNumberFromStorage", q("TowerRush"), q("Muted"), "Muted")]),
-            ev([], [A("PlayMusicOnChannel", "music_run.mp3", "0", "yes", "45", "1")]),
         ]),
+        comment("Browsers only allow sound after the player's first tap or click, so the run music starts then "
+                "(MusicStarted is global: it keeps playing across restarts)."),
+        ev([C("HasAnyTouchOrMouseStarted"), isv("MusicStarted", "=", "0"), iss("State", q("Run"))],
+           [A("PlayMusicOnChannel", "music_run.mp3", "0", "yes", "45", "1"), setv("MusicStarted", "=", "1")]),
+        ev([C("SceneJustBegins"), isv("MusicStarted", "=", "1")],
+           [A("PlayMusicOnChannel", "music_run.mp3", "0", "yes", "45", "1")]),
         group("Mute (SOUND button in the top bar)", [
             ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SoundButton")],
-               [setv("Muted", "=", "1 - Variable(Muted)"),
-                A("EcrireFichierExp", q("TowerRush"), q("Muted"), V("Muted"))]),
-            ev([isv("Muted", "=", "1")], [A("SetGlobalVolume", "=", "0"), set_text("SoundText", q("MUTED"))]),
-            ev([isv("Muted", "=", "0")], [A("SetGlobalVolume", "=", "100"), set_text("SoundText", q("SOUND"))]),
+               [setv("Muted", "=", "1 - Variable(Muted)")]),
+            restore("muted", "Muted"),
+            ev([isv("Muted", "=", "1")], [set_text("SoundText", q("MUTED"))]),
+            ev([isv("Muted", "=", "0")], [set_text("SoundText", q("SOUND"))]),
+            comment("Silent when the player mutes, the platform mutes (PlatformMuted) or pauses (ads, hidden tab)."),
+            ev([], [A("SetGlobalVolume", "=", "100 * (1 - max(Variable(Muted), max(Variable(PlatformMuted), Variable(PlatformPaused))))")]),
         ]),
         group("Sound effects", sum([
             heard("ShotsFired", "shoot", 0.07),
@@ -1658,7 +1768,7 @@ def audio_system():
 
 
 SYSTEMS = [
-    ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
+    ("PlatformBridge", platform_bridge), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller),
     ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", obstacle_grid),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
@@ -1670,7 +1780,9 @@ SCENE_VARS = {
     **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
     **{"Heard_" + c: 0 for c in AUDIO_COUNTERS}, **{"SndGap_" + c: 0 for c in AUDIO_COUNTERS},
     **{"Used_" + k: 0 for k in DATA["PowerUps"]},
-    "Muted": 0, "WasPaused": 0, "OverSound": 0, "CreditsOpen": 0, "DroneHum": 0,
+    "Muted": 0, "WasPaused": 0, "BootTime": 0, "SaveSync": 0, "SaveDirty": 0, "SaveWrites": 0, "PlatformMuted": 0,
+    "PlatformPaused": 0, "TouchDevice": 0, "LevelStartSent": 0, "LevelFailSent": 0, "AudioStateRead": 0,
+    **{"Restored_" + v: 0 for _k, v in SAVE_KEYS}, "OverSound": 0, "CreditsOpen": 0, "DroneHum": 0,
     "BlockBlinks": 0, "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "Mortar_Left": 0, "Mortar_Timer": 0, "MortarTX": 0, "MortarTY": 0,
     "ShellsFired": 0, "MortarBlasts": 0, "Booms": 0, "Saw_Fire": 0, "SawsThrown": 0, "SawSpeed": 0, "MagnetPulses": 0,
     "MagnetPulsesApplied": 0, "Magnet_Fire": 0, "GemsMagnetised": 0, "Drone_Timer": 0, "DroneShots": 0, "BlowerUses": 0,
@@ -1917,7 +2029,7 @@ def build_objects():
         ptext("GemsResultText", 22, "20;90;140", "120;230;255", "GEMS +0"),
         button("OffsetButton", "button_small.png", *BUTTON_SIZE["OffsetButton"]),
         text("OffsetText", 20, string="AIM +80"),
-        text("HintText", 22, "255;255;255", "Hold and drag to aim and fire\nMouse: aim, hold left button"),
+        text("HintText", 28, "255;255;255", "TOUCH AND HOLD TO START"),
         sprite("WarningEdge", [("Idle", ["warning_edge.png"])]),
         panel("Panel", "panel.png", 440, 300),
         ptext("GameOverTitle", 44, "50;110;20", "160;230;80", "ENGULFED!"),
@@ -2080,7 +2192,8 @@ def global_variables():
     return [var("Tuning", T), var("Materials", DATA["Materials"]), var("Formations", forms),
             var("FormationDeck", deck), var("EasyDeck", easy), var("Gems", DATA["Gems"]),
             var("Upgrades", DATA["Upgrades"]), var("PowerUps", DATA["PowerUps"]), var("Regions", DATA["Regions"]), var("Mods", DATA.get("Mods", {})),
-            var("SessionStarted", 0), var("RegionDecks", region_decks)]
+            var("RegionDecks", region_decks), var("SaveLoaded", 0), var("SaveAsked", 0), var("BridgeOff", 0),
+            var("GameReadySent", 0), var("MusicStarted", 0), var("Save", {k: 0 for k, _v in SAVE_KEYS})]
 
 
 def scene_json(name, objects, instances, events, layers, variables, groups, bg=(0, 0, 0)):
@@ -2096,6 +2209,34 @@ def scene_json(name, objects, instances, events, layers, variables, groups, bg=(
         "objectsFolderStructure": {"folderName": "__ROOT", "children": [{"objectName": o["name"]} for o in objects]},
         "events": events, "layers": layers, "behaviorsSharedData": [],
     }
+
+
+def bridge_extension():
+    """The Playgama Bridge extension with this game's config (the leaderboard; the Playgama-hosted leaderboard
+    service when data Platform.SaasPublicToken is set)."""
+    ext = json.loads(json.dumps(BRIDGE_EXT))
+    fn = next(f for f in ext["eventsFunctions"] if f["name"] == "onFirstSceneLoaded")
+    ev0 = fn["events"][0]
+    code = ev0["inlineCode"]
+    text = "\n".join(code) if isinstance(code, list) else code
+    m = re.search(r"window\.bridgeOptions = (\{.*?\n\})\n", text, re.S)
+    if not m:
+        raise SystemExit("PlaygamaBridge.json: window.bridgeOptions not found (a new extension version?)")
+    opts = json.loads(m.group(1))
+    plat = DATA.get("Platform", {})
+    opts["leaderboards"] = [{"id": plat.get("Leaderboard", "best_distance"), "isMain": True}]
+    if plat.get("SaasPublicToken"):
+        opts["saas"] = {"publicToken": plat["SaasPublicToken"],
+                        "leaderboards": {"platforms": plat.get("SaasPlatforms", ["playgama", "crazy_games", "qa_tool"])}}
+    text = text.replace(m.group(1), json.dumps(opts, indent=4))
+    # Required step 1: the same options as playgama-bridge-config.json next to index.html (export.sh copies it).
+    with open(os.path.join(GAME, "playgama-bridge-config.json"), "w") as cf:
+        json.dump(opts, cf, indent=4)
+    ev0["inlineCode"] = text.split("\n") if isinstance(code, list) else text
+    return ext
+
+
+BRIDGE_OPTIONS_NOTE = "the Bridge options are written by bridge_extension()"
 
 
 def build_project():
@@ -2143,7 +2284,7 @@ def build_project():
         "externalEvents": [{"associatedLayout": "Game", "lastChangeTimeStamp": 0, "name": n, "events": f()}
                            for n, f in SYSTEMS]
 ,
-        "tests": [], "eventsFunctionsExtensions": [], "externalLayouts": [],
+        "tests": [], "eventsFunctionsExtensions": [bridge_extension()] if BRIDGE_EXT else [], "externalLayouts": [],
     }
 
 

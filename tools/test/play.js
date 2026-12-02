@@ -14,7 +14,7 @@ const OUT = path.resolve(process.argv[3] || 'test-output');
 const FRONT = (() => { const proj = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'game', 'TowerRush.json'), 'utf8'));
   const tw = proj.layouts[0].objects.find((o) => o.name === 'Tower');
   return Math.max(...tw.animations[0].directions[0].sprites[0].customCollisionMask[0].map((p) => p.x)) - 30; })();
-const SCENARIO = process.argv[4] || 'phase1'; // phase1 | art | gems | power | phase4 | nosave | levels | zones
+const SCENARIO = process.argv[4] || 'phase1'; // phase1 | art | gems | power | phase4 | save | levels | zones | audio
 const PORT = 8790 + Math.floor(Math.random() * 100);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -93,9 +93,18 @@ async function waitFor(page, pred, timeoutMs, stepMs = 100) {
 // Test-only tuning for the main run: the gas starts further back, so the mechanics checks have time to
 // work through whatever obstacle art there is (difficulty is not what they check).
 const TEST_GAP = 900;
+const bootTimes = [];
+// After a (re)start the run waits in State Ready for a press in the play area.
+async function tapStart(page) {
+  await waitFor(page, (s) => s && s.state === 'Ready', 8000, 20);
+  await page.waitForFunction(() => !document.getElementById('loading-overlay'), null, { timeout: 15000 }).catch(() => {});
+  await page.mouse.move(270, 200); await page.mouse.down(); await new Promise((r) => setTimeout(r, 40)); await page.mouse.up();
+  return waitFor(page, (s) => s && s.state === 'Run', 5000, 20);
+}
 async function openGame(browser, opts = {}, testFormation = -1, gap = 0, tuning = {}, storage = null) {
   tuning = { XPBase: 999999, ...tuning }; // level-up pauses only in the tests about them
-  const ctx = await browser.newContext({ viewport: { width: 540, height: 960 }, ...opts });
+  const { noStart, ...ctxOpts } = opts;
+  const ctx = await browser.newContext({ viewport: { width: 540, height: 960 }, ...ctxOpts });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -123,6 +132,16 @@ async function openGame(browser, opts = {}, testFormation = -1, gap = 0, tuning 
   }
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
   await waitFor(page, (s) => s.frames > 5, 30000);
+  // The run starts once the Playgama Bridge has loaded the save (State Boot -> Run).
+  const t0 = Date.now();
+  await waitFor(page, (s) => s.state === 'Ready', 15000, 50);
+  bootTimes.push(Date.now() - t0);
+  // The Bridge's loading screen fades out after game_ready; it takes taps until it is gone.
+  await page.waitForFunction(() => !document.getElementById('loading-overlay'), null, { timeout: 15000 }).catch(() => {});
+  if (opts.noStart) return { ctx, page, errors };
+  // The run starts with the first press in the play area (State Ready -> Run): a short tap high on the screen.
+  await page.mouse.move(270, 200); await page.mouse.down(); await wait(40); await page.mouse.up();
+  await waitFor(page, (s) => s.state === 'Run', 5000, 20);
   return { ctx, page, errors };
 }
 
@@ -275,7 +294,7 @@ async function gemScenario(browser) {
   await page.screenshot({ path: path.join(OUT, 'gems_3_game_over.png') });
   await wait(300);
   await page.mouse.move(270, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
-  await waitFor(page, (s) => s.state === 'Run' && s.time < 2, 5000);
+  await tapStart(page);
   await wait(300);
   const g7 = await gemState();
   check('G7', 'The gem total is saved (still there after a restart)', g7.total === g6.total && g7.run === 0,
@@ -552,6 +571,7 @@ async function phase4Scenario(browser) {
       await route.fulfill({ response: res, body }); });
     await page.goto(`http://127.0.0.1:${PORT}/index.html`);
     await waitFor(page, (s) => s && s.frames > 5, 30000);
+    await tapStart(page);
     const a = await st(page);
     await waitFor(page, (s) => s.distance > 6, 10000);
     await wait(300);
@@ -602,34 +622,36 @@ async function audioScenario(browser) {
   await ctx.close();
 }
 
-async function noSaveScenario(browser) {
-  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 },
-    { TotalGems: { value: 500 }, Up_Damage: { value: 3 }, Best: { value: 999 }, AimOffset: { value: 160 } });
+async function saveScenario(browser) {
+  // Saving goes through the Playgama Bridge (here its local "mock" platform), never GDevelop's own storage.
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 });
   const st = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
-    return { lv: v('Lv_Damage'), dmg: v('Damage'), gems: v('TotalGems'), best: v('BestDistance'), offset: v('AimOffset'),
-      state: s.getVariables().get('State').getAsString(), storage: localStorage.getItem('GDJS_TowerRush') }; });
-  await wait(500);
-  const a = await st();
-  check('N1', 'Saved upgrades, gems, best distance and aim offset are ignored and wiped at the start',
-    a.lv === 0 && a.dmg === 1 && a.gems === 0 && a.best === 0 && a.offset === 80 && (!a.storage || a.storage.indexOf('999') < 0),
-    `damage level ${a.lv} (damage ${a.dmg}), gems ${a.gems}, best ${a.best}, aim offset ${a.offset}; storage now ${a.storage}`);
+    return { gems: v('TotalGems'), best: v('BestDistance'), offset: v('AimOffset'), muted: v('Muted'), writes: v('SaveWrites'),
+      state: s.getVariables().get('State').getAsString(), gdStorage: localStorage.getItem('GDJS_TowerRush') }; });
+  // Change the settings in this run: AIM offset +40 and mute.
+  await page.mouse.click(449, 39); await wait(150);
+  await page.mouse.click(325, 39); await wait(150);
   await waitFor(page, (s) => s.state === 'Over', 40000, 250);
-  await wait(800);
+  await wait(1200);
   const b = await st();
-  await page.mouse.move(270, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
-  await waitFor(page, (s) => s && s.state === 'Run' && s.time < 2, 5000);
-  await wait(300);
-  const c = await st();
-  check('N2', 'Within the session, a restart keeps the best distance', b.best > 0 && c.best === b.best,
-    `best after the run ${b.best}, after restart ${c.best}`);
+  check('S1', 'A run ends with progress saved through the Bridge (and never in GDevelop storage)',
+    b.best > 0 && b.writes >= 1 && !b.gdStorage, `best ${b.best}, gems ${b.gems}, Bridge saves ${b.writes}, GDevelop storage ${b.gdStorage}`);
   await page.reload();
-  await waitFor(page, (s) => s && s.frames > 5, 30000);
-  await wait(400);
+  await waitFor(page, (s) => s && s.state === 'Ready', 30000, 50);
+  await wait(300);
   const d = await st();
-  check('N3', 'A new session (page reload) starts from nothing again', d.best === 0 && d.gems === 0,
-    `after reload: best ${d.best}, gems ${d.gems}`);
-  check('N4', 'No script errors (playtest mode)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  check('S2', 'After a reload the best distance and gems are back', d.best === b.best && d.gems === b.gems,
+    `after reload: best ${d.best} (was ${b.best}), gems ${d.gems} (was ${b.gems})`);
+  check('S3', 'Settings survive a reload (AIM offset, mute)', d.offset === b.offset && d.offset !== 80 && d.muted === 1,
+    `aim offset ${d.offset} (was ${b.offset}), muted ${d.muted}`);
+  check('S4', 'No script errors (save run)', errors.length === 0, errors.slice(0, 3).join(' | '));
   await ctx.close();
+  // Playtest mode (Tuning.SaveProgress 0): nothing is loaded, so a fresh page starts from nothing.
+  const r2 = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0, SaveProgress: 0 });
+  const e = await r2.page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+    return { best: v('BestDistance'), gems: v('TotalGems') }; });
+  check('S5', 'Playtest mode (SaveProgress 0) starts from nothing', e.best === 0 && e.gems === 0, `best ${e.best}, gems ${e.gems}`);
+  await r2.ctx.close();
 }
 
 // In-run levels: XP from broken pieces, a paused choice of three perks, actives in slots, swapping, reset per run.
@@ -712,7 +734,7 @@ async function levelScenario(browser) {
   await waitFor(page, (s) => s.state === 'Over', 8000, 200);
   await wait(800);
   await page.mouse.move(270, 547); await page.mouse.down(); await wait(80); await page.mouse.up();
-  await waitFor(page, (s) => s && s.state === 'Run' && s.time < 2, 5000);
+  await tapStart(page);
   await wait(300);
   const f1 = await lv();
   check('L6', 'Levels, perks and actives reset for the next run', f1.level === 1 && f1.xp === 0 && f1.slots.every((x) => x === 0) &&
@@ -752,6 +774,8 @@ async function zoneScenario(browser) {
     body = body.replace(/"name":"XPBase","type":"number","value":[0-9.]+/, '"name":"XPBase","type":"number","value":999999');
     await route.fulfill({ response: res, body }); });
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  await waitFor(page, (s) => s && s.frames > 5, 30000);
+  await tapStart(page);
   const t0 = Date.now();
   while (Date.now() - t0 < 90000) { const n = await page.evaluate(() => (window.__seq || []).length); if (n >= 40) break; await wait(500); }
   const seq = await page.evaluate(() => window.__seq);
@@ -854,7 +878,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'gems') await gemScenario(browser);
     else if (SCENARIO === 'power') await powerScenario(browser);
     else if (SCENARIO === 'phase4') await phase4Scenario(browser);
-    else if (SCENARIO === 'nosave') await noSaveScenario(browser);
+    else if (SCENARIO === 'save' || SCENARIO === 'nosave') await saveScenario(browser);
     else if (SCENARIO === 'levels') await levelScenario(browser);
     else if (SCENARIO === 'zones') await zoneScenario(browser);
     else if (SCENARIO === 'audio') await audioScenario(browser);
@@ -863,6 +887,7 @@ async function artScenario(browser) {
     console.error(e);
     check(0, 'Test run crashed', false, String(e));
   } finally {
+  console.log("BOOT TIMES ms", bootTimes.join(","));
     await browser.close();
     server.kill();
   }
@@ -1135,8 +1160,10 @@ async function phase1(browser) {
     // Restart through the button.
     await page.mouse.move(270, 547);
     await page.mouse.down(); await wait(80); await page.mouse.up();
-    const sr = await waitFor(page, (s) => s.state === 'Run' && s.time < 2, 5000);
-    check(13, 'Restart resets the run', sr.state === 'Run' && sr.distance < 3 && sr.towerX < 200 &&
+    const sr0 = await waitFor(page, (s) => s.state === 'Ready' && s.time < 2, 5000);
+    await page.mouse.move(270, 200); await page.mouse.down(); await wait(40); await page.mouse.up();
+    const sr = await waitFor(page, (s) => s.state === 'Run', 5000, 20);
+    check(13, 'Restart resets the run (it waits for a press, then runs)', sr0.state === 'Ready' && sr.state === 'Run' && sr.distance < 3 && sr.towerX < 200 &&
       Math.abs(sr.cloudGap - TEST_GAP) < 60 && !sr.gameOverVisible && sr.best >= Math.floor(so.distance),
       `distance ${sr.distance.toFixed(1)}, tower x ${sr.towerX.toFixed(0)}, gap ${sr.cloudGap.toFixed(0)}, best kept ${sr.best}`);
     check(15.1, 'No script errors in the desktop run', errors.length === 0, errors.slice(0, 3).join(' | '));

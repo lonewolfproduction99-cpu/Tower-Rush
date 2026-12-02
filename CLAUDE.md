@@ -52,7 +52,7 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 
 ## Power-ups
 
-- System order: UpgradeManager, RunManager, RegionManager, LevelSystem, ObstacleGenerator, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD, AudioSystem.
+- System order: PlatformBridge, UpgradeManager, RunManager, RegionManager, LevelSystem, ObstacleGenerator, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD, AudioSystem.
 - Damage sources only lower `Cell.HP`; `break_children()` in ObstacleGrid does the breaking.
 - Sprites rotate around their **centre point**, not the origin. A long rotated sprite (LaserBeam) needs a custom centre at its start (`frame(center=...)`).
 - Keyboard digit keys are `Num1`..`Num9` in GDevelop.
@@ -84,6 +84,16 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Owner effect art in `art/effects/`: single pictures (crack_1, crack_2, regrowth, power_shell) are copied; sheets in `OWNER_SHEETS` (ram 16 px, drill 14, bullet 16, debris 6 frames) are cut into `<base>_<n>.png` by the build. The ram has one animation per RAM SIZE level, each with a hit area cut to its plough (bbox top); the bullet's origin is its tip (`BULLET_TIP`). Debris art is light grey/white, shown at `DEBRIS_SCALE` 0.5; each material's `DebrisColor` is worked out by the build from its tile (`_tile_colours()`: main hue for coloured tiles, else the biggest group of shades), overriding data. The gems test has an old flake (G2/G3.1, about 1 run in 4, also before this art).
 - More owner art (Dec 2026): `cloud_sheet` (3 × 300 × 480, shown 2x; `CLOUD_ORIGIN` = right-most drawn pixel), `saw_sheet` (4 × 84 slots, one animation per SAW SIZE level, octagon hit areas, placed so the blade's bottom is on the ground), `power_pulse` ring; in `art/ui/`: `button_9slice` (12 px, every button via `button()`), `xp_back` (shown 2x as a 9-slice, fill in its slot: `XP_FILL`), `xp_fill`, `warning_strip` (stacked to 960 tall by the build), `power_frame` (tinted per power by import_third_party.py). Placeholder panels/buttons are no longer generated.
 - Owner UI art in `art/ui/` (protected, copied last). `panel_9slice.png` (48 x 48, 13 px border) drives every panel through `panel()` as a PanelSprite (tiled); `ptext()` switches panel text to dark ink when the panel middle is light.
+
+## Playgama Bridge (Dec 2026: Playgama + CrazyGames)
+
+- `tools/vendor/playgama-bridge/PlaygamaBridge.json` (2.5.0, MIT) is put into the project by `bridge_extension()`, with the config (leaderboard `best_distance`; the Playgama-hosted "SaaS" leaderboard when data `Platform.SaasPublicToken` is set). The same options are written to `game/playgama-bridge-config.json` and `export.sh` copies it next to index.html (required step 1).
+- Bridge functions are registered in META, so `BA()` / `BC()` are checked like `A()` / `C()`.
+- `PlatformBridge` (first system) owns the save: read once per session (globals `SaveLoaded`, `Save.<key>`), each system copies its value with `restore()`; written in one request when a value differs (`SAVE_KEYS`). Never GDevelop storage (Playgama rule 3.2.1). `Tuning.SaveProgress` 0 = playtest (no read/write).
+- States: Boot (waiting for the save) -> Ready (on screen, frozen, start prompt) -> Run on the first press in the play area -> Dying -> Over. game_ready is sent at Ready. Dt is 0 in Boot/Ready and while `PlatformPaused`.
+- The Bridge's own loading screen (`#loading-overlay`) covers the page ~1.5 s and swallows taps; tests wait for it and start runs with `tapStart()`.
+- Music starts on the first press (browsers block sound before it). Volume is 0 when `Muted`, `PlatformMuted` or `PlatformPaused`.
+- Test `save` (5 checks) replaced `nosave`.
 
 ## Gotchas
 

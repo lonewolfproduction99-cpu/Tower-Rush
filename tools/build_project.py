@@ -1552,6 +1552,10 @@ def camera_and_hud():
                             "clamp((%s - Variable(CloudGap)) / %s, 0, 1) * (190 + 65 * sin(TimeFromStart() * 14))"
                             % (warn, warn)),
             ]),
+            comment("The gas warning strip only shows during a run: hidden once the gas has caught the tower."),
+            ev([iss("State", q("Run"))], [A("Show", "WarningEdge")]),
+            ev([iss("State", q("Dying"))], [A("Hide", "WarningEdge")]),
+            ev([iss("State", q("Over"))], [A("Hide", "WarningEdge")]),
             ev([], [set_text("GemText", '"GEMS " + ToString(Variable(RunGems))')]),
             ev([isv("CloudGap", "<", warn)], [A("TextObject::ChangeColor", "GasText", q("255;80;60"))]),
             ev([isv("CloudGap", ">=", warn)], [A("TextObject::ChangeColor", "GasText", q("200;235;150"))]),

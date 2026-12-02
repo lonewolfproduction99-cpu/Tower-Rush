@@ -1123,6 +1123,8 @@ async function phase1(browser) {
       `game over at ${so.distance.toFixed(0)} m, best ${so.best} m, cloud gap ${so.cloudGap.toFixed(0)}`);
     await wait(800);
     await page.screenshot({ path: path.join(OUT, '07_game_over.png') });
+    const warnHidden = await page.evaluate(() => window.__scene.getObjects('WarningEdge')[0].isHidden());
+    check(11.2, 'The gas warning strip is hidden once the run is lost', warnHidden, `hidden ${warnHidden}`);
     const shotsAtDeath = so.shots;
     await page.mouse.move(270, 700);
     await page.mouse.down(); await wait(400); await page.mouse.up();

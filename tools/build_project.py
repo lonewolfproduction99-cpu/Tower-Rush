@@ -236,6 +236,40 @@ for _f in glob.glob(os.path.join(ROOT, "art", "effects", "*.png")):
         shutil.copyfile(_f, os.path.join(GAME, "assets", _n))
 
 
+def _tile_colours():
+    """Each material's debris colour = the main colour of its tile picture (the owner's tiles), so broken
+    chips match what broke. Debris art is light grey/white, and the game multiplies it by this colour."""
+    for m in DATA["Materials"].values():
+        path = os.path.join(GAME, "assets", m.get("Tile", ""))
+        if not m.get("Tile") or not os.path.exists(path):
+            continue
+        im = Image.open(path).convert("RGBA")
+        groups = {}  # similar shades grouped (so a brick's several reds count together against its mortar)
+        for y in range(im.height):
+            for x in range(im.width):
+                p = im.getpixel((x, y))
+                if p[3] > 0:
+                    groups.setdefault(tuple(c // 48 for c in p[:3]), []).append(p[:3])
+        import colorsys
+        hues = {}  # coloured pixels grouped by hue: a brick's light and dark reds count together
+        for pixels in groups.values():
+            for p in pixels:
+                h, sat, v = colorsys.rgb_to_hsv(*(c / 255 for c in p))
+                if sat > 0.25 and v > 0.15:
+                    hues.setdefault(int(h * 12) % 12, []).append(p)
+        n_px = sum(len(g) for g in groups.values())
+        if hues and max(len(g) for g in hues.values()) >= 0.3 * n_px:
+            g = max(hues.values(), key=len)  # a coloured material: its main hue
+            m["DebrisColor"] = ";".join(str(sum(p[i] for p in g) // len(g)) for i in range(3))
+        elif groups:  # a grey/plain material: the average of its biggest group of shades
+            g = max(groups.values(), key=len)
+            m["DebrisColor"] = ";".join(str(sum(p[i] for p in g) // len(g)) for i in range(3))
+
+
+_tile_colours()
+DEBRIS_SCALE = 0.5  # the owner's chips drawn 6 x 8, shown at half size
+
+
 def img_size(name):
     """Size of an image in game/assets (backgrounds adapt to whatever size the owner draws)."""
     return Image.open(os.path.join(GAME, "assets", name)).size
@@ -1227,6 +1261,7 @@ def break_children():
                         A("SetZOrder", "Debris", "=", "25"),
                         A("AnimatableCapability::AnimatableBehavior::SetIndex", "Debris", "Animation", "=",
                           "RandomInRange(0, %d)" % (len(anim("debris")) - 1)),
+                        A("ChangeScale", "Debris", "=", str(DEBRIS_SCALE)),
                     ]),
                     ev([], [A("Delete", "Cell")]),
                     ]

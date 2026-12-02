@@ -38698,6 +38698,10 @@ if (true)
     gdjs.GameCode.GDDebrisObjects4[i].getBehavior("Animation").setAnimationIndex(gdjs.randomInRange(0, 2));
 }
 }
+{for(var i = 0, len = gdjs.GameCode.GDDebrisObjects4.length ;i < len;++i) {
+    gdjs.GameCode.GDDebrisObjects4[i].setScale(0.5);
+}
+}
 }
 }
 

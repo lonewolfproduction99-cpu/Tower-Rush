@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsTv = {};
 gdjs.evtsExt__PlaygamaBridge__IsTv.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsTv.userFunc0x211a080 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsTv.userFunc0x2167308 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.device.type === 'tv';
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsTv.eventsList0 = function(runtimeScene, eventsFu
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsTv.userFunc0x211a080(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsTv.userFunc0x2167308(runtimeScene, eventsFunctionContext);
 
 }
 

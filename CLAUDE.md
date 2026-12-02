@@ -98,6 +98,10 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Leaderboard `best_distance`: score sent at Over unless the type is not_available; TOP RUNS for in_game (own list) or native_popup. Playgama and CrazyGames have none of their own: set `Platform.SaasPublicToken` (Playgama dashboard > Bridge SaaS > Leaderboards).
 - ShopSystem: boosters (data `Shop.Boosters`: Level, Active, Reroll) bought with gems (GemsSpent -> GemSystem), saved, and used automatically at the next run start (Use_<Key>, read by LevelSystem). Panels: MenuOpen (shop), LeaderOpen, CreditsOpen; RESTART needs all closed.
 - Test `store` (14 checks) fakes ads and a leaderboard on the mock platform (`fakePlatform()`: `_setRewardedState`, `_setInterstitialState`, `_setPauseState`).
+- Any screen (Playgama 1.6): project resolution `scaleOuter` + adapt at runtime. Camera Y fixed at 480 on all layers; Sky/UI cameras centred on (270, 480). Fills built from the owner's art by `_fills()`: `sky_wide` (sky + mirrored copy, tiled), `sky_top`, `ground_fill`, `gas_fill` (the endless gas left of the cloud). Culling and spawning use `HALF_W` (SceneWindowWidth()/2), never 270/330. Groups TopHUD/BottomHUD are moved by `UiTop`/`UiBottom`. Test `screens` (4 sizes).
+- TutorialSystem: first-run tips (saved `TutorialDone`); TouchDevice (Bridge device type, else SystemInfo::IsMobile) hides AIM and shows key labels on desktop. Test `tutorial` (5 checks); tests that need a phone pass `userAgent: PHONE_UA`.
+- **GDevelop silently drops a whole events sheet when one expression does not parse** (e.g. a backslash-n inside a string: write real line breaks). `export.sh` now fails on any `Error: "` line in GDevelop's log.
+- Tests: hold keys ~80 ms (`keyboard.down`/`up`), a press shorter than a frame can be missed. `make_playgama_zip.py` packages docs/ for upload.
 
 ## Gotchas
 

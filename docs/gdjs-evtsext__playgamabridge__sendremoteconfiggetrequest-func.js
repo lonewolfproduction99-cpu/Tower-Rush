@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__SendRemoteConfigGetRequest = {};
 gdjs.evtsExt__PlaygamaBridge__SendRemoteConfigGetRequest.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__SendRemoteConfigGetRequest.userFunc0x1edc6f0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__SendRemoteConfigGetRequest.userFunc0x1f48140 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false;
 
@@ -33,7 +33,7 @@ gdjs.evtsExt__PlaygamaBridge__SendRemoteConfigGetRequest.eventsList0 = function(
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__SendRemoteConfigGetRequest.userFunc0x1edc6f0(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__SendRemoteConfigGetRequest.userFunc0x1f48140(runtimeScene, eventsFunctionContext);
 
 }
 

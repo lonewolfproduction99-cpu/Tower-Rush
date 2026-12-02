@@ -9,7 +9,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$(mktemp -d)"
 cp -r "$ROOT/game/." "$WORK/"
 NODE_OPTIONS= timeout 600 xvfb-run -a "$GD_APP/gdevelop" --no-sandbox --disable-update-check --disable-gpu \
-  --run-command EXPORT_HTML5_EXTERNAL "$WORK/TowerRush.json" 2>&1 | grep -iE "error|fail|export" | grep -viE "dbus|gpu|bus.cc" || true
+  --run-command EXPORT_HTML5_EXTERNAL "$WORK/TowerRush.json" > "$WORK/export.log" 2>&1 || true
+grep -iE "error|fail|export" "$WORK/export.log" | grep -viE "dbus|gpu|bus.cc" || true
+# GDevelop drops a whole events sheet when one expression does not parse, and only logs it: stop here instead.
+if grep -q 'Error: "' "$WORK/export.log"; then
+  echo "EXPORT FAILED: an expression did not parse (see the Error lines above); events were dropped." >&2
+  rm -rf "$WORK"; exit 1
+fi
 test -f "$WORK/build/index.html" || { echo "Export failed: no index.html"; exit 1; }
 rm -rf "$ROOT/$OUT"
 mkdir -p "$ROOT/$OUT"

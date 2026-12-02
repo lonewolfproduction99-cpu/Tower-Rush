@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__MultiplayerSetRoomVisible = {};
 gdjs.evtsExt__PlaygamaBridge__MultiplayerSetRoomVisible.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__MultiplayerSetRoomVisible.userFunc0x1f6bbc8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__MultiplayerSetRoomVisible.userFunc0x1fc2968 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const isVisible = eventsFunctionContext.getArgument('IsVisible');
 if (bridge.multiplayer) {
@@ -21,7 +21,7 @@ gdjs.evtsExt__PlaygamaBridge__MultiplayerSetRoomVisible.eventsList0 = function(r
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__MultiplayerSetRoomVisible.userFunc0x1f6bbc8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__MultiplayerSetRoomVisible.userFunc0x1fc2968(runtimeScene, eventsFunctionContext);
 
 }
 

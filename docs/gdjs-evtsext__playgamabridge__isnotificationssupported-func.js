@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsNotificationsSupported = {};
 gdjs.evtsExt__PlaygamaBridge__IsNotificationsSupported.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsNotificationsSupported.userFunc0x23abbd8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsNotificationsSupported.userFunc0x23f5b68 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.notifications.isSupported;
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsNotificationsSupported.eventsList0 = function(ru
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsNotificationsSupported.userFunc0x23abbd8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsNotificationsSupported.userFunc0x23f5b68(runtimeScene, eventsFunctionContext);
 
 }
 

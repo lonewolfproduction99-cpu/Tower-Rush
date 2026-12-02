@@ -237,3 +237,21 @@ Not handled yet: tapping a power button with a second finger while the first hol
 Twelve actives share three slots. Tests: `power` P11–P16.
 
 **Only code-built buildings now:** the owner's earlier hand-drawn obstacles are retired (`art/formations/retired/`) and no longer spawn. Every obstacle comes from `tools/generate_buildings.py` and the owner's material tiles.
+
+## Publishing on Playgama and CrazyGames (Dec 2026)
+
+The game talks to both platforms through the **Playgama Bridge** (`tools/vendor/playgama-bridge`, version 2.5.0, MIT). Locally (and in the tests) the Bridge runs its "mock" platform: no ads, no leaderboard, saves in the browser.
+
+**What the game does for the platforms:**
+- **Saves** (best distance, gems, settings, boosters, tutorial) only through the Bridge storage: read once at start, written in one request when something changes.
+- **Start:** loads the save, shows the road with a start prompt for the device ("TOUCH AND HOLD TO START" on phones, "CLICK AND HOLD TO START" on desktop), sends `game_ready`. The first press starts the run.
+- **Sound** follows the platform: muted when the platform mutes, silent and frozen while it pauses the game (ads, hidden tab). The SOUND button mutes too. Music starts on the first press.
+- **Ads** (only where the platform has them): a revive when the gas catches you (watch an ad, once per run), x2 gems on the game-over panel, an interstitial when you press RESTART (the Bridge decides how often).
+- **Leaderboard** `best_distance`: the distance of each run is sent at game over; TOP RUNS shows the table where the platform has one. Playgama and CrazyGames have no leaderboard of their own: create a leaderboard `best_distance` (score mode **Best**) in the Playgama developer dashboard under *Bridge SaaS → Leaderboards*, then put its public token in `data/game_data.json` → `Platform.SaasPublicToken` and rebuild.
+- **Shop:** run boosters for gems (data `Shop.Boosters`), used at the start of the next run.
+- **First-run tips** (tutorial), device-specific controls (no AIM button and key labels 1-3 on desktop; touch hints on phones).
+- **Any screen shape:** the 540 × 960 design is always fully visible; wider or taller screens show more world (resolution mode *scale outer*).
+
+**Upload:** `python3 tools/build_project.py`, `tools/export.sh <gdevelop> docs`, then `python3 tools/publish/make_playgama_zip.py` writes the zip (it checks the file names, the Bridge config and the size).
+
+**Settings:** `Tuning.SaveProgress` 1 (0 = playtest, nothing saved), `Tuning.AdsEnabled` 1, `Tuning.RevivePushM` (how far a revive blows the gas back, 30 m).

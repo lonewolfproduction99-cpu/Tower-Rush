@@ -94,6 +94,8 @@ async function waitFor(page, pred, timeoutMs, stepMs = 100) {
 // work through whatever obstacle art there is (difficulty is not what they check).
 const TEST_GAP = 900;
 const bootTimes = [];
+// A phone's user agent, so the game (and the Bridge) treat the touch tests as a phone.
+const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 // After a (re)start the run waits in State Ready for a press in the play area.
 async function tapStart(page) {
   await waitFor(page, (s) => s && s.state === 'Ready', 8000, 20);
@@ -315,6 +317,7 @@ async function powerScenario(browser) {
     const page = r.page;
     await page.evaluate(([slots, order]) => { const v = window.__scene.getVariables();
       slots.forEach((k, j) => { v.get('Slot' + (j + 1)).setNumber(order.indexOf(k) + 1); v.get('PowerLv_' + k).setNumber(1); }); }, [slots, order]);
+    await wait(200); // a frame or two so the buttons follow the new slots
     const ps = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
       return { ram: v('Ram_Time'), ramCool: v('Ram_Cool'), laser: v('Laser_Time'), laserCool: v('Laser_Cool'), used: v('PowerUsed'),
         rockets: v('RocketsFired'), blasts: v('Blasts'), destroyed: v('CellsDestroyed'), shots: v('ShotsFired'), aimY: v('AimY'),
@@ -369,7 +372,7 @@ async function powerScenario(browser) {
       .map((c) => ({ x: c.getX() + 6, y: c.getY() + 6 })), sb0.towerX + FRONT);
     const tx = pile.reduce((m, c) => m + c.x, 0) / pile.length, ty = Math.max(...pile.map((c) => c.y)) - 6;
     const p = toScreen(sb0, tx, ty); await page.mouse.move(p.x, p.y); await wait(400);
-    const l0 = await ps(); await page.keyboard.press('1'); await wait(600); const l1 = await ps();
+    const l0 = await ps(); await page.keyboard.down('1'); await wait(80); await page.keyboard.up('1'); await wait(600); const l1 = await ps();
     await page.screenshot({ path: path.join(OUT, 'power_3_laser.png') });
     await page.mouse.down(); await wait(1500); await page.mouse.up(); const l2 = await ps();
     check('P5', 'LASER (key 1 for slot 1): the beam cuts pieces; the main gun pauses meanwhile',
@@ -469,7 +472,7 @@ async function phase4Scenario(browser) {
     return { explosions: v('Explosions'), fractures: v('Fractures'), regrowths: v('Regrowths'), destroyed: v('CellsDestroyed'),
       hits: v('ShotsHit'), cells: cells.length, region: v('Region'), cloudSpeed: v('RegionCloudSpeed'),
       banner: s.getObjects('RegionBanner')[0].getText(), bannerOpacity: s.getObjects('RegionBanner')[0].getOpacity(),
-      skyTint: s.getObjects('Sky')[0].getColor ? s.getObjects('Sky')[0].getColor() : '', distance: v('Distance'),
+      skyTint: s.getObjects('SkyWide')[0].getColor ? s.getObjects('SkyWide')[0].getColor() : '', distance: v('Distance'),
       mats: cells.reduce((m, c) => { const k = c.getVariables().get('Material').getAsString() + '/' + c.getVariables().get('MaxHP').getAsNumber(); m[k] = (m[k] || 0) + 1; return m; }, {}) }; });
   // Visible cell of a material, nearest the turret pivot (nothing else on the line).
   const visibleOf = (page, material, maxX) => page.evaluate(([material, maxX]) => {
@@ -734,9 +737,88 @@ async function storeScenario(browser) {
   }
 }
 
+// Any screen shape (Playgama 1.6): no empty bars, nothing cut off, at phone, tall phone, square and landscape sizes.
+async function screensScenario(browser) {
+  for (const [w, h, name] of [[540, 960, 'phone'], [360, 800, 'tall_phone'], [720, 720, 'square'], [1280, 720, 'landscape']]) {
+    const { ctx, page, errors } = await openGame(browser, { viewport: { width: w, height: h } }, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 });
+    await wait(600);
+    await page.screenshot({ path: path.join(OUT, 'screen_' + name + '_run.png') });
+    const run = await page.evaluate(() => {
+      const c = document.querySelector('canvas'), r = c.getBoundingClientRect();
+      const s = window.__scene, g = s.getGame(), ui = s.getLayer('UI');
+      // Where a UI object lands on the page, as a fraction of the page.
+      const at = (n) => { const o = s.getObjects(n).find((x) => !x.isHidden()) || s.getObjects(n)[0]; const b = o.getAABB();
+        const p0 = ui.convertInverseCoords(b.min[0], b.min[1]), p1 = ui.convertInverseCoords(b.max[0], b.max[1]);
+        return [p0[0] / g.getGameResolutionWidth(), p0[1] / g.getGameResolutionHeight(), p1[0] / g.getGameResolutionWidth(), p1[1] / g.getGameResolutionHeight()]; };
+      return { canvas: [r.left, r.top, r.width, r.height], res: [g.getGameResolutionWidth(), g.getGameResolutionHeight()],
+        sound: at('SoundButton'), distance: at('DistanceText'), power: at('PowerButton') };
+    });
+    await waitFor(page, (s) => s.state === 'Over', 40000, 200); await wait(900);
+    await page.screenshot({ path: path.join(OUT, 'screen_' + name + '_over.png') });
+    const over = await page.evaluate(() => { const s = window.__scene, g = s.getGame(), ui = s.getLayer('UI');
+      const b = s.getObjects('Panel')[0].getAABB(), p0 = ui.convertInverseCoords(b.min[0], b.min[1]), p1 = ui.convertInverseCoords(b.max[0], b.max[1]);
+      const c = s.getObjects('CreditsButton')[0].getAABB(), q1 = ui.convertInverseCoords(c.max[0], c.max[1]);
+      return [p0[0] / g.getGameResolutionWidth(), p0[1] / g.getGameResolutionHeight(), p1[0] / g.getGameResolutionWidth(), q1[1] / g.getGameResolutionHeight()]; });
+    // Pixels at the four corners of the page must be drawn (not the page's empty background).
+    const shot = await page.screenshot();
+    const corners = await page.evaluate(async (b64) => {
+      const img = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+      const oc = new OffscreenCanvas(img.width, img.height), cx = oc.getContext('2d'); cx.drawImage(img, 0, 0);
+      const px = (x, y) => Array.from(cx.getImageData(x, y, 1, 1).data.slice(0, 3)).join(',');
+      return [px(2, 2), px(img.width - 3, 2), px(2, img.height - 3), px(img.width - 3, img.height - 3)]; }, shot.toString('base64'));
+    const inside = (f) => f[0] >= -0.001 && f[1] >= -0.001 && f[2] <= 1.001 && f[3] <= 1.001;
+    const fills = run.canvas[0] <= 0.5 && run.canvas[1] <= 0.5 && Math.abs(run.canvas[2] - w) <= 1 && Math.abs(run.canvas[3] - h) <= 1;
+    const noBlack = Array.isArray(corners) ? corners.every((c) => c !== '0,0,0') : true;
+    check('SC-' + name, `${w} x ${h}: the game fills the page, the HUD, buttons and panels are on screen`,
+      fills && noBlack && inside(run.sound) && inside(run.distance) && inside(run.power) && inside(over) && errors.length === 0,
+      `canvas ${run.canvas.map((v) => Math.round(v)).join(',')} resolution ${run.res.join(' x ')}, corners ${JSON.stringify(corners)}, ` +
+      `sound ${run.sound.map((v) => v.toFixed(2))}, power ${run.power.map((v) => v.toFixed(2))}, panel ${over.map((v) => v.toFixed(2))}` +
+      (errors.length ? ' errors: ' + errors.slice(0, 2).join(' | ') : ''));
+    await ctx.close();
+  }
+}
+
+// First-run tips, and controls shown per device (Playgama 3.1.3, 1.4.7, 1.5.4).
+async function tutorialScenario(browser) {
+  const st = (page) => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+    const shown = (o) => s.getObjects(o).filter((x) => !x.isHidden());
+    return { state: s.getVariables().get('State').getAsString(), blocked: v('Blocked'), done: v('TutorialDone'), tip: shown('TipText').map((x) => x.getText()).join(' '),
+      aim: shown('OffsetButton').length, keys: shown('PowerKey').map((x) => x.getText()), touch: v('TouchDevice') }; });
+  {
+    const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { ClusterChance: 0 });
+    await page.evaluate(() => { const v = window.__scene.getVariables(); v.get('Slot1').setNumber(1); v.get('PowerLv_Ram').setNumber(1); });
+    await wait(300);
+    const d = await st(page);
+    check('T1', 'Desktop: no AIM button (it is for fingers); power buttons show their keys', d.touch === 0 && d.aim === 0 && d.keys.join() === '1',
+      `touch device ${d.touch}, AIM button ${d.aim}, key labels ${JSON.stringify(d.keys)}`);
+    await waitFor(page, (s) => s.blocked === 1, 30000, 50); await wait(200);
+    const b = await st(page);
+    await page.screenshot({ path: path.join(OUT, 'tutorial_tip.png') });
+    check('T2', 'First run: a tip explains the first block', /TUNNEL/.test(b.tip), `tip "${b.tip.replace(/\n/g, ' ')}"`);
+    await page.evaluate(() => window.__scene.getVariables().get('CloudX').setNumber(window.__scene.getObjects('Tower')[0].getX()));
+    await waitFor(page, (s) => s.state === 'Over', 20000, 100); await wait(1200);
+    await page.mouse.click(270, 547);
+    await tapStart(page);
+    await waitFor(page, (s) => s.blocked === 1, 30000, 50); await wait(300);
+    const c = await st(page);
+    check('T3', 'After the first run the tips are done (saved): no tip at the next block', c.done === 1 && c.tip === '', `done ${c.done}, tip "${c.tip}"`);
+    check('T4', 'No script errors (tutorial)', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  {
+    const { ctx, page, errors } = await openGame(browser, { hasTouch: true, isMobile: true, userAgent: PHONE_UA }, genIndex('gen_z1_rubble'), 900, { ClusterChance: 0 });
+    await page.evaluate(() => { const v = window.__scene.getVariables(); v.get('Slot1').setNumber(1); v.get('PowerLv_Ram').setNumber(1); });
+    await wait(300);
+    const p = await st(page);
+    check('T5', 'Phone: the AIM button shows, no key labels on the power buttons', p.touch === 1 && p.aim === 1 && p.keys.length === 0,
+      `touch device ${p.touch}, AIM button ${p.aim}, key labels ${JSON.stringify(p.keys)}`);
+    await ctx.close();
+  }
+}
+
 async function saveScenario(browser) {
   // Saving goes through the Playgama Bridge (here its local "mock" platform), never GDevelop's own storage.
-  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 });
+  const { ctx, page, errors } = await openGame(browser, { hasTouch: true, isMobile: true, userAgent: PHONE_UA }, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 });
   const st = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
     return { gems: v('TotalGems'), best: v('BestDistance'), offset: v('AimOffset'), muted: v('Muted'), writes: v('SaveWrites'),
       state: s.getVariables().get('State').getAsString(), gdStorage: localStorage.getItem('GDJS_TowerRush') }; });
@@ -995,6 +1077,8 @@ async function artScenario(browser) {
     else if (SCENARIO === 'zones') await zoneScenario(browser);
     else if (SCENARIO === 'audio') await audioScenario(browser);
     else if (SCENARIO === 'store') await storeScenario(browser);
+    else if (SCENARIO === 'screens') await screensScenario(browser);
+    else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else { await aimChecks(browser); await phase1(browser); }
   } catch (e) {
     console.error(e);
@@ -1283,7 +1367,7 @@ async function phase1(browser) {
     await ctx.close();
 
     // ---------------------------------------------------------------- phone, touch (CDP touch events)
-    ({ ctx, page, errors } = await openGame(browser, { hasTouch: true, isMobile: true, deviceScaleFactor: 1 }, LIGHT, 0, { ClusterChance: 0 }));
+    ({ ctx, page, errors } = await openGame(browser, { hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: PHONE_UA }, LIGHT, 0, { ClusterChance: 0 }));
     const cdp = await ctx.newCDPSession(page);
     const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', {
       type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });

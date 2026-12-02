@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__PlatformIsPaused = {};
 gdjs.evtsExt__PlaygamaBridge__PlatformIsPaused.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__PlatformIsPaused.userFunc0x254fdd0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__PlatformIsPaused.userFunc0x259d058 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.platformPauseState !== null
     ? gdjs._playgamaBridgeExtension.platformPauseState
@@ -20,7 +20,7 @@ gdjs.evtsExt__PlaygamaBridge__PlatformIsPaused.eventsList0 = function(runtimeSce
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__PlatformIsPaused.userFunc0x254fdd0(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__PlatformIsPaused.userFunc0x259d058(runtimeScene, eventsFunctionContext);
 
 }
 

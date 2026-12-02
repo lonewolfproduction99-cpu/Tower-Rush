@@ -357,17 +357,44 @@ def _cloud_front():
 
 
 CLOUD_ORIGIN = _cloud_front()
+
+
+def _fills():
+    """Images made from the owner's art so any screen shape is filled: the sky with mirrored copies on each side
+    (seamless when repeated), its top rows (above it), the ground's bottom rows (below it) and the gas cloud's
+    left-most column (the endless gas behind its front)."""
+    a = os.path.join(GAME, "assets")
+    sky = Image.open(os.path.join(a, "sky.png")).convert("RGBA")
+    if sky.size != (540, 960):
+        sky = sky.resize((540, 960), Image.NEAREST)
+    wide = Image.new("RGBA", (1080, 960))
+    wide.paste(sky, (0, 0))
+    wide.paste(sky.transpose(Image.FLIP_LEFT_RIGHT), (540, 0))
+    wide.save(os.path.join(a, "sky_wide.png"))
+    wide.crop((0, 0, 1080, 4)).save(os.path.join(a, "sky_top.png"))
+    os.remove(os.path.join(a, "sky.png"))  # only the wide version is used
+    ground = Image.open(os.path.join(a, "ground.png")).convert("RGBA")
+    ground.crop((0, ground.height - 4, ground.width, ground.height)).save(os.path.join(a, "ground_fill.png"))
+    cloud = Image.open(os.path.join(a, anim("cloud")[0])).convert("RGBA")
+    col = cloud.crop((0, 0, 1, cloud.height)).resize((4, cloud.height * CLOUD_SCALE), Image.NEAREST)
+    col.save(os.path.join(a, "gas_fill.png"))
+
 CLOUD_SCALE = 2 if img_size(anim("cloud")[0])[1] <= 480 else 1
+_fills()
 
 GROUND_W, GROUND_H = img_size("ground.png")
 DT = V("Dt")
 CAM_X = 'CameraX("", 0)'
+# The game keeps its 540 x 960 design fully visible and fills any screen (resolution mode scaleOuter): a wider
+# window shows more world to the sides, a taller one more above and below. These are the real half sizes.
+HALF_W = "SceneWindowWidth() / 2"
+HALF_H = "SceneWindowHeight() / 2"
 GROUND = tune("GroundY")
 
 
 # Saved values: key in the platform storage -> the variable that holds it in a run (owned by that system).
 SHOP = DATA.get("Shop", {}).get("Boosters", [])
-SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted")] + [
+SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone")] + [
     ("b_" + b["Key"].lower(), "Boost_" + b["Key"]) for b in SHOP]
 
 
@@ -688,7 +715,7 @@ def obstacle_generator():
                 "(Texture set, made by tools/import_formations.py from whole pixel-art pictures) show their own "
                 "12 x 12 slice of the picture: the cell's X/Y offset is its column/row times 12."),
         group("Spawn the next formation ahead of the camera", [
-            ev([cmp(V("NextFormationX"), "<", "%s + 270 + %s" % (CAM_X, tune("SpawnAhead")))], [
+            ev([cmp(V("NextFormationX"), "<", "%s + %s + %s" % (CAM_X, HALF_W, tune("SpawnAhead")))], [
                 setv("FormationIndex", "=", REGION_PICK),
             ], [
                 comment("FormationDeck lists every formation as many times as its Weight (art/formations/<name>.json "
@@ -743,9 +770,9 @@ def obstacle_generator():
         ]),
         group("Remove what is far behind", [
             comment("Everything behind the left edge of the screen is gone for good (the cloud is there)."),
-            ev([C("PosX", "Cell", "<", "%s - 330" % CAM_X)], [A("Delete", "Cell")]),
-            ev([C("PosX", "Crack", "<", "%s - 330" % CAM_X)], [A("Delete", "Crack")]),
-            ev([C("PosX", "GemMark", "<", "%s - 330" % CAM_X)], [A("Delete", "GemMark")]),
+            ev([C("PosX", "Cell", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "Cell")]),
+            ev([C("PosX", "Crack", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "Crack")]),
+            ev([C("PosX", "GemMark", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "GemMark")]),
         ]),
     ]
 
@@ -1097,7 +1124,7 @@ def power_ups():
                     setov("Rocket", "Extra", "=", "0"),
                 ]),
             ]),
-            ev([C("PosX", "Rocket", ">", "%s + 320" % CAM_X)], [A("Delete", "Rocket")]),
+            ev([C("PosX", "Rocket", ">", "%s + %s + 50" % (CAM_X, HALF_W))], [A("Delete", "Rocket")]),
             ev([C("PosY", "Rocket", "<", "-60")], [A("Delete", "Rocket")]),
             ev([], [setov("Blast", "Life", "+", DT),
                     A("OpacityCapability::OpacityBehavior::SetValue", "Blast", "Opacity", "=",
@@ -1205,7 +1232,7 @@ def power_ups():
                 ev([isov("SawBlade", "Dist", ">", "%s * %s" % (mod("SawRange"), tune("PixelsPerMeter")))],
                    [A("Delete", "SawBlade")]),
             ]),
-            ev([C("PosX", "SawBlade", ">", "%s + 330" % CAM_X)], [A("Delete", "SawBlade")]),
+            ev([C("PosX", "SawBlade", ">", "%s + %s + 60" % (CAM_X, HALF_W))], [A("Delete", "SawBlade")]),
         ]))
     if "Drill" in POWER_KEYS:
         out.append(group("Drill: bores through the tower's whole height at its front (the tower slows, UpgradeManager)", [
@@ -1504,7 +1531,7 @@ def regrowth_events():
                 A("Delete", "Regrowth"),
             ], [ev([cmp("GlobalVariable(Formations[Cell.Variable(FormIdx)].Art)", "=", "1")], [], pictures)]),
         ]),
-        ev([C("PosX", "Regrowth", "<", "%s - 330" % CAM_X)], [A("Delete", "Regrowth")]),
+        ev([C("PosX", "Regrowth", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "Regrowth")]),
     ])]
 
 
@@ -1591,8 +1618,8 @@ def projectile_system():
                 A("SetZOrder", "Spark", "=", "26"),
                 A("Delete", "Bullet"),
             ]),
-            ev([C("PosX", "Bullet", ">", "%s + 320" % CAM_X)], [A("Delete", "Bullet")]),
-            ev([C("PosX", "Bullet", "<", "%s - 320" % CAM_X)], [A("Delete", "Bullet")]),
+            ev([C("PosX", "Bullet", ">", "%s + %s + 50" % (CAM_X, HALF_W))], [A("Delete", "Bullet")]),
+            ev([C("PosX", "Bullet", "<", "%s - %s - 50" % (CAM_X, HALF_W))], [A("Delete", "Bullet")]),
             ev([C("PosY", "Bullet", "<", "-60")], [A("Delete", "Bullet")]),
         ]),
     ]
@@ -1685,7 +1712,7 @@ def gem_system():
                [setov("Gem", "Magnet", "=", "1"), setov("Gem", "Speed", "=", tune("GemMagnetSpeed")),
                 setv("GemsMagnetised", "+", "1")]),
         ]),
-        ev([C("PosX", "Gem", "<", "%s - 330" % CAM_X)], [setv("GemsLost", "+", "1"), A("Delete", "Gem")]),
+        ev([C("PosX", "Gem", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [setv("GemsLost", "+", "1"), A("Delete", "Gem")]),
         comment("Gems spent in the shop (ShopSystem counts GemsSpent)."),
         ev([cmp(V("GemsSpent"), ">", V("GemsSpentApplied"))],
            [setv("TotalGems", "-", "Variable(GemsSpent) - Variable(GemsSpentApplied)"), setv("GemsSpentApplied", "=", V("GemsSpent"))]),
@@ -1740,10 +1767,11 @@ def region_manager():
         ev([], [
             setv("RegionCloudSpeed", "=", "GlobalVariable(Regions[Variable(Region)].CloudSpeed)"),
             setv("RegionGemChance", "=", "GlobalVariable(Regions[Variable(Region)].GemChance)"),
-            A("ChangeColor", "Sky", "GlobalVariableString(Regions[Variable(Region)].Tint)"),
+            A("TiledSpriteObject::SetColor", "SkyWide", "GlobalVariableString(Regions[Variable(Region)].Tint)"),
+            A("TiledSpriteObject::SetColor", "SkyTop", "GlobalVariableString(Regions[Variable(Region)].Tint)"),
             setv("RegionBannerTime", "=", "max(0, Variable(RegionBannerTime) - %s)" % DT),
             A("TextObject::Opacity", "RegionBanner", "=", "255 * min(1, Variable(RegionBannerTime))"),
-            set_xy("RegionBanner", "270 - RegionBanner.Width() / 2", "190"),
+            set_xy("RegionBanner", "270 - RegionBanner.Width() / 2", "190 + Variable(UiTop)"),
         ]),
     ]
 
@@ -1773,7 +1801,12 @@ def cloud_controller():
            [setv("CloudX", "+", "%s * 2 * %s" % (V("RegionCloudSpeed"), DT))]),
         ev([], [
             setv("CloudGap", "=", "Tower.X() - 22 - Variable(CloudX)"),
-            set_xy("Cloud", V("CloudX"), "-20 + sin(TimeFromStart() * 1.7) * 8"),
+            set_xy("Cloud", V("CloudX"), "480 - %s - 20 + sin(TimeFromStart() * 1.7) * 8" % HALF_H),
+            A("ResizableCapability::ResizableBehavior::SetHeight", "Cloud", "Resizable", "=", "SceneWindowHeight() + 40"),
+            comment("The gas goes on behind its front: a band of the cloud's own colour fills the screen to its left."),
+            set_xy("GasFill", "%s - %s - 20" % (CAM_X, HALF_W), "480 - %s - 20" % HALF_H),
+            A("ResizableCapability::ResizableBehavior::SetSize", "GasFill", "Resizable",
+              "max(1, Variable(CloudX) - %d - (%s - %s - 20) + 4)" % (CLOUD_ORIGIN[0] * CLOUD_SCALE, CAM_X, HALF_W), "SceneWindowHeight() + 40"),
         ]),
         ev([iss("State", q("Run")), isv("CloudGap", "<=", "0")], [sets("State", q("Dying"))]),
     ]
@@ -1788,9 +1821,34 @@ def camera_and_hud():
                 "sprite that follows the camera."),
         ev([], [
             A("SetCameraCenterX", "=", "Tower.X() + %s" % tune("CameraLead"), q(""), "0"),
+            comment("Any screen shape: the world and the sky stay centred on the 540 x 960 design (480 = its middle); "
+                    "the UI layer too, with the top bar pinned to the top and the power buttons to the bottom."),
+            A("SetCameraCenterY", "=", "480", q(""), "0"),
+            A("SetCameraCenterX", "=", "270", q("Sky"), "0"), A("SetCameraCenterY", "=", "480", q("Sky"), "0"),
+            A("SetCameraCenterX", "=", "270", q("UI"), "0"), A("SetCameraCenterY", "=", "480", q("UI"), "0"),
             comment("The ground covers the screen and slides its picture with the world. Any image width tiles seamlessly."),
-            set_xy("Ground", "%s - 270" % CAM_X, GROUND),
-            A("TiledSpriteObject::XOffset", "Ground", "=", "%s - 270" % CAM_X),
+            set_xy("Ground", "%s - %s" % (CAM_X, HALF_W), GROUND),
+            A("TiledSpriteObject::XOffset", "Ground", "=", "%s - %s" % (CAM_X, HALF_W)),
+            A("ResizableCapability::ResizableBehavior::SetWidth", "Ground", "Resizable", "=", "SceneWindowWidth() + 2"),
+            set_xy("GroundFill", "%s - %s" % (CAM_X, HALF_W), "%s + %d" % (GROUND, GROUND_H)),
+            A("ResizableCapability::ResizableBehavior::SetSize", "GroundFill", "Resizable", "SceneWindowWidth() + 2",
+              "max(1, 480 + %s - %s - %d)" % (HALF_H, GROUND, GROUND_H)),
+            set_xy("SkyWide", "270 - %s" % HALF_W, "0"),
+            A("TiledSpriteObject::XOffset", "SkyWide", "=", "270 - %s" % HALF_W),
+            A("ResizableCapability::ResizableBehavior::SetWidth", "SkyWide", "Resizable", "=", "SceneWindowWidth() + 2"),
+            set_xy("SkyTop", "270 - %s" % HALF_W, "480 - %s - 2" % HALF_H),
+            A("ResizableCapability::ResizableBehavior::SetSize", "SkyTop", "Resizable", "SceneWindowWidth() + 2", "max(1, %s - 480 + 4)" % HALF_H),
+            setv("UiTopNew", "=", "480 - %s" % HALF_H), setv("UiBottomNew", "=", "%s - 480" % HALF_H),
+        ]),
+        ev([cmp(V("UiTopNew"), "!=", V("UiTop"))], [
+            A("MettreY", "TopHUD", "+", "Variable(UiTopNew) - Variable(UiTop)"), setv("UiTop", "=", V("UiTopNew"))]),
+        ev([cmp(V("UiBottomNew"), "!=", V("UiBottom"))], [
+            A("MettreY", "BottomHUD", "+", "Variable(UiBottomNew) - Variable(UiBottom)"), setv("UiBottom", "=", V("UiBottomNew"))]),
+        ev([], [
+            set_xy("WarningEdge", "270 - %s" % HALF_W, "480 - %s" % HALF_H),
+            A("ResizableCapability::ResizableBehavior::SetHeight", "WarningEdge", "Resizable", "=", "SceneWindowHeight()"),
+            set_xy("SlowTint", "270 - %s" % HALF_W, "480 - %s" % HALF_H),
+            A("ResizableCapability::ResizableBehavior::SetSize", "SlowTint", "Resizable", "SceneWindowWidth()", "SceneWindowHeight()"),
         ]),
         group("HUD", [
             ev([], [
@@ -1815,6 +1873,14 @@ def camera_and_hud():
                 + [set_xy(t, "270 - %s.Width() / 2" % t, "%s.Y()" % t) for t in ("GameOverTitle", "DownTitle")]),
             ev([isv("CloudGap", "<", warn)], [A("TextObject::ChangeColor", "GasText", q("255;80;60"))]),
             ev([isv("CloudGap", ">=", warn)], [A("TextObject::ChangeColor", "GasText", q("200;235;150"))]),
+            comment("Desktop: the AIM offset only matters for fingers, so its button is hidden; the power buttons show "
+                    "their keys 1-3. Phones: no key labels."),
+            ev([isv("TouchDevice", "=", "0")], [A("Hide", "OffsetButton"), A("Hide", "OffsetText")]),
+            ev([isv("TouchDevice", "=", "1")], [A("Show", "OffsetButton"), A("Show", "OffsetText"), A("Hide", "PowerKey")]),
+            ev([isv("TouchDevice", "=", "0")], [A("Show", "PowerKey")]),
+            ev([isv("TouchDevice", "=", "0")], [], [ev([isov("PowerKey", "Row", "=", str(j)), isv("Slot%d" % (j + 1), "=", "0")], [A("Hide", "PowerKey")])
+                                                    for j in range(int(T.get("ActiveSlots", 3)))] +
+               [ev([isov("PowerKey", "Row", "=", str(j))], [set_text("PowerKey", q(str(j + 1)))]) for j in range(int(T.get("ActiveSlots", 3)))]),
             comment("The start prompt names the controls of this device (no mouse hints on phones)."),
             ev([isv("TouchDevice", "=", "1")], [set_text("HintText", q("TOUCH AND HOLD TO START\nDrag to aim, hold to fire"))]),
             ev([isv("TouchDevice", "=", "0")], [set_text("HintText", q("CLICK AND HOLD TO START\nMove the mouse to aim, hold to fire"))]),
@@ -1923,6 +1989,37 @@ def audio_system():
     return out
 
 
+def tutorial_system():
+    def tip(flag, cond, touch, desk, secs):
+        return ev([isv("TutorialDone", "=", "0"), isv(flag, "=", "0"), iss("State", q("Run"))] + cond,
+                  [setv(flag, "=", "1"), setv("TipTime", "=", str(secs))], [
+            ev([isv("TouchDevice", "=", "1")], [sets("Tip", q(touch))]),
+            ev([isv("TouchDevice", "=", "0")], [sets("Tip", q(desk))]),
+        ])
+    return [
+        comment("TUTORIAL SYSTEM - owns: TutorialDone (saved), Tip, TipTime, TipBlocked, TipGas, TipPower, TipGems and "
+                "the TipText object.\nThe first run teaches the game with short tips, each the first time it matters "
+                "(the start prompt has already taught aiming and firing). Tips never pause the game. After the first "
+                "run TutorialDone is 1 and no tips show again."),
+        restore("tutorial", "TutorialDone"),
+        tip("TipBlocked", [isv("Blocked", "=", "1")], "BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through",
+            "BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through", 5),
+        tip("TipGas", [cmp(V("CloudGap"), "<", tune("WarningDistance"))], "THE GAS IS COMING!\nKeep breaking through to stay ahead",
+            "THE GAS IS COMING!\nKeep breaking through to stay ahead", 4),
+        tip("TipPower", [isv("Slot1", ">", "0")], "NEW POWER!\nTap its button at the bottom to use it",
+            "NEW POWER!\nClick its button at the bottom, or press 1", 6),
+        tip("TipGems", [isv("GemsCollected", ">", "0")], "GEMS!\nSpend them in the SHOP after a run",
+            "GEMS!\nSpend them in the SHOP after a run", 4),
+        comment("The power tip goes as soon as the player uses a power."),
+        ev([isv("TipPower", "=", "1"), isv("PowerUsed", ">", "0"), isv("TipPowerDone", "=", "0")], [setv("TipPowerDone", "=", "1"), setv("TipTime", "=", "0")]),
+        ev([], [setv("TipTime", "-", "TimeDelta()")]),
+        ev([isv("TipTime", ">", "0"), iss("State", q("Run"))], [A("Show", "TipText"), set_text("TipText", "VariableString(Tip)"),
+                                                             set_xy("TipText", "270 - TipText.Width() / 2", "250 + Variable(UiTop)")]),
+        ev([isv("TipTime", "<=", "0")], [A("Hide", "TipText")]),
+        ev([iss("State", q("Over"))], [A("Hide", "TipText"), setv("TutorialDone", "=", "1")]),
+    ]
+
+
 def shop_system():
     n = len(SHOP)
     rows = []
@@ -1976,7 +2073,7 @@ SYSTEMS = [
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller),
     ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", obstacle_grid),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
-    ("CameraAndHUD", camera_and_hud), ("AudioSystem", audio_system),
+    ("CameraAndHUD", camera_and_hud), ("TutorialSystem", tutorial_system), ("AudioSystem", audio_system),
 ]
 
 SCENE_VARS = {
@@ -1993,6 +2090,8 @@ SCENE_VARS = {
     "LeaderType": "", "LeaderLines": "", "ShopMsg": "",
     **{"Boost_" + b["Key"]: 0 for b in DATA.get("Shop", {}).get("Boosters", [])},
     **{"Use_" + b["Key"]: 0 for b in DATA.get("Shop", {}).get("Boosters", [])},
+    "TutorialDone": 0, "Tip": "", "TipTime": 0, "TipBlocked": 0, "TipGas": 0, "TipPower": 0, "TipGems": 0, "TipPowerDone": 0,
+    "UiTop": 0, "UiTopNew": 0, "UiBottom": 0, "UiBottomNew": 0,
     "Muted": 0, "WasPaused": 0, "BootTime": 0, "SaveSync": 0, "SaveDirty": 0, "SaveWrites": 0, "PlatformMuted": 0,
     "PlatformPaused": 0, "TouchDevice": 0, "LevelStartSent": 0, "LevelFailSent": 0, "AudioStateRead": 0,
     **{"Restored_" + v: 0 for _k, v in SAVE_KEYS}, "OverSound": 0, "CreditsOpen": 0, "DroneHum": 0,
@@ -2209,6 +2308,8 @@ def build_objects():
         text("SkipText", 22, "255;255;255", "SKIP"),
         sprite("Regrowth", [("Seed", ["regrowth.png"])], {"Batch": 0, "FormIdx": 0, "SliceX": 0, "SliceY": 0, "Life": 0}),
         text("RegionBanner", 30, "255;225;150", "ROCKY WASTELAND"),
+        text("TipText", 24, "255;240;170", "TIP"),
+        dict(text("PowerKey", 18, "255;255;255", "1"), variables=[var("Row", 0)]),
         sprite("Rocket", [("Fly", ["power_rocket.png"])], {"Extra": 0},
                origin=(img_size("power_rocket.png")[0] - 1, img_size("power_rocket.png")[1] // 2)),
         sprite("Blast", [("Boom", anim("power_blast"))], {"Life": 0}, frame_time=BLAST_LIFE / len(anim("power_blast")),
@@ -2234,7 +2335,10 @@ def build_objects():
         sprite("Crosshair", [("Aim", ["crosshair.png"])], origin=(16, 16)),
         sprite("Cloud", [("Roll", anim("cloud"))], loop_time=0.22, origin=CLOUD_ORIGIN),
         tiled("Ground", "ground.png", 540, GROUND_H),
-        sprite("Sky", [("Idle", ["sky.png"])]),
+        tiled("SkyWide", "sky_wide.png", 540, 960),
+        tiled("SkyTop", "sky_top.png", 540, 4),
+        tiled("GroundFill", "ground_fill.png", 540, 4),
+        tiled("GasFill", "gas_fill.png", 4, 960),
         # UI layer
         text("DistanceText", 40, string="0 m"),
         text("BestText", 20, "255;225;150", "BEST 0 m"),
@@ -2296,7 +2400,10 @@ def build_instances():
     g = T["GroundY"]
     tx = T["TowerStartX"]
     return [
-        inst("Sky", 0, 0, 0, "Sky"),
+        inst("SkyWide", 0, 0, 0, "Sky", w=540, h=960),
+        inst("SkyTop", 0, -4, 0, "Sky", w=540, h=4),
+        inst("GroundFill", 0, g + GROUND_H, 1, w=540, h=4),
+        inst("GasFill", -2000, -20, 39, w=4, h=1000),
         inst("Ground", 0, g, 1, w=540, h=GROUND_H),
         inst("Tower", tx, g, 20),
         inst("Turret", tx + MOUNT[0] - 30, g - 96 + MOUNT[1], 23),
@@ -2312,6 +2419,7 @@ def build_instances():
         inst("GasText", 18, 84, 5, "UI"),
         inst("GemText", 18, 108, 5, "UI"),
         inst("RegionBanner", 120, 190, 6, "UI"),
+        inst("TipText", 100, 250, 7, "UI"),
         inst("XPBack", XP_X, XP_Y, 5, "UI", w=XP_W, h=XP_H),
         inst("XPFill", XP_FILL[0], XP_FILL[1], 6, "UI", w=1, h=XP_FILL[3]),
         inst("LevelText", 470, 112, 6, "UI"),
@@ -2393,10 +2501,11 @@ def power_instances():
         x = 22 + i * 172
         b = inst("PowerButton", x, y, 20, "UI", w=150, h=60)
         sh = inst("PowerShade", x, y, 21, "UI", w=150, h=60)
-        for o in (b, sh):
+        k = inst("PowerKey", x + 6, y + 4, 22, "UI")
+        for o in (b, sh, k):
             o["initialVariables"] = [var("Row", i)]
             o["persistentUuid"] = uid("power-%s-%d" % (o["name"], i))
-        out += [b, sh]
+        out += [b, sh, k]
     out += [inst("Ram", -500, -500, 24), inst("LaserBeam", -500, -800, 24), inst("Drill", -500, -1100, 24),
             inst("Drone", -500, -1400, 25), inst("SlowTint", 0, 0, 1, "UI", w=540, h=960)]
     return out
@@ -2526,6 +2635,9 @@ def build_project():
                         {"name": "DownUI", "objects": [{"name": n} for n in ("DownPanel", "DownTitle", "ReviveButton", "ReviveText", "GiveUpButton", "GiveUpText")]},
                         {"name": "ShopUI", "objects": [{"name": n} for n in ("ShopPanel", "ShopTitle", "ShopNote", "ShopCard", "ShopName", "ShopDesc", "ShopCloseButton", "ShopCloseText")]},
                         {"name": "LeaderUI", "objects": [{"name": n} for n in ("LeaderPanel", "LeaderText")]},
+                        {"name": "TopHUD", "objects": [{"name": n} for n in ("DistanceText", "BestText", "GasText", "GemText", "XPBack", "XPFill",
+                                                                             "LevelText", "SoundButton", "SoundText", "OffsetButton", "OffsetText")]},
+                        {"name": "BottomHUD", "objects": [{"name": n} for n in ("PowerButton", "PowerShade", "PowerKey")]},
                         {"name": "CreditsUI", "objects": [{"name": n} for n in ("CreditsPanel", "CreditsText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
                         {"name": "SwapUI", "objects": [{"name": n} for n in ("SwapText", "SkipButton", "SkipText")]}],
                        bg=(236, 196, 150))
@@ -2533,10 +2645,10 @@ def build_project():
         "firstLayout": "Game",
         "gdVersion": {"build": 285, "major": 5, "minor": 6, "revision": 0},
         "properties": {
-            "adaptGameResolutionAtRuntime": False, "antialiasingMode": "none", "antialisingEnabledOnMobile": False,
+            "adaptGameResolutionAtRuntime": True, "antialiasingMode": "none", "antialisingEnabledOnMobile": False,
             "folderProject": False, "orientation": "portrait", "packageName": "com.lonewolfproduction.towerrush",
             "pixelsRounding": True, "projectUuid": uid("project"), "scaleMode": "nearest",
-            "sizeOnStartupMode": "", "templateSlug": "", "useDeprecatedZeroAsDefaultStringVariable": False,
+            "sizeOnStartupMode": "scaleOuter", "templateSlug": "", "useDeprecatedZeroAsDefaultStringVariable": False,
             "version": "0.1.0", "name": "Tower Rush",
             "description": "Blast a path through stone with your tracked tower before the gas cloud catches you.",
             "author": "", "windowWidth": 540, "windowHeight": 960, "latestCompilationDirectory": "",

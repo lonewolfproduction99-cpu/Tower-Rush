@@ -7,7 +7,7 @@
   "revision": 0
  },
  "properties": {
-  "adaptGameResolutionAtRuntime": false,
+  "adaptGameResolutionAtRuntime": true,
   "antialiasingMode": "none",
   "antialisingEnabledOnMobile": false,
   "folderProject": false,
@@ -16,7 +16,7 @@
   "pixelsRounding": true,
   "projectUuid": "d177970b-7472-56c8-9c07-813ba06b382a",
   "scaleMode": "nearest",
-  "sizeOnStartupMode": "",
+  "sizeOnStartupMode": "scaleOuter",
   "templateSlug": "",
   "useDeprecatedZeroAsDefaultStringVariable": false,
   "version": "0.1.0",
@@ -166,6 +166,14 @@
     "userAdded": true
    },
    {
+    "file": "assets/gas_fill.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "gas_fill.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/gem_common.png",
     "kind": "image",
     "metadata": "",
@@ -218,6 +226,14 @@
     "kind": "image",
     "metadata": "",
     "name": "ground.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/ground_fill.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "ground_fill.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -590,10 +606,18 @@
     "userAdded": true
    },
    {
-    "file": "assets/sky.png",
+    "file": "assets/sky_top.png",
     "kind": "image",
     "metadata": "",
-    "name": "sky.png",
+    "name": "sky_top.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sky_wide.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "sky_wide.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -8395,6 +8419,11 @@
      "value": 0
     },
     {
+     "name": "tutorial",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "b_level",
      "type": "number",
      "value": 0
@@ -8539,6 +8568,58 @@
       },
       {
        "name": "LeaderText"
+      }
+     ]
+    },
+    {
+     "name": "TopHUD",
+     "objects": [
+      {
+       "name": "DistanceText"
+      },
+      {
+       "name": "BestText"
+      },
+      {
+       "name": "GasText"
+      },
+      {
+       "name": "GemText"
+      },
+      {
+       "name": "XPBack"
+      },
+      {
+       "name": "XPFill"
+      },
+      {
+       "name": "LevelText"
+      },
+      {
+       "name": "SoundButton"
+      },
+      {
+       "name": "SoundText"
+      },
+      {
+       "name": "OffsetButton"
+      },
+      {
+       "name": "OffsetText"
+      }
+     ]
+    },
+    {
+     "name": "BottomHUD",
+     "objects": [
+      {
+       "name": "PowerButton"
+      },
+      {
+       "name": "PowerShade"
+      },
+      {
+       "name": "PowerKey"
       }
      ]
     },
@@ -9330,6 +9411,66 @@
      "value": 0
     },
     {
+     "name": "TutorialDone",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Tip",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "TipTime",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TipBlocked",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TipGas",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TipPower",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TipGems",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TipPowerDone",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "UiTop",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "UiTopNew",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "UiBottom",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "UiBottomNew",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Muted",
      "type": "number",
      "value": 0
@@ -9406,6 +9547,11 @@
     },
     {
      "name": "Restored_Muted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_TutorialDone",
      "type": "number",
      "value": 0
     },
@@ -10198,16 +10344,64 @@
    "instances": [
     {
      "angle": 0,
-     "customSize": false,
-     "height": 0,
-     "width": 0,
+     "customSize": true,
+     "height": 960,
+     "width": 540,
      "layer": "Sky",
      "locked": false,
-     "name": "Sky",
-     "persistentUuid": "ef1af555-bdbc-576b-aa1d-c0d32be880f4",
+     "name": "SkyWide",
+     "persistentUuid": "5564b828-81ad-5150-a1ca-890cba0fd3cf",
      "x": 0,
      "y": 0,
      "zOrder": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 4,
+     "width": 540,
+     "layer": "Sky",
+     "locked": false,
+     "name": "SkyTop",
+     "persistentUuid": "2a3c7a19-2225-5e23-ada5-ca54a862ba8e",
+     "x": 0,
+     "y": -4,
+     "zOrder": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 4,
+     "width": 540,
+     "layer": "",
+     "locked": false,
+     "name": "GroundFill",
+     "persistentUuid": "5f028760-f44d-54a4-a37a-5d461d0eb933",
+     "x": 0,
+     "y": 962,
+     "zOrder": 1,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 1000,
+     "width": 4,
+     "layer": "",
+     "locked": false,
+     "name": "GasFill",
+     "persistentUuid": "dd03c6d0-1fae-58a8-8609-720e67a160c3",
+     "x": -2000,
+     "y": -20,
+     "zOrder": 39,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
@@ -10354,6 +10548,28 @@
     },
     {
      "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "PowerKey",
+     "persistentUuid": "d8a7282e-b205-5ddc-8aa8-47641bbe83f3",
+     "x": 28,
+     "y": 896,
+     "zOrder": 22,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "angle": 0,
      "customSize": true,
      "height": 60,
      "width": 150,
@@ -10398,6 +10614,28 @@
     },
     {
      "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "PowerKey",
+     "persistentUuid": "bc912720-0b30-5012-9825-e9a88014abe8",
+     "x": 200,
+     "y": 896,
+     "zOrder": 22,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "angle": 0,
      "customSize": true,
      "height": 60,
      "width": 150,
@@ -10430,6 +10668,28 @@
      "x": 366,
      "y": 892,
      "zOrder": 21,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "PowerKey",
+     "persistentUuid": "587fcaf2-ab5c-5e16-a4ed-7fd754132f92",
+     "x": 372,
+     "y": 896,
+     "zOrder": 22,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": [
@@ -10612,6 +10872,22 @@
      "x": 120,
      "y": 190,
      "zOrder": 6,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "TipText",
+     "persistentUuid": "e02adc1e-233d-5ebb-ae99-5a65ede59514",
+     "x": 100,
+     "y": 250,
+     "zOrder": 7,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
@@ -12894,6 +13170,74 @@
     },
     {
      "assetStoreId": "",
+     "name": "TipText",
+     "persistentUuid": "b01250e2-1884-5aa2-8afb-1ce7d883d3bd",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "TIP",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 24,
+      "lineHeight": 0,
+      "color": "255;240;170"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "PowerKey",
+     "persistentUuid": "146a9e3e-f526-5dcf-92c7-9d44a175d3c6",
+     "type": "TextObject::Text",
+     "variables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "1",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 18,
+      "lineHeight": 0,
+      "color": "255;255;255"
+     }
+    },
+    {
+     "assetStoreId": "",
      "name": "Rocket",
      "persistentUuid": "4c1a9e3d-56d6-527c-abcc-b2ca00fc6d2a",
      "type": "Sprite",
@@ -14815,45 +15159,51 @@
     },
     {
      "assetStoreId": "",
-     "name": "Sky",
-     "persistentUuid": "c1a56174-73e3-5bac-add4-134784bae4fb",
-     "type": "Sprite",
+     "name": "SkyWide",
+     "persistentUuid": "6c8eba27-49ca-597b-a25a-3ab74dc9e1e8",
+     "type": "TiledSpriteObject::TiledSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "sky.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "sky_wide.png",
+     "width": 540,
+     "height": 960
+    },
+    {
+     "assetStoreId": "",
+     "name": "SkyTop",
+     "persistentUuid": "3de077f6-0e01-51d2-be66-fa42d0c8a395",
+     "type": "TiledSpriteObject::TiledSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "sky_top.png",
+     "width": 540,
+     "height": 4
+    },
+    {
+     "assetStoreId": "",
+     "name": "GroundFill",
+     "persistentUuid": "5d6c4726-ab02-52c2-b6e5-fb2479e92e2d",
+     "type": "TiledSpriteObject::TiledSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "ground_fill.png",
+     "width": 540,
+     "height": 4
+    },
+    {
+     "assetStoreId": "",
+     "name": "GasFill",
+     "persistentUuid": "db666c92-e4ea-50fd-95b2-38b1f6f94962",
+     "type": "TiledSpriteObject::TiledSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "gas_fill.png",
+     "width": 4,
+     "height": 960
     },
     {
      "assetStoreId": "",
@@ -16106,6 +16456,12 @@
       "objectName": "RegionBanner"
      },
      {
+      "objectName": "TipText"
+     },
+     {
+      "objectName": "PowerKey"
+     },
+     {
       "objectName": "Rocket"
      },
      {
@@ -16163,7 +16519,16 @@
       "objectName": "Ground"
      },
      {
-      "objectName": "Sky"
+      "objectName": "SkyWide"
+     },
+     {
+      "objectName": "SkyTop"
+     },
+     {
+      "objectName": "GroundFill"
+     },
+     {
+      "objectName": "GasFill"
      },
      {
       "objectName": "DistanceText"
@@ -16425,6 +16790,13 @@
      "include": {
       "includeConfig": 0
      },
+     "target": "TutorialSystem"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
      "target": "AudioSystem"
     }
    ],
@@ -16678,6 +17050,16 @@
            },
            "parameters": [
             "",
+            "\"tutorial\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
             "\"b_level\""
            ]
           },
@@ -16894,6 +17276,35 @@
             "Save.muted",
             "=",
             "ToNumber(PlaygamaBridge::StorageData(\"muted\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"tutorial\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.tutorial",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"tutorial\"))"
            ]
           }
          ],
@@ -17295,6 +17706,36 @@
             "value": "BuiltinCommonInstructions::CompareNumbers"
            },
            "parameters": [
+            "Variable(TutorialDone)",
+            "!=",
+            "GlobalVariable(Save.tutorial)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
             "Variable(Boost_Level)",
             "!=",
             "GlobalVariable(Save.b_level)"
@@ -17442,6 +17883,17 @@
             "value": "SetNumberVariable"
            },
            "parameters": [
+            "Save.tutorial",
+            "=",
+            "Variable(TutorialDone)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
             "Save.b_level",
             "=",
             "Variable(Boost_Level)"
@@ -17511,6 +17963,17 @@
             "",
             "\"muted\"",
             "ToString(Variable(Muted))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"tutorial\"",
+            "ToString(Variable(TutorialDone))"
            ]
           },
           {
@@ -23077,10 +23540,20 @@
       {
        "type": {
         "inverted": false,
-        "value": "ChangeColor"
+        "value": "TiledSpriteObject::SetColor"
        },
        "parameters": [
-        "Sky",
+        "SkyWide",
+        "GlobalVariableString(Regions[Variable(Region)].Tint)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TiledSpriteObject::SetColor"
+       },
+       "parameters": [
+        "SkyTop",
         "GlobalVariableString(Regions[Variable(Region)].Tint)"
        ]
       },
@@ -23116,7 +23589,7 @@
         "=",
         "270 - RegionBanner.Width() / 2",
         "=",
-        "190"
+        "190 + Variable(UiTop)"
        ]
       }
      ],
@@ -60776,7 +61249,7 @@
          "parameters": [
           "Variable(NextFormationX)",
           "<",
-          "CameraX(\"\", 0) + 270 + GlobalVariable(Tuning.SpawnAhead)"
+          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + GlobalVariable(Tuning.SpawnAhead)"
          ]
         }
        ],
@@ -67638,7 +68111,7 @@
          "parameters": [
           "Cell",
           "<",
-          "CameraX(\"\", 0) - 330"
+          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
          ]
         }
        ],
@@ -67667,7 +68140,7 @@
          "parameters": [
           "Crack",
           "<",
-          "CameraX(\"\", 0) - 330"
+          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
          ]
         }
        ],
@@ -67696,7 +68169,7 @@
          "parameters": [
           "GemMark",
           "<",
-          "CameraX(\"\", 0) - 330"
+          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
          ]
         }
        ],
@@ -79897,7 +80370,7 @@
          "parameters": [
           "Rocket",
           ">",
-          "CameraX(\"\", 0) + 320"
+          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + 50"
          ]
         }
        ],
@@ -80987,7 +81460,7 @@
          "parameters": [
           "SawBlade",
           ">",
-          "CameraX(\"\", 0) + 330"
+          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + 60"
          ]
         }
        ],
@@ -90627,7 +91100,7 @@
          "parameters": [
           "Bullet",
           ">",
-          "CameraX(\"\", 0) + 320"
+          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + 50"
          ]
         }
        ],
@@ -90656,7 +91129,7 @@
          "parameters": [
           "Bullet",
           "<",
-          "CameraX(\"\", 0) - 320"
+          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 50"
          ]
         }
        ],
@@ -91968,7 +92441,7 @@
          "parameters": [
           "Regrowth",
           "<",
-          "CameraX(\"\", 0) - 330"
+          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
          ]
         }
        ],
@@ -93075,7 +93548,7 @@
        "parameters": [
         "Gem",
         "<",
-        "CameraX(\"\", 0) - 330"
+        "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
        ]
       }
      ],
@@ -94087,7 +94560,56 @@
         "=",
         "Variable(CloudX)",
         "=",
-        "-20 + sin(TimeFromStart() * 1.7) * 8"
+        "480 - SceneWindowHeight() / 2 - 20 + sin(TimeFromStart() * 1.7) * 8"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetHeight"
+       },
+       "parameters": [
+        "Cloud",
+        "Resizable",
+        "=",
+        "SceneWindowHeight() + 40"
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "The gas goes on behind its front: a band of the cloud's own colour fills the screen to its left."
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "GasFill",
+        "=",
+        "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 20",
+        "=",
+        "480 - SceneWindowHeight() / 2 - 20"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetSize"
+       },
+       "parameters": [
+        "GasFill",
+        "Resizable",
+        "max(1, Variable(CloudX) - 594 - (CameraX(\"\", 0) - SceneWindowWidth() / 2 - 20) + 4)",
+        "SceneWindowHeight() + 40"
        ]
       }
      ],
@@ -94180,6 +94702,83 @@
         "textG": 0,
         "textR": 0
        },
+       "comment": "Any screen shape: the world and the sky stay centred on the 540 x 960 design (480 = its middle); the UI layer too, with the top bar pinned to the top and the power buttons to the bottom."
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetCameraCenterY"
+       },
+       "parameters": [
+        "",
+        "=",
+        "480",
+        "\"\"",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetCameraCenterX"
+       },
+       "parameters": [
+        "",
+        "=",
+        "270",
+        "\"Sky\"",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetCameraCenterY"
+       },
+       "parameters": [
+        "",
+        "=",
+        "480",
+        "\"Sky\"",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetCameraCenterX"
+       },
+       "parameters": [
+        "",
+        "=",
+        "270",
+        "\"UI\"",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetCameraCenterY"
+       },
+       "parameters": [
+        "",
+        "=",
+        "480",
+        "\"UI\"",
+        "0"
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
        "comment": "The ground covers the screen and slides its picture with the world. Any image width tiles seamlessly."
       },
       {
@@ -94190,7 +94789,7 @@
        "parameters": [
         "Ground",
         "=",
-        "CameraX(\"\", 0) - 270",
+        "CameraX(\"\", 0) - SceneWindowWidth() / 2",
         "=",
         "GlobalVariable(Tuning.GroundY)"
        ]
@@ -94203,7 +94802,266 @@
        "parameters": [
         "Ground",
         "=",
-        "CameraX(\"\", 0) - 270"
+        "CameraX(\"\", 0) - SceneWindowWidth() / 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetWidth"
+       },
+       "parameters": [
+        "Ground",
+        "Resizable",
+        "=",
+        "SceneWindowWidth() + 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "GroundFill",
+        "=",
+        "CameraX(\"\", 0) - SceneWindowWidth() / 2",
+        "=",
+        "GlobalVariable(Tuning.GroundY) + 162"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetSize"
+       },
+       "parameters": [
+        "GroundFill",
+        "Resizable",
+        "SceneWindowWidth() + 2",
+        "max(1, 480 + SceneWindowHeight() / 2 - GlobalVariable(Tuning.GroundY) - 162)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "SkyWide",
+        "=",
+        "270 - SceneWindowWidth() / 2",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TiledSpriteObject::XOffset"
+       },
+       "parameters": [
+        "SkyWide",
+        "=",
+        "270 - SceneWindowWidth() / 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetWidth"
+       },
+       "parameters": [
+        "SkyWide",
+        "Resizable",
+        "=",
+        "SceneWindowWidth() + 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "SkyTop",
+        "=",
+        "270 - SceneWindowWidth() / 2",
+        "=",
+        "480 - SceneWindowHeight() / 2 - 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetSize"
+       },
+       "parameters": [
+        "SkyTop",
+        "Resizable",
+        "SceneWindowWidth() + 2",
+        "max(1, SceneWindowHeight() / 2 - 480 + 4)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "UiTopNew",
+        "=",
+        "480 - SceneWindowHeight() / 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "UiBottomNew",
+        "=",
+        "SceneWindowHeight() / 2 - 480"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(UiTopNew)",
+        "!=",
+        "Variable(UiTop)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "MettreY"
+       },
+       "parameters": [
+        "TopHUD",
+        "+",
+        "Variable(UiTopNew) - Variable(UiTop)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "UiTop",
+        "=",
+        "Variable(UiTopNew)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(UiBottomNew)",
+        "!=",
+        "Variable(UiBottom)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "MettreY"
+       },
+       "parameters": [
+        "BottomHUD",
+        "+",
+        "Variable(UiBottomNew) - Variable(UiBottom)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "UiBottom",
+        "=",
+        "Variable(UiBottomNew)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "WarningEdge",
+        "=",
+        "270 - SceneWindowWidth() / 2",
+        "=",
+        "480 - SceneWindowHeight() / 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetHeight"
+       },
+       "parameters": [
+        "WarningEdge",
+        "Resizable",
+        "=",
+        "SceneWindowHeight()"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "SlowTint",
+        "=",
+        "270 - SceneWindowWidth() / 2",
+        "=",
+        "480 - SceneWindowHeight() / 2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetSize"
+       },
+       "parameters": [
+        "SlowTint",
+        "Resizable",
+        "SceneWindowWidth()",
+        "SceneWindowHeight()"
        ]
       }
      ],
@@ -94620,6 +95478,367 @@
         "textG": 0,
         "textR": 0
        },
+       "comment": "Desktop: the AIM offset only matters for fingers, so its button is hidden; the power buttons show their keys 1-3. Phones: no key labels."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "OffsetButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "OffsetText"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "OffsetButton",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "OffsetText",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "PowerKey"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "PowerKey",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PowerKey",
+            "Row",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Slot1",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Hide"
+           },
+           "parameters": [
+            "PowerKey"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PowerKey",
+            "Row",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Slot2",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Hide"
+           },
+           "parameters": [
+            "PowerKey"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PowerKey",
+            "Row",
+            "=",
+            "2"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Slot3",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Hide"
+           },
+           "parameters": [
+            "PowerKey"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PowerKey",
+            "Row",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PowerKey",
+            "Text",
+            "=",
+            "\"1\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PowerKey",
+            "Row",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PowerKey",
+            "Text",
+            "=",
+            "\"2\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PowerKey",
+            "Row",
+            "=",
+            "2"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PowerKey",
+            "Text",
+            "=",
+            "\"3\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
        "comment": "The start prompt names the controls of this device (no mouse hints on phones)."
       },
       {
@@ -94761,6 +95980,842 @@
        "events": []
       }
      ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
+   "name": "TutorialSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "TUTORIAL SYSTEM - owns: TutorialDone (saved), Tip, TipTime, TipBlocked, TipGas, TipPower, TipGems and the TipText object.\nThe first run teaches the game with short tips, each the first time it matters (the start prompt has already taught aiming and firing). Tips never pause the game. After the first run TutorialDone is 1 and no tips show again."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_TutorialDone",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TutorialDone",
+        "=",
+        "GlobalVariable(Save.tutorial)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_TutorialDone",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TutorialDone",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipBlocked",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Blocked",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipBlocked",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "5"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TutorialDone",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipGas",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(CloudGap)",
+        "<",
+        "GlobalVariable(Tuning.WarningDistance)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipGas",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "4"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"THE GAS IS COMING!\nKeep breaking through to stay ahead\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"THE GAS IS COMING!\nKeep breaking through to stay ahead\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TutorialDone",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipPower",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Slot1",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipPower",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "6"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"NEW POWER!\nTap its button at the bottom to use it\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"NEW POWER!\nClick its button at the bottom, or press 1\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TutorialDone",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipGems",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "GemsCollected",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipGems",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "4"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"GEMS!\nSpend them in the SHOP after a run\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"GEMS!\nSpend them in the SHOP after a run\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "The power tip goes as soon as the player uses a power."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipPower",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "PowerUsed",
+        ">",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipPowerDone",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipPowerDone",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "-",
+        "TimeDelta()"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        ">",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "TipText",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+       },
+       "parameters": [
+        "TipText",
+        "Text",
+        "=",
+        "VariableString(Tip)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "TipText",
+        "=",
+        "270 - TipText.Width() / 2",
+        "=",
+        "250 + Variable(UiTop)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "<=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "TipText"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Over\""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "TipText"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TutorialDone",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
     }
    ]
   },

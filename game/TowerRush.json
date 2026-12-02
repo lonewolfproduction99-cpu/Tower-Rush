@@ -12259,8 +12259,8 @@
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 5,
-            "y": 5
+            "x": 6,
+            "y": 6
            },
            "centerPoint": {
             "automatic": true,

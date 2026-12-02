@@ -1805,7 +1805,7 @@ def build_objects():
                origin=centre(anim("power_blast")[0])),
         # Rotates around its start (the centre point), not its middle: the beam leaves the muzzle.
         sprite("LaserBeam", [("Beam", ["power_laser.png"])], origin=(0, 4), center=(0, 4)),
-        sprite("Shell", [("Fly", ["power_shell.png"])], {"SX": 0, "SY": 0, "TX": 0, "TY": 0, "T": 0}, origin=(5, 5)),
+        sprite("Shell", [("Fly", ["power_shell.png"])], {"SX": 0, "SY": 0, "TX": 0, "TY": 0, "T": 0}, origin=centre("power_shell.png")),
         sprite("SawBlade", [("Spin", ["power_saw.png"])], {"Dist": 0}),
         sprite("Drill", [("Spin", anim("power_drill"))], loop_time=0.05),
         sprite("Pulse", [("Ring", ["power_pulse.png"])], {"Life": 0}),

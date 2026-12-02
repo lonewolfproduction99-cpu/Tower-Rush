@@ -31180,11 +31180,11 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects2);
 }
 }
 {for(var i = 0, len = gdjs.GameCode.GDRamObjects2.length ;i < len;++i) {
-    gdjs.GameCode.GDRamObjects2[i].setPosition((( gdjs.GameCode.GDTowerObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDTowerObjects2[0].getPointX("")) + 28,gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")) - gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("RamSize").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(17)))));
+    gdjs.GameCode.GDRamObjects2[i].setPosition((( gdjs.GameCode.GDTowerObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDTowerObjects2[0].getPointX("")) + 28,gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")) - 48);
 }
 }
 {for(var i = 0, len = gdjs.GameCode.GDRamObjects2.length ;i < len;++i) {
-    gdjs.GameCode.GDRamObjects2[i].getBehavior("Resizable").setSize(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Ram").getChild("Reach")), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("RamSize").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(17)))));
+    gdjs.GameCode.GDRamObjects2[i].getBehavior("Animation").setAnimationIndex(Math.min(4, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(17))));
 }
 }
 
@@ -32112,10 +32112,6 @@ gdjs.copyArray(runtimeScene.getObjects("Tower"), gdjs.GameCode.GDTowerObjects2);
 }
 {for(var i = 0, len = gdjs.GameCode.GDDrillObjects2.length ;i < len;++i) {
     gdjs.GameCode.GDDrillObjects2[i].getBehavior("Resizable").setSize(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(7).getChild("Drill").getChild("Reach")), 84);
-}
-}
-{for(var i = 0, len = gdjs.GameCode.GDDrillObjects2.length ;i < len;++i) {
-    gdjs.GameCode.GDDrillObjects2[i].getBehavior("Animation").setAnimationIndex(gdjs.evtTools.common.mod(Math.floor(gdjs.evtTools.runtimeScene.getTimeFromStartInSeconds(runtimeScene) * 20), 2));
 }
 }
 
@@ -38696,6 +38692,10 @@ if (true)
 }
 {for(var i = 0, len = gdjs.GameCode.GDDebrisObjects4.length ;i < len;++i) {
     gdjs.GameCode.GDDebrisObjects4[i].setZOrder(25);
+}
+}
+{for(var i = 0, len = gdjs.GameCode.GDDebrisObjects4.length ;i < len;++i) {
+    gdjs.GameCode.GDDebrisObjects4[i].getBehavior("Animation").setAnimationIndex(gdjs.randomInRange(0, 2));
 }
 }
 }

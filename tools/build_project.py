@@ -215,6 +215,27 @@ for _f in (glob.glob(os.path.join(ROOT, "art", "third_party", "game", "*.png"))
     shutil.copyfile(_f, os.path.join(GAME, "assets", os.path.basename(_f)))
 
 
+# The owner's effect art (art/effects/): single pictures are copied as they are; sheets are cut into frames
+# <base>_0.png, <base>_1.png ... (frame width below; the height is the sheet's).
+OWNER_SHEETS = {"ram_sheet.png": ("power_ram", 16), "drill_sheet.png": ("power_drill", 14),
+                "bullet_sheet.png": ("bullet", 16), "debris_sheet.png": ("debris", 6)}
+for _f in glob.glob(os.path.join(ROOT, "art", "effects", "*.png")):
+    _n = os.path.basename(_f)
+    if _n in OWNER_SHEETS:
+        _base, _w = OWNER_SHEETS[_n]
+        _im = Image.open(_f).convert("RGBA")
+        for _old in glob.glob(os.path.join(GAME, "assets", _base + "_*.png")):
+            os.remove(_old)  # older frames (placeholders) must not mix with the owner's
+        for _i in range(_im.width // _w):
+            _im.crop((_i * _w, 0, _i * _w + _w, _im.height)).save(os.path.join(GAME, "assets", "%s_%d.png" % (_base, _i)))
+        for _single in (_base + ".png",):  # the placeholder single picture is no longer used
+            if os.path.exists(os.path.join(GAME, "assets", _single)):
+                os.remove(os.path.join(GAME, "assets", _single))
+    else:
+        import shutil
+        shutil.copyfile(_f, os.path.join(GAME, "assets", _n))
+
+
 def img_size(name):
     """Size of an image in game/assets (backgrounds adapt to whatever size the owner draws)."""
     return Image.open(os.path.join(GAME, "assets", name)).size
@@ -239,6 +260,16 @@ SPARK_LIFE = 0.12   # a bullet's hit puff
 # barrel (mishonis, 36 x 7) pivots at its breech. Either way the muzzle is 34 px from the pivot.
 TURRET_PIVOT = (8, 8) if img_size("turret.png") == (44, 16) else (1, img_size("turret.png")[1] // 2)
 DRONE_W, DRONE_H = img_size(anim("power_drone")[0])
+
+
+def _bullet_tip():
+    """The bullet's origin is its tip: the right-most drawn pixel, at the middle of the drawn rows."""
+    im = Image.open(os.path.join(GAME, "assets", anim("bullet")[0])).convert("RGBA")
+    x0, y0, x1, y1 = im.getbbox()
+    return (x1 - 1, (y0 + y1) // 2)
+
+
+BULLET_TIP = _bullet_tip()
 
 GROUND_W, GROUND_H = img_size("ground.png")
 DT = V("Dt")
@@ -715,8 +746,14 @@ def power_ups():
         out.append(group("Ram: a plough on the tower front crushes the low cells it touches", [
             ev([isv("Ram_Time", ">", "0"), iss("State", q("Run"))], [
                 A("Show", "Ram"),
+            ] + ([
+                set_xy("Ram", "Tower.X() + %d" % FRONT, "%s - %d" % (GROUND, img_size(anim("power_ram")[0])[1])),
+                A("AnimatableCapability::AnimatableBehavior::SetIndex", "Ram", "Animation", "=",
+                  "min(%d, Variable(ModLv_RamSize))" % (len(anim("power_ram")) - 1)),
+            ] if len(anim("power_ram")) > 1 else [
                 set_xy("Ram", "Tower.X() + %d" % FRONT, "%s - %s" % (GROUND, mod("RamSize"))),
                 A("ResizableCapability::ResizableBehavior::SetSize", "Ram", "Resizable", pu("Ram", "Reach"), mod("RamSize")),
+            ]) + [
             ], [
                 ev([C("CollisionNP", "Ram", "Cell", "")], [setov("Cell", "HP", "-", "%s * %s" % (mod("RamDamage"), DT))]),
             ]),
@@ -869,8 +906,6 @@ def power_ups():
                 A("Show", "Drill"),
                 set_xy("Drill", "Tower.X() + %d" % FRONT, "Tower.Y() - 84"),
                 A("ResizableCapability::ResizableBehavior::SetSize", "Drill", "Resizable", pu("Drill", "Reach"), "84"),
-                A("AnimatableCapability::AnimatableBehavior::SetIndex", "Drill", "Animation", "=",
-                  "mod(floor(TimeFromStart() * 20), 2)"),
             ], [
                 ev([C("CollisionNP", "Drill", "Cell", "")], [setov("Cell", "HP", "-", "%s * %s" % (mod("DrillPower"), DT))]),
             ]),
@@ -1190,6 +1225,8 @@ def break_children():
                         setov("Debris", "VX", "=", "RandomFloatInRange(-60, 160)"),
                         setov("Debris", "VY", "=", "RandomFloatInRange(-260, -60)"),
                         A("SetZOrder", "Debris", "=", "25"),
+                        A("AnimatableCapability::AnimatableBehavior::SetIndex", "Debris", "Animation", "=",
+                          "RandomInRange(0, %d)" % (len(anim("debris")) - 1)),
                     ]),
                     ev([], [A("Delete", "Cell")]),
                     ]
@@ -1658,6 +1695,22 @@ def panel(name, fallback_image, w, h, variables=None):
     return o
 
 
+def ram_object():
+    """The ram: one frame per RAM SIZE level (the owner's sheet), each with a hit area cut to its plough's height,
+    so the empty space above a small plough crushes nothing. Without the sheet: the placeholder, stretched."""
+    frames = anim("power_ram")
+    if len(frames) == 1:
+        return sprite("Ram", [("Idle", frames)])
+    o = sprite("Ram", [("Size%d" % i, [f]) for i, f in enumerate(frames)])
+    for i, f in enumerate(frames):
+        im = Image.open(os.path.join(GAME, "assets", f)).convert("RGBA")
+        x0, y0, x1, y1 = im.getbbox()
+        o["animations"][i]["directions"][0]["sprites"][0] = frame(f, mask=[(0, y0), (im.width, y0), (im.width, im.height), (0, im.height)])
+    return o
+
+
+
+
 def tiled(name, image, w, h):
     o = base_obj(name, "TiledSpriteObject::TiledSprite")
     o.update({"texture": image, "width": w, "height": h})
@@ -1693,11 +1746,11 @@ def build_objects():
                origin=(30, 96),
                mask=tower_mask, points={"TurretMount": tuple(MOUNT)}),
         sprite("Turret", [("Idle", ["turret.png"])], origin=TURRET_PIVOT, points={"Muzzle": (TURRET_PIVOT[0] + 34, TURRET_PIVOT[1])}),
-        sprite("Bullet", [("Fly", ["bullet.png"])], {"Extra": 0}, origin=(11, 2)),
+        sprite("Bullet", [("Fly", anim("bullet"))], {"Extra": 0}, loop_time=0.05, origin=BULLET_TIP),
         sprite("MuzzleFlash", [("Flash", ["muzzle_flash.png"])], origin=(0, img_size("muzzle_flash.png")[1] // 2)),
         cell,
         sprite("Crack", [("Crack1", ["crack_1.png"]), ("Crack2", ["crack_2.png"])]),
-        sprite("Ram", [("Idle", ["power_ram.png"])]),
+        ram_object(),
         sprite("XPBack", [("Idle", ["xp_back.png"])]),
         sprite("XPFill", [("Idle", ["xp_fill.png"])]),
         text("LevelText", 20, "170;255;140", "LV 1"),
@@ -1719,7 +1772,7 @@ def build_objects():
         sprite("LaserBeam", [("Beam", ["power_laser.png"])], origin=(0, 4), center=(0, 4)),
         sprite("Shell", [("Fly", ["power_shell.png"])], {"SX": 0, "SY": 0, "TX": 0, "TY": 0, "T": 0}, origin=(5, 5)),
         sprite("SawBlade", [("Spin", ["power_saw.png"])], {"Dist": 0}),
-        sprite("Drill", [("Spin0", ["power_drill_0.png"]), ("Spin1", ["power_drill_1.png"])]),
+        sprite("Drill", [("Spin", anim("power_drill"))], loop_time=0.05),
         sprite("Pulse", [("Ring", ["power_pulse.png"])], {"Life": 0}),
         sprite("Drone", [("Hover", anim("power_drone"))], loop_time=0.06),
         sprite("SlowTint", [("Idle", ["slow_tint.png"])]),
@@ -1729,7 +1782,8 @@ def build_objects():
                {"Type": 1, "Value": 1, "VX": 0, "VY": 0, "Magnet": 0, "Speed": 0}, origin=(6, 6)),
         sprite("GemMark", [(n, ["gem_mark_%s.png" % n.lower()]) for n, _ in GEM_TYPES]),
         dict(text("GemPopup", 24, "120;230;255", "+1"), variables=[var("Life", 0)]),
-        sprite("Debris", [("Chip", ["debris.png"])], {"VX": 0, "VY": 0, "Life": 0}, origin=(2, 2)),
+        sprite("Debris", [("Chip%d" % i, [f]) for i, f in enumerate(anim("debris"))], {"VX": 0, "VY": 0, "Life": 0},
+               origin=centre(anim("debris")[0])),
         sprite("Spark", [("Hit", anim("spark"))], {"Life": 0}, frame_time=SPARK_LIFE / len(anim("spark")),
                origin=centre(anim("spark")[0])),
         sprite("Crosshair", [("Aim", ["crosshair.png"])], origin=(16, 16)),

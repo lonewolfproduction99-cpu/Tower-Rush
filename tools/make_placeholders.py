@@ -23,10 +23,14 @@ OWNER_BG = os.path.join(ROOT, "art", "backgrounds")
 
 def save(img, name):
     os.makedirs(OUT, exist_ok=True)
+    sheets = {"power_ram.png": "ram_sheet.png", "power_drill_0.png": "drill_sheet.png", "power_drill_1.png": "drill_sheet.png",
+              "bullet.png": "bullet_sheet.png", "debris.png": "debris_sheet.png"}
+    if name in sheets and os.path.exists(os.path.join(ROOT, "art", "effects", sheets[name])):
+        return  # the owner's sheet replaces it (cut into frames by build_project.py)
     third = os.path.join(ROOT, "art", "third_party", "game")
     if os.path.exists(os.path.join(third, name.replace(".png", "_0.png"))):
         return  # replaced by human-made animation frames (power_blast_0.png ...)
-    if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles", "ui", "third_party/game")):
+    if any(os.path.exists(os.path.join(ROOT, "art", sub, name)) for sub in ("backgrounds", "tower", "tiles", "ui", "effects", "third_party/game")):
         return  # the owner's own art (art/backgrounds/) is used instead; build_project.py copies it in
     img.save(os.path.join(OUT, name))
 

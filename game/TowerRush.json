@@ -70,10 +70,18 @@
  "resources": {
   "resources": [
    {
-    "file": "assets/bullet.png",
+    "file": "assets/bullet_0.png",
     "kind": "image",
     "metadata": "",
-    "name": "bullet.png",
+    "name": "bullet_0.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/bullet_1.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "bullet_1.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -142,10 +150,26 @@
     "userAdded": true
    },
    {
-    "file": "assets/debris.png",
+    "file": "assets/debris_0.png",
     "kind": "image",
     "metadata": "",
-    "name": "debris.png",
+    "name": "debris_0.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/debris_1.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "debris_1.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/debris_2.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "debris_2.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -422,6 +446,22 @@
     "userAdded": true
    },
    {
+    "file": "assets/power_drill_2.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_drill_2.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_drill_3.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_drill_3.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/power_drone_0.png",
     "kind": "image",
     "metadata": "",
@@ -478,10 +518,42 @@
     "userAdded": true
    },
    {
-    "file": "assets/power_ram.png",
+    "file": "assets/power_ram_0.png",
     "kind": "image",
     "metadata": "",
-    "name": "power_ram.png",
+    "name": "power_ram_0.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_ram_1.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_ram_1.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_ram_2.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_ram_2.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_ram_3.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_ram_3.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_ram_4.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_ram_4.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -10934,17 +11006,34 @@
        "useMultipleDirections": false,
        "directions": [
         {
-         "looping": false,
-         "timeBetweenFrames": 1,
+         "looping": true,
+         "timeBetweenFrames": 0.05,
          "sprites": [
           {
            "hasCustomCollisionMask": false,
-           "image": "bullet.png",
+           "image": "bullet_0.png",
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 11,
-            "y": 2
+            "x": 15,
+            "y": 4
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "bullet_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 15,
+            "y": 4
            },
            "centerPoint": {
             "automatic": true,
@@ -11158,7 +11247,7 @@
      "updateIfNotVisible": false,
      "animations": [
       {
-       "name": "Idle",
+       "name": "Size0",
        "useMultipleDirections": false,
        "directions": [
         {
@@ -11166,8 +11255,8 @@
          "timeBetweenFrames": 1,
          "sprites": [
           {
-           "hasCustomCollisionMask": false,
-           "image": "power_ram.png",
+           "hasCustomCollisionMask": true,
+           "image": "power_ram_0.png",
            "points": [],
            "originPoint": {
             "name": "origine",
@@ -11180,7 +11269,218 @@
             "x": 0,
             "y": 0
            },
-           "customCollisionMask": []
+           "customCollisionMask": [
+            [
+             {
+              "x": 0,
+              "y": 26
+             },
+             {
+              "x": 16,
+              "y": 26
+             },
+             {
+              "x": 16,
+              "y": 48
+             },
+             {
+              "x": 0,
+              "y": 48
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Size1",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": true,
+           "image": "power_ram_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": [
+            [
+             {
+              "x": 0,
+              "y": 20
+             },
+             {
+              "x": 16,
+              "y": 20
+             },
+             {
+              "x": 16,
+              "y": 48
+             },
+             {
+              "x": 0,
+              "y": 48
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Size2",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": true,
+           "image": "power_ram_2.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": [
+            [
+             {
+              "x": 0,
+              "y": 13
+             },
+             {
+              "x": 16,
+              "y": 13
+             },
+             {
+              "x": 16,
+              "y": 48
+             },
+             {
+              "x": 0,
+              "y": 48
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Size3",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": true,
+           "image": "power_ram_3.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": [
+            [
+             {
+              "x": 0,
+              "y": 7
+             },
+             {
+              "x": 16,
+              "y": 7
+             },
+             {
+              "x": 16,
+              "y": 48
+             },
+             {
+              "x": 0,
+              "y": 48
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Size4",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": true,
+           "image": "power_ram_4.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": [
+            [
+             {
+              "x": 0,
+              "y": 0
+             },
+             {
+              "x": 16,
+              "y": 0
+             },
+             {
+              "x": 16,
+              "y": 48
+             },
+             {
+              "x": 0,
+              "y": 48
+             }
+            ]
+           ]
           }
          ]
         }
@@ -12036,12 +12336,12 @@
      "updateIfNotVisible": false,
      "animations": [
       {
-       "name": "Spin0",
+       "name": "Spin",
        "useMultipleDirections": false,
        "directions": [
         {
-         "looping": false,
-         "timeBetweenFrames": 1,
+         "looping": true,
+         "timeBetweenFrames": 0.05,
          "sprites": [
           {
            "hasCustomCollisionMask": false,
@@ -12059,22 +12359,44 @@
             "y": 0
            },
            "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "name": "Spin1",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
+          },
           {
            "hasCustomCollisionMask": false,
            "image": "power_drill_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_drill_2.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          },
+          {
+           "hasCustomCollisionMask": false,
+           "image": "power_drill_3.png",
            "points": [],
            "originPoint": {
             "name": "origine",
@@ -13006,7 +13328,7 @@
      "updateIfNotVisible": false,
      "animations": [
       {
-       "name": "Chip",
+       "name": "Chip0",
        "useMultipleDirections": false,
        "directions": [
         {
@@ -13015,12 +13337,70 @@
          "sprites": [
           {
            "hasCustomCollisionMask": false,
-           "image": "debris.png",
+           "image": "debris_0.png",
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 2,
-            "y": 2
+            "x": 3,
+            "y": 4
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Chip1",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "debris_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 3,
+            "y": 4
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Chip2",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "debris_2.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 3,
+            "y": 4
            },
            "centerPoint": {
             "automatic": true,
@@ -70721,19 +71101,19 @@
           "=",
           "Tower.X() + 28",
           "=",
-          "GlobalVariable(Tuning.GroundY) - GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])"
+          "GlobalVariable(Tuning.GroundY) - 48"
          ]
         },
         {
          "type": {
           "inverted": false,
-          "value": "ResizableCapability::ResizableBehavior::SetSize"
+          "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
          },
          "parameters": [
           "Ram",
-          "Resizable",
-          "GlobalVariable(PowerUps.Ram.Reach)",
-          "GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])"
+          "Animation",
+          "=",
+          "min(4, Variable(ModLv_RamSize))"
          ]
         }
        ],
@@ -72432,18 +72812,6 @@
           "Resizable",
           "GlobalVariable(PowerUps.Drill.Reach)",
           "84"
-         ]
-        },
-        {
-         "type": {
-          "inverted": false,
-          "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
-         },
-         "parameters": [
-          "Drill",
-          "Animation",
-          "=",
-          "mod(floor(TimeFromStart() * 20), 2)"
          ]
         }
        ],
@@ -82859,6 +83227,18 @@
               "Debris",
               "=",
               "25"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+             },
+             "parameters": [
+              "Debris",
+              "Animation",
+              "=",
+              "RandomInRange(0, 2)"
              ]
             }
            ],

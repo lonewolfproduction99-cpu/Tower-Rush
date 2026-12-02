@@ -218,7 +218,8 @@ for _f in (glob.glob(os.path.join(ROOT, "art", "third_party", "game", "*.png"))
 # The owner's effect art (art/effects/): single pictures are copied as they are; sheets are cut into frames
 # <base>_0.png, <base>_1.png ... (frame width below; the height is the sheet's).
 OWNER_SHEETS = {"ram_sheet.png": ("power_ram", 16), "drill_sheet.png": ("power_drill", 14),
-                "bullet_sheet.png": ("bullet", 16), "debris_sheet.png": ("debris", 6)}
+                "bullet_sheet.png": ("bullet", 16), "debris_sheet.png": ("debris", 6),
+                "saw_sheet.png": ("power_saw", 84), "cloud_sheet.png": ("cloud", 300)}
 for _f in glob.glob(os.path.join(ROOT, "art", "effects", "*.png")):
     _n = os.path.basename(_f)
     if _n in OWNER_SHEETS:
@@ -270,6 +271,29 @@ _tile_colours()
 DEBRIS_SCALE = 0.5  # the owner's chips drawn 6 x 8, shown at half size
 
 
+# Owner UI pieces that the build prepares: the warning strip is stacked down the screen height (so the sprite can
+# still fade), the XP bar frame is shown at 2x (its slot is 2 px tall at 1x).
+_ui = os.path.join(ROOT, "art", "ui")
+if os.path.exists(os.path.join(_ui, "warning_strip.png")):
+    _t = Image.open(os.path.join(_ui, "warning_strip.png")).convert("RGBA")
+    _w = Image.new("RGBA", (_t.width, 960))
+    for _y in range(0, 960, _t.height):
+        _w.alpha_composite(_t, (0, _y))
+    _w.save(os.path.join(GAME, "assets", "warning_edge.png"))
+    os.remove(os.path.join(GAME, "assets", "warning_strip.png"))
+XP_OWNER = os.path.exists(os.path.join(_ui, "xp_back.png"))
+if XP_OWNER:
+    _t = Image.open(os.path.join(_ui, "xp_back.png")).convert("RGBA")
+    _t.resize((_t.width * 2, _t.height * 2), Image.NEAREST).save(os.path.join(GAME, "assets", "xp_back_2x.png"))
+    os.remove(os.path.join(GAME, "assets", "xp_back.png"))
+for _f in ("power_frame.png",):  # used by tools/import_third_party.py to build the power buttons, not by the game
+    if os.path.exists(os.path.join(GAME, "assets", _f)):
+        os.remove(os.path.join(GAME, "assets", _f))
+# The XP bar: the frame and where the fill sits inside its slot (2x of the owner's 24 x 12: slot at 5..18, 5..6).
+XP_X, XP_Y, XP_W, XP_H = 18, 136, 504, (24 if XP_OWNER else 10)
+XP_FILL = (XP_X + 10, XP_Y + 10, XP_W - 20, 4) if XP_OWNER else (XP_X, XP_Y, XP_W, 10)
+
+
 def img_size(name):
     """Size of an image in game/assets (backgrounds adapt to whatever size the owner draws)."""
     return Image.open(os.path.join(GAME, "assets", name)).size
@@ -304,6 +328,16 @@ def _bullet_tip():
 
 
 BULLET_TIP = _bullet_tip()
+
+def _cloud_front():
+    """The gas front (the deadly right edge) = the right-most drawn pixel over all cloud frames; the owner's cloud
+    is drawn at half size (300 x 480) and shown at 2x."""
+    xs = [Image.open(os.path.join(GAME, "assets", f)).convert("RGBA").getbbox()[2] for f in anim("cloud")]
+    return (max(xs), 0)
+
+
+CLOUD_ORIGIN = _cloud_front()
+CLOUD_SCALE = 2 if img_size(anim("cloud")[0])[1] <= 480 else 1
 
 GROUND_W, GROUND_H = img_size("ground.png")
 DT = V("Dt")
@@ -694,11 +728,11 @@ def level_system():
         ]),
         group("XP bar", [
             ev([], [A("ResizableCapability::ResizableBehavior::SetWidth", "XPFill", "Resizable", "=",
-                      "max(1, 504 * min(1, Variable(XP) / Variable(XPNext)))"),
+                      "max(1, %d * min(1, Variable(XP) / Variable(XPNext)))" % XP_FILL[2]),
                     set_text("LevelText", '"LV " + ToString(Variable(Level))')]),
             comment("Level cap (Tuning.LevelCap): no more choices; the run is about how far this build gets."),
             ev([cmp(V("Level"), ">=", tune("LevelCap"))], [
-                A("ResizableCapability::ResizableBehavior::SetWidth", "XPFill", "Resizable", "=", "504"),
+                A("ResizableCapability::ResizableBehavior::SetWidth", "XPFill", "Resizable", "=", str(XP_FILL[2])),
                 set_text("LevelText", q("LV MAX"))]),
         ]),
     ]
@@ -917,8 +951,16 @@ def power_ups():
         out.append(group("Saw blade: a blade rolls along the ground from the tower front, cutting a low tunnel", [
             ev([isv("Saw_Fire", "=", "1")], [
                 setv("Saw_Fire", "=", "0"), setv("SawsThrown", "+", "1"),
+            ] + ([
+                comment("One blade picture per SAW SIZE level, each centred in an 84 x 84 frame: put its bottom on the ground."),
+                A("Create", "SawBlade", "Tower.X() + %d - 42 + %s / 2" % (FRONT, mod("SawSize")),
+                  "%s - 42 - %s / 2" % (GROUND, mod("SawSize")), q("")),
+                A("AnimatableCapability::AnimatableBehavior::SetIndex", "SawBlade", "Animation", "=",
+                  "min(%d, Variable(ModLv_SawSize))" % (len(anim("power_saw")) - 1)),
+            ] if len(anim("power_saw")) > 1 else [
                 A("Create", "SawBlade", "Tower.X() + %d" % FRONT, "%s - %s" % (GROUND, mod("SawSize")), q("")),
                 A("ResizableCapability::ResizableBehavior::SetSize", "SawBlade", "Resizable", mod("SawSize"), mod("SawSize")),
+            ]) + [
                 A("SetZOrder", "SawBlade", "=", "24"),
             ]),
             foreach("SawBlade", [], [setv("SawSpeed", "=", pu("Saw", "Speed"))], [
@@ -1746,6 +1788,44 @@ def ram_object():
 
 
 
+def nine_slice(name, texture, w, h, mx, my, variables=None, tiled=True):
+    o = base_obj(name, "PanelSpriteObject::PanelSprite", variables)
+    o.update({"texture": texture, "width": w, "height": h, "leftMargin": mx, "topMargin": my, "rightMargin": mx,
+              "bottomMargin": my, "tiled": tiled})
+    return o
+
+
+BUTTON9 = os.path.exists(os.path.join(ROOT, "art", "ui", "button_9slice.png"))
+BUTTON_SIZE = {"SkipButton": (150, 50), "OffsetButton": (150, 50), "RestartButton": (240, 64), "SoundButton": (82, 50),
+               "CreditsButton": (150, 46)}
+
+
+def button(name, fallback_image, w, h):
+    """A button of any size: the owner's 9-slice button (12 px border) if there is one, else the placeholder."""
+    if not BUTTON9:
+        return sprite(name, [("Idle", [fallback_image])])
+    return nine_slice(name, "button_9slice.png", w, h, 12, 12)
+
+
+def saw_object():
+    """The saw: one blade per SAW SIZE level (the owner's sheet, 84 x 84 slots), each with a round-ish hit area the
+    size of its blade, so the empty corners cut nothing. Without the sheet: the placeholder, resized."""
+    frames = anim("power_saw")
+    if len(frames) == 1:
+        return sprite("SawBlade", [("Spin", frames)], {"Dist": 0})
+    import math
+    o = sprite("SawBlade", [("Size%d" % i, [f]) for i, f in enumerate(frames)], {"Dist": 0})
+    for i, f in enumerate(frames):
+        im = Image.open(os.path.join(GAME, "assets", f)).convert("RGBA")
+        x0, y0, x1, y1 = im.getbbox()
+        r = max(x1 - x0, y1 - y0) / 2
+        cx, cy = im.width / 2, im.height / 2
+        oct_ = [(round(cx + r * math.cos(k * math.pi / 4 + math.pi / 8)), round(cy + r * math.sin(k * math.pi / 4 + math.pi / 8)))
+                for k in range(8)]
+        o["animations"][i]["directions"][0]["sprites"][0] = frame(f, mask=oct_)
+    return o
+
+
 def tiled(name, image, w, h):
     o = base_obj(name, "TiledSpriteObject::TiledSprite")
     o.update({"texture": image, "width": w, "height": h})
@@ -1786,7 +1866,7 @@ def build_objects():
         cell,
         sprite("Crack", [("Crack1", ["crack_1.png"]), ("Crack2", ["crack_2.png"])]),
         ram_object(),
-        sprite("XPBack", [("Idle", ["xp_back.png"])]),
+        (nine_slice("XPBack", "xp_back_2x.png", XP_W, XP_H, 10, 8) if XP_OWNER else sprite("XPBack", [("Idle", ["xp_back.png"])])),
         sprite("XPFill", [("Idle", ["xp_fill.png"])]),
         text("LevelText", 20, "170;255;140", "LV 1"),
         panel("LevelPanel", "panel.png", 480, 460),
@@ -1795,7 +1875,7 @@ def build_objects():
         dict(ptext("PerkName", 24, "28;22;16", "255;255;255", "PERK"), variables=[var("Row", 0)]),
         dict(ptext("PerkDesc", 18, "45;85;25", "200;235;150", "what it does"), variables=[var("Row", 0)]),
         text("SwapText", 24, "255;225;150", "All slots full: tap a button below\nto replace it with the new active"),
-        sprite("SkipButton", [("Idle", ["button_small.png"])]),
+        button("SkipButton", "button_small.png", *BUTTON_SIZE["SkipButton"]),
         text("SkipText", 22, "255;255;255", "SKIP"),
         sprite("Regrowth", [("Seed", ["regrowth.png"])], {"Batch": 0, "FormIdx": 0, "SliceX": 0, "SliceY": 0, "Life": 0}),
         text("RegionBanner", 30, "255;225;150", "ROCKY WASTELAND"),
@@ -1806,7 +1886,7 @@ def build_objects():
         # Rotates around its start (the centre point), not its middle: the beam leaves the muzzle.
         sprite("LaserBeam", [("Beam", ["power_laser.png"])], origin=(0, 4), center=(0, 4)),
         sprite("Shell", [("Fly", ["power_shell.png"])], {"SX": 0, "SY": 0, "TX": 0, "TY": 0, "T": 0}, origin=centre("power_shell.png")),
-        sprite("SawBlade", [("Spin", ["power_saw.png"])], {"Dist": 0}),
+        saw_object(),
         sprite("Drill", [("Spin", anim("power_drill"))], loop_time=0.05),
         sprite("Pulse", [("Ring", ["power_pulse.png"])], {"Life": 0}),
         sprite("Drone", [("Hover", anim("power_drone"))], loop_time=0.06),
@@ -1822,7 +1902,7 @@ def build_objects():
         sprite("Spark", [("Hit", anim("spark"))], {"Life": 0}, frame_time=SPARK_LIFE / len(anim("spark")),
                origin=centre(anim("spark")[0])),
         sprite("Crosshair", [("Aim", ["crosshair.png"])], origin=(16, 16)),
-        sprite("Cloud", [("Roll", ["cloud_0.png", "cloud_1.png", "cloud_2.png"])], loop_time=0.22, origin=(600, 0)),
+        sprite("Cloud", [("Roll", anim("cloud"))], loop_time=0.22, origin=CLOUD_ORIGIN),
         tiled("Ground", "ground.png", 540, GROUND_H),
         sprite("Sky", [("Idle", ["sky.png"])]),
         # UI layer
@@ -1831,7 +1911,7 @@ def build_objects():
         text("GasText", 20, "200;235;150", "GAS"),
         text("GemText", 20, "120;230;255", "GEMS 0"),
         ptext("GemsResultText", 22, "20;90;140", "120;230;255", "GEMS +0"),
-        sprite("OffsetButton", [("Idle", ["button_small.png"])]),
+        button("OffsetButton", "button_small.png", *BUTTON_SIZE["OffsetButton"]),
         text("OffsetText", 20, string="AIM +80"),
         text("HintText", 22, "255;255;255", "Hold and drag to aim and fire\nMouse: aim, hold left button"),
         sprite("WarningEdge", [("Idle", ["warning_edge.png"])]),
@@ -1839,11 +1919,11 @@ def build_objects():
         ptext("GameOverTitle", 44, "50;110;20", "160;230;80", "ENGULFED!"),
         ptext("ResultText", 30, "28;22;16", "255;255;255", "DISTANCE 0 m"),
         ptext("BestResultText", 26, "130;70;10", "255;225;150", "BEST 0 m"),
-        sprite("RestartButton", [("Idle", ["button.png"])]),
+        button("RestartButton", "button.png", *BUTTON_SIZE["RestartButton"]),
         text("RestartText", 28, "40;24;8", "RESTART", outline=False),
-        sprite("SoundButton", [("Idle", ["button_small.png"])]),
+        button("SoundButton", "button_small.png", *BUTTON_SIZE["SoundButton"]),
         text("SoundText", 20, string="SOUND"),
-        sprite("CreditsButton", [("Idle", ["button_small.png"])]),
+        button("CreditsButton", "button_small.png", *BUTTON_SIZE["CreditsButton"]),
         text("CreditsTitle", 22, string="CREDITS"),
         panel("CreditsPanel", "panel_solid.png", 512, 450),
         ptext("CreditsText", 15, "28;22;16", "235;235;225", CREDITS_TEXT, bold=False),
@@ -1867,7 +1947,8 @@ def build_instances():
         inst("Tower", tx, g, 20),
         inst("Turret", tx + MOUNT[0] - 30, g - 96 + MOUNT[1], 23),
         inst("MuzzleFlash", tx + MOUNT[0] - 30 + 34, g - 96 + MOUNT[1], 24),
-        inst("Cloud", tx - 22 - T["CloudStartGap"], -20, 40),
+        dict(inst("Cloud", tx - 22 - T["CloudStartGap"], -20, 40), customSize=CLOUD_SCALE != 1,
+             width=img_size(anim("cloud")[0])[0] * CLOUD_SCALE, height=img_size(anim("cloud")[0])[1] * CLOUD_SCALE),
         inst("Crosshair", tx + 220, g - 86, 50),
         *power_instances(),
         # UI (540 x 960)
@@ -1877,8 +1958,8 @@ def build_instances():
         inst("GasText", 18, 84, 5, "UI"),
         inst("GemText", 18, 108, 5, "UI"),
         inst("RegionBanner", 120, 190, 6, "UI"),
-        inst("XPBack", 18, 138, 5, "UI", w=504, h=10),
-        inst("XPFill", 18, 138, 6, "UI", w=1, h=10),
+        inst("XPBack", XP_X, XP_Y, 5, "UI", w=XP_W, h=XP_H),
+        inst("XPFill", XP_FILL[0], XP_FILL[1], 6, "UI", w=1, h=XP_FILL[3]),
         inst("LevelText", 470, 112, 6, "UI"),
         inst("LevelPanel", 30, 250, 40, "UI", w=480, h=460),
         inst("LevelTitle", 70, 275, 41, "UI"),

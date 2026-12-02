@@ -86,18 +86,10 @@
     "userAdded": true
    },
    {
-    "file": "assets/button.png",
+    "file": "assets/button_9slice.png",
     "kind": "image",
     "metadata": "",
-    "name": "button.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
-    "file": "assets/button_small.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "button_small.png",
+    "name": "button_9slice.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -238,34 +230,10 @@
     "userAdded": true
    },
    {
-    "file": "assets/panel.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "panel.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
     "file": "assets/panel_9slice.png",
     "kind": "image",
     "metadata": "",
     "name": "panel_9slice.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
-    "file": "assets/panel_row.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "panel_row.png",
-    "smoothed": false,
-    "userAdded": true
-   },
-   {
-    "file": "assets/panel_solid.png",
-    "kind": "image",
-    "metadata": "",
-    "name": "panel_solid.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -566,10 +534,34 @@
     "userAdded": true
    },
    {
-    "file": "assets/power_saw.png",
+    "file": "assets/power_saw_0.png",
     "kind": "image",
     "metadata": "",
-    "name": "power_saw.png",
+    "name": "power_saw_0.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_saw_1.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_saw_1.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_saw_2.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_saw_2.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/power_saw_3.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "power_saw_3.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -822,10 +814,10 @@
     "userAdded": true
    },
    {
-    "file": "assets/xp_back.png",
+    "file": "assets/xp_back_2x.png",
     "kind": "image",
     "metadata": "",
-    "name": "xp_back.png",
+    "name": "xp_back_2x.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -9821,9 +9813,9 @@
     },
     {
      "angle": 0,
-     "customSize": false,
-     "height": 0,
-     "width": 0,
+     "customSize": true,
+     "height": 960,
+     "width": 600,
      "layer": "",
      "locked": false,
      "name": "Cloud",
@@ -10162,14 +10154,14 @@
     {
      "angle": 0,
      "customSize": true,
-     "height": 10,
+     "height": 24,
      "width": 504,
      "layer": "UI",
      "locked": false,
      "name": "XPBack",
-     "persistentUuid": "08a87f37-0cf7-5793-bf11-9d5c56125c81",
+     "persistentUuid": "72917b47-b365-5625-a613-178f27000453",
      "x": 18,
-     "y": 138,
+     "y": 136,
      "zOrder": 5,
      "numberProperties": [],
      "stringProperties": [],
@@ -10178,14 +10170,14 @@
     {
      "angle": 0,
      "customSize": true,
-     "height": 10,
+     "height": 4,
      "width": 1,
      "layer": "UI",
      "locked": false,
      "name": "XPFill",
-     "persistentUuid": "ae09ca4b-e4a2-57bc-b9da-dab873d27c58",
-     "x": 18,
-     "y": 138,
+     "persistentUuid": "596c260d-469a-513c-b78f-2e6bda3f4a08",
+     "x": 28,
+     "y": 146,
      "zOrder": 6,
      "numberProperties": [],
      "stringProperties": [],
@@ -11492,43 +11484,18 @@
      "assetStoreId": "",
      "name": "XPBack",
      "persistentUuid": "e0d41815-7c05-5939-b1b0-c93bbd5f849e",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "xp_back.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "xp_back_2x.png",
+     "width": 504,
+     "height": 24,
+     "leftMargin": 10,
+     "topMargin": 8,
+     "rightMargin": 10,
+     "bottomMargin": 8,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -11783,43 +11750,18 @@
      "assetStoreId": "",
      "name": "SkipButton",
      "persistentUuid": "788cd55f-e63d-55b1-a0ee-095509f6255f",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "button_small.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "button_9slice.png",
+     "width": 150,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -12294,7 +12236,7 @@
      "updateIfNotVisible": false,
      "animations": [
       {
-       "name": "Spin",
+       "name": "Size0",
        "useMultipleDirections": false,
        "directions": [
         {
@@ -12302,8 +12244,8 @@
          "timeBetweenFrames": 1,
          "sprites": [
           {
-           "hasCustomCollisionMask": false,
-           "image": "power_saw.png",
+           "hasCustomCollisionMask": true,
+           "image": "power_saw_0.png",
            "points": [],
            "originPoint": {
             "name": "origine",
@@ -12316,7 +12258,234 @@
             "x": 0,
             "y": 0
            },
-           "customCollisionMask": []
+           "customCollisionMask": [
+            [
+             {
+              "x": 62,
+              "y": 50
+             },
+             {
+              "x": 50,
+              "y": 62
+             },
+             {
+              "x": 34,
+              "y": 62
+             },
+             {
+              "x": 22,
+              "y": 50
+             },
+             {
+              "x": 22,
+              "y": 34
+             },
+             {
+              "x": 34,
+              "y": 22
+             },
+             {
+              "x": 50,
+              "y": 22
+             },
+             {
+              "x": 62,
+              "y": 34
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Size1",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": true,
+           "image": "power_saw_1.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": [
+            [
+             {
+              "x": 68,
+              "y": 53
+             },
+             {
+              "x": 53,
+              "y": 68
+             },
+             {
+              "x": 31,
+              "y": 68
+             },
+             {
+              "x": 16,
+              "y": 53
+             },
+             {
+              "x": 16,
+              "y": 31
+             },
+             {
+              "x": 31,
+              "y": 16
+             },
+             {
+              "x": 53,
+              "y": 16
+             },
+             {
+              "x": 68,
+              "y": 31
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Size2",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": true,
+           "image": "power_saw_2.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": [
+            [
+             {
+              "x": 73,
+              "y": 55
+             },
+             {
+              "x": 55,
+              "y": 73
+             },
+             {
+              "x": 29,
+              "y": 73
+             },
+             {
+              "x": 11,
+              "y": 55
+             },
+             {
+              "x": 11,
+              "y": 29
+             },
+             {
+              "x": 29,
+              "y": 11
+             },
+             {
+              "x": 55,
+              "y": 11
+             },
+             {
+              "x": 73,
+              "y": 29
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Size3",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": true,
+           "image": "power_saw_3.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": [
+            [
+             {
+              "x": 79,
+              "y": 57
+             },
+             {
+              "x": 57,
+              "y": 79
+             },
+             {
+              "x": 27,
+              "y": 79
+             },
+             {
+              "x": 5,
+              "y": 57
+             },
+             {
+              "x": 5,
+              "y": 27
+             },
+             {
+              "x": 27,
+              "y": 5
+             },
+             {
+              "x": 57,
+              "y": 5
+             },
+             {
+              "x": 79,
+              "y": 27
+             }
+            ]
+           ]
           }
          ]
         }
@@ -13582,7 +13751,7 @@
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 600,
+            "x": 297,
             "y": 0
            },
            "centerPoint": {
@@ -13599,7 +13768,7 @@
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 600,
+            "x": 297,
             "y": 0
            },
            "centerPoint": {
@@ -13616,7 +13785,7 @@
            "points": [],
            "originPoint": {
             "name": "origine",
-            "x": 600,
+            "x": 297,
             "y": 0
            },
            "centerPoint": {
@@ -13846,43 +14015,18 @@
      "assetStoreId": "",
      "name": "OffsetButton",
      "persistentUuid": "f23f0f7e-b3be-5a09-ba30-de0579276e6d",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "button_small.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "button_9slice.png",
+     "width": 150,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -14102,43 +14246,18 @@
      "assetStoreId": "",
      "name": "RestartButton",
      "persistentUuid": "64b0a721-fa0f-5e74-a5f6-be78c7478e54",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "button.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "button_9slice.png",
+     "width": 240,
+     "height": 64,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -14175,43 +14294,18 @@
      "assetStoreId": "",
      "name": "SoundButton",
      "persistentUuid": "d0b027b4-0378-572f-9957-bc3e9f72092a",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "button_small.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "button_9slice.png",
+     "width": 82,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -14248,43 +14342,18 @@
      "assetStoreId": "",
      "name": "CreditsButton",
      "persistentUuid": "7994f531-303a-5da7-a375-161ec8c52f5c",
-     "type": "Sprite",
+     "type": "PanelSpriteObject::PanelSprite",
      "variables": [],
      "effects": [],
      "behaviors": [],
-     "adaptCollisionMaskAutomatically": false,
-     "updateIfNotVisible": false,
-     "animations": [
-      {
-       "name": "Idle",
-       "useMultipleDirections": false,
-       "directions": [
-        {
-         "looping": false,
-         "timeBetweenFrames": 1,
-         "sprites": [
-          {
-           "hasCustomCollisionMask": false,
-           "image": "button_small.png",
-           "points": [],
-           "originPoint": {
-            "name": "origine",
-            "x": 0,
-            "y": 0
-           },
-           "centerPoint": {
-            "automatic": true,
-            "name": "centre",
-            "x": 0,
-            "y": 0
-           },
-           "customCollisionMask": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "texture": "button_9slice.png",
+     "width": 150,
+     "height": 46,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
     },
     {
      "assetStoreId": "",
@@ -52443,7 +52512,7 @@
           "XPFill",
           "Resizable",
           "=",
-          "max(1, 504 * min(1, Variable(XP) / Variable(XPNext)))"
+          "max(1, 484 * min(1, Variable(XP) / Variable(XPNext)))"
          ]
         },
         {
@@ -52498,7 +52567,7 @@
           "XPFill",
           "Resizable",
           "=",
-          "504"
+          "484"
          ]
         },
         {
@@ -72538,6 +72607,18 @@
          ]
         },
         {
+         "type": "BuiltinCommonInstructions::Comment",
+         "color": {
+          "b": 109,
+          "g": 230,
+          "r": 255,
+          "textB": 0,
+          "textG": 0,
+          "textR": 0
+         },
+         "comment": "One blade picture per SAW SIZE level, each centred in an 84 x 84 frame: put its bottom on the ground."
+        },
+        {
          "type": {
           "inverted": false,
           "value": "Create"
@@ -72545,21 +72626,21 @@
          "parameters": [
           "",
           "SawBlade",
-          "Tower.X() + 28",
-          "GlobalVariable(Tuning.GroundY) - GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])",
+          "Tower.X() + 28 - 42 + GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)]) / 2",
+          "GlobalVariable(Tuning.GroundY) - 42 - GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)]) / 2",
           "\"\""
          ]
         },
         {
          "type": {
           "inverted": false,
-          "value": "ResizableCapability::ResizableBehavior::SetSize"
+          "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
          },
          "parameters": [
           "SawBlade",
-          "Resizable",
-          "GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])",
-          "GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])"
+          "Animation",
+          "=",
+          "min(3, Variable(ModLv_SawSize))"
          ]
         },
         {

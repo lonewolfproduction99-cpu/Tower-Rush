@@ -82,9 +82,19 @@ def buttons():
     except TypeError:
         font = small = ImageFont.load_default()
     for key, label, svg, col in BUTTONS:
-        b = rgba(150, 60)
-        d = ImageDraw.Draw(b)
-        d.rectangle([0, 0, 149, 59], fill=(30, 32, 36, 235), outline=col, width=3)
+        frame_art = os.path.join(ROOT, "art", "ui", "power_frame.png")
+        if os.path.exists(frame_art):  # the owner's frame (white), coloured for this power
+            b = Image.open(frame_art).convert("RGBA").resize((150, 60), Image.NEAREST)
+            px = b.load()
+            for y in range(60):
+                for x in range(150):
+                    r, g, bb, a = px[x, y]
+                    px[x, y] = (r * col[0] // 255, g * col[1] // 255, bb * col[2] // 255, a)
+            d = ImageDraw.Draw(b)
+        else:
+            b = rgba(150, 60)
+            d = ImageDraw.Draw(b)
+            d.rectangle([0, 0, 149, 59], fill=(30, 32, 36, 235), outline=col, width=3)
         b.alpha_composite(icon(svg, 44, col), (7, 8))
         f = font if d.textlength(label, font=font) <= 92 else small
         w = d.textlength(label, font=f)

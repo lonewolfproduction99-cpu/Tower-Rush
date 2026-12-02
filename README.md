@@ -128,7 +128,7 @@ No generative AI is used in the game's art or sound. Each file is one of:
 
 Redraw guides for every remaining placeholder (grouped by canvas size, Pixilart max 512 × 512): `art/templates/redraw/` (`*_guide.png` to look at, `*_ref.png` at 1×, a clean full-strength reference to trace over (`*_ref_big.png` blocky enlargement to look at), `*_template.png` guide marks only), made by `tools/make_redraw_templates.py`. Growing pieces (ram, saw) are one frame per perk level on a sheet; panels and buttons become 9-slice.
 
-Still code-drawn (no fitting human-made art found): the gas cloud, the saw blade, the magnet ring, the buttons and power-button frame, and plain colour shapes (XP bar, recharge shade, warning edge, slow tint).
+Still code-drawn: only plain colour shapes (the recharge shade on power buttons and the blue time-slow tint). Every picture is now the owner's art or credited third-party art.
 
 Slicing your own drawings into cells (`tools/import_formations.py`) only cuts and copies your pixels. It doesn't generate or change any art.
 

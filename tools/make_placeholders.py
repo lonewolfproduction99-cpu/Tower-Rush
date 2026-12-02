@@ -24,9 +24,15 @@ OWNER_BG = os.path.join(ROOT, "art", "backgrounds")
 def save(img, name):
     os.makedirs(OUT, exist_ok=True)
     sheets = {"power_ram.png": "ram_sheet.png", "power_drill_0.png": "drill_sheet.png", "power_drill_1.png": "drill_sheet.png",
-              "bullet.png": "bullet_sheet.png", "debris.png": "debris_sheet.png"}
+              "bullet.png": "bullet_sheet.png", "debris.png": "debris_sheet.png", "power_saw.png": "saw_sheet.png",
+              "cloud_0.png": "cloud_sheet.png", "cloud_1.png": "cloud_sheet.png", "cloud_2.png": "cloud_sheet.png"}
     if name in sheets and os.path.exists(os.path.join(ROOT, "art", "effects", sheets[name])):
         return  # the owner's sheet replaces it (cut into frames by build_project.py)
+    ui = os.path.join(ROOT, "art", "ui")
+    if name in ("panel.png", "panel_row.png", "panel_solid.png") and os.path.exists(os.path.join(ui, "panel_9slice.png")):
+        return  # the owner's 9-slice panel is used for every panel
+    if name in ("button.png", "button_small.png") and os.path.exists(os.path.join(ui, "button_9slice.png")):
+        return  # the owner's 9-slice button is used for every button
     third = os.path.join(ROOT, "art", "third_party", "game")
     if os.path.exists(os.path.join(third, name.replace(".png", "_0.png"))):
         return  # replaced by human-made animation frames (power_blast_0.png ...)

@@ -23312,7 +23312,7 @@ let isConditionTrue_0 = false;
 gdjs.copyArray(runtimeScene.getObjects("LevelText"), gdjs.GameCode.GDLevelTextObjects2);
 gdjs.copyArray(runtimeScene.getObjects("XPFill"), gdjs.GameCode.GDXPFillObjects2);
 {for(var i = 0, len = gdjs.GameCode.GDXPFillObjects2.length ;i < len;++i) {
-    gdjs.GameCode.GDXPFillObjects2[i].getBehavior("Resizable").setWidth(Math.max(1, 504 * Math.min(1, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(128)) / gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(130)))));
+    gdjs.GameCode.GDXPFillObjects2[i].getBehavior("Resizable").setWidth(Math.max(1, 484 * Math.min(1, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(128)) / gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(130)))));
 }
 }
 {for(var i = 0, len = gdjs.GameCode.GDLevelTextObjects2.length ;i < len;++i) {
@@ -23335,7 +23335,7 @@ if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("LevelText"), gdjs.GameCode.GDLevelTextObjects1);
 gdjs.copyArray(runtimeScene.getObjects("XPFill"), gdjs.GameCode.GDXPFillObjects1);
 {for(var i = 0, len = gdjs.GameCode.GDXPFillObjects1.length ;i < len;++i) {
-    gdjs.GameCode.GDXPFillObjects1[i].getBehavior("Resizable").setWidth(504);
+    gdjs.GameCode.GDXPFillObjects1[i].getBehavior("Resizable").setWidth(484);
 }
 }
 {for(var i = 0, len = gdjs.GameCode.GDLevelTextObjects1.length ;i < len;++i) {
@@ -31999,10 +31999,11 @@ gdjs.GameCode.GDSawBladeObjects2.length = 0;
 }
 {runtimeScene.getScene().getVariables().getFromIndex(119).add(1);
 }
-{gdjs.evtTools.object.createObjectOnScene(runtimeScene, gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDSawBladeObjects2Objects, (( gdjs.GameCode.GDTowerObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDTowerObjects2[0].getPointX("")) + 28, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")) - gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawSize").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(36)))), "");
+{/* Skipped action (empty type) */}
+{gdjs.evtTools.object.createObjectOnScene(runtimeScene, gdjs.GameCode.mapOfGDgdjs_9546GameCode_9546GDSawBladeObjects2Objects, (( gdjs.GameCode.GDTowerObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDTowerObjects2[0].getPointX("")) + 28 - 42 + gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawSize").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(36)))) / 2, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(0).getChild("GroundY")) - 42 - gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawSize").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(36)))) / 2, "");
 }
 {for(var i = 0, len = gdjs.GameCode.GDSawBladeObjects2.length ;i < len;++i) {
-    gdjs.GameCode.GDSawBladeObjects2[i].getBehavior("Resizable").setSize(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawSize").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(36)))), gdjs.evtTools.variable.getVariableNumber(runtimeScene.getGame().getVariables().getFromIndex(9).getChild("SawSize").getChild("Values").getChild(gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(36)))));
+    gdjs.GameCode.GDSawBladeObjects2[i].getBehavior("Animation").setAnimationIndex(Math.min(3, gdjs.evtTools.variable.getVariableNumber(runtimeScene.getScene().getVariables().getFromIndex(36))));
 }
 }
 {for(var i = 0, len = gdjs.GameCode.GDSawBladeObjects2.length ;i < len;++i) {

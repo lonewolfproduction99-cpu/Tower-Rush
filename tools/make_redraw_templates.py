@@ -29,7 +29,10 @@ def font(sz):
 
 
 def img(name):
-    return Image.open(os.path.join(ASSETS, name)).convert("RGBA")
+    path = os.path.join(ASSETS, name)
+    if not os.path.exists(path):  # already replaced by the owner's art (and no longer generated)
+        return Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+    return Image.open(path).convert("RGBA")
 
 
 RED, BLUE, GREEN, GREY = (230, 40, 40, 255), (40, 110, 230, 255), (30, 170, 70, 255), (150, 150, 160, 255)
@@ -442,7 +445,8 @@ def main():
          template(300, 480, 1))
     # ---- UI: 9-slice panel and button (48 x 48), power-button frame (150 x 60), XP bar, warning edge
     nine = [("box", (12, 12, 36, 36, RED))]
-    save("G_panel_48", guide([nine_ref("panel_solid.png")], 48, 48, 10,
+    owner_panel = os.path.join(ROOT, "art", "ui", "panel_9slice.png")
+    save("G_panel_48", guide([Image.open(owner_panel).convert("RGBA") if os.path.exists(owner_panel) else nine_ref("panel_solid.png")], 48, 48, 10,
                              "Panel (9-slice): 48 x 48",
                              ["The 12 px border (outside the red box) is never stretched; the 24 x 24 middle is.",
                               "Used for the game-over, level-up and credits panels and the perk cards, at any size.",

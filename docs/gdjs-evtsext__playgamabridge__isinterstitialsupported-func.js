@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsInterstitialSupported = {};
 gdjs.evtsExt__PlaygamaBridge__IsInterstitialSupported.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsInterstitialSupported.userFunc0x206ed10 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsInterstitialSupported.userFunc0x2184de8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.advertisement.isInterstitialSupported;
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsInterstitialSupported.eventsList0 = function(run
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsInterstitialSupported.userFunc0x206ed10(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsInterstitialSupported.userFunc0x2184de8(runtimeScene, eventsFunctionContext);
 
 }
 

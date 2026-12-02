@@ -47,7 +47,9 @@
     "XPPerHP": 1,
     "ActiveSlots": 3,
     "StartActives": 0,
-    "LevelCap": 15
+    "LevelCap": 15,
+    "RevivePushM": 30,
+    "AdsEnabled": 1
   },
   "Materials": {
     "Stone": {
@@ -1294,6 +1296,28 @@
       "playgama",
       "crazy_games",
       "qa_tool"
+    ]
+  },
+  "Shop": {
+    "Boosters": [
+      {
+        "Key": "Level",
+        "Name": "HEAD START",
+        "Desc": "start at level 2: pick a perk right away",
+        "Cost": 30
+      },
+      {
+        "Key": "Active",
+        "Name": "POWER START",
+        "Desc": "start with a random power in your first slot",
+        "Cost": 40
+      },
+      {
+        "Key": "Reroll",
+        "Name": "REROLL",
+        "Desc": "re-roll one set of level-up cards",
+        "Cost": 15
+      }
     ]
   }
 }

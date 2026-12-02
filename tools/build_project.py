@@ -366,7 +366,13 @@ GROUND = tune("GroundY")
 
 
 # Saved values: key in the platform storage -> the variable that holds it in a run (owned by that system).
-SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted")]
+SHOP = DATA.get("Shop", {}).get("Boosters", [])
+SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted")] + [
+    ("b_" + b["Key"].lower(), "Boost_" + b["Key"]) for b in SHOP]
+
+
+def streq(expr, text):
+    return C("BuiltinCommonInstructions::CompareStrings", expr, "=", q(text))
 
 
 def saved(key):
@@ -388,7 +394,12 @@ def platform_bridge():
     return [
         comment("PLATFORM BRIDGE - owns: the global variables SaveLoaded, SaveAsked, BridgeOff, GameReadySent and Save "
                 "(the loaded/last saved values), and the scene variables BootTime, SaveSync, SaveDirty, PlatformMuted, "
-                "PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent.\n"
+                "PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent, RewardedOK, InterstitialOK, LeaderType, "
+                "ReviveAsked, DoubleAsked, RevivesGranted, DoublesGranted, RewardEnds, InterAsked, InterTimer, RestartGo, "
+                "ScoreSent, LeaderOpen, LeaderLines, LeaderRow and the LeaderUI objects.\n"
+                "Ads: rewarded ads only when the player asks (ReviveWanted by RunManager, DoubleWanted by GemSystem) "
+                "and the reward only on 'rewarded'; an interstitial when the player restarts (RestartWanted), then "
+                "RestartGo. Leaderboard: the run's distance at game over; TOP RUNS where the platform allows.\n"
                 "Everything the platform (Playgama Bridge: Playgama, CrazyGames, ...) needs: the save is read once "
                 "per session through the Bridge storage, before the run starts (RunManager waits in State Boot); "
                 "each system copies its own value from Save when SaveLoaded is 1. Afterwards the save is written in "
@@ -434,6 +445,72 @@ def platform_bridge():
                 ev([BC("IsTablet")], [setv("TouchDevice", "=", "1")]),
             ]),
         ]),
+        group("What the platform offers (ads, leaderboard)", [
+            ev([], [setv("RewardedOK", "=", "0"), setv("InterstitialOK", "=", "0")]),
+            ev([BC("IsInitialized"), isv("BridgeOff", "=", "0"), cmp(tune("AdsEnabled"), "=", "1")], [], [
+                ev([BC("IsRewardedSupported")], [setv("RewardedOK", "=", "1")]),
+                ev([BC("IsInterstitialSupported")], [setv("InterstitialOK", "=", "1")]),
+            ]),
+            ev([BC("IsInitialized")], [sets("LeaderType", "PlaygamaBridge::LeaderboardsType()")]),
+        ]),
+        group("Rewarded ads (the player asks: revive, x2 gems); the reward only when watched to the end", [
+            ev([cmp(V("ReviveWanted"), ">", V("ReviveAsked")), isv("RewardedOK", "=", "1")],
+               [setv("ReviveAsked", "=", V("ReviveWanted")), BA("ShowRewarded", q("revive"))]),
+            ev([cmp(V("DoubleWanted"), ">", V("DoubleAsked")), isv("RewardedOK", "=", "1")],
+               [setv("DoubleAsked", "=", V("DoubleWanted")), BA("ShowRewarded", q("double_gems"))]),
+            ev([BC("OnRewardedRewarded")], [], [
+                ev([streq("PlaygamaBridge::RewardedPlacement()", "revive")], [setv("RevivesGranted", "+", "1")]),
+                ev([streq("PlaygamaBridge::RewardedPlacement()", "double_gems")], [setv("DoublesGranted", "+", "1")]),
+            ]),
+            ev([BC("OnRewardedClosed")], [setv("RewardEnds", "+", "1")]),
+            ev([BC("OnRewardedFailed")], [setv("RewardEnds", "+", "1")]),
+        ]),
+        group("Interstitial on restart (the Bridge decides how often; a skipped call fails at once)", [
+            ev([isv("RestartWanted", "=", "1"), isv("InterAsked", "=", "0")], [setv("InterAsked", "=", "1"), setv("InterTimer", "=", "0")], [
+                ev([isv("InterstitialOK", "=", "1")], [BA("ShowInterstitial", q("game_over"))]),
+                ev([isv("InterstitialOK", "=", "0")], [setv("RestartGo", "=", "1")]),
+            ]),
+            ev([isv("InterAsked", "=", "1")], [setv("InterTimer", "+", "TimeDelta()")]),
+            ev([isv("InterAsked", "=", "1"), BC("OnInterstitialStateChanged")], [], [
+                ev([streq("PlaygamaBridge::InterstitialState()", "closed")], [setv("RestartGo", "=", "1")]),
+                ev([streq("PlaygamaBridge::InterstitialState()", "failed")], [setv("RestartGo", "=", "1")]),
+            ]),
+            comment("No answer at all (nothing opened within 1.5 s), or an ad that never closes: restart anyway."),
+            ev([isv("InterAsked", "=", "1"), isv("InterTimer", ">", "1.5"), C("BuiltinCommonInstructions::CompareStrings", "PlaygamaBridge::InterstitialState()", "!=", q("opened"))], [setv("RestartGo", "=", "1")]),
+            ev([isv("InterAsked", "=", "1"), isv("InterTimer", ">", "60")], [setv("RestartGo", "=", "1")]),
+        ]),
+        group("Leaderboard (best distance): score at game over; TOP RUNS shows it where the platform allows", [
+            ev([iss("State", q("Over")), isv("ScoreSent", "=", "0"), BC("IsInitialized"), BC("LeaderboardsTypeNotAvailable", inv=True),
+                cmp("floor(%s)" % V("Distance"), ">=", "1")],
+               [setv("ScoreSent", "=", "1"), BA("LeaderboardsSetScore", q(DATA.get("Platform", {}).get("Leaderboard", "best_distance")),
+                                              "floor(%s)" % V("Distance"))]),
+            ev([iss("State", q("Over"))], [A("Hide", "LeaderButton"), A("Hide", "LeaderTitle")], [
+                ev([streq("PlaygamaBridge::LeaderboardsType()", "in_game")], [A("Show", "LeaderButton"), A("Show", "LeaderTitle")]),
+                ev([streq("PlaygamaBridge::LeaderboardsType()", "native_popup")], [A("Show", "LeaderButton"), A("Show", "LeaderTitle")]),
+            ]),
+            ev([iss("State", q("Over")), isv("LeaderOpen", "=", "0"), isv("MenuOpen", "=", "0"), isv("CreditsOpen", "=", "0"), isv("OverTime", ">", "0.5"),
+                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "LeaderButton"), C("Visible", "LeaderButton")], [], [
+                ev([streq("PlaygamaBridge::LeaderboardsType()", "native_popup")],
+                   [BA("LeaderboardsShowNativePopup", q(DATA.get("Platform", {}).get("Leaderboard", "best_distance")))]),
+                ev([streq("PlaygamaBridge::LeaderboardsType()", "in_game")],
+                   [setv("LeaderOpen", "=", "2"), A("Show", "LeaderUI"), set_text("LeaderText", q("TOP RUNS\n\nLoading...")),
+                    BA("LeaderboardsGetEntries", q(DATA.get("Platform", {}).get("Leaderboard", "best_distance")))]),
+            ]),
+            ev([BC("OnLeaderboardsGetEntriesCompleted")], [sets("LeaderLines", q("TOP RUNS\n")), setv("LeaderRow", "=", "0")], [
+                ev([BC("IsLastActionCompletedSuccessfully")], [], [
+                    repeat("min(10, PlaygamaBridge::LeaderboardEntriesCount())", [
+                        A("SetStringVariable", "LeaderLines", "+", '"\n" + PlaygamaBridge::LeaderboardEntryRank(Variable(LeaderRow)) + ".  " + '
+                          'PlaygamaBridge::LeaderboardEntryName(Variable(LeaderRow)) + "   " + PlaygamaBridge::LeaderboardEntryScore(Variable(LeaderRow)) + " m"'),
+                        setv("LeaderRow", "+", "1")]),
+                    ev([isv("LeaderRow", "=", "0")], [A("SetStringVariable", "LeaderLines", "+", q("\nNo runs yet: be the first!"))]),
+                ]),
+                ev([BC("IsLastActionCompletedSuccessfully", inv=True)], [A("SetStringVariable", "LeaderLines", "+", q("\nThe leaderboard is not available right now."))]),
+                ev([], [A("SetStringVariable", "LeaderLines", "+", q("\n\nTap anywhere to close")), set_text("LeaderText", "VariableString(LeaderLines)")]),
+            ]),
+            ev([isv("LeaderOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left"))], [setv("LeaderOpen", "=", "3"), A("Hide", "LeaderUI")]),
+            ev([isv("LeaderOpen", "=", "2")], [setv("LeaderOpen", "=", "1")]),
+            ev([isv("LeaderOpen", "=", "3")], [setv("LeaderOpen", "=", "0")]),
+        ]),
         group("Messages to the platform", [
             ev([iss("State", q("Ready")), isv("GameReadySent", "=", "0"), BC("IsInitialized")],
                [BA("SendMessage", q("GAME_READY")), setv("GameReadySent", "=", "1")]),
@@ -458,6 +535,8 @@ def run_manager():
                 setv("StartX", "=", "Tower.X()"),
                 setv("Distance", "=", "0"),
                 A("Hide", "GameOverUI"),
+                A("Hide", "DownUI"), A("Hide", "ShopUI"), A("Hide", "LeaderUI"), A("Hide", "LeaderButton"), A("Hide", "LeaderTitle"),
+                A("Hide", "DoubleButton"), A("Hide", "DoubleText"), A("Hide", "RerollButton"), A("Hide", "RerollText"),
                 A("Hide", "MuzzleFlash"),
             ]),
             restore("best", "BestDistance"),
@@ -475,6 +554,7 @@ def run_manager():
             ev([isv("Paused", "=", "1")], [setv("Dt", "=", "0")]),
             comment("Nothing moves while booting or while the platform pauses the game (an ad, a hidden tab)."),
             ev([iss("State", q("Boot"))], [setv("Dt", "=", "0")]),
+            ev([iss("State", q("Down"))], [setv("Dt", "=", "0")]),
             ev([iss("State", q("Ready"))], [setv("Dt", "=", "0")]),
             ev([isv("PlatformPaused", "=", "1")], [setv("Dt", "=", "0")]),
         ]),
@@ -483,8 +563,33 @@ def run_manager():
                 cmp("(Tower.X() - Variable(StartX)) / %s" % tune("PixelsPerMeter"), ">", V("Distance"))],
                [setv("Distance", "=", "(Tower.X() - Variable(StartX)) / %s" % tune("PixelsPerMeter"))]),
         ]),
+        group("Caught by the gas: offer a revive (a rewarded ad, once per run) where the platform has them", [
+            ev([iss("State", q("Dying")), isv("RewardedOK", "=", "1"), isv("Revived", "=", "0")],
+               [sets("State", q("Down")), setv("DownTime", "=", "0"), setv("ReviveTry", "=", "0"), A("Show", "DownUI")]),
+            ev([iss("State", q("Dying"))], [sets("State", q("Lost"))]),
+            ev([iss("State", q("Down"))], [setv("DownTime", "+", "TimeDelta()")]),
+            ev([iss("State", q("Down")), isv("DownTime", ">", "0.5"), isv("ReviveTry", "=", "0"),
+                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "ReviveButton")],
+               [setv("ReviveTry", "=", "1"), setv("ReviveWanted", "+", "1"), setv("RewardEndsAtAsk", "=", V("RewardEnds")),
+                set_text("ReviveText", q("LOADING AD..."))]),
+            ev([iss("State", q("Down")), isv("DownTime", ">", "0.5"), isv("ReviveTry", "=", "0"),
+                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "GiveUpButton")],
+               [sets("State", q("Lost")), A("Hide", "DownUI")]),
+            comment("Watched to the end: the gas is blown back and the run goes on."),
+            ev([cmp(V("RevivesGranted"), ">", V("RevivesApplied"))],
+               [setv("RevivesApplied", "=", V("RevivesGranted")), setv("Revived", "=", "1"),
+                setv("RevivePush", "+", "%s * %s" % (tune("RevivePushM"), tune("PixelsPerMeter"))),
+                sets("State", q("Run")), A("Hide", "DownUI")]),
+            comment("The ad closed or failed without a reward: the run ends (after a short wait for a late reward)."),
+            ev([iss("State", q("Down")), isv("ReviveTry", "=", "1"), cmp(V("RewardEnds"), ">", V("RewardEndsAtAsk"))],
+               [setv("ReviveEndWait", "+", "TimeDelta()")], [
+                ev([isv("ReviveEndWait", ">", "0.5")], [sets("State", q("Lost")), A("Hide", "DownUI")]),
+            ]),
+            ev([iss("State", q("Down")), isv("ReviveTry", "=", "1"), isv("DownTime", ">", "45")],
+               [sets("State", q("Lost")), A("Hide", "DownUI")]),
+        ]),
         group("Game over", [
-            ev([iss("State", q("Dying"))], [
+            ev([iss("State", q("Lost"))], [
                 sets("State", q("Over")),
                 setv("OverTime", "=", "0"),
                 A("Show", "GameOverUI"),
@@ -506,13 +611,16 @@ def run_manager():
         group("Restart", [
             comment("Restart reloads the scene, which resets every run variable and object. The short delay "
                     "stops the finger that was firing when the cloud hit from pressing Restart by accident."),
-            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), isv("CreditsOpen", "=", "0"),
-                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RestartButton")],
-               [A("Scene", q("Game"), "no")]),
-            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), C("KeyFromTextJustPressed", q("r"))],
-               [A("Scene", q("Game"), "no")]),
-            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), C("KeyFromTextJustPressed", q("Space"))],
-               [A("Scene", q("Game"), "no")]),
+            comment("Restart asks PlatformBridge for an interstitial first (RestartWanted); it answers with RestartGo."),
+            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), isv("CreditsOpen", "=", "0"), isv("MenuOpen", "=", "0"),
+                isv("LeaderOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RestartButton")],
+               [setv("RestartWanted", "=", "1")]),
+            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), isv("MenuOpen", "=", "0"), C("KeyFromTextJustPressed", q("r"))],
+               [setv("RestartWanted", "=", "1")]),
+            ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), isv("MenuOpen", "=", "0"), C("KeyFromTextJustPressed", q("Space"))],
+               [setv("RestartWanted", "=", "1")]),
+            ev([isv("RestartWanted", "=", "1")], [set_text("RestartText", q("..."))]),
+            ev([isv("RestartGo", "=", "1")], [A("Scene", q("Game"), "no")]),
         ]),
     ]
 
@@ -797,6 +905,15 @@ def level_system():
         ]),
         ev([], [setv("XP", "+", "(Variable(BrokenHP) - Variable(LastBrokenHP)) * %s" % tune("XPPerHP")),
                 setv("LastBrokenHP", "=", V("BrokenHP"))]),
+        group("Shop boosters for this run (ShopSystem's Use_<Key>)", [
+            ev([iss("State", q("Run")), isv("BoostersDone", "=", "0"), isv("BoostsApplied", "=", "1")], [setv("BoostersDone", "=", "1")], [
+                ev([isv("Use_Level", "=", "1")], [setv("XP", "=", V("XPNext"))]),
+                ev([isv("Use_Reroll", "=", "1")], [setv("RerollsLeft", "+", "1")]),
+                ev([isv("Use_Active", "=", "1"), isv("Slot1", "=", "0")], [setv("BoostPick", "=", "RandomInRange(1, %d)" % len(POWER_ORDER))],
+                   [ev([isv("BoostPick", "=", str(i + 1))], [setv("Slot1", "=", str(i + 1)), setv("PowerLv_" + k, "=", "1")])
+                    for i, k in enumerate(POWER_ORDER)]),
+            ]),
+        ]),
         group("Level up: pause and offer three perks", [
             ev([iss("State", q("Run")), isv("Paused", "=", "0"), cmp(V("XP"), ">=", V("XPNext")),
                 cmp(V("Level"), "<", tune("LevelCap"))], [
@@ -804,12 +921,22 @@ def level_system():
                 setv("XPNext", "=", "round(%s * pow(%s, Variable(Level) - 1))" % (tune("XPBase"), tune("XPGrowth"))),
                 setv("Paused", "=", "1"), setv("LevelTime", "=", "0"), setv("LevelUps", "+", "1"),
                 setv("Card0", "=", "-1"), setv("Card1", "=", "-1"), setv("Card2", "=", "-1"), setv("SwapPending", "=", "0"),
-                set_text("LevelTitle", '"LEVEL " + ToString(Variable(Level)) + "!   CHOOSE ONE"'),
-            ], [
+                set_text("LevelTitle", '"LEVEL " + ToString(Variable(Level)) + "!   CHOOSE ONE"'), setv("RollCards", "=", "1"),
+            ]),
+            ev([isv("RollCards", "=", "1")], [setv("RollCards", "=", "0")], [
                 repeat("80", roll, elig + assign),
                 comment("Nothing left to offer: carry on."),
                 ev([isv("Card0", "<", "0")], [setv("Paused", "=", "0")]),
             ]),
+            comment("REROLL (a shop booster): new cards, once per booster."),
+            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("RerollsLeft", ">", "0")],
+               [A("Show", "RerollButton"), A("Show", "RerollText"), set_text("RerollText", '"REROLL (" + ToString(Variable(RerollsLeft)) + ")"')]),
+            ev([isv("RerollsLeft", "<=", "0")], [A("Hide", "RerollButton"), A("Hide", "RerollText")]),
+            ev([isv("Paused", "=", "0")], [A("Hide", "RerollButton"), A("Hide", "RerollText")]),
+            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("RerollsLeft", ">", "0"), isv("LevelTime", ">", "0.4"),
+                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RerollButton")],
+               [setv("RerollsLeft", "-", "1"), setv("Rerolls", "+", "1"), setv("Card0", "=", "-1"), setv("Card1", "=", "-1"),
+                setv("Card2", "=", "-1"), setv("RollCards", "=", "1"), setv("LevelTime", "=", "0")]),
             ev([isv("Paused", "=", "1")], [setv("LevelTime", "+", "TimeDelta()")]),
         ]),
         group("The cards", [
@@ -1559,6 +1686,25 @@ def gem_system():
                 setv("GemsMagnetised", "+", "1")]),
         ]),
         ev([C("PosX", "Gem", "<", "%s - 330" % CAM_X)], [setv("GemsLost", "+", "1"), A("Delete", "Gem")]),
+        comment("Gems spent in the shop (ShopSystem counts GemsSpent)."),
+        ev([cmp(V("GemsSpent"), ">", V("GemsSpentApplied"))],
+           [setv("TotalGems", "-", "Variable(GemsSpent) - Variable(GemsSpentApplied)"), setv("GemsSpentApplied", "=", V("GemsSpent"))]),
+        group("x2 gems for a rewarded ad (game-over screen, once per run)", [
+            ev([iss("State", q("Over")), isv("GemsSaved", "=", "1"), isv("RewardedOK", "=", "1"), isv("DoubleUsed", "=", "0"),
+                cmp(V("RunGems"), ">", "0")], [A("Show", "DoubleButton"), A("Show", "DoubleText")]),
+            ev([isv("DoubleUsed", "!=", "0")], [A("Hide", "DoubleButton"), A("Hide", "DoubleText")]),
+            ev([isv("RewardedOK", "=", "0")], [A("Hide", "DoubleButton"), A("Hide", "DoubleText")]),
+            ev([iss("State", q("Over")), isv("DoubleUsed", "=", "0"), isv("MenuOpen", "=", "0"), isv("OverTime", ">", "0.5"),
+                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "DoubleButton"), C("Visible", "DoubleButton")],
+               [setv("DoubleWanted", "+", "1"), setv("DoubleUsed", "=", "2"), setv("DoubleEndsAtAsk", "=", V("RewardEnds"))]),
+            ev([cmp(V("DoublesGranted"), ">", V("DoublesApplied"))],
+               [setv("DoublesApplied", "=", V("DoublesGranted")), setv("TotalGems", "+", V("RunGems")), setv("DoubleUsed", "=", "1"),
+                set_text("GemsResultText", '"GEMS  +" + ToString(Variable(RunGems)) + " x2   (TOTAL " + ToString(Variable(TotalGems)) + ")"')]),
+            comment("Closed without the reward: the offer comes back."),
+            ev([isv("DoubleUsed", "=", "2"), cmp(V("RewardEnds"), ">", V("DoubleEndsAtAsk"))], [setv("DoubleWait", "+", "TimeDelta()")], [
+                ev([isv("DoubleWait", ">", "0.5")], [setv("DoubleUsed", "=", "0"), setv("DoubleWait", "=", "0")]),
+            ]),
+        ]),
         group("Gem popups", [
             ev([], [setov("GemPopup", "Life", "+", DT),
                     set_xy("GemPopup", "GemPopup.X()", "GemPopup.Y() - 50 * %s" % DT),
@@ -1618,6 +1764,10 @@ def cloud_controller():
         ev([cmp(V("GasPushTotal"), ">", V("GasPushApplied"))],
            [setv("CloudX", "-", "Variable(GasPushTotal) - Variable(GasPushApplied)"),
             setv("GasPushApplied", "=", V("GasPushTotal"))]),
+        comment("A revive (RunManager's RevivePush) blows the gas back the same way."),
+        ev([cmp(V("RevivePush"), ">", V("RevivePushApplied"))],
+           [setv("CloudX", "-", "Variable(RevivePush) - Variable(RevivePushApplied)"),
+            setv("RevivePushApplied", "=", V("RevivePush"))]),
         comment("After the run ends the cloud rolls on a little to swallow the tower."),
         ev([iss("State", q("Over")), cmp(V("CloudX"), "<", "Tower.X() + 60")],
            [setv("CloudX", "+", "%s * 2 * %s" % (V("RegionCloudSpeed"), DT))]),
@@ -1657,6 +1807,12 @@ def camera_and_hud():
             ev([iss("State", q("Dying"))], [A("Hide", "WarningEdge")]),
             ev([iss("State", q("Over"))], [A("Hide", "WarningEdge")]),
             ev([], [set_text("GemText", '"GEMS " + ToString(Variable(RunGems))')]),
+            comment("Button labels sit in the middle of their buttons."),
+            ev([], [set_xy(t, "%s.X() + (%s.Width() - %s.Width()) / 2" % (b, b, t), "%s.Y() + (%s.Height() - %s.Height()) / 2 - 2" % (b, b, t))
+                    for b, t in (("RestartButton", "RestartText"), ("CreditsButton", "CreditsTitle"), ("ShopButton", "ShopButtonText"),
+                                 ("LeaderButton", "LeaderTitle"), ("DoubleButton", "DoubleText"), ("ReviveButton", "ReviveText"),
+                                 ("GiveUpButton", "GiveUpText"), ("ShopCloseButton", "ShopCloseText"), ("RerollButton", "RerollText"))]
+                + [set_xy(t, "270 - %s.Width() / 2" % t, "%s.Y()" % t) for t in ("GameOverTitle", "DownTitle")]),
             ev([isv("CloudGap", "<", warn)], [A("TextObject::ChangeColor", "GasText", q("255;80;60"))]),
             ev([isv("CloudGap", ">=", warn)], [A("TextObject::ChangeColor", "GasText", q("200;235;150"))]),
             comment("The start prompt names the controls of this device (no mouse hints on phones)."),
@@ -1754,8 +1910,8 @@ def audio_system():
                 A("PlayMusicOnChannel", "music_over.mp3", "0", "yes", "45", "1")]),
         ]),
         group("Credits (game-over screen)", [
-            ev([iss("State", q("Over")), isv("CreditsOpen", "=", "0"), isv("OverTime", ">", "0.5"),
-                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "CreditsButton")],
+            ev([iss("State", q("Over")), isv("CreditsOpen", "=", "0"), isv("OverTime", ">", "0.5"), isv("MenuOpen", "=", "0"),
+                isv("LeaderOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "CreditsButton")],
                [setv("CreditsOpen", "=", "2"), A("Show", "CreditsUI")]),
             comment("Opening takes this frame's tap; the next tap anywhere closes it."),
             ev([isv("CreditsOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left"))],
@@ -1767,8 +1923,56 @@ def audio_system():
     return out
 
 
+def shop_system():
+    n = len(SHOP)
+    rows = []
+    for i, b in enumerate(SHOP):
+        k = b["Key"]
+        rows += [
+            ev([isov("ShopName", "Row", "=", str(i))], [set_text("ShopName", '"%s   " + ToString(%s) + " GEMS   (you have " + ToString(Variable(Boost_%s)) + ")"'
+                                                                 % (b["Name"], b["Cost"], k))]),
+            ev([isov("ShopDesc", "Row", "=", str(i))], [set_text("ShopDesc", q(b["Desc"]))]),
+            ev([isv("MenuOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "ShopCard"),
+                isov("ShopCard", "Row", "=", str(i))], [], [
+                ev([cmp(V("TotalGems"), ">=", str(b["Cost"]))],
+                   [setv("Boost_" + k, "+", "1"), setv("GemsSpent", "+", str(b["Cost"])), setv("ShopBuys", "+", "1"),
+                    sets("ShopMsg", q("Bought %s! It is used at the start of your next run." % b["Name"])), setv("ShopMsgTime", "=", "2.5")]),
+                ev([cmp(V("TotalGems"), "<", str(b["Cost"]))],
+                   [sets("ShopMsg", q("Not enough gems yet: collect more in your runs.")), setv("ShopMsgTime", "=", "2.5")]),
+            ]),
+        ]
+    use = []
+    for b in SHOP:
+        k = b["Key"]
+        use.append(ev([isv("Boost_" + k, ">", "0")], [setv("Use_" + k, "=", "1"), setv("Boost_" + k, "-", "1")]))
+    return [
+        comment("SHOP SYSTEM - owns: Boost_<Key> (boosters owned, saved), Use_<Key> (used this run), BoostsApplied, "
+                "GemsSpent, ShopBuys, MenuOpen (the shop panel), ShopMsg, ShopMsgTime and the ShopUI objects.\n"
+                "Run boosters bought with gems on the game-over screen (data Shop.Boosters). Each booster owned is "
+                "used automatically at the start of the next run (LevelSystem reads Use_<Key>)."),
+    ] + [restore("b_" + b["Key"].lower(), "Boost_" + b["Key"]) for b in SHOP] + [
+        group("Use one of each owned booster when a run starts", [
+            ev([iss("State", q("Run")), isv("BoostsApplied", "=", "0")], [setv("BoostsApplied", "=", "1")], use),
+        ]),
+        group("The shop panel (game-over screen)", [
+            ev([iss("State", q("Over")), isv("MenuOpen", "=", "0"), isv("CreditsOpen", "=", "0"), isv("LeaderOpen", "=", "0"),
+                isv("OverTime", ">", "0.5"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "ShopButton")],
+               [setv("MenuOpen", "=", "2"), A("Show", "ShopUI"), sets("ShopMsg", q("Tap a booster to buy it.")), setv("ShopMsgTime", "=", "999")]),
+            ev([isv("MenuOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "ShopCloseButton")],
+               [setv("MenuOpen", "=", "3"), A("Hide", "ShopUI")]),
+            ev([isv("MenuOpen", "=", "2")], [setv("MenuOpen", "=", "1")]),
+            ev([isv("MenuOpen", "=", "3")], [setv("MenuOpen", "=", "0")]),
+            ev([isv("MenuOpen", ">", "0")], [set_text("ShopTitle", '"SHOP      GEMS " + ToString(Variable(TotalGems))'),
+                                             setv("ShopMsgTime", "-", "TimeDelta()")], rows + [
+                ev([isv("ShopMsgTime", ">", "0")], [set_text("ShopNote", "VariableString(ShopMsg)")]),
+                ev([isv("ShopMsgTime", "<=", "0")], [set_text("ShopNote", q("Boosters are used at the start of your next run."))]),
+            ]),
+        ]),
+    ]
+
+
 SYSTEMS = [
-    ("PlatformBridge", platform_bridge), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
+    ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller),
     ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", obstacle_grid),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
@@ -1780,6 +1984,15 @@ SCENE_VARS = {
     **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
     **{"Heard_" + c: 0 for c in AUDIO_COUNTERS}, **{"SndGap_" + c: 0 for c in AUDIO_COUNTERS},
     **{"Used_" + k: 0 for k in DATA["PowerUps"]},
+    **{k: 0 for k in ("RewardedOK", "InterstitialOK", "ReviveAsked", "DoubleAsked", "RevivesGranted", "DoublesGranted", "RewardEnds",
+                      "InterAsked", "InterTimer", "RestartGo", "ScoreSent", "LeaderOpen", "LeaderRow", "ReviveWanted", "DoubleWanted",
+                      "DownTime", "ReviveTry", "RewardEndsAtAsk", "RevivesApplied", "Revived", "RevivePush", "RevivePushApplied",
+                      "ReviveEndWait", "RestartWanted", "GemsSpent", "GemsSpentApplied", "DoubleUsed", "DoubleEndsAtAsk",
+                      "DoublesApplied", "DoubleWait", "BoostsApplied", "ShopBuys", "MenuOpen", "ShopMsgTime", "RollCards",
+                      "RerollsLeft", "Rerolls", "BoostersDone", "BoostPick")},
+    "LeaderType": "", "LeaderLines": "", "ShopMsg": "",
+    **{"Boost_" + b["Key"]: 0 for b in DATA.get("Shop", {}).get("Boosters", [])},
+    **{"Use_" + b["Key"]: 0 for b in DATA.get("Shop", {}).get("Boosters", [])},
     "Muted": 0, "WasPaused": 0, "BootTime": 0, "SaveSync": 0, "SaveDirty": 0, "SaveWrites": 0, "PlatformMuted": 0,
     "PlatformPaused": 0, "TouchDevice": 0, "LevelStartSent": 0, "LevelFailSent": 0, "AudioStateRead": 0,
     **{"Restored_" + v: 0 for _k, v in SAVE_KEYS}, "OverSound": 0, "CreditsOpen": 0, "DroneHum": 0,
@@ -1913,7 +2126,8 @@ def nine_slice(name, texture, w, h, mx, my, variables=None, tiled=True):
 
 BUTTON9 = os.path.exists(os.path.join(ROOT, "art", "ui", "button_9slice.png"))
 BUTTON_SIZE = {"SkipButton": (150, 50), "OffsetButton": (150, 50), "RestartButton": (240, 64), "SoundButton": (82, 50),
-               "CreditsButton": (150, 46)}
+               "CreditsButton": (140, 46), "ShopButton": (140, 46), "LeaderButton": (140, 46), "DoubleButton": (240, 50),
+               "ReviveButton": (320, 64), "GiveUpButton": (200, 50), "ShopCloseButton": (150, 50), "RerollButton": (150, 50)}
 
 
 def button(name, fallback_image, w, h):
@@ -2040,7 +2254,31 @@ def build_objects():
         button("SoundButton", "button_small.png", *BUTTON_SIZE["SoundButton"]),
         text("SoundText", 20, string="SOUND"),
         button("CreditsButton", "button_small.png", *BUTTON_SIZE["CreditsButton"]),
-        text("CreditsTitle", 22, string="CREDITS"),
+        text("CreditsTitle", 22, "40;24;8", "CREDITS", outline=False),
+        button("ShopButton", "button_small.png", *BUTTON_SIZE["ShopButton"]),
+        text("ShopButtonText", 22, "40;24;8", "SHOP", outline=False),
+        button("LeaderButton", "button_small.png", *BUTTON_SIZE["LeaderButton"]),
+        text("LeaderTitle", 22, "40;24;8", "TOP RUNS", outline=False),
+        button("DoubleButton", "button_small.png", *BUTTON_SIZE["DoubleButton"]),
+        text("DoubleText", 20, "40;24;8", "WATCH AD: x2 GEMS", outline=False),
+        panel("DownPanel", "panel.png", 380, 260),
+        ptext("DownTitle", 30, "120;30;20", "255;120;90", "THE GAS GOT YOU!"),
+        button("ReviveButton", "button.png", *BUTTON_SIZE["ReviveButton"]),
+        text("ReviveText", 24, "40;24;8", "WATCH AD: REVIVE", outline=False),
+        button("GiveUpButton", "button_small.png", *BUTTON_SIZE["GiveUpButton"]),
+        text("GiveUpText", 22, "40;24;8", "GIVE UP", outline=False),
+        panel("ShopPanel", "panel.png", 500, 560),
+        ptext("ShopTitle", 28, "28;22;16", "255;225;150", "SHOP"),
+        ptext("ShopNote", 17, "60;50;40", "220;220;210", "Boosters are used at the start of your next run.", bold=False),
+        panel("ShopCard", "panel_row.png", 460, 104, {"Row": 0}),
+        dict(ptext("ShopName", 20, "28;22;16", "255;255;255", "BOOSTER"), variables=[var("Row", 0)]),
+        dict(ptext("ShopDesc", 18, "45;85;25", "200;235;150", "what it does"), variables=[var("Row", 0)]),
+        button("ShopCloseButton", "button_small.png", *BUTTON_SIZE["ShopCloseButton"]),
+        text("ShopCloseText", 22, "40;24;8", "CLOSE", outline=False),
+        panel("LeaderPanel", "panel_solid.png", 512, 450),
+        ptext("LeaderText", 20, "28;22;16", "235;235;225", "TOP RUNS", bold=False),
+        button("RerollButton", "button_small.png", *BUTTON_SIZE["RerollButton"]),
+        text("RerollText", 22, "40;24;8", "REROLL", outline=False),
         panel("CreditsPanel", "panel_solid.png", 512, 450),
         ptext("CreditsText", 15, "28;22;16", "235;235;225", CREDITS_TEXT, bold=False),
 
@@ -2086,20 +2324,54 @@ def build_instances():
         inst("OffsetButton", 374, 14, 5, "UI"),
         inst("OffsetText", 398, 26, 6, "UI"),
         inst("HintText", 70, 820, 5, "UI"),
-        inst("Panel", 50, 300, 10, "UI", w=440, h=300),
-        inst("GameOverTitle", 150, 330, 11, "UI"),
-        inst("ResultText", 110, 395, 11, "UI"),
-        inst("BestResultText", 110, 436, 11, "UI"),
-        inst("GemsResultText", 110, 474, 11, "UI"),
+        inst("Panel", 50, 250, 10, "UI", w=440, h=350),
+        inst("GameOverTitle", 150, 270, 11, "UI"),
+        inst("ResultText", 110, 330, 11, "UI"),
+        inst("BestResultText", 110, 371, 11, "UI"),
+        inst("GemsResultText", 110, 409, 11, "UI"),
+        inst("DoubleButton", 150, 448, 11, "UI", w=240, h=50),
+        inst("DoubleText", 160, 460, 12, "UI"),
         inst("RestartButton", 150, 515, 11, "UI", w=240, h=64),
         inst("RestartText", 210, 530, 12, "UI"),
         inst("SoundButton", 284, 14, 5, "UI", w=82, h=50),
         inst("SoundText", 292, 26, 6, "UI"),
-        inst("CreditsButton", 195, 612, 11, "UI", w=150, h=46),
-        inst("CreditsTitle", 226, 622, 12, "UI"),
+        inst("ShopButton", 50, 612, 11, "UI", w=140, h=46),
+        inst("ShopButtonText", 90, 622, 12, "UI"),
+        inst("LeaderButton", 200, 612, 11, "UI", w=140, h=46),
+        inst("LeaderTitle", 215, 622, 12, "UI"),
+        inst("CreditsButton", 350, 612, 11, "UI", w=140, h=46),
+        inst("CreditsTitle", 370, 622, 12, "UI"),
+        inst("DownPanel", 80, 330, 30, "UI", w=380, h=260),
+        inst("DownTitle", 110, 352, 31, "UI"),
+        inst("ReviveButton", 110, 415, 31, "UI", w=320, h=64),
+        inst("ReviveText", 140, 432, 32, "UI"),
+        inst("GiveUpButton", 170, 505, 31, "UI", w=200, h=50),
+        inst("GiveUpText", 220, 517, 32, "UI"),
+        inst("ShopPanel", 20, 170, 50, "UI", w=500, h=560),
+        inst("ShopTitle", 44, 190, 51, "UI"),
+        inst("ShopNote", 44, 234, 51, "UI"),
+        *shop_card_instances(),
+        inst("ShopCloseButton", 195, 650, 51, "UI", w=150, h=50),
+        inst("ShopCloseText", 235, 662, 52, "UI"),
+        inst("LeaderPanel", 14, 150, 60, "UI", w=512, h=450),
+        inst("LeaderText", 40, 174, 61, "UI"),
+        inst("RerollButton", 195, 722, 41, "UI", w=150, h=50),
+        inst("RerollText", 215, 734, 42, "UI"),
         inst("CreditsPanel", 14, 150, 60, "UI", w=512, h=450),
         inst("CreditsText", 36, 172, 61, "UI"),
     ]
+
+
+def shop_card_instances():
+    out = []
+    for c in range(len(DATA.get("Shop", {}).get("Boosters", []))):
+        y = 268 + c * 120
+        for o in (inst("ShopCard", 40, y, 51, "UI", w=460, h=106), inst("ShopName", 60, y + 16, 52, "UI"),
+                  inst("ShopDesc", 60, y + 60, 52, "UI")):
+            o["initialVariables"] = [var("Row", c)]
+            o["persistentUuid"] = uid("shop-%s-%d" % (o["name"], c))
+            out.append(o)
+    return out
 
 
 def level_card_instances():
@@ -2250,7 +2522,10 @@ def build_project():
                        [var(k, v) for k, v in SCENE_VARS.items()],
                        [{"name": "GameOverUI", "objects": [{"name": n} for n in (
                            "Panel", "GameOverTitle", "ResultText", "BestResultText", "GemsResultText", "RestartButton",
-                           "RestartText", "CreditsButton", "CreditsTitle")]},
+                           "RestartText", "CreditsButton", "CreditsTitle", "ShopButton", "ShopButtonText")]},
+                        {"name": "DownUI", "objects": [{"name": n} for n in ("DownPanel", "DownTitle", "ReviveButton", "ReviveText", "GiveUpButton", "GiveUpText")]},
+                        {"name": "ShopUI", "objects": [{"name": n} for n in ("ShopPanel", "ShopTitle", "ShopNote", "ShopCard", "ShopName", "ShopDesc", "ShopCloseButton", "ShopCloseText")]},
+                        {"name": "LeaderUI", "objects": [{"name": n} for n in ("LeaderPanel", "LeaderText")]},
                         {"name": "CreditsUI", "objects": [{"name": n} for n in ("CreditsPanel", "CreditsText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
                         {"name": "SwapUI", "objects": [{"name": n} for n in ("SwapText", "SkipButton", "SkipText")]}],
                        bg=(236, 196, 150))

@@ -1296,6 +1296,16 @@
      "name": "LevelCap",
      "type": "number",
      "value": 15
+    },
+    {
+     "name": "RevivePushM",
+     "type": "number",
+     "value": 30
+    },
+    {
+     "name": "AdsEnabled",
+     "type": "number",
+     "value": 1
     }
    ]
   },
@@ -8383,6 +8393,21 @@
      "name": "muted",
      "type": "number",
      "value": 0
+    },
+    {
+     "name": "b_level",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "b_active",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "b_reroll",
+     "type": "number",
+     "value": 0
     }
    ]
   }
@@ -8445,6 +8470,75 @@
       },
       {
        "name": "CreditsTitle"
+      },
+      {
+       "name": "ShopButton"
+      },
+      {
+       "name": "ShopButtonText"
+      }
+     ]
+    },
+    {
+     "name": "DownUI",
+     "objects": [
+      {
+       "name": "DownPanel"
+      },
+      {
+       "name": "DownTitle"
+      },
+      {
+       "name": "ReviveButton"
+      },
+      {
+       "name": "ReviveText"
+      },
+      {
+       "name": "GiveUpButton"
+      },
+      {
+       "name": "GiveUpText"
+      }
+     ]
+    },
+    {
+     "name": "ShopUI",
+     "objects": [
+      {
+       "name": "ShopPanel"
+      },
+      {
+       "name": "ShopTitle"
+      },
+      {
+       "name": "ShopNote"
+      },
+      {
+       "name": "ShopCard"
+      },
+      {
+       "name": "ShopName"
+      },
+      {
+       "name": "ShopDesc"
+      },
+      {
+       "name": "ShopCloseButton"
+      },
+      {
+       "name": "ShopCloseText"
+      }
+     ]
+    },
+    {
+     "name": "LeaderUI",
+     "objects": [
+      {
+       "name": "LeaderPanel"
+      },
+      {
+       "name": "LeaderText"
       }
      ]
     },
@@ -8996,6 +9090,246 @@
      "value": 0
     },
     {
+     "name": "RewardedOK",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InterstitialOK",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ReviveAsked",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DoubleAsked",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RevivesGranted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DoublesGranted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RewardEnds",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InterAsked",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InterTimer",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RestartGo",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ScoreSent",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "LeaderOpen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "LeaderRow",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ReviveWanted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DoubleWanted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DownTime",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ReviveTry",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RewardEndsAtAsk",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RevivesApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Revived",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RevivePush",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RevivePushApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ReviveEndWait",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RestartWanted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "GemsSpent",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "GemsSpentApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DoubleUsed",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DoubleEndsAtAsk",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DoublesApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "DoubleWait",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostsApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ShopBuys",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MenuOpen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ShopMsgTime",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RollCards",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RerollsLeft",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Rerolls",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostersDone",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostPick",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "LeaderType",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "LeaderLines",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "ShopMsg",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "Boost_Level",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Boost_Active",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Boost_Reroll",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Use_Level",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Use_Active",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Use_Reroll",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Muted",
      "type": "number",
      "value": 0
@@ -9072,6 +9406,21 @@
     },
     {
      "name": "Restored_Muted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_Boost_Level",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_Boost_Active",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_Boost_Reroll",
      "type": "number",
      "value": 0
     },
@@ -10644,14 +10993,14 @@
     {
      "angle": 0,
      "customSize": true,
-     "height": 300,
+     "height": 350,
      "width": 440,
      "layer": "UI",
      "locked": false,
      "name": "Panel",
-     "persistentUuid": "601b2d63-f68f-5d40-addb-e43086aebc29",
+     "persistentUuid": "03f424b7-d50c-5891-8d2d-a5f7d7cf1b3b",
      "x": 50,
-     "y": 300,
+     "y": 250,
      "zOrder": 10,
      "numberProperties": [],
      "stringProperties": [],
@@ -10665,9 +11014,9 @@
      "layer": "UI",
      "locked": false,
      "name": "GameOverTitle",
-     "persistentUuid": "02edc0d0-78bc-501f-b408-1764faf16733",
+     "persistentUuid": "ff74d6b7-911b-5d0d-82bf-9ccc9225cac2",
      "x": 150,
-     "y": 330,
+     "y": 270,
      "zOrder": 11,
      "numberProperties": [],
      "stringProperties": [],
@@ -10681,9 +11030,9 @@
      "layer": "UI",
      "locked": false,
      "name": "ResultText",
-     "persistentUuid": "2adb14b1-389d-57bd-8c08-f448c1faffdb",
+     "persistentUuid": "167982b9-8625-5adc-bf74-c710847bdfe7",
      "x": 110,
-     "y": 395,
+     "y": 330,
      "zOrder": 11,
      "numberProperties": [],
      "stringProperties": [],
@@ -10697,9 +11046,9 @@
      "layer": "UI",
      "locked": false,
      "name": "BestResultText",
-     "persistentUuid": "34665d3a-e2c0-5ace-9116-7a2687131858",
+     "persistentUuid": "d94970ef-f6cf-5089-b993-5027cd81d070",
      "x": 110,
-     "y": 436,
+     "y": 371,
      "zOrder": 11,
      "numberProperties": [],
      "stringProperties": [],
@@ -10713,10 +11062,42 @@
      "layer": "UI",
      "locked": false,
      "name": "GemsResultText",
-     "persistentUuid": "9c6e4342-bb6b-5778-b219-1e5b5c04e737",
+     "persistentUuid": "a387c057-61a4-56f6-a5fe-9e4c35f4506b",
      "x": 110,
-     "y": 474,
+     "y": 409,
      "zOrder": 11,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 50,
+     "width": 240,
+     "layer": "UI",
+     "locked": false,
+     "name": "DoubleButton",
+     "persistentUuid": "7bc68ec1-50bf-55e4-8a9e-45a1aa7d88ac",
+     "x": 150,
+     "y": 448,
+     "zOrder": 11,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "DoubleText",
+     "persistentUuid": "a041d176-57e8-5bd8-b541-a816034ba42c",
+     "x": 160,
+     "y": 460,
+     "zOrder": 12,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
@@ -10789,12 +11170,76 @@
      "angle": 0,
      "customSize": true,
      "height": 46,
-     "width": 150,
+     "width": 140,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopButton",
+     "persistentUuid": "db77e8b6-d3a9-52a8-bf69-7f4465c892b5",
+     "x": 50,
+     "y": 612,
+     "zOrder": 11,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopButtonText",
+     "persistentUuid": "24aa2c74-6ca1-5366-82aa-95400a7ce816",
+     "x": 90,
+     "y": 622,
+     "zOrder": 12,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 46,
+     "width": 140,
+     "layer": "UI",
+     "locked": false,
+     "name": "LeaderButton",
+     "persistentUuid": "3afce7b8-3f6a-5d0b-96b7-cb9e14c480d1",
+     "x": 200,
+     "y": 612,
+     "zOrder": 11,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "LeaderTitle",
+     "persistentUuid": "7b9e1bab-806b-53da-b523-8ff9f5f30922",
+     "x": 215,
+     "y": 622,
+     "zOrder": 12,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 46,
+     "width": 140,
      "layer": "UI",
      "locked": false,
      "name": "CreditsButton",
-     "persistentUuid": "cfe1b68c-b27f-5cab-bb99-4bc5785f41ff",
-     "x": 195,
+     "persistentUuid": "d3e9a500-ef8b-55ca-bf59-fdbf5f962d6e",
+     "x": 350,
      "y": 612,
      "zOrder": 11,
      "numberProperties": [],
@@ -10809,10 +11254,448 @@
      "layer": "UI",
      "locked": false,
      "name": "CreditsTitle",
-     "persistentUuid": "b20a0c61-ec01-5304-9400-2c6a080405c8",
-     "x": 226,
+     "persistentUuid": "afd19086-2ba6-54fe-84ad-e4d2996ba066",
+     "x": 370,
      "y": 622,
      "zOrder": 12,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 260,
+     "width": 380,
+     "layer": "UI",
+     "locked": false,
+     "name": "DownPanel",
+     "persistentUuid": "3c091d48-6d1c-5847-8861-a6e8afd14ea7",
+     "x": 80,
+     "y": 330,
+     "zOrder": 30,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "DownTitle",
+     "persistentUuid": "f7892376-9926-5892-8af3-a5d5263bbdf2",
+     "x": 110,
+     "y": 352,
+     "zOrder": 31,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 64,
+     "width": 320,
+     "layer": "UI",
+     "locked": false,
+     "name": "ReviveButton",
+     "persistentUuid": "8144eea3-ff37-58cf-a196-4dceb48237c0",
+     "x": 110,
+     "y": 415,
+     "zOrder": 31,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ReviveText",
+     "persistentUuid": "8c1606fa-6ff3-5398-a6dd-52e0aa0007d8",
+     "x": 140,
+     "y": 432,
+     "zOrder": 32,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 50,
+     "width": 200,
+     "layer": "UI",
+     "locked": false,
+     "name": "GiveUpButton",
+     "persistentUuid": "c200ba7d-e5e4-5d3e-9931-8b9ea9f13239",
+     "x": 170,
+     "y": 505,
+     "zOrder": 31,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "GiveUpText",
+     "persistentUuid": "f32d3002-88a8-500f-86be-e22dfa8e1cea",
+     "x": 220,
+     "y": 517,
+     "zOrder": 32,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 560,
+     "width": 500,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopPanel",
+     "persistentUuid": "b480eeb8-ea83-52a6-8e8d-f9d195db598c",
+     "x": 20,
+     "y": 170,
+     "zOrder": 50,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopTitle",
+     "persistentUuid": "c5bc4187-e631-51fd-9cbb-0aa3a65fe8ac",
+     "x": 44,
+     "y": 190,
+     "zOrder": 51,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopNote",
+     "persistentUuid": "6a5f0e06-6a51-5315-9dbc-6dbce8e1d08b",
+     "x": 44,
+     "y": 234,
+     "zOrder": 51,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 106,
+     "width": 460,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopCard",
+     "persistentUuid": "b72f9cab-77ad-5e36-a428-b33a3b4ed025",
+     "x": 40,
+     "y": 268,
+     "zOrder": 51,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopName",
+     "persistentUuid": "c1eb8ee5-a53c-5636-a2c7-707984e4bbde",
+     "x": 60,
+     "y": 284,
+     "zOrder": 52,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopDesc",
+     "persistentUuid": "666d0285-aa2d-5756-a25f-f8501781bac3",
+     "x": 60,
+     "y": 328,
+     "zOrder": 52,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 106,
+     "width": 460,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopCard",
+     "persistentUuid": "73fbd165-d966-556d-9ef9-e64ae7a7f1aa",
+     "x": 40,
+     "y": 388,
+     "zOrder": 51,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopName",
+     "persistentUuid": "57b9283c-d492-5a24-829d-796ba4f49851",
+     "x": 60,
+     "y": 404,
+     "zOrder": 52,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopDesc",
+     "persistentUuid": "26e423f6-e9c8-501c-b94d-652b24cdfd04",
+     "x": 60,
+     "y": 448,
+     "zOrder": 52,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 106,
+     "width": 460,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopCard",
+     "persistentUuid": "62cc7028-25be-5ff9-a8b6-538ff94419b3",
+     "x": 40,
+     "y": 508,
+     "zOrder": 51,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopName",
+     "persistentUuid": "4137aa63-9205-579a-8550-69193688c8dc",
+     "x": 60,
+     "y": 524,
+     "zOrder": 52,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopDesc",
+     "persistentUuid": "10f099e8-4da4-5385-8e46-d1835bd2d396",
+     "x": 60,
+     "y": 568,
+     "zOrder": 52,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 50,
+     "width": 150,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopCloseButton",
+     "persistentUuid": "6c58aef1-52ad-5558-9586-eec7dd23ef42",
+     "x": 195,
+     "y": 650,
+     "zOrder": 51,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ShopCloseText",
+     "persistentUuid": "0fde27a0-f3bc-53d7-984b-45f5c4566330",
+     "x": 235,
+     "y": 662,
+     "zOrder": 52,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 450,
+     "width": 512,
+     "layer": "UI",
+     "locked": false,
+     "name": "LeaderPanel",
+     "persistentUuid": "a32e8dea-8e38-5762-8052-d955ca6c0b5a",
+     "x": 14,
+     "y": 150,
+     "zOrder": 60,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "LeaderText",
+     "persistentUuid": "3d84f783-4322-5260-b097-df9f347898fa",
+     "x": 40,
+     "y": 174,
+     "zOrder": 61,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 50,
+     "width": 150,
+     "layer": "UI",
+     "locked": false,
+     "name": "RerollButton",
+     "persistentUuid": "6cb48931-c2e1-549c-a321-b902da35b4d3",
+     "x": 195,
+     "y": 722,
+     "zOrder": 41,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "RerollText",
+     "persistentUuid": "0228aa33-2dfe-523a-ad39-73990124f904",
+     "x": 215,
+     "y": 734,
+     "zOrder": 42,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
@@ -14463,7 +15346,7 @@
      "effects": [],
      "behaviors": [],
      "texture": "button_9slice.png",
-     "width": 150,
+     "width": 140,
      "height": 46,
      "leftMargin": 12,
      "topMargin": 12,
@@ -14481,7 +15364,7 @@
      "behaviors": [],
      "content": {
       "bold": true,
-      "isOutlineEnabled": true,
+      "isOutlineEnabled": false,
       "isShadowEnabled": false,
       "italic": false,
       "outlineColor": "20;16;24",
@@ -14499,7 +15382,615 @@
       "verticalTextAlignment": "top",
       "characterSize": 22,
       "lineHeight": 0,
-      "color": "255;255;255"
+      "color": "40;24;8"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopButton",
+     "persistentUuid": "7b0cb8ea-482b-5a1a-9e13-d9d8a8806b42",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 140,
+     "height": 46,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopButtonText",
+     "persistentUuid": "e2fb8d8b-0426-5685-86f5-245d2e15846c",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "SHOP",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 22,
+      "lineHeight": 0,
+      "color": "40;24;8"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "LeaderButton",
+     "persistentUuid": "32a7e637-b630-537c-86cf-f1c6c2aa04eb",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 140,
+     "height": 46,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "LeaderTitle",
+     "persistentUuid": "41ef1bc8-32c0-5b1b-9325-6c42d1410a09",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "TOP RUNS",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 22,
+      "lineHeight": 0,
+      "color": "40;24;8"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "DoubleButton",
+     "persistentUuid": "987ad929-a12a-57e0-b99f-84388cbcbd85",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 240,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "DoubleText",
+     "persistentUuid": "7a33bbe0-558e-581f-8ccd-89da7fbf10bf",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "WATCH AD: x2 GEMS",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 20,
+      "lineHeight": 0,
+      "color": "40;24;8"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "DownPanel",
+     "persistentUuid": "38e3c884-7cf9-5a59-b145-8362487ec1a7",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "panel_9slice.png",
+     "width": 380,
+     "height": 260,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "DownTitle",
+     "persistentUuid": "ea4c4471-47d1-52b7-a585-8b6a56bbd273",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "THE GAS GOT YOU!",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 30,
+      "lineHeight": 0,
+      "color": "120;30;20"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ReviveButton",
+     "persistentUuid": "40807406-42d5-5db9-a052-906fe621b360",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 320,
+     "height": 64,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "ReviveText",
+     "persistentUuid": "723b5794-3250-52ab-8bb3-89b38ea237e6",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "WATCH AD: REVIVE",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 24,
+      "lineHeight": 0,
+      "color": "40;24;8"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "GiveUpButton",
+     "persistentUuid": "a92b3636-0609-577c-bb10-40fc0c31287b",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 200,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "GiveUpText",
+     "persistentUuid": "ab580ea7-91fb-5d10-964f-3325beb607c8",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "GIVE UP",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 22,
+      "lineHeight": 0,
+      "color": "40;24;8"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopPanel",
+     "persistentUuid": "679876ad-4e01-5309-aaef-ed86916da479",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "panel_9slice.png",
+     "width": 500,
+     "height": 560,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopTitle",
+     "persistentUuid": "c14126ab-e6a2-5902-b74d-901007b5d727",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "SHOP",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 28,
+      "lineHeight": 0,
+      "color": "28;22;16"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopNote",
+     "persistentUuid": "1a400556-f5e1-5b82-b177-84886391a76f",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": false,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "Boosters are used at the start of your next run.",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 17,
+      "lineHeight": 0,
+      "color": "60;50;40"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopCard",
+     "persistentUuid": "a30c3401-d539-5891-8269-b3c8ce32eb51",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "effects": [],
+     "behaviors": [],
+     "texture": "panel_9slice.png",
+     "width": 460,
+     "height": 104,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopName",
+     "persistentUuid": "199128dd-606d-5f7d-bace-6c9b742387d9",
+     "type": "TextObject::Text",
+     "variables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "BOOSTER",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 20,
+      "lineHeight": 0,
+      "color": "28;22;16"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopDesc",
+     "persistentUuid": "74dcb606-81ac-5b45-8ba9-565eadd0a1b2",
+     "type": "TextObject::Text",
+     "variables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "what it does",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 18,
+      "lineHeight": 0,
+      "color": "45;85;25"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopCloseButton",
+     "persistentUuid": "db00f13c-f9c6-55f1-ac50-822b19aca708",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 150,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "ShopCloseText",
+     "persistentUuid": "5219d020-e3eb-5d79-b8c8-eb07105e3021",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "CLOSE",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 22,
+      "lineHeight": 0,
+      "color": "40;24;8"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "LeaderPanel",
+     "persistentUuid": "9c24c961-5f7e-5c28-a097-a9521c5e5636",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "panel_9slice.png",
+     "width": 512,
+     "height": 450,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "LeaderText",
+     "persistentUuid": "d1af17a6-9ea7-5f52-93db-f2676587d5b9",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": false,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "TOP RUNS",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 20,
+      "lineHeight": 0,
+      "color": "28;22;16"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "RerollButton",
+     "persistentUuid": "addc94b6-c311-58df-acab-cf340087a6ba",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 150,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "RerollText",
+     "persistentUuid": "d20a3fe6-d481-5355-a1ae-c4f1db5a567b",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "REROLL",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 22,
+      "lineHeight": 0,
+      "color": "40;24;8"
      }
     },
     {
@@ -14732,6 +16223,78 @@
       "objectName": "CreditsTitle"
      },
      {
+      "objectName": "ShopButton"
+     },
+     {
+      "objectName": "ShopButtonText"
+     },
+     {
+      "objectName": "LeaderButton"
+     },
+     {
+      "objectName": "LeaderTitle"
+     },
+     {
+      "objectName": "DoubleButton"
+     },
+     {
+      "objectName": "DoubleText"
+     },
+     {
+      "objectName": "DownPanel"
+     },
+     {
+      "objectName": "DownTitle"
+     },
+     {
+      "objectName": "ReviveButton"
+     },
+     {
+      "objectName": "ReviveText"
+     },
+     {
+      "objectName": "GiveUpButton"
+     },
+     {
+      "objectName": "GiveUpText"
+     },
+     {
+      "objectName": "ShopPanel"
+     },
+     {
+      "objectName": "ShopTitle"
+     },
+     {
+      "objectName": "ShopNote"
+     },
+     {
+      "objectName": "ShopCard"
+     },
+     {
+      "objectName": "ShopName"
+     },
+     {
+      "objectName": "ShopDesc"
+     },
+     {
+      "objectName": "ShopCloseButton"
+     },
+     {
+      "objectName": "ShopCloseText"
+     },
+     {
+      "objectName": "LeaderPanel"
+     },
+     {
+      "objectName": "LeaderText"
+     },
+     {
+      "objectName": "RerollButton"
+     },
+     {
+      "objectName": "RerollText"
+     },
+     {
       "objectName": "CreditsPanel"
      },
      {
@@ -14758,6 +16321,13 @@
       "includeConfig": 0
      },
      "target": "PlatformBridge"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
+     "target": "ShopSystem"
     },
     {
      "type": "BuiltinCommonInstructions::Link",
@@ -14966,7 +16536,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "PLATFORM BRIDGE - owns: the global variables SaveLoaded, SaveAsked, BridgeOff, GameReadySent and Save (the loaded/last saved values), and the scene variables BootTime, SaveSync, SaveDirty, PlatformMuted, PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent.\nEverything the platform (Playgama Bridge: Playgama, CrazyGames, ...) needs: the save is read once per session through the Bridge storage, before the run starts (RunManager waits in State Boot); each system copies its own value from Save when SaveLoaded is 1. Afterwards the save is written in one request whenever one of those values changes (never every frame). Platform mute and pause are followed (PlatformMuted, PlatformPaused). game_ready is sent once, when the first run starts. With Tuning.SaveProgress = 0 (playtest) nothing is read or written."
+     "comment": "PLATFORM BRIDGE - owns: the global variables SaveLoaded, SaveAsked, BridgeOff, GameReadySent and Save (the loaded/last saved values), and the scene variables BootTime, SaveSync, SaveDirty, PlatformMuted, PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent, RewardedOK, InterstitialOK, LeaderType, ReviveAsked, DoubleAsked, RevivesGranted, DoublesGranted, RewardEnds, InterAsked, InterTimer, RestartGo, ScoreSent, LeaderOpen, LeaderLines, LeaderRow and the LeaderUI objects.\nAds: rewarded ads only when the player asks (ReviveWanted by RunManager, DoubleWanted by GemSystem) and the reward only on 'rewarded'; an interstitial when the player restarts (RestartWanted), then RestartGo. Leaderboard: the run's distance at game over; TOP RUNS where the platform allows.\nEverything the platform (Playgama Bridge: Playgama, CrazyGames, ...) needs: the save is read once per session through the Bridge storage, before the run starts (RunManager waits in State Boot); each system copies its own value from Save when SaveLoaded is 1. Afterwards the save is written in one request whenever one of those values changes (never every frame). Platform mute and pause are followed (PlatformMuted, PlatformPaused). game_ready is sent once, when the first run starts. With Tuning.SaveProgress = 0 (playtest) nothing is read or written."
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -15099,6 +16669,36 @@
            "parameters": [
             "",
             "\"muted\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"b_level\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"b_active\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"b_reroll\""
            ]
           },
           {
@@ -15294,6 +16894,93 @@
             "Save.muted",
             "=",
             "ToNumber(PlaygamaBridge::StorageData(\"muted\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"b_level\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.b_level",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"b_level\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"b_active\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.b_active",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"b_active\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"b_reroll\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.b_reroll",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"b_reroll\"))"
            ]
           }
          ],
@@ -15605,6 +17292,96 @@
           {
            "type": {
             "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(Boost_Level)",
+            "!=",
+            "GlobalVariable(Save.b_level)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(Boost_Active)",
+            "!=",
+            "GlobalVariable(Save.b_active)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(Boost_Reroll)",
+            "!=",
+            "GlobalVariable(Save.b_reroll)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
             "value": "NumberVariable"
            },
            "parameters": [
@@ -15662,6 +17439,39 @@
           {
            "type": {
             "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.b_level",
+            "=",
+            "Variable(Boost_Level)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.b_active",
+            "=",
+            "Variable(Boost_Active)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.b_reroll",
+            "=",
+            "Variable(Boost_Reroll)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
             "value": "PlaygamaBridge::AppendStorageDataSetRequest"
            },
            "parameters": [
@@ -15701,6 +17511,39 @@
             "",
             "\"muted\"",
             "ToString(Variable(Muted))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"b_level\"",
+            "ToString(Variable(Boost_Level))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"b_active\"",
+            "ToString(Variable(Boost_Active))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"b_reroll\"",
+            "ToString(Variable(Boost_Reroll))"
            ]
           },
           {
@@ -16088,6 +17931,1442 @@
     },
     {
      "type": "BuiltinCommonInstructions::Group",
+     "name": "What the platform offers (ads, leaderboard)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RewardedOK",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InterstitialOK",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::IsInitialized"
+         },
+         "parameters": [
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BridgeOff",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "GlobalVariable(Tuning.AdsEnabled)",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::IsRewardedSupported"
+           },
+           "parameters": [
+            ""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "RewardedOK",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::IsInterstitialSupported"
+           },
+           "parameters": [
+            ""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "InterstitialOK",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::IsInitialized"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "LeaderType",
+          "=",
+          "PlaygamaBridge::LeaderboardsType()"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Rewarded ads (the player asks: revive, x2 gems); the reward only when watched to the end",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(ReviveWanted)",
+          ">",
+          "Variable(ReviveAsked)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RewardedOK",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ReviveAsked",
+          "=",
+          "Variable(ReviveWanted)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::ShowRewarded"
+         },
+         "parameters": [
+          "",
+          "\"revive\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(DoubleWanted)",
+          ">",
+          "Variable(DoubleAsked)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RewardedOK",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DoubleAsked",
+          "=",
+          "Variable(DoubleWanted)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::ShowRewarded"
+         },
+         "parameters": [
+          "",
+          "\"double_gems\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnRewardedRewarded"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::RewardedPlacement()",
+            "=",
+            "\"revive\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "RevivesGranted",
+            "+",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::RewardedPlacement()",
+            "=",
+            "\"double_gems\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "DoublesGranted",
+            "+",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnRewardedClosed"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RewardEnds",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnRewardedFailed"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RewardEnds",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Interstitial on restart (the Bridge decides how often; a skipped call fails at once)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RestartWanted",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InterAsked",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InterAsked",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InterTimer",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "InterstitialOK",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::ShowInterstitial"
+           },
+           "parameters": [
+            "",
+            "\"game_over\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "InterstitialOK",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "RestartGo",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InterAsked",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InterTimer",
+          "+",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InterAsked",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnInterstitialStateChanged"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::InterstitialState()",
+            "=",
+            "\"closed\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "RestartGo",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::InterstitialState()",
+            "=",
+            "\"failed\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "RestartGo",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "No answer at all (nothing opened within 1.5 s), or an ad that never closes: restart anyway."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InterAsked",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InterTimer",
+          ">",
+          "1.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareStrings"
+         },
+         "parameters": [
+          "PlaygamaBridge::InterstitialState()",
+          "!=",
+          "\"opened\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RestartGo",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InterAsked",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InterTimer",
+          ">",
+          "60"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RestartGo",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Leaderboard (best distance): score at game over; TOP RUNS shows it where the platform allows",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ScoreSent",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::IsInitialized"
+         },
+         "parameters": [
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": true,
+          "value": "PlaygamaBridge::LeaderboardsTypeNotAvailable"
+         },
+         "parameters": [
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "floor(Variable(Distance))",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ScoreSent",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::LeaderboardsSetScore"
+         },
+         "parameters": [
+          "",
+          "\"best_distance\"",
+          "floor(Variable(Distance))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "LeaderButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "LeaderTitle"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::LeaderboardsType()",
+            "=",
+            "\"in_game\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "LeaderButton",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "LeaderTitle",
+            ""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::LeaderboardsType()",
+            "=",
+            "\"native_popup\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "LeaderButton",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "LeaderTitle",
+            ""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "OverTime",
+          ">",
+          "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "LeaderButton",
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Visible"
+         },
+         "parameters": [
+          "LeaderButton"
+         ]
+        }
+       ],
+       "actions": [],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::LeaderboardsType()",
+            "=",
+            "\"native_popup\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::LeaderboardsShowNativePopup"
+           },
+           "parameters": [
+            "",
+            "\"best_distance\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareStrings"
+           },
+           "parameters": [
+            "PlaygamaBridge::LeaderboardsType()",
+            "=",
+            "\"in_game\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "LeaderOpen",
+            "=",
+            "2"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "LeaderUI",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "LeaderText",
+            "Text",
+            "=",
+            "\"TOP RUNS\n\nLoading...\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::LeaderboardsGetEntries"
+           },
+           "parameters": [
+            "",
+            "\"best_distance\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnLeaderboardsGetEntriesCompleted"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "LeaderLines",
+          "=",
+          "\"TOP RUNS\n\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LeaderRow",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::IsLastActionCompletedSuccessfully"
+           },
+           "parameters": [
+            ""
+           ]
+          }
+         ],
+         "actions": [],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Repeat",
+           "repeatExpression": "min(10, PlaygamaBridge::LeaderboardEntriesCount())",
+           "conditions": [],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "LeaderLines",
+              "+",
+              "\"\n\" + PlaygamaBridge::LeaderboardEntryRank(Variable(LeaderRow)) + \".  \" + PlaygamaBridge::LeaderboardEntryName(Variable(LeaderRow)) + \"   \" + PlaygamaBridge::LeaderboardEntryScore(Variable(LeaderRow)) + \" m\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "LeaderRow",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "LeaderRow",
+              "=",
+              "0"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "LeaderLines",
+              "+",
+              "\"\nNo runs yet: be the first!\""
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": true,
+            "value": "PlaygamaBridge::IsLastActionCompletedSuccessfully"
+           },
+           "parameters": [
+            ""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "LeaderLines",
+            "+",
+            "\"\nThe leaderboard is not available right now.\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "LeaderLines",
+            "+",
+            "\"\n\nTap anywhere to close\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "LeaderText",
+            "Text",
+            "=",
+            "VariableString(LeaderLines)"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "3"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "LeaderUI"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "2"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "3"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
      "name": "Messages to the platform",
      "source": "",
      "folded": false,
@@ -16275,6 +19554,1420 @@
         }
        ],
        "events": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
+   "name": "ShopSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "SHOP SYSTEM - owns: Boost_<Key> (boosters owned, saved), Use_<Key> (used this run), BoostsApplied, GemsSpent, ShopBuys, MenuOpen (the shop panel), ShopMsg, ShopMsgTime and the ShopUI objects.\nRun boosters bought with gems on the game-over screen (data Shop.Boosters). Each booster owned is used automatically at the start of the next run (LevelSystem reads Use_<Key>)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_Boost_Level",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Boost_Level",
+        "=",
+        "GlobalVariable(Save.b_level)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_Boost_Level",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_Boost_Active",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Boost_Active",
+        "=",
+        "GlobalVariable(Save.b_active)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_Boost_Active",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_Boost_Reroll",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Boost_Reroll",
+        "=",
+        "GlobalVariable(Save.b_reroll)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_Boost_Reroll",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Use one of each owned booster when a run starts",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostsApplied",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostsApplied",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Boost_Level",
+            ">",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Use_Level",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Boost_Level",
+            "-",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Boost_Active",
+            ">",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Use_Active",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Boost_Active",
+            "-",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Boost_Reroll",
+            ">",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Use_Reroll",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Boost_Reroll",
+            "-",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "The shop panel (game-over screen)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "OverTime",
+          ">",
+          "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "ShopButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "ShopUI",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "ShopMsg",
+          "=",
+          "\"Tap a booster to buy it.\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShopMsgTime",
+          "=",
+          "999"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "ShopCloseButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "3"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "ShopUI"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "2"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "3"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "ShopTitle",
+          "Text",
+          "=",
+          "\"SHOP      GEMS \" + ToString(Variable(TotalGems))"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShopMsgTime",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopName",
+            "Row",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopName",
+            "Text",
+            "=",
+            "\"HEAD START   \" + ToString(30) + \" GEMS   (you have \" + ToString(Variable(Boost_Level)) + \")\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopDesc",
+            "Row",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopDesc",
+            "Text",
+            "=",
+            "\"start at level 2: pick a perk right away\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MenuOpen",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "MouseButtonFromTextReleased"
+           },
+           "parameters": [
+            "",
+            "\"Left\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "IsCursorOnObject"
+           },
+           "parameters": [
+            "ShopCard",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopCard",
+            "Row",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(TotalGems)",
+              ">=",
+              "30"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Boost_Level",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "GemsSpent",
+              "+",
+              "30"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopBuys",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "ShopMsg",
+              "=",
+              "\"Bought HEAD START! It is used at the start of your next run.\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopMsgTime",
+              "=",
+              "2.5"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(TotalGems)",
+              "<",
+              "30"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "ShopMsg",
+              "=",
+              "\"Not enough gems yet: collect more in your runs.\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopMsgTime",
+              "=",
+              "2.5"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopName",
+            "Row",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopName",
+            "Text",
+            "=",
+            "\"POWER START   \" + ToString(40) + \" GEMS   (you have \" + ToString(Variable(Boost_Active)) + \")\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopDesc",
+            "Row",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopDesc",
+            "Text",
+            "=",
+            "\"start with a random power in your first slot\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MenuOpen",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "MouseButtonFromTextReleased"
+           },
+           "parameters": [
+            "",
+            "\"Left\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "IsCursorOnObject"
+           },
+           "parameters": [
+            "ShopCard",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopCard",
+            "Row",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(TotalGems)",
+              ">=",
+              "40"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Boost_Active",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "GemsSpent",
+              "+",
+              "40"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopBuys",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "ShopMsg",
+              "=",
+              "\"Bought POWER START! It is used at the start of your next run.\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopMsgTime",
+              "=",
+              "2.5"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(TotalGems)",
+              "<",
+              "40"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "ShopMsg",
+              "=",
+              "\"Not enough gems yet: collect more in your runs.\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopMsgTime",
+              "=",
+              "2.5"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopName",
+            "Row",
+            "=",
+            "2"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopName",
+            "Text",
+            "=",
+            "\"REROLL   \" + ToString(15) + \" GEMS   (you have \" + ToString(Variable(Boost_Reroll)) + \")\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopDesc",
+            "Row",
+            "=",
+            "2"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopDesc",
+            "Text",
+            "=",
+            "\"re-roll one set of level-up cards\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MenuOpen",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "MouseButtonFromTextReleased"
+           },
+           "parameters": [
+            "",
+            "\"Left\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "IsCursorOnObject"
+           },
+           "parameters": [
+            "ShopCard",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "ShopCard",
+            "Row",
+            "=",
+            "2"
+           ]
+          }
+         ],
+         "actions": [],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(TotalGems)",
+              ">=",
+              "15"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Boost_Reroll",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "GemsSpent",
+              "+",
+              "15"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopBuys",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "ShopMsg",
+              "=",
+              "\"Bought REROLL! It is used at the start of your next run.\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopMsgTime",
+              "=",
+              "2.5"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(TotalGems)",
+              "<",
+              "15"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringVariable"
+             },
+             "parameters": [
+              "ShopMsg",
+              "=",
+              "\"Not enough gems yet: collect more in your runs.\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "ShopMsgTime",
+              "=",
+              "2.5"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ShopMsgTime",
+            ">",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopNote",
+            "Text",
+            "=",
+            "VariableString(ShopMsg)"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ShopMsgTime",
+            "<=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ShopNote",
+            "Text",
+            "=",
+            "\"Boosters are used at the start of your next run.\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
       }
      ]
     }
@@ -16561,6 +21254,87 @@
          },
          "parameters": [
           "GameOverUI"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DownUI"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "ShopUI"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "LeaderUI"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "LeaderButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "LeaderTitle"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DoubleButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DoubleText"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "RerollButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "RerollText"
          ]
         },
         {
@@ -16878,6 +21652,36 @@
          "parameters": [
           "State",
           "=",
+          "\"Down\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Dt",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
           "\"Ready\""
          ]
         }
@@ -16984,7 +21788,7 @@
     },
     {
      "type": "BuiltinCommonInstructions::Group",
-     "name": "Game over",
+     "name": "Caught by the gas: offer a revive (a rewarded ad, once per run) where the platform has them",
      "source": "",
      "folded": false,
      "colorR": 74,
@@ -17004,6 +21808,602 @@
           "State",
           "=",
           "\"Dying\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RewardedOK",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Revived",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Down\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DownTime",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ReviveTry",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "DownUI",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Dying\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Lost\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Down\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DownTime",
+          "+",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Down\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DownTime",
+          ">",
+          "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ReviveTry",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "ReviveButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ReviveTry",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ReviveWanted",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RewardEndsAtAsk",
+          "=",
+          "Variable(RewardEnds)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "ReviveText",
+          "Text",
+          "=",
+          "\"LOADING AD...\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Down\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DownTime",
+          ">",
+          "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ReviveTry",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "GiveUpButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Lost\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DownUI"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Watched to the end: the gas is blown back and the run goes on."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(RevivesGranted)",
+          ">",
+          "Variable(RevivesApplied)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RevivesApplied",
+          "=",
+          "Variable(RevivesGranted)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Revived",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RevivePush",
+          "+",
+          "GlobalVariable(Tuning.RevivePushM) * GlobalVariable(Tuning.PixelsPerMeter)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DownUI"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "The ad closed or failed without a reward: the run ends (after a short wait for a late reward)."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Down\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ReviveTry",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(RewardEnds)",
+          ">",
+          "Variable(RewardEndsAtAsk)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ReviveEndWait",
+          "+",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ReviveEndWait",
+            ">",
+            "0.5"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "State",
+            "=",
+            "\"Lost\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "Hide"
+           },
+           "parameters": [
+            "DownUI"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Down\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ReviveTry",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DownTime",
+          ">",
+          "45"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Lost\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DownUI"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Game over",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Lost\""
          ]
         }
        ],
@@ -17212,6 +22612,18 @@
        "comment": "Restart reloads the scene, which resets every run variable and object. The short delay stops the finger that was firing when the cloud hit from pressing Restart by accident."
       },
       {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Restart asks PlatformBridge for an interstitial first (RestartWanted); it answers with RestartGo."
+      },
+      {
        "type": "BuiltinCommonInstructions::Standard",
        "conditions": [
         {
@@ -17250,6 +22662,28 @@
         {
          "type": {
           "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
           "value": "MouseButtonFromTextReleased"
          },
          "parameters": [
@@ -17274,12 +22708,12 @@
         {
          "type": {
           "inverted": false,
-          "value": "Scene"
+          "value": "SetNumberVariable"
          },
          "parameters": [
-          "",
-          "\"Game\"",
-          "no"
+          "RestartWanted",
+          "=",
+          "1"
          ]
         }
        ],
@@ -17308,6 +22742,17 @@
           "OverTime",
           ">",
           "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
          ]
         },
         {
@@ -17325,12 +22770,12 @@
         {
          "type": {
           "inverted": false,
-          "value": "Scene"
+          "value": "SetNumberVariable"
          },
          "parameters": [
-          "",
-          "\"Game\"",
-          "no"
+          "RestartWanted",
+          "=",
+          "1"
          ]
         }
        ],
@@ -17364,11 +22809,83 @@
         {
          "type": {
           "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
           "value": "KeyFromTextJustPressed"
          },
          "parameters": [
           "",
           "\"Space\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RestartWanted",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RestartWanted",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "RestartText",
+          "Text",
+          "=",
+          "\"...\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RestartGo",
+          "=",
+          "1"
          ]
         }
        ],
@@ -17835,6 +23352,665 @@
     },
     {
      "type": "BuiltinCommonInstructions::Group",
+     "name": "Shop boosters for this run (ShopSystem's Use_<Key>)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostersDone",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostsApplied",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostersDone",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Use_Level",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "XP",
+            "=",
+            "Variable(XPNext)"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Use_Reroll",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "RerollsLeft",
+            "+",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Use_Active",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Slot1",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "BoostPick",
+            "=",
+            "RandomInRange(1, 12)"
+           ]
+          }
+         ],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Ram",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "2"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "2"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Salvo",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "3"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "3"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Laser",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "4"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "4"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Overdrive",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "5"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "5"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Blower",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "6"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "6"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Shock",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "7"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "7"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Mortar",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "8"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "8"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Saw",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "9"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "9"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Drill",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "10"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "10"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Magnet",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "11"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "11"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Slow",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostPick",
+              "=",
+              "12"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "Slot1",
+              "=",
+              "12"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PowerLv_Drone",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
      "name": "Level up: pause and offer three perks",
      "source": "",
      "folded": false,
@@ -18012,6 +24188,47 @@
           "Text",
           "=",
           "\"LEVEL \" + ToString(Variable(Level)) + \"!   CHOOSE ONE\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RollCards",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RollCards",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RollCards",
+          "=",
+          "0"
          ]
         }
        ],
@@ -20736,6 +26953,316 @@
          "events": []
         }
        ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "REROLL (a shop booster): new cards, once per booster."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Paused",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SwapPending",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RerollsLeft",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "RerollButton",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "RerollText",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "RerollText",
+          "Text",
+          "=",
+          "\"REROLL (\" + ToString(Variable(RerollsLeft)) + \")\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RerollsLeft",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "RerollButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "RerollText"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Paused",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "RerollButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "RerollText"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Paused",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "SwapPending",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RerollsLeft",
+          ">",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LevelTime",
+          ">",
+          "0.4"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "RerollButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RerollsLeft",
+          "-",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Rerolls",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Card0",
+          "=",
+          "-1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Card1",
+          "=",
+          "-1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Card2",
+          "=",
+          "-1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RollCards",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LevelTime",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
       },
       {
        "type": "BuiltinCommonInstructions::Standard",
@@ -86578,6 +93105,503 @@
      "events": []
     },
     {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "Gems spent in the shop (ShopSystem counts GemsSpent)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(GemsSpent)",
+        ">",
+        "Variable(GemsSpentApplied)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TotalGems",
+        "-",
+        "Variable(GemsSpent) - Variable(GemsSpentApplied)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "GemsSpentApplied",
+        "=",
+        "Variable(GemsSpent)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "x2 gems for a rewarded ad (game-over screen, once per run)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "GemsSaved",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RewardedOK",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DoubleUsed",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(RunGems)",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "DoubleButton",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "DoubleText",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DoubleUsed",
+          "!=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DoubleButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DoubleText"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RewardedOK",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DoubleButton"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "DoubleText"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DoubleUsed",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "OverTime",
+          ">",
+          "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MouseButtonFromTextReleased"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "DoubleButton",
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Visible"
+         },
+         "parameters": [
+          "DoubleButton"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DoubleWanted",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DoubleUsed",
+          "=",
+          "2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DoubleEndsAtAsk",
+          "=",
+          "Variable(RewardEnds)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(DoublesGranted)",
+          ">",
+          "Variable(DoublesApplied)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DoublesApplied",
+          "=",
+          "Variable(DoublesGranted)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "TotalGems",
+          "+",
+          "Variable(RunGems)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DoubleUsed",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "GemsResultText",
+          "Text",
+          "=",
+          "\"GEMS  +\" + ToString(Variable(RunGems)) + \" x2   (TOTAL \" + ToString(Variable(TotalGems)) + \")\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Closed without the reward: the offer comes back."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "DoubleUsed",
+          "=",
+          "2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(RewardEnds)",
+          ">",
+          "Variable(DoubleEndsAtAsk)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "DoubleWait",
+          "+",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "DoubleWait",
+            ">",
+            "0.5"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "DoubleUsed",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "DoubleWait",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "BuiltinCommonInstructions::Group",
      "name": "Gem popups",
      "source": "",
@@ -86927,6 +93951,59 @@
         "GasPushApplied",
         "=",
         "Variable(GasPushTotal)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "A revive (RunManager's RevivePush) blows the gas back the same way."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(RevivePush)",
+        ">",
+        "Variable(RevivePushApplied)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "CloudX",
+        "-",
+        "Variable(RevivePush) - Variable(RevivePushApplied)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "RevivePushApplied",
+        "=",
+        "Variable(RevivePush)"
        ]
       }
      ],
@@ -87308,6 +94385,168 @@
           "Text",
           "=",
           "\"GEMS \" + ToString(Variable(RunGems))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Button labels sit in the middle of their buttons."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "RestartText",
+          "=",
+          "RestartButton.X() + (RestartButton.Width() - RestartText.Width()) / 2",
+          "=",
+          "RestartButton.Y() + (RestartButton.Height() - RestartText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "CreditsTitle",
+          "=",
+          "CreditsButton.X() + (CreditsButton.Width() - CreditsTitle.Width()) / 2",
+          "=",
+          "CreditsButton.Y() + (CreditsButton.Height() - CreditsTitle.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "ShopButtonText",
+          "=",
+          "ShopButton.X() + (ShopButton.Width() - ShopButtonText.Width()) / 2",
+          "=",
+          "ShopButton.Y() + (ShopButton.Height() - ShopButtonText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "LeaderTitle",
+          "=",
+          "LeaderButton.X() + (LeaderButton.Width() - LeaderTitle.Width()) / 2",
+          "=",
+          "LeaderButton.Y() + (LeaderButton.Height() - LeaderTitle.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "DoubleText",
+          "=",
+          "DoubleButton.X() + (DoubleButton.Width() - DoubleText.Width()) / 2",
+          "=",
+          "DoubleButton.Y() + (DoubleButton.Height() - DoubleText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "ReviveText",
+          "=",
+          "ReviveButton.X() + (ReviveButton.Width() - ReviveText.Width()) / 2",
+          "=",
+          "ReviveButton.Y() + (ReviveButton.Height() - ReviveText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "GiveUpText",
+          "=",
+          "GiveUpButton.X() + (GiveUpButton.Width() - GiveUpText.Width()) / 2",
+          "=",
+          "GiveUpButton.Y() + (GiveUpButton.Height() - GiveUpText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "ShopCloseText",
+          "=",
+          "ShopCloseButton.X() + (ShopCloseButton.Width() - ShopCloseText.Width()) / 2",
+          "=",
+          "ShopCloseButton.Y() + (ShopCloseButton.Height() - ShopCloseText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "RerollText",
+          "=",
+          "RerollButton.X() + (RerollButton.Width() - RerollText.Width()) / 2",
+          "=",
+          "RerollButton.Y() + (RerollButton.Height() - RerollText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "GameOverTitle",
+          "=",
+          "270 - GameOverTitle.Width() / 2",
+          "=",
+          "GameOverTitle.Y()"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "DownTitle",
+          "=",
+          "270 - DownTitle.Width() / 2",
+          "=",
+          "DownTitle.Y()"
          ]
         }
        ],
@@ -89560,6 +96799,28 @@
           "OverTime",
           ">",
           "0.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "0"
          ]
         },
         {

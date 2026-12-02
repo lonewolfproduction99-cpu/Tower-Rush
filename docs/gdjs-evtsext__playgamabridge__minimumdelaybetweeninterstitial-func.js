@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__MinimumDelayBetweenInterstitial = {};
 gdjs.evtsExt__PlaygamaBridge__MinimumDelayBetweenInterstitial.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__MinimumDelayBetweenInterstitial.userFunc0x2106f70 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__MinimumDelayBetweenInterstitial.userFunc0x221d048 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.advertisement.minimumDelayBetweenInterstitial;
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__PlaygamaBridge__MinimumDelayBetweenInterstitial.eventsList0 = func
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__MinimumDelayBetweenInterstitial.userFunc0x2106f70(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__MinimumDelayBetweenInterstitial.userFunc0x221d048(runtimeScene, eventsFunctionContext);
 
 }
 

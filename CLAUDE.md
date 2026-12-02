@@ -94,6 +94,10 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - The Bridge's own loading screen (`#loading-overlay`) covers the page ~1.5 s and swallows taps; tests wait for it and start runs with `tapStart()`.
 - Music starts on the first press (browsers block sound before it). Volume is 0 when `Muted`, `PlatformMuted` or `PlatformPaused`.
 - Test `save` (5 checks) replaced `nosave`.
+- Ads (all through PlatformBridge, only when `RewardedOK` / `InterstitialOK`, i.e. the platform supports them and `Tuning.AdsEnabled` is 1; tests default it to 0): revive (State Dying -> Down when rewarded ads exist and not yet revived; Dying -> Lost -> Over otherwise; RevivePush moves the gas like the blower), x2 gems on the game-over panel (GemSystem), interstitial on RESTART (RestartWanted -> RestartGo). Rewards are granted only in `OnRewardedRewarded`, by `RewardedPlacement()`.
+- Leaderboard `best_distance`: score sent at Over unless the type is not_available; TOP RUNS for in_game (own list) or native_popup. Playgama and CrazyGames have none of their own: set `Platform.SaasPublicToken` (Playgama dashboard > Bridge SaaS > Leaderboards).
+- ShopSystem: boosters (data `Shop.Boosters`: Level, Active, Reroll) bought with gems (GemsSpent -> GemSystem), saved, and used automatically at the next run start (Use_<Key>, read by LevelSystem). Panels: MenuOpen (shop), LeaderOpen, CreditsOpen; RESTART needs all closed.
+- Test `store` (14 checks) fakes ads and a leaderboard on the mock platform (`fakePlatform()`: `_setRewardedState`, `_setInterstitialState`, `_setPauseState`).
 
 ## Gotchas
 

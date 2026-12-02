@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsTablet = {};
 gdjs.evtsExt__PlaygamaBridge__IsTablet.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsTablet.userFunc0x1e83160 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsTablet.userFunc0x1f99238 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.device.type === 'tablet';
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsTablet.eventsList0 = function(runtimeScene, even
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsTablet.userFunc0x1e83160(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsTablet.userFunc0x1f99238(runtimeScene, eventsFunctionContext);
 
 }
 

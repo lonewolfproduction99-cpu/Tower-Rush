@@ -102,7 +102,7 @@ async function tapStart(page) {
   return waitFor(page, (s) => s && s.state === 'Run', 5000, 20);
 }
 async function openGame(browser, opts = {}, testFormation = -1, gap = 0, tuning = {}, storage = null) {
-  tuning = { XPBase: 999999, ...tuning }; // level-up pauses only in the tests about them
+  tuning = { XPBase: 999999, AdsEnabled: 0, ...tuning }; // level-ups and ads only in the tests about them
   const { noStart, ...ctxOpts } = opts;
   const ctx = await browser.newContext({ viewport: { width: 540, height: 960 }, ...ctxOpts });
   const page = await ctx.newPage();
@@ -613,13 +613,125 @@ async function audioScenario(browser) {
   await waitFor(page, (s) => s.state === 'Over', 40000, 250); await wait(900);
   const o = await st();
   check('A4', 'Game over switches to the wasteland theme', /music_over/.test(o.musicName), o.musicName);
-  await page.mouse.click(270, 635); await wait(300); const c1 = await st();
+  await page.mouse.click(420, 635); await wait(300); const c1 = await st();
   await page.screenshot({ path: path.join(OUT, 'audio_credits.png') });
   await page.mouse.click(270, 547); await wait(300); const c2 = await st();
   check('A5', 'CREDITS opens the credits; the next tap closes them without restarting',
     c1.creditsShown && !c2.creditsShown && c2.state === 'Over', `shown ${c1.creditsShown}, after a tap on RESTART's spot: shown ${c2.creditsShown}, state ${c2.state}`);
   check('A6', 'No script errors in the audio run', errors.length === 0, errors.slice(0, 3).join(' | '));
   await ctx.close();
+}
+
+// The Bridge's local "mock" platform has no ads or leaderboard: make it pretend, so the game's real event handlers run.
+// A fake ad goes loading -> opened -> (rewarded) -> closed; the leaderboard is "in_game" with two entries.
+async function fakePlatform(page) {
+  await page.evaluate(() => {
+    const ad = window.bridge.advertisement, pb = ad._platformBridge, lb = window.bridge.leaderboards;
+    window.__ads = { rewarded: [], inter: 0, scores: [] };
+    Object.defineProperty(ad, 'isRewardedSupported', { get: () => true, configurable: true });
+    Object.defineProperty(ad, 'isInterstitialSupported', { get: () => true, configurable: true });
+    ad.showRewarded = (pl) => { window.__ads.rewarded.push(pl);
+      Object.defineProperty(ad, 'rewardedPlacement', { get: () => pl, configurable: true });
+      pb._setRewardedState('loading');
+      setTimeout(() => { pb._setRewardedState('opened'); pb._setPauseState(true);
+        setTimeout(() => { if (window.__grant !== false) pb._setRewardedState('rewarded'); pb._setRewardedState('closed'); pb._setPauseState(false); }, 300); }, 100); };
+    ad.showInterstitial = () => { window.__ads.inter++; pb._setInterstitialState('loading');
+      setTimeout(() => { pb._setInterstitialState('opened'); setTimeout(() => pb._setInterstitialState('closed'), 300); }, 100); };
+    Object.defineProperty(lb, 'type', { get: () => 'in_game', configurable: true });
+    lb.setScore = (id, score) => { window.__ads.scores.push([id, score]); return Promise.resolve(); };
+    lb.getEntries = () => Promise.resolve([{ id: '1', name: 'ACE', rank: 1, score: 1234, photo: '' }, { id: '2', name: 'You', rank: 2, score: 99, photo: '' }]);
+  });
+}
+
+async function storeScenario(browser) {
+  const st = (page) => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+    const shown = (o) => s.getObjects(o).some((x) => !x.isHidden());
+    return { state: s.getVariables().get('State').getAsString(), x: s.getObjects('Tower')[0].getX(), gap: v('CloudGap'), dt: v('Dt'),
+      revived: v('Revived'), runGems: v('RunGems'), total: v('TotalGems'), down: shown('DownPanel'), dbl: shown('DoubleButton'),
+      leaderBtn: shown('LeaderButton'), leaderText: s.getObjects('LeaderText')[0].getText(), leaderShown: shown('LeaderPanel'),
+      gemsText: s.getObjects('GemsResultText')[0].getText(), shop: shown('ShopPanel'), note: s.getObjects('ShopNote')[0].getText(),
+      boosts: [v('Boost_Level'), v('Boost_Active'), v('Boost_Reroll')], paused: v('Paused'), slot1: v('Slot1'), rerolls: v('RerollsLeft'),
+      rerolled: v('Rerolls'), reroll: shown('RerollButton'), card0: v('Card0'), level: v('Level'),
+      volume: s.getGame().getSoundManager().getGlobalVolume(), ads: window.__ads }; });
+  const tap = async (page, x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(60); await page.mouse.up(); await wait(150); };
+  // ---- ads, revive, x2 gems, leaderboard, interstitial
+  {
+    const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0, AdsEnabled: 1 });
+    await fakePlatform(page);
+    // Platform pause (an ad, a hidden tab): the game freezes and goes silent.
+    await page.evaluate(() => window.bridge.advertisement._platformBridge._setPauseState(true)); await wait(300);
+    const p1 = await st(page); await wait(400); const p2 = await st(page);
+    await page.evaluate(() => window.bridge.advertisement._platformBridge._setPauseState(false)); await wait(300);
+    const p3 = await st(page);
+    check('AD0', 'A platform pause freezes the game and mutes it; it resumes after', p1.dt === 0 && p2.x === p1.x && p1.volume === 0 && p3.dt > 0 && p3.volume === 100,
+      `paused: dt ${p1.dt}, tower x ${p1.x.toFixed(1)} -> ${p2.x.toFixed(1)}, volume ${p1.volume}; resumed: dt ${p3.dt.toFixed(3)}, volume ${p3.volume}`);
+    await page.evaluate(() => window.__scene.getVariables().get('RunGems').setNumber(5));
+    const d0 = await waitFor(page, (s) => s.state === 'Down' || s.state === 'Over', 40000, 100);
+    await wait(700);
+    const d1 = await st(page); await wait(400); const d1b = await st(page);
+    await page.screenshot({ path: path.join(OUT, 'store_1_revive_offer.png') });
+    check('AD1', 'Caught by the gas: a revive is offered (rewarded ad) and the run waits', d1.state === 'Down' && d1.down && d1b.x === d1.x,
+      `state ${d1.state}, panel ${d1.down}, tower x ${d1.x.toFixed(0)} -> ${d1b.x.toFixed(0)}`);
+    await tap(page, 270, 447);
+    const d2 = await waitFor(page, (s) => s.state === 'Run', 5000, 50); await wait(200);
+    const d2s = await st(page);
+    check('AD2', 'Watching the ad revives: the gas is blown back and the run goes on', d2s.revived === 1 && d2s.gap > 200 && !d2s.down &&
+      JSON.stringify(d2s.ads.rewarded) === '["revive"]', `revived ${d2s.revived}, gas gap ${d2s.gap.toFixed(0)} px, ads ${JSON.stringify(d2s.ads.rewarded)}`);
+    let sawDown = false; const tEnd = Date.now() + 60000; let o;
+    while (Date.now() < tEnd) { o = await st(page); if (o.state === 'Down') sawDown = true; if (o.state === 'Over') break; await wait(150); }
+    check('AD3', 'Only one revive per run: the next catch ends the run', o.state === 'Over' && !sawDown, `state ${o.state}, offered again ${sawDown}`);
+    await wait(900);
+    const x0 = await st(page);
+    await page.screenshot({ path: path.join(OUT, 'store_2_game_over.png') });
+    await tap(page, 270, 473); await wait(900);
+    const x1 = await st(page);
+    check('AD4', 'x2 GEMS (rewarded ad) doubles the run gems once', x0.dbl && x1.total === x0.total + x0.runGems && x0.runGems > 0 && !x1.dbl &&
+      x1.gemsText.indexOf('x2') >= 0, `button ${x0.dbl} -> ${x1.dbl}, total ${x0.total} -> ${x1.total} (run ${x0.runGems}), "${x1.gemsText}"`);
+    check('LB1', 'The run distance goes to the leaderboard at game over', x1.ads.scores.length === 1 && x1.ads.scores[0][0] === 'best_distance' && x1.ads.scores[0][1] > 0,
+      `scores sent ${JSON.stringify(x1.ads.scores)}`);
+    await tap(page, 270, 635); await wait(600);
+    const l1 = await st(page);
+    await page.screenshot({ path: path.join(OUT, 'store_3_leaderboard.png') });
+    await tap(page, 270, 300); await wait(300); const l2 = await st(page);
+    check('LB2', 'TOP RUNS shows the leaderboard (where the platform has one) and closes with a tap', x1.leaderBtn && l1.leaderShown &&
+      l1.leaderText.indexOf('ACE') >= 0 && !l2.leaderShown && l2.state === 'Over', `button ${x1.leaderBtn}, text "${l1.leaderText.replace(/\n/g, ' | ')}", closed ${!l2.leaderShown}`);
+    await tap(page, 270, 547);
+    const r = await waitFor(page, (s) => s.state === 'Ready', 8000, 50);
+    const ri = await page.evaluate(() => window.__ads.inter);
+    check('AD5', 'RESTART shows an interstitial first, then restarts', ri === 1 && r.state === 'Ready', `interstitials ${ri}, state ${r.state}`);
+    check('AD6', 'No script errors (ads)', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  // ---- shop: buy boosters, they are used at the start of the next run
+  {
+    const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0 });
+    await page.evaluate(() => window.__scene.getVariables().get('TotalGems').setNumber(100));
+    await waitFor(page, (s) => s.state === 'Over', 40000, 200); await wait(900);
+    await tap(page, 120, 635); await wait(300);
+    const s0 = await st(page);
+    await page.screenshot({ path: path.join(OUT, 'store_4_shop.png') });
+    await tap(page, 270, 321); await tap(page, 270, 441); await tap(page, 270, 561);
+    const s1 = await st(page);
+    await tap(page, 270, 441); const s2 = await st(page);
+    check('SH1', 'The shop sells the three boosters for gems', s0.shop && JSON.stringify(s1.boosts) === '[1,1,1]' && s1.total === 100 - 30 - 40 - 15,
+      `shop open ${s0.shop}, owned ${JSON.stringify(s1.boosts)}, gems 100 -> ${s1.total}`);
+    check('SH2', 'Without enough gems nothing is bought and the shop says so', JSON.stringify(s2.boosts) === '[1,1,1]' && s2.total === s1.total &&
+      /Not enough/.test(s2.note), `owned ${JSON.stringify(s2.boosts)}, gems ${s2.total}, note "${s2.note}"`);
+    await tap(page, 270, 675); const s3 = await st(page);
+    await tap(page, 270, 547);
+    await tapStart(page); await wait(600);
+    const n1 = await st(page);
+    await page.screenshot({ path: path.join(OUT, 'store_5_boosters.png') });
+    check('SH3', 'Next run: HEAD START levels up at once, POWER START fills slot 1, REROLL is offered; the boosters are used up',
+      !s3.shop && n1.paused === 1 && n1.level === 2 && n1.slot1 > 0 && n1.reroll && JSON.stringify(n1.boosts) === '[0,0,0]',
+      `paused ${n1.paused}, level ${n1.level}, slot 1 power ${n1.slot1}, reroll button ${n1.reroll}, owned now ${JSON.stringify(n1.boosts)}`);
+    await tap(page, 270, 747); await wait(300);
+    const n2 = await st(page);
+    check('SH4', 'REROLL deals new cards once', n2.rerolled === 1 && n2.rerolls === 0 && n2.card0 >= 0 && !n2.reroll && n2.paused === 1,
+      `rerolls used ${n2.rerolled}, left ${n2.rerolls}, cards dealt ${n2.card0 >= 0}, button ${n2.reroll}`);
+    check('SH5', 'No script errors (shop)', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
 }
 
 async function saveScenario(browser) {
@@ -882,6 +994,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'levels') await levelScenario(browser);
     else if (SCENARIO === 'zones') await zoneScenario(browser);
     else if (SCENARIO === 'audio') await audioScenario(browser);
+    else if (SCENARIO === 'store') await storeScenario(browser);
     else { await aimChecks(browser); await phase1(browser); }
   } catch (e) {
     console.error(e);

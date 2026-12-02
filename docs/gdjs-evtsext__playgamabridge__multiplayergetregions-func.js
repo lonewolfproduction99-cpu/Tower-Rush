@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__MultiplayerGetRegions = {};
 gdjs.evtsExt__PlaygamaBridge__MultiplayerGetRegions.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__MultiplayerGetRegions.userFunc0x1cf5f98 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__MultiplayerGetRegions.userFunc0x1e0c070 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false;
 gdjs._playgamaBridgeExtension.multiplayerLastError = '';
@@ -36,7 +36,7 @@ gdjs.evtsExt__PlaygamaBridge__MultiplayerGetRegions.eventsList0 = function(runti
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__MultiplayerGetRegions.userFunc0x1cf5f98(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__MultiplayerGetRegions.userFunc0x1e0c070(runtimeScene, eventsFunctionContext);
 
 }
 

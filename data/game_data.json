@@ -1,1323 +1,1324 @@
 {
-  "_about": "Tower Rush tuning and content. tools/build_project.py turns each table into a global variable (Project manager > Global variables in GDevelop). Distances are in pixels; 10 px = 1 m.",
-  "Tuning": {
-    "GroundY": 800,
-    "CellSize": 12,
-    "TowerStartX": 150,
-    "CloudStartGap": 450,
-    "WarningDistance": 170,
-    "BulletSpeed": 900,
-    "BarrelLength": 34,
-    "TurretTurnSpeed": 900,
-    "TurretMaxDown": 88,
-    "AimOffsetDefault": 80,
-    "AimOffsetStep": 40,
-    "AimOffsetMax": 160,
-    "CameraLead": 140,
-    "SpawnAhead": 320,
-    "FirstFormationAt": 360,
-    "GapMin": 240,
-    "GapMax": 380,
-    "MinSpawnAheadOfTower": 200,
-    "PixelsPerMeter": 10,
-    "MaxFrameTime": 0.05,
-    "TestFormation": -1,
-    "PartialHP": 1,
-    "EasyStart": 2,
-    "EasyLaneShots": 40,
-    "ClusterChance": 0.2,
-    "ClusterGapMin": 36,
-    "ClusterGapMax": 72,
-    "GemsMin": 1,
-    "GemsMax": 2,
-    "GemAboveLaneChance": 0.7,
-    "GemGravity": 900,
-    "GemBounce": 0.45,
-    "GemMagnetSpeed": 260,
-    "GemMagnetAccel": 1400,
-    "PowerStartCharged": 1,
-    "ButtonStripY": 892,
-    "ExplosionRadius": 40,
-    "ExplosionDamage": 6,
-    "FractureReach": 30,
-    "RegrowTime": 3,
-    "SaveProgress": 1,
-    "XPBase": 80,
-    "XPGrowth": 1.3,
-    "XPPerHP": 1,
-    "ActiveSlots": 3,
-    "StartActives": 0,
-    "LevelCap": 15,
-    "RevivePushM": 30,
-    "AdsEnabled": 1
+ "_about": "Tower Rush tuning and content. tools/build_project.py turns each table into a global variable (Project manager > Global variables in GDevelop). Distances are in pixels; 10 px = 1 m.",
+ "Tuning": {
+  "GroundY": 800,
+  "CellSize": 12,
+  "TowerStartX": 150,
+  "CloudStartGap": 450,
+  "WarningDistance": 170,
+  "BulletSpeed": 900,
+  "BarrelLength": 34,
+  "TurretTurnSpeed": 900,
+  "TurretMaxDown": 88,
+  "AimOffsetDefault": 80,
+  "AimOffsetStep": 40,
+  "AimOffsetMax": 160,
+  "CameraLead": 140,
+  "SpawnAhead": 320,
+  "FirstFormationAt": 360,
+  "GapMin": 240,
+  "GapMax": 380,
+  "MinSpawnAheadOfTower": 200,
+  "PixelsPerMeter": 10,
+  "MaxFrameTime": 0.05,
+  "TestFormation": -1,
+  "PartialHP": 1,
+  "EasyStart": 2,
+  "EasyLaneShots": 40,
+  "ClusterChance": 0.2,
+  "ClusterGapMin": 36,
+  "ClusterGapMax": 72,
+  "GemsMin": 1,
+  "GemsMax": 2,
+  "GemAboveLaneChance": 0.7,
+  "GemGravity": 900,
+  "GemBounce": 0.45,
+  "GemMagnetSpeed": 260,
+  "GemMagnetAccel": 1400,
+  "PowerStartCharged": 1,
+  "ButtonStripY": 892,
+  "ExplosionRadius": 40,
+  "ExplosionDamage": 6,
+  "FractureReach": 30,
+  "RegrowTime": 3,
+  "SaveProgress": 1,
+  "XPBase": 80,
+  "XPGrowth": 1.3,
+  "XPPerHP": 1,
+  "ActiveSlots": 3,
+  "StartActives": 0,
+  "LevelCap": 15,
+  "RevivePushM": 30,
+  "AdsEnabled": 1,
+  "MagnetRipLevel": 3
+ },
+ "Materials": {
+  "Stone": {
+   "Char": "#",
+   "HP": 1,
+   "Tile": "tile_stone.png",
+   "MapColor": "#8c7a64",
+   "DebrisColor": "150;136;120"
   },
-  "Materials": {
-    "Stone": {
-      "Char": "#",
-      "HP": 1,
-      "Tile": "tile_stone.png",
-      "MapColor": "#8c7a64",
-      "DebrisColor": "150;136;120"
-    },
-    "Concrete": {
-      "Char": "C",
-      "HP": 2,
-      "Tile": "tile_concrete.png",
-      "MapColor": "#808080",
-      "DebrisColor": "170;170;164"
-    },
-    "Metal": {
-      "Char": "M",
-      "HP": 3,
-      "Tile": "tile_metal.png",
-      "MapColor": "#ff0000",
-      "DebrisColor": "150;90;60"
-    },
-    "Glass": {
-      "Char": "G",
-      "HP": 1,
-      "Tile": "tile_glass.png",
-      "MapColor": "#00ffff",
-      "DebrisColor": "200;235;232"
-    },
-    "Wood": {
-      "Char": "W",
-      "HP": 1,
-      "Tile": "tile_wood.png",
-      "MapColor": "#ffff00",
-      "DebrisColor": "140;99;58"
-    },
-    "Explosive": {
-      "Char": "X",
-      "HP": 1,
-      "Tile": "tile_explosive.png",
-      "MapColor": "#ff00ff",
-      "DebrisColor": "255;140;50",
-      "Special": "Explode"
-    },
-    "Fracture": {
-      "Char": "F",
-      "HP": 1,
-      "Tile": "tile_fracture.png",
-      "MapColor": "#ff8000",
-      "DebrisColor": "190;150;100",
-      "Special": "Fracture"
-    },
-    "Reinforced": {
-      "Char": "R",
-      "HP": 6,
-      "Tile": "tile_reinforced.png",
-      "MapColor": "#800000",
-      "DebrisColor": "110;100;100"
-    },
-    "Growth": {
-      "Char": "V",
-      "HP": 1,
-      "Tile": "tile_growth.png",
-      "MapColor": "#00ff00",
-      "DebrisColor": "90;170;60",
-      "Special": "Regrow"
-    },
-    "Core": {
-      "Char": "O",
-      "HP": 6,
-      "Tile": "tile_core.png",
-      "MapColor": "#008000",
-      "DebrisColor": "160;230;90"
-    },
-    "Plaster": {
-      "Char": "L",
-      "HP": 1,
-      "Tile": "tile_plaster.png",
-      "MapColor": "#ffffff",
-      "DebrisColor": "215;208;194"
-    },
-    "Plastic": {
-      "Char": "T",
-      "HP": 1,
-      "Tile": "tile_plastic.png",
-      "MapColor": "#0080ff",
-      "DebrisColor": "210;184;71"
-    },
-    "Brick": {
-      "Char": "B",
-      "HP": 2,
-      "Tile": "tile_brick.png",
-      "MapColor": "#ff6666",
-      "DebrisColor": "152;78;51"
-    },
-    "Rubber": {
-      "Char": "U",
-      "HP": 2,
-      "Tile": "tile_rubber.png",
-      "MapColor": "#6600cc",
-      "DebrisColor": "60;60;60"
-    },
-    "Sandbag": {
-      "Char": "S",
-      "HP": 2,
-      "Tile": "tile_sandbag.png",
-      "MapColor": "#ffcc99",
-      "DebrisColor": "170;151;112"
-    },
-    "Girder": {
-      "Char": "I",
-      "HP": 3,
-      "Tile": "tile_girder.png",
-      "MapColor": "#804000",
-      "DebrisColor": "126;52;66"
-    }
+  "Concrete": {
+   "Char": "C",
+   "HP": 2,
+   "Tile": "tile_concrete.png",
+   "MapColor": "#808080",
+   "DebrisColor": "170;170;164"
   },
-  "Formations": [
-    {
-      "Name": "test_explosive",
-      "Weight": 0,
-      "Rows": [
-        "CCCCCC",
-        "CCCCCC",
-        "CCCCCC",
-        "CCCCCC",
-        "CCCCCC",
-        "CCCCCC",
-        "XCCXCC",
-        "CCCCCC",
-        "CCCCCC",
-        "CCCCCC"
-      ]
-    },
-    {
-      "Name": "test_fracture",
-      "Weight": 0,
-      "Rows": [
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        ".CCCCC",
-        "FCCCCC"
-      ]
-    },
-    {
-      "Name": "test_growth",
-      "Weight": 0,
-      "Rows": [
-        "OOOO",
-        "OOOO",
-        "VVVV",
-        "VVVV",
-        "VVVV",
-        "VVVV",
-        "VVVV",
-        "VVVV",
-        "VVVV",
-        "VVVV",
-        "VVVV",
-        "VVVV"
-      ]
-    },
-    {
-      "Name": "test_reinforced",
-      "Weight": 0,
-      "Rows": [
-        "RRR",
-        "RRR",
-        "RRR",
-        "RRR",
-        "RRR",
-        "RRR",
-        "RRR",
-        "RRR",
-        "RRR",
-        "RRR"
-      ]
-    },
-    {
-      "Name": "test_low",
-      "Weight": 0,
-      "Rows": [
-        "SSSSSSSS",
-        "SSSSSSSS"
-      ]
-    }
-  ],
-  "TowerArt": {
-    "_about": "Used when building the project: points on the tower sprite (60 x 96, origin bottom centre 30,96). The game reads the TurretMount point at runtime, so it can also be moved in GDevelop's sprite editor (Tower > Edit points). TrackFrameTime: seconds per track frame (matches the ground when the tread pattern moves TowerSpeed x TrackFrameTime px per frame, e.g. 4 px at 0.047 s).",
-    "TurretMount": [
-      18,
-      10
-    ],
-    "TrackFrameTime": 0.0235
+  "Metal": {
+   "Char": "M",
+   "HP": 3,
+   "Tile": "tile_metal.png",
+   "MapColor": "#ff0000",
+   "DebrisColor": "150;90;60"
   },
-  "Gems": {
-    "Common": {
-      "Value": 1,
-      "Weight": 70
-    },
-    "Rare": {
-      "Value": 5,
-      "Weight": 25
-    },
-    "Legendary": {
-      "Value": 25,
-      "Weight": 5
-    }
+  "Glass": {
+   "Char": "G",
+   "HP": 1,
+   "Tile": "tile_glass.png",
+   "MapColor": "#00ffff",
+   "DebrisColor": "200;235;232"
   },
-  "Upgrades": {
-    "Damage": {
-      "Label": "Gun damage",
-      "Stat": "Damage",
-      "Unit": "",
-      "Values": [
-        1,
-        1.25,
-        1.5,
-        2,
-        2.5,
-        3
-      ],
-      "Costs": [
-        20,
-        50,
-        110,
-        220,
-        400
-      ]
-    },
-    "FireRate": {
-      "Label": "Fire rate",
-      "Stat": "FireRate",
-      "Unit": " shots/s",
-      "Values": [
-        6,
-        7,
-        8,
-        9,
-        10,
-        12
-      ],
-      "Costs": [
-        15,
-        40,
-        90,
-        180,
-        350
-      ]
-    },
-    "Accuracy": {
-      "Label": "Accuracy",
-      "Stat": "Spread",
-      "Unit": " deg",
-      "Values": [
-        3,
-        2.4,
-        1.8,
-        1.2,
-        0.6,
-        0
-      ],
-      "Costs": [
-        10,
-        30,
-        70,
-        150,
-        300
-      ]
-    },
-    "TrackSpeed": {
-      "Label": "Track speed",
-      "Stat": "TowerSpeed",
-      "Unit": " px/s",
-      "Values": [
-        85,
-        90,
-        95,
-        100,
-        106,
-        112
-      ],
-      "Costs": [
-        25,
-        60,
-        130,
-        260,
-        500
-      ]
-    },
-    "PickupRadius": {
-      "Label": "Gem magnet",
-      "Stat": "PickupRadius",
-      "Unit": " px",
-      "Values": [
-        90,
-        115,
-        140,
-        170,
-        200,
-        240
-      ],
-      "Costs": [
-        10,
-        25,
-        60,
-        120,
-        240
-      ]
-    }
+  "Wood": {
+   "Char": "W",
+   "HP": 1,
+   "Tile": "tile_wood.png",
+   "MapColor": "#ffff00",
+   "DebrisColor": "140;99;58"
   },
-  "PowerUps": {
-    "Ram": {
-      "Label": "RAM",
-      "Unlocked": 1,
-      "Duration": 5,
-      "Cooldown": 18,
-      "Height": 60,
-      "Reach": 16,
-      "Dps": 40
-    },
-    "Salvo": {
-      "Label": "ROCKETS",
-      "Unlocked": 1,
-      "Duration": 0,
-      "Cooldown": 15,
-      "Rockets": 6,
-      "Interval": 0.15,
-      "Speed": 520,
-      "Damage": 4,
-      "Radius": 34,
-      "Spread": 6
-    },
-    "Laser": {
-      "Label": "LASER",
-      "Unlocked": 1,
-      "Duration": 2.5,
-      "Cooldown": 22,
-      "Range": 480,
-      "Dps": 14
-    },
-    "Overdrive": {
-      "Label": "OVERDRIVE",
-      "Unlocked": 1,
-      "Duration": 5,
-      "Cooldown": 20,
-      "FireMult": 2,
-      "DamageBonus": 1
-    },
-    "Blower": {
-      "Label": "GAS BLOWER",
-      "Unlocked": 1,
-      "Duration": 0,
-      "Cooldown": 25
-    },
-    "Shock": {
-      "Label": "SHOCKWAVE",
-      "Unlocked": 1,
-      "Duration": 0,
-      "Cooldown": 16,
-      "Damage": 3
-    },
-    "Mortar": {
-      "Label": "MORTAR",
-      "Unlocked": 1,
-      "Duration": 0,
-      "Cooldown": 20,
-      "Interval": 0.25,
-      "Flight": 0.8,
-      "Arc": 220,
-      "Scatter": 18,
-      "Damage": 5
-    },
-    "Saw": {
-      "Label": "SAW BLADE",
-      "Unlocked": 1,
-      "Duration": 0,
-      "Cooldown": 18,
-      "Speed": 240,
-      "GrindSpeed": 70,
-      "Dps": 30
-    },
-    "Drill": {
-      "Label": "DRILL",
-      "Unlocked": 1,
-      "Duration": 4,
-      "Cooldown": 22,
-      "Reach": 14,
-      "SpeedMult": 0.6
-    },
-    "Magnet": {
-      "Label": "MAGNET PULSE",
-      "Unlocked": 1,
-      "Duration": 0,
-      "Cooldown": 20
-    },
-    "Slow": {
-      "Label": "TIME SLOW",
-      "Unlocked": 1,
-      "Duration": 4,
-      "Cooldown": 24
-    },
-    "Drone": {
-      "Label": "TURRET DRONE",
-      "Unlocked": 1,
-      "Duration": 8,
-      "Cooldown": 24,
-      "Range": 320
-    }
+  "Explosive": {
+   "Char": "X",
+   "HP": 1,
+   "Tile": "tile_explosive.png",
+   "MapColor": "#ff00ff",
+   "DebrisColor": "255;140;50",
+   "Special": "Explode"
   },
-  "Regions": [
-    {
-      "Name": "ROCKY WASTELAND",
-      "Start": 0,
-      "CloudSpeed": 60,
-      "GemChance": 0.75,
-      "Tint": "255;255;255"
-    },
-    {
-      "Name": "SCRAP FIELDS",
-      "Start": 300,
-      "CloudSpeed": 62,
-      "GemChance": 0.8,
-      "Tint": "235;220;205"
-    },
-    {
-      "Name": "CRYSTAL BADLANDS",
-      "Start": 700,
-      "CloudSpeed": 64,
-      "GemChance": 0.85,
-      "Tint": "210;222;245"
-    },
-    {
-      "Name": "TOXIC EXPANSE",
-      "Start": 1200,
-      "CloudSpeed": 66,
-      "GemChance": 0.9,
-      "Tint": "205;235;195"
-    },
-    {
-      "Name": "FRACTURE ZONE",
-      "Start": 1800,
-      "CloudSpeed": 68,
-      "GemChance": 1.0,
-      "Tint": "240;205;205"
-    }
-  ],
-  "Perks": [
-    {
-      "Name": "GUN DAMAGE",
-      "Kind": "passive",
-      "Key": "Damage",
-      "Max": 5,
-      "Desc": "more damage per shot"
-    },
-    {
-      "Name": "FIRE RATE",
-      "Kind": "passive",
-      "Key": "FireRate",
-      "Max": 5,
-      "Desc": "more shots per second"
-    },
-    {
-      "Name": "ACCURACY",
-      "Kind": "passive",
-      "Key": "Accuracy",
-      "Max": 5,
-      "Desc": "less bullet spread"
-    },
-    {
-      "Name": "TRACK SPEED",
-      "Kind": "passive",
-      "Key": "TrackSpeed",
-      "Max": 5,
-      "Desc": "drive faster"
-    },
-    {
-      "Name": "GEM MAGNET",
-      "Kind": "passive",
-      "Key": "PickupRadius",
-      "Max": 5,
-      "Desc": "pull gems from further away"
-    },
-    {
-      "Name": "RAM",
-      "Kind": "active",
-      "Key": "Ram",
-      "Max": 1,
-      "Desc": "plough crushes low pieces as you drive"
-    },
-    {
-      "Name": "ROCKETS",
-      "Kind": "active",
-      "Key": "Salvo",
-      "Max": 1,
-      "Desc": "a salvo of exploding rockets"
-    },
-    {
-      "Name": "LASER",
-      "Kind": "active",
-      "Key": "Laser",
-      "Max": 1,
-      "Desc": "a beam that cuts through anything"
-    },
-    {
-      "Name": "OVERDRIVE",
-      "Kind": "active",
-      "Key": "Overdrive",
-      "Max": 1,
-      "Desc": "double fire rate, +1 damage for a while"
-    },
-    {
-      "Name": "GAS BLOWER",
-      "Kind": "active",
-      "Key": "Blower",
-      "Max": 1,
-      "Desc": "shove the gas cloud back"
-    },
-    {
-      "Name": "SHOCKWAVE",
-      "Kind": "active",
-      "Key": "Shock",
-      "Max": 1,
-      "Desc": "blast everything just ahead of you"
-    },
-    {
-      "Name": "MORTAR",
-      "Kind": "active",
-      "Key": "Mortar",
-      "Max": 1,
-      "Desc": "shells arc over and smash the top floors"
-    },
-    {
-      "Name": "SAW BLADE",
-      "Kind": "active",
-      "Key": "Saw",
-      "Max": 1,
-      "Desc": "a blade rolls ahead cutting a low tunnel"
-    },
-    {
-      "Name": "DRILL",
-      "Kind": "active",
-      "Key": "Drill",
-      "Max": 1,
-      "Desc": "bores through at full height, but slower"
-    },
-    {
-      "Name": "MAGNET PULSE",
-      "Kind": "active",
-      "Key": "Magnet",
-      "Max": 1,
-      "Desc": "pulls every loose gem to you"
-    },
-    {
-      "Name": "TIME SLOW",
-      "Kind": "active",
-      "Key": "Slow",
-      "Max": 1,
-      "Desc": "the gas crawls for a few seconds"
-    },
-    {
-      "Name": "TURRET DRONE",
-      "Kind": "active",
-      "Key": "Drone",
-      "Max": 1,
-      "Desc": "a helper gun shoots the pieces in your way"
-    },
-    {
-      "Name": "RAM SIZE",
-      "Kind": "mod",
-      "Key": "RamSize",
-      "For": "Ram",
-      "Max": 4,
-      "Desc": "the plough covers more of the tower (up to half)"
-    },
-    {
-      "Name": "RAM DURATION",
-      "Kind": "mod",
-      "Key": "RamDuration",
-      "For": "Ram",
-      "Max": 3,
-      "Desc": "the plough stays out longer"
-    },
-    {
-      "Name": "RAM DAMAGE",
-      "Kind": "mod",
-      "Key": "RamDamage",
-      "For": "Ram",
-      "Max": 3,
-      "Desc": "crushes tougher pieces faster"
-    },
-    {
-      "Name": "RAM RECHARGE",
-      "Kind": "mod",
-      "Key": "RamRecharge",
-      "For": "Ram",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "MORE ROCKETS",
-      "Kind": "mod",
-      "Key": "SalvoRockets",
-      "For": "Salvo",
-      "Max": 3,
-      "Desc": "rockets per salvo"
-    },
-    {
-      "Name": "BIGGER BLASTS",
-      "Kind": "mod",
-      "Key": "SalvoBlast",
-      "For": "Salvo",
-      "Max": 3,
-      "Desc": "rocket blast radius"
-    },
-    {
-      "Name": "ROCKET RECHARGE",
-      "Kind": "mod",
-      "Key": "SalvoRecharge",
-      "For": "Salvo",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "LASER DURATION",
-      "Kind": "mod",
-      "Key": "LaserDuration",
-      "For": "Laser",
-      "Max": 3,
-      "Desc": "the beam lasts longer"
-    },
-    {
-      "Name": "WIDER LASER",
-      "Kind": "mod",
-      "Key": "LaserWidth",
-      "For": "Laser",
-      "Max": 2,
-      "Desc": "the beam cuts a wider path"
-    },
-    {
-      "Name": "LASER RECHARGE",
-      "Kind": "mod",
-      "Key": "LaserRecharge",
-      "For": "Laser",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "LONGER OVERDRIVE",
-      "Kind": "mod",
-      "Key": "OverdriveDuration",
-      "For": "Overdrive",
-      "Max": 3,
-      "Desc": "overdrive lasts longer"
-    },
-    {
-      "Name": "OVERDRIVE RECHARGE",
-      "Kind": "mod",
-      "Key": "OverdriveRecharge",
-      "For": "Overdrive",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "STRONGER BLOWER",
-      "Kind": "mod",
-      "Key": "BlowerPush",
-      "For": "Blower",
-      "Max": 3,
-      "Desc": "pushes the gas further back"
-    },
-    {
-      "Name": "BLOWER RECHARGE",
-      "Kind": "mod",
-      "Key": "BlowerRecharge",
-      "For": "Blower",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "WIDER SHOCKWAVE",
-      "Kind": "mod",
-      "Key": "ShockRadius",
-      "For": "Shock",
-      "Max": 3,
-      "Desc": "shockwave radius"
-    },
-    {
-      "Name": "SHOCK RECHARGE",
-      "Kind": "mod",
-      "Key": "ShockRecharge",
-      "For": "Shock",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "MORE SHELLS",
-      "Kind": "mod",
-      "Key": "MortarShells",
-      "For": "Mortar",
-      "Max": 3,
-      "Desc": "shells per barrage"
-    },
-    {
-      "Name": "BIGGER SHELLS",
-      "Kind": "mod",
-      "Key": "MortarBlast",
-      "For": "Mortar",
-      "Max": 3,
-      "Desc": "shell blast radius"
-    },
-    {
-      "Name": "MORTAR RECHARGE",
-      "Kind": "mod",
-      "Key": "MortarRecharge",
-      "For": "Mortar",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "BIGGER BLADE",
-      "Kind": "mod",
-      "Key": "SawSize",
-      "For": "Saw",
-      "Max": 3,
-      "Desc": "cuts a taller tunnel"
-    },
-    {
-      "Name": "SAW RANGE",
-      "Kind": "mod",
-      "Key": "SawRange",
-      "For": "Saw",
-      "Max": 3,
-      "Desc": "the blade rolls further"
-    },
-    {
-      "Name": "SAW RECHARGE",
-      "Kind": "mod",
-      "Key": "SawRecharge",
-      "For": "Saw",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "DRILL DURATION",
-      "Kind": "mod",
-      "Key": "DrillDuration",
-      "For": "Drill",
-      "Max": 3,
-      "Desc": "the drill runs longer"
-    },
-    {
-      "Name": "DRILL POWER",
-      "Kind": "mod",
-      "Key": "DrillPower",
-      "For": "Drill",
-      "Max": 3,
-      "Desc": "bores tougher pieces faster"
-    },
-    {
-      "Name": "DRILL RECHARGE",
-      "Kind": "mod",
-      "Key": "DrillRecharge",
-      "For": "Drill",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "MAGNET REACH",
-      "Kind": "mod",
-      "Key": "MagnetRadius",
-      "For": "Magnet",
-      "Max": 2,
-      "Desc": "pulls gems from further away"
-    },
-    {
-      "Name": "MAGNET RECHARGE",
-      "Kind": "mod",
-      "Key": "MagnetRecharge",
-      "For": "Magnet",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "LONGER SLOW",
-      "Kind": "mod",
-      "Key": "SlowDuration",
-      "For": "Slow",
-      "Max": 3,
-      "Desc": "time stays slow longer"
-    },
-    {
-      "Name": "DEEPER SLOW",
-      "Kind": "mod",
-      "Key": "SlowPower",
-      "For": "Slow",
-      "Max": 2,
-      "Desc": "gas speed while slowed"
-    },
-    {
-      "Name": "SLOW RECHARGE",
-      "Kind": "mod",
-      "Key": "SlowRecharge",
-      "For": "Slow",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    },
-    {
-      "Name": "DRONE DURATION",
-      "Kind": "mod",
-      "Key": "DroneDuration",
-      "For": "Drone",
-      "Max": 3,
-      "Desc": "the drone stays longer"
-    },
-    {
-      "Name": "DRONE FIRE RATE",
-      "Kind": "mod",
-      "Key": "DroneRate",
-      "For": "Drone",
-      "Max": 3,
-      "Desc": "the drone shoots faster"
-    },
-    {
-      "Name": "DRONE RECHARGE",
-      "Kind": "mod",
-      "Key": "DroneRecharge",
-      "For": "Drone",
-      "Max": 3,
-      "Desc": "ready again sooner"
-    }
-  ],
-  "Mods": {
-    "RamSize": {
-      "For": "Ram",
-      "Name": "RAM SIZE",
-      "Desc": "the plough covers more of the tower (up to half)",
-      "Unit": " px",
-      "Values": [
-        22,
-        28,
-        35,
-        41,
-        48
-      ]
-    },
-    "RamDuration": {
-      "For": "Ram",
-      "Name": "RAM DURATION",
-      "Desc": "the plough stays out longer",
-      "Unit": " s",
-      "Values": [
-        5,
-        6.5,
-        8,
-        10
-      ]
-    },
-    "RamDamage": {
-      "For": "Ram",
-      "Name": "RAM DAMAGE",
-      "Desc": "crushes tougher pieces faster",
-      "Unit": "/s",
-      "Values": [
-        40,
-        60,
-        90,
-        130
-      ]
-    },
-    "RamRecharge": {
-      "For": "Ram",
-      "Name": "RAM RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        18,
-        15,
-        12.5,
-        10
-      ]
-    },
-    "SalvoRockets": {
-      "For": "Salvo",
-      "Name": "MORE ROCKETS",
-      "Desc": "rockets per salvo",
-      "Unit": "",
-      "Values": [
-        6,
-        8,
-        10,
-        12
-      ]
-    },
-    "SalvoBlast": {
-      "For": "Salvo",
-      "Name": "BIGGER BLASTS",
-      "Desc": "rocket blast radius",
-      "Unit": " px",
-      "Values": [
-        34,
-        42,
-        50,
-        60
-      ]
-    },
-    "SalvoRecharge": {
-      "For": "Salvo",
-      "Name": "ROCKET RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        15,
-        12.5,
-        10.5,
-        9
-      ]
-    },
-    "LaserDuration": {
-      "For": "Laser",
-      "Name": "LASER DURATION",
-      "Desc": "the beam lasts longer",
-      "Unit": " s",
-      "Values": [
-        2.5,
-        3.2,
-        4,
-        5
-      ]
-    },
-    "LaserWidth": {
-      "For": "Laser",
-      "Name": "WIDER LASER",
-      "Desc": "the beam cuts a wider path",
-      "Unit": " px",
-      "Values": [
-        8,
-        14,
-        22
-      ]
-    },
-    "LaserRecharge": {
-      "For": "Laser",
-      "Name": "LASER RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        22,
-        18,
-        15,
-        12
-      ]
-    },
-    "OverdriveDuration": {
-      "For": "Overdrive",
-      "Name": "LONGER OVERDRIVE",
-      "Desc": "overdrive lasts longer",
-      "Unit": " s",
-      "Values": [
-        5,
-        6.5,
-        8,
-        10
-      ]
-    },
-    "OverdriveRecharge": {
-      "For": "Overdrive",
-      "Name": "OVERDRIVE RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        20,
-        16.5,
-        13.5,
-        11
-      ]
-    },
-    "BlowerPush": {
-      "For": "Blower",
-      "Name": "STRONGER BLOWER",
-      "Desc": "pushes the gas further back",
-      "Unit": " m",
-      "Values": [
-        15,
-        20,
-        26,
-        33
-      ]
-    },
-    "BlowerRecharge": {
-      "For": "Blower",
-      "Name": "BLOWER RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        25,
-        21,
-        17.5,
-        14
-      ]
-    },
-    "ShockRadius": {
-      "For": "Shock",
-      "Name": "WIDER SHOCKWAVE",
-      "Desc": "shockwave radius",
-      "Unit": " px",
-      "Values": [
-        70,
-        90,
-        110,
-        130
-      ]
-    },
-    "ShockRecharge": {
-      "For": "Shock",
-      "Name": "SHOCK RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        16,
-        13,
-        10.5,
-        8.5
-      ]
-    },
-    "MortarShells": {
-      "For": "Mortar",
-      "Name": "MORE SHELLS",
-      "Desc": "shells per barrage",
-      "Unit": "",
-      "Values": [
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    "MortarBlast": {
-      "For": "Mortar",
-      "Name": "BIGGER SHELLS",
-      "Desc": "shell blast radius",
-      "Unit": " px",
-      "Values": [
-        44,
-        52,
-        60,
-        70
-      ]
-    },
-    "MortarRecharge": {
-      "For": "Mortar",
-      "Name": "MORTAR RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        20,
-        17,
-        14,
-        11.5
-      ]
-    },
-    "SawSize": {
-      "For": "Saw",
-      "Name": "BIGGER BLADE",
-      "Desc": "cuts a taller tunnel",
-      "Unit": " px",
-      "Values": [
-        48,
-        60,
-        72,
-        84
-      ]
-    },
-    "SawRange": {
-      "For": "Saw",
-      "Name": "SAW RANGE",
-      "Desc": "the blade rolls further",
-      "Unit": " m",
-      "Values": [
-        40,
-        55,
-        70,
-        90
-      ]
-    },
-    "SawRecharge": {
-      "For": "Saw",
-      "Name": "SAW RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        18,
-        15,
-        12.5,
-        10
-      ]
-    },
-    "DrillDuration": {
-      "For": "Drill",
-      "Name": "DRILL DURATION",
-      "Desc": "the drill runs longer",
-      "Unit": " s",
-      "Values": [
-        4,
-        5,
-        6.5,
-        8
-      ]
-    },
-    "DrillPower": {
-      "For": "Drill",
-      "Name": "DRILL POWER",
-      "Desc": "bores tougher pieces faster",
-      "Unit": "/s",
-      "Values": [
-        25,
-        35,
-        50,
-        70
-      ]
-    },
-    "DrillRecharge": {
-      "For": "Drill",
-      "Name": "DRILL RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        22,
-        18,
-        15,
-        12
-      ]
-    },
-    "MagnetRadius": {
-      "For": "Magnet",
-      "Name": "MAGNET REACH",
-      "Desc": "pulls gems from further away",
-      "Unit": " m",
-      "Values": [
-        30,
-        45,
-        60
-      ]
-    },
-    "MagnetRecharge": {
-      "For": "Magnet",
-      "Name": "MAGNET RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        20,
-        16,
-        13,
-        10
-      ]
-    },
-    "SlowDuration": {
-      "For": "Slow",
-      "Name": "LONGER SLOW",
-      "Desc": "time stays slow longer",
-      "Unit": " s",
-      "Values": [
-        4,
-        5,
-        6.5,
-        8
-      ]
-    },
-    "SlowPower": {
-      "For": "Slow",
-      "Name": "DEEPER SLOW",
-      "Desc": "gas speed while slowed",
-      "Unit": "%",
-      "Values": [
-        35,
-        20,
-        10
-      ]
-    },
-    "SlowRecharge": {
-      "For": "Slow",
-      "Name": "SLOW RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        24,
-        20,
-        16.5,
-        13
-      ]
-    },
-    "DroneDuration": {
-      "For": "Drone",
-      "Name": "DRONE DURATION",
-      "Desc": "the drone stays longer",
-      "Unit": " s",
-      "Values": [
-        8,
-        10,
-        12.5,
-        15
-      ]
-    },
-    "DroneRate": {
-      "For": "Drone",
-      "Name": "DRONE FIRE RATE",
-      "Desc": "the drone shoots faster",
-      "Unit": "/s",
-      "Values": [
-        3,
-        4,
-        5.5,
-        7
-      ]
-    },
-    "DroneRecharge": {
-      "For": "Drone",
-      "Name": "DRONE RECHARGE",
-      "Desc": "ready again sooner",
-      "Unit": " s",
-      "Values": [
-        24,
-        20,
-        16.5,
-        13
-      ]
-    }
+  "Fracture": {
+   "Char": "F",
+   "HP": 1,
+   "Tile": "tile_fracture.png",
+   "MapColor": "#ff8000",
+   "DebrisColor": "190;150;100",
+   "Special": "Fracture"
   },
-  "Platform": {
-    "Leaderboard": "best_distance",
-    "SaasPublicToken": "",
-    "SaasPlatforms": [
-      "playgama",
-      "crazy_games",
-      "qa_tool"
-    ]
+  "Reinforced": {
+   "Char": "R",
+   "HP": 6,
+   "Tile": "tile_reinforced.png",
+   "MapColor": "#800000",
+   "DebrisColor": "110;100;100"
   },
-  "Shop": {
-    "Boosters": [
-      {
-        "Key": "Level",
-        "Name": "HEAD START",
-        "Desc": "start at level 2: pick a perk right away",
-        "Cost": 30
-      },
-      {
-        "Key": "Active",
-        "Name": "POWER START",
-        "Desc": "start with a random power in your first slot",
-        "Cost": 40
-      },
-      {
-        "Key": "Reroll",
-        "Name": "REROLL",
-        "Desc": "re-roll one set of level-up cards",
-        "Cost": 15
-      }
-    ]
+  "Growth": {
+   "Char": "V",
+   "HP": 1,
+   "Tile": "tile_growth.png",
+   "MapColor": "#00ff00",
+   "DebrisColor": "90;170;60",
+   "Special": "Regrow"
+  },
+  "Core": {
+   "Char": "O",
+   "HP": 6,
+   "Tile": "tile_core.png",
+   "MapColor": "#008000",
+   "DebrisColor": "160;230;90"
+  },
+  "Plaster": {
+   "Char": "L",
+   "HP": 1,
+   "Tile": "tile_plaster.png",
+   "MapColor": "#ffffff",
+   "DebrisColor": "215;208;194"
+  },
+  "Plastic": {
+   "Char": "T",
+   "HP": 1,
+   "Tile": "tile_plastic.png",
+   "MapColor": "#0080ff",
+   "DebrisColor": "210;184;71"
+  },
+  "Brick": {
+   "Char": "B",
+   "HP": 2,
+   "Tile": "tile_brick.png",
+   "MapColor": "#ff6666",
+   "DebrisColor": "152;78;51"
+  },
+  "Rubber": {
+   "Char": "U",
+   "HP": 2,
+   "Tile": "tile_rubber.png",
+   "MapColor": "#6600cc",
+   "DebrisColor": "60;60;60"
+  },
+  "Sandbag": {
+   "Char": "S",
+   "HP": 2,
+   "Tile": "tile_sandbag.png",
+   "MapColor": "#ffcc99",
+   "DebrisColor": "170;151;112"
+  },
+  "Girder": {
+   "Char": "I",
+   "HP": 3,
+   "Tile": "tile_girder.png",
+   "MapColor": "#804000",
+   "DebrisColor": "126;52;66"
   }
+ },
+ "Formations": [
+  {
+   "Name": "test_explosive",
+   "Weight": 0,
+   "Rows": [
+    "CCCCCC",
+    "CCCCCC",
+    "CCCCCC",
+    "CCCCCC",
+    "CCCCCC",
+    "CCCCCC",
+    "XCCXCC",
+    "CCCCCC",
+    "CCCCCC",
+    "CCCCCC"
+   ]
+  },
+  {
+   "Name": "test_fracture",
+   "Weight": 0,
+   "Rows": [
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    ".CCCCC",
+    "FCCCCC"
+   ]
+  },
+  {
+   "Name": "test_growth",
+   "Weight": 0,
+   "Rows": [
+    "OOOO",
+    "OOOO",
+    "VVVV",
+    "VVVV",
+    "VVVV",
+    "VVVV",
+    "VVVV",
+    "VVVV",
+    "VVVV",
+    "VVVV",
+    "VVVV",
+    "VVVV"
+   ]
+  },
+  {
+   "Name": "test_reinforced",
+   "Weight": 0,
+   "Rows": [
+    "RRR",
+    "RRR",
+    "RRR",
+    "RRR",
+    "RRR",
+    "RRR",
+    "RRR",
+    "RRR",
+    "RRR",
+    "RRR"
+   ]
+  },
+  {
+   "Name": "test_low",
+   "Weight": 0,
+   "Rows": [
+    "SSSSSSSS",
+    "SSSSSSSS"
+   ]
+  }
+ ],
+ "TowerArt": {
+  "_about": "Used when building the project: points on the tower sprite (60 x 96, origin bottom centre 30,96). The game reads the TurretMount point at runtime, so it can also be moved in GDevelop's sprite editor (Tower > Edit points). TrackFrameTime: seconds per track frame (matches the ground when the tread pattern moves TowerSpeed x TrackFrameTime px per frame, e.g. 4 px at 0.047 s).",
+  "TurretMount": [
+   18,
+   10
+  ],
+  "TrackFrameTime": 0.0235
+ },
+ "Gems": {
+  "Common": {
+   "Value": 1,
+   "Weight": 70
+  },
+  "Rare": {
+   "Value": 5,
+   "Weight": 25
+  },
+  "Legendary": {
+   "Value": 25,
+   "Weight": 5
+  }
+ },
+ "Upgrades": {
+  "Damage": {
+   "Label": "Gun damage",
+   "Stat": "Damage",
+   "Unit": "",
+   "Values": [
+    1,
+    1.25,
+    1.5,
+    2,
+    2.5,
+    3
+   ],
+   "Costs": [
+    20,
+    50,
+    110,
+    220,
+    400
+   ]
+  },
+  "FireRate": {
+   "Label": "Fire rate",
+   "Stat": "FireRate",
+   "Unit": " shots/s",
+   "Values": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ],
+   "Costs": [
+    15,
+    40,
+    90,
+    180,
+    350
+   ]
+  },
+  "Accuracy": {
+   "Label": "Accuracy",
+   "Stat": "Spread",
+   "Unit": " deg",
+   "Values": [
+    3,
+    2.4,
+    1.8,
+    1.2,
+    0.6,
+    0
+   ],
+   "Costs": [
+    10,
+    30,
+    70,
+    150,
+    300
+   ]
+  },
+  "TrackSpeed": {
+   "Label": "Track speed",
+   "Stat": "TowerSpeed",
+   "Unit": " px/s",
+   "Values": [
+    85,
+    90,
+    95,
+    100,
+    106,
+    112
+   ],
+   "Costs": [
+    25,
+    60,
+    130,
+    260,
+    500
+   ]
+  },
+  "PickupRadius": {
+   "Label": "Gem magnet",
+   "Stat": "PickupRadius",
+   "Unit": " px",
+   "Values": [
+    90,
+    115,
+    140,
+    170,
+    200,
+    240
+   ],
+   "Costs": [
+    10,
+    25,
+    60,
+    120,
+    240
+   ]
+  }
+ },
+ "PowerUps": {
+  "Ram": {
+   "Label": "RAM",
+   "Unlocked": 1,
+   "Duration": 5,
+   "Cooldown": 18,
+   "Height": 60,
+   "Reach": 16,
+   "Dps": 40
+  },
+  "Salvo": {
+   "Label": "ROCKETS",
+   "Unlocked": 1,
+   "Duration": 0,
+   "Cooldown": 15,
+   "Rockets": 6,
+   "Interval": 0.15,
+   "Speed": 520,
+   "Damage": 4,
+   "Radius": 34,
+   "Spread": 6
+  },
+  "Laser": {
+   "Label": "LASER",
+   "Unlocked": 1,
+   "Duration": 2.5,
+   "Cooldown": 22,
+   "Range": 480,
+   "Dps": 14
+  },
+  "Overdrive": {
+   "Label": "OVERDRIVE",
+   "Unlocked": 1,
+   "Duration": 5,
+   "Cooldown": 20,
+   "FireMult": 2,
+   "DamageBonus": 1
+  },
+  "Blower": {
+   "Label": "GAS BLOWER",
+   "Unlocked": 1,
+   "Duration": 0,
+   "Cooldown": 25
+  },
+  "Shock": {
+   "Label": "SHOCKWAVE",
+   "Unlocked": 1,
+   "Duration": 0,
+   "Cooldown": 16,
+   "Damage": 3
+  },
+  "Mortar": {
+   "Label": "MORTAR",
+   "Unlocked": 1,
+   "Duration": 0,
+   "Cooldown": 20,
+   "Interval": 0.25,
+   "Flight": 0.8,
+   "Arc": 220,
+   "Scatter": 18,
+   "Damage": 5
+  },
+  "Saw": {
+   "Label": "SAW BLADE",
+   "Unlocked": 1,
+   "Duration": 0,
+   "Cooldown": 18,
+   "Speed": 240,
+   "GrindSpeed": 70,
+   "Dps": 30
+  },
+  "Drill": {
+   "Label": "DRILL",
+   "Unlocked": 1,
+   "Duration": 4,
+   "Cooldown": 22,
+   "Reach": 14,
+   "SpeedMult": 0.6
+  },
+  "Magnet": {
+   "Label": "MAGNET PULSE",
+   "Unlocked": 1,
+   "Duration": 0,
+   "Cooldown": 20
+  },
+  "Slow": {
+   "Label": "TIME SLOW",
+   "Unlocked": 1,
+   "Duration": 4,
+   "Cooldown": 24
+  },
+  "Drone": {
+   "Label": "TURRET DRONE",
+   "Unlocked": 1,
+   "Duration": 8,
+   "Cooldown": 24,
+   "Range": 320
+  }
+ },
+ "Regions": [
+  {
+   "Name": "ROCKY WASTELAND",
+   "Start": 0,
+   "CloudSpeed": 60,
+   "GemChance": 0.75,
+   "Tint": "255;255;255"
+  },
+  {
+   "Name": "SCRAP FIELDS",
+   "Start": 300,
+   "CloudSpeed": 62,
+   "GemChance": 0.8,
+   "Tint": "235;220;205"
+  },
+  {
+   "Name": "CRYSTAL BADLANDS",
+   "Start": 700,
+   "CloudSpeed": 64,
+   "GemChance": 0.85,
+   "Tint": "210;222;245"
+  },
+  {
+   "Name": "TOXIC EXPANSE",
+   "Start": 1200,
+   "CloudSpeed": 66,
+   "GemChance": 0.9,
+   "Tint": "205;235;195"
+  },
+  {
+   "Name": "FRACTURE ZONE",
+   "Start": 1800,
+   "CloudSpeed": 68,
+   "GemChance": 1.0,
+   "Tint": "240;205;205"
+  }
+ ],
+ "Perks": [
+  {
+   "Name": "GUN DAMAGE",
+   "Kind": "passive",
+   "Key": "Damage",
+   "Max": 5,
+   "Desc": "more damage per shot"
+  },
+  {
+   "Name": "FIRE RATE",
+   "Kind": "passive",
+   "Key": "FireRate",
+   "Max": 5,
+   "Desc": "more shots per second"
+  },
+  {
+   "Name": "ACCURACY",
+   "Kind": "passive",
+   "Key": "Accuracy",
+   "Max": 5,
+   "Desc": "less bullet spread"
+  },
+  {
+   "Name": "TRACK SPEED",
+   "Kind": "passive",
+   "Key": "TrackSpeed",
+   "Max": 5,
+   "Desc": "drive faster"
+  },
+  {
+   "Name": "GEM MAGNET",
+   "Kind": "passive",
+   "Key": "PickupRadius",
+   "Max": 5,
+   "Desc": "pull gems from further away"
+  },
+  {
+   "Name": "RAM",
+   "Kind": "active",
+   "Key": "Ram",
+   "Max": 1,
+   "Desc": "plough crushes low pieces as you drive"
+  },
+  {
+   "Name": "ROCKETS",
+   "Kind": "active",
+   "Key": "Salvo",
+   "Max": 1,
+   "Desc": "a salvo of exploding rockets"
+  },
+  {
+   "Name": "LASER",
+   "Kind": "active",
+   "Key": "Laser",
+   "Max": 1,
+   "Desc": "a beam that cuts through anything"
+  },
+  {
+   "Name": "OVERDRIVE",
+   "Kind": "active",
+   "Key": "Overdrive",
+   "Max": 1,
+   "Desc": "double fire rate, +1 damage for a while"
+  },
+  {
+   "Name": "GAS BLOWER",
+   "Kind": "active",
+   "Key": "Blower",
+   "Max": 1,
+   "Desc": "shove the gas cloud back"
+  },
+  {
+   "Name": "SHOCKWAVE",
+   "Kind": "active",
+   "Key": "Shock",
+   "Max": 1,
+   "Desc": "blast everything just ahead of you"
+  },
+  {
+   "Name": "MORTAR",
+   "Kind": "active",
+   "Key": "Mortar",
+   "Max": 1,
+   "Desc": "shells arc over and smash the top floors"
+  },
+  {
+   "Name": "SAW BLADE",
+   "Kind": "active",
+   "Key": "Saw",
+   "Max": 1,
+   "Desc": "a blade rolls ahead cutting a low tunnel"
+  },
+  {
+   "Name": "DRILL",
+   "Kind": "active",
+   "Key": "Drill",
+   "Max": 1,
+   "Desc": "bores through at full height, but slower"
+  },
+  {
+   "Name": "MAGNET PULSE",
+   "Kind": "active",
+   "Key": "Magnet",
+   "Max": 1,
+   "Desc": "pulls every loose gem to you"
+  },
+  {
+   "Name": "TIME SLOW",
+   "Kind": "active",
+   "Key": "Slow",
+   "Max": 1,
+   "Desc": "the gas crawls for a few seconds"
+  },
+  {
+   "Name": "TURRET DRONE",
+   "Kind": "active",
+   "Key": "Drone",
+   "Max": 1,
+   "Desc": "a helper gun shoots the pieces in your way"
+  },
+  {
+   "Name": "RAM SIZE",
+   "Kind": "mod",
+   "Key": "RamSize",
+   "For": "Ram",
+   "Max": 4,
+   "Desc": "the plough covers more of the tower (up to half)"
+  },
+  {
+   "Name": "RAM DURATION",
+   "Kind": "mod",
+   "Key": "RamDuration",
+   "For": "Ram",
+   "Max": 3,
+   "Desc": "the plough stays out longer"
+  },
+  {
+   "Name": "RAM DAMAGE",
+   "Kind": "mod",
+   "Key": "RamDamage",
+   "For": "Ram",
+   "Max": 3,
+   "Desc": "crushes tougher pieces faster"
+  },
+  {
+   "Name": "RAM RECHARGE",
+   "Kind": "mod",
+   "Key": "RamRecharge",
+   "For": "Ram",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "MORE ROCKETS",
+   "Kind": "mod",
+   "Key": "SalvoRockets",
+   "For": "Salvo",
+   "Max": 3,
+   "Desc": "rockets per salvo"
+  },
+  {
+   "Name": "BIGGER BLASTS",
+   "Kind": "mod",
+   "Key": "SalvoBlast",
+   "For": "Salvo",
+   "Max": 3,
+   "Desc": "rocket blast radius"
+  },
+  {
+   "Name": "ROCKET RECHARGE",
+   "Kind": "mod",
+   "Key": "SalvoRecharge",
+   "For": "Salvo",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "LASER DURATION",
+   "Kind": "mod",
+   "Key": "LaserDuration",
+   "For": "Laser",
+   "Max": 3,
+   "Desc": "the beam lasts longer"
+  },
+  {
+   "Name": "WIDER LASER",
+   "Kind": "mod",
+   "Key": "LaserWidth",
+   "For": "Laser",
+   "Max": 2,
+   "Desc": "the beam cuts a wider path"
+  },
+  {
+   "Name": "LASER RECHARGE",
+   "Kind": "mod",
+   "Key": "LaserRecharge",
+   "For": "Laser",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "LONGER OVERDRIVE",
+   "Kind": "mod",
+   "Key": "OverdriveDuration",
+   "For": "Overdrive",
+   "Max": 3,
+   "Desc": "overdrive lasts longer"
+  },
+  {
+   "Name": "OVERDRIVE RECHARGE",
+   "Kind": "mod",
+   "Key": "OverdriveRecharge",
+   "For": "Overdrive",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "STRONGER BLOWER",
+   "Kind": "mod",
+   "Key": "BlowerPush",
+   "For": "Blower",
+   "Max": 3,
+   "Desc": "pushes the gas further back"
+  },
+  {
+   "Name": "BLOWER RECHARGE",
+   "Kind": "mod",
+   "Key": "BlowerRecharge",
+   "For": "Blower",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "WIDER SHOCKWAVE",
+   "Kind": "mod",
+   "Key": "ShockRadius",
+   "For": "Shock",
+   "Max": 3,
+   "Desc": "shockwave radius"
+  },
+  {
+   "Name": "SHOCK RECHARGE",
+   "Kind": "mod",
+   "Key": "ShockRecharge",
+   "For": "Shock",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "MORE SHELLS",
+   "Kind": "mod",
+   "Key": "MortarShells",
+   "For": "Mortar",
+   "Max": 3,
+   "Desc": "shells per barrage"
+  },
+  {
+   "Name": "BIGGER SHELLS",
+   "Kind": "mod",
+   "Key": "MortarBlast",
+   "For": "Mortar",
+   "Max": 3,
+   "Desc": "shell blast radius"
+  },
+  {
+   "Name": "MORTAR RECHARGE",
+   "Kind": "mod",
+   "Key": "MortarRecharge",
+   "For": "Mortar",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "BIGGER BLADE",
+   "Kind": "mod",
+   "Key": "SawSize",
+   "For": "Saw",
+   "Max": 3,
+   "Desc": "cuts a taller tunnel"
+  },
+  {
+   "Name": "SAW RANGE",
+   "Kind": "mod",
+   "Key": "SawRange",
+   "For": "Saw",
+   "Max": 3,
+   "Desc": "the blade rolls further"
+  },
+  {
+   "Name": "SAW RECHARGE",
+   "Kind": "mod",
+   "Key": "SawRecharge",
+   "For": "Saw",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "DRILL DURATION",
+   "Kind": "mod",
+   "Key": "DrillDuration",
+   "For": "Drill",
+   "Max": 3,
+   "Desc": "the drill runs longer"
+  },
+  {
+   "Name": "DRILL POWER",
+   "Kind": "mod",
+   "Key": "DrillPower",
+   "For": "Drill",
+   "Max": 3,
+   "Desc": "bores tougher pieces faster"
+  },
+  {
+   "Name": "DRILL RECHARGE",
+   "Kind": "mod",
+   "Key": "DrillRecharge",
+   "For": "Drill",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "MAGNET REACH",
+   "Kind": "mod",
+   "Key": "MagnetRadius",
+   "For": "Magnet",
+   "Max": 2,
+   "Desc": "pulls gems from further away"
+  },
+  {
+   "Name": "MAGNET RECHARGE",
+   "Kind": "mod",
+   "Key": "MagnetRecharge",
+   "For": "Magnet",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "LONGER SLOW",
+   "Kind": "mod",
+   "Key": "SlowDuration",
+   "For": "Slow",
+   "Max": 3,
+   "Desc": "time stays slow longer"
+  },
+  {
+   "Name": "DEEPER SLOW",
+   "Kind": "mod",
+   "Key": "SlowPower",
+   "For": "Slow",
+   "Max": 2,
+   "Desc": "gas speed while slowed"
+  },
+  {
+   "Name": "SLOW RECHARGE",
+   "Kind": "mod",
+   "Key": "SlowRecharge",
+   "For": "Slow",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  },
+  {
+   "Name": "DRONE DURATION",
+   "Kind": "mod",
+   "Key": "DroneDuration",
+   "For": "Drone",
+   "Max": 3,
+   "Desc": "the drone stays longer"
+  },
+  {
+   "Name": "DRONE FIRE RATE",
+   "Kind": "mod",
+   "Key": "DroneRate",
+   "For": "Drone",
+   "Max": 3,
+   "Desc": "the drone shoots faster"
+  },
+  {
+   "Name": "DRONE RECHARGE",
+   "Kind": "mod",
+   "Key": "DroneRecharge",
+   "For": "Drone",
+   "Max": 3,
+   "Desc": "ready again sooner"
+  }
+ ],
+ "Mods": {
+  "RamSize": {
+   "For": "Ram",
+   "Name": "RAM SIZE",
+   "Desc": "the plough covers more of the tower (up to half)",
+   "Unit": " px",
+   "Values": [
+    22,
+    28,
+    35,
+    41,
+    48
+   ]
+  },
+  "RamDuration": {
+   "For": "Ram",
+   "Name": "RAM DURATION",
+   "Desc": "the plough stays out longer",
+   "Unit": " s",
+   "Values": [
+    5,
+    6.5,
+    8,
+    10
+   ]
+  },
+  "RamDamage": {
+   "For": "Ram",
+   "Name": "RAM DAMAGE",
+   "Desc": "crushes tougher pieces faster",
+   "Unit": "/s",
+   "Values": [
+    40,
+    60,
+    90,
+    130
+   ]
+  },
+  "RamRecharge": {
+   "For": "Ram",
+   "Name": "RAM RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    18,
+    15,
+    12.5,
+    10
+   ]
+  },
+  "SalvoRockets": {
+   "For": "Salvo",
+   "Name": "MORE ROCKETS",
+   "Desc": "rockets per salvo",
+   "Unit": "",
+   "Values": [
+    6,
+    8,
+    10,
+    12
+   ]
+  },
+  "SalvoBlast": {
+   "For": "Salvo",
+   "Name": "BIGGER BLASTS",
+   "Desc": "rocket blast radius",
+   "Unit": " px",
+   "Values": [
+    34,
+    42,
+    50,
+    60
+   ]
+  },
+  "SalvoRecharge": {
+   "For": "Salvo",
+   "Name": "ROCKET RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    15,
+    12.5,
+    10.5,
+    9
+   ]
+  },
+  "LaserDuration": {
+   "For": "Laser",
+   "Name": "LASER DURATION",
+   "Desc": "the beam lasts longer",
+   "Unit": " s",
+   "Values": [
+    2.5,
+    3.2,
+    4,
+    5
+   ]
+  },
+  "LaserWidth": {
+   "For": "Laser",
+   "Name": "WIDER LASER",
+   "Desc": "the beam cuts a wider path",
+   "Unit": " px",
+   "Values": [
+    8,
+    14,
+    22
+   ]
+  },
+  "LaserRecharge": {
+   "For": "Laser",
+   "Name": "LASER RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    22,
+    18,
+    15,
+    12
+   ]
+  },
+  "OverdriveDuration": {
+   "For": "Overdrive",
+   "Name": "LONGER OVERDRIVE",
+   "Desc": "overdrive lasts longer",
+   "Unit": " s",
+   "Values": [
+    5,
+    6.5,
+    8,
+    10
+   ]
+  },
+  "OverdriveRecharge": {
+   "For": "Overdrive",
+   "Name": "OVERDRIVE RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    20,
+    16.5,
+    13.5,
+    11
+   ]
+  },
+  "BlowerPush": {
+   "For": "Blower",
+   "Name": "STRONGER BLOWER",
+   "Desc": "pushes the gas further back",
+   "Unit": " m",
+   "Values": [
+    15,
+    20,
+    26,
+    33
+   ]
+  },
+  "BlowerRecharge": {
+   "For": "Blower",
+   "Name": "BLOWER RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    25,
+    21,
+    17.5,
+    14
+   ]
+  },
+  "ShockRadius": {
+   "For": "Shock",
+   "Name": "WIDER SHOCKWAVE",
+   "Desc": "shockwave radius",
+   "Unit": " px",
+   "Values": [
+    70,
+    90,
+    110,
+    130
+   ]
+  },
+  "ShockRecharge": {
+   "For": "Shock",
+   "Name": "SHOCK RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    16,
+    13,
+    10.5,
+    8.5
+   ]
+  },
+  "MortarShells": {
+   "For": "Mortar",
+   "Name": "MORE SHELLS",
+   "Desc": "shells per barrage",
+   "Unit": "",
+   "Values": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "MortarBlast": {
+   "For": "Mortar",
+   "Name": "BIGGER SHELLS",
+   "Desc": "shell blast radius",
+   "Unit": " px",
+   "Values": [
+    44,
+    52,
+    60,
+    70
+   ]
+  },
+  "MortarRecharge": {
+   "For": "Mortar",
+   "Name": "MORTAR RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    20,
+    17,
+    14,
+    11.5
+   ]
+  },
+  "SawSize": {
+   "For": "Saw",
+   "Name": "BIGGER BLADE",
+   "Desc": "cuts a taller tunnel",
+   "Unit": " px",
+   "Values": [
+    48,
+    60,
+    72,
+    84
+   ]
+  },
+  "SawRange": {
+   "For": "Saw",
+   "Name": "SAW RANGE",
+   "Desc": "the blade rolls further",
+   "Unit": " m",
+   "Values": [
+    40,
+    55,
+    70,
+    90
+   ]
+  },
+  "SawRecharge": {
+   "For": "Saw",
+   "Name": "SAW RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    18,
+    15,
+    12.5,
+    10
+   ]
+  },
+  "DrillDuration": {
+   "For": "Drill",
+   "Name": "DRILL DURATION",
+   "Desc": "the drill runs longer",
+   "Unit": " s",
+   "Values": [
+    4,
+    5,
+    6.5,
+    8
+   ]
+  },
+  "DrillPower": {
+   "For": "Drill",
+   "Name": "DRILL POWER",
+   "Desc": "bores tougher pieces faster",
+   "Unit": "/s",
+   "Values": [
+    25,
+    35,
+    50,
+    70
+   ]
+  },
+  "DrillRecharge": {
+   "For": "Drill",
+   "Name": "DRILL RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    22,
+    18,
+    15,
+    12
+   ]
+  },
+  "MagnetRadius": {
+   "For": "Magnet",
+   "Name": "MAGNET REACH",
+   "Desc": "pulls gems from further away",
+   "Unit": " m",
+   "Values": [
+    30,
+    45,
+    60
+   ]
+  },
+  "MagnetRecharge": {
+   "For": "Magnet",
+   "Name": "MAGNET RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    20,
+    16,
+    13,
+    10
+   ]
+  },
+  "SlowDuration": {
+   "For": "Slow",
+   "Name": "LONGER SLOW",
+   "Desc": "time stays slow longer",
+   "Unit": " s",
+   "Values": [
+    4,
+    5,
+    6.5,
+    8
+   ]
+  },
+  "SlowPower": {
+   "For": "Slow",
+   "Name": "DEEPER SLOW",
+   "Desc": "gas speed while slowed",
+   "Unit": "%",
+   "Values": [
+    35,
+    20,
+    10
+   ]
+  },
+  "SlowRecharge": {
+   "For": "Slow",
+   "Name": "SLOW RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    24,
+    20,
+    16.5,
+    13
+   ]
+  },
+  "DroneDuration": {
+   "For": "Drone",
+   "Name": "DRONE DURATION",
+   "Desc": "the drone stays longer",
+   "Unit": " s",
+   "Values": [
+    8,
+    10,
+    12.5,
+    15
+   ]
+  },
+  "DroneRate": {
+   "For": "Drone",
+   "Name": "DRONE FIRE RATE",
+   "Desc": "the drone shoots faster",
+   "Unit": "/s",
+   "Values": [
+    3,
+    4,
+    5.5,
+    7
+   ]
+  },
+  "DroneRecharge": {
+   "For": "Drone",
+   "Name": "DRONE RECHARGE",
+   "Desc": "ready again sooner",
+   "Unit": " s",
+   "Values": [
+    24,
+    20,
+    16.5,
+    13
+   ]
+  }
+ },
+ "Platform": {
+  "Leaderboard": "best_distance",
+  "SaasPublicToken": "",
+  "SaasPlatforms": [
+   "playgama",
+   "crazy_games",
+   "qa_tool"
+  ]
+ },
+ "Shop": {
+  "Boosters": [
+   {
+    "Key": "Level",
+    "Name": "HEAD START",
+    "Desc": "start at level 2: pick a perk right away",
+    "Cost": 30
+   },
+   {
+    "Key": "Active",
+    "Name": "POWER START",
+    "Desc": "start with a random power in your first slot",
+    "Cost": 40
+   },
+   {
+    "Key": "Reroll",
+    "Name": "REROLL",
+    "Desc": "re-roll one set of level-up cards",
+    "Cost": 15
+   }
+  ]
+ }
 }

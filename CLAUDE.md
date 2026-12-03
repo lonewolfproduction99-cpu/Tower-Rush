@@ -52,7 +52,7 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 
 ## Power-ups
 
-- System order: PlatformBridge, UpgradeManager, RunManager, RegionManager, LevelSystem, ObstacleGenerator, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD, AudioSystem.
+- System order: PlatformBridge, ShopSystem, InfoSystem, UpgradeManager, RunManager, RegionManager, LevelSystem, ObstacleGenerator, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD, TutorialSystem, AudioSystem.
 - Damage sources only lower `Cell.HP`; `break_children()` in ObstacleGrid does the breaking.
 - Sprites rotate around their **centre point**, not the origin. A long rotated sprite (LaserBeam) needs a custom centre at its start (`frame(center=...)`).
 - Keyboard digit keys are `Num1`..`Num9` in GDevelop.
@@ -114,3 +114,10 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - The clearance needed is 7 cells. Rows are 12 px from GroundY=800, and the chassis top is at 720.
 - `State` goes `"Run"` → `"Dying"` (set by CloudController) → `"Over"` (RunManager shows the UI and saves the best distance).
 - A Restart tap is ignored for 0.5 s after game over, so the firing finger can't restart by accident.
+
+## INFO panel and gem magnet rip (Dec 2026)
+
+- InfoSystem (after ShopSystem) owns `InfoOpen` (0 closed, 2 opened this frame, 1 open, 3 closed this frame; 2->1 and 3->0 happen at the START of the next frame so the opening/closing tap is swallowed by every later system). While `InfoOpen > 0`: Dt is 0 (RunManager), no aiming/firing, no power activation, no level-up choice, no Ready->Run. The text (how to play + owned powers with their mods + upgrades) is built once per open in `InfoLines`.
+- Level-up cards are two lines (`active_card_desc()`: what it does, then lasts/recharge; passives/mods: desc, then before > after). The GEM MAGNET card for level `Tuning.MagnetRipLevel` says it rips gems out.
+- `magnet_rip()` (appended to ObstacleGrid): with `Lv_PickupRadius >= Tuning.MagnetRipLevel` each GemMark within PickupRadius of the tower centre releases its gem (cell stays, `Cell.Gem` = 0, `GemsRipped`). It loops over GemMark, never over every Cell.
+- Test `info` (8 checks).

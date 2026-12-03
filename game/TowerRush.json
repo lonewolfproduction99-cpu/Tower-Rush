@@ -1330,6 +1330,11 @@
      "name": "AdsEnabled",
      "type": "number",
      "value": 1
+    },
+    {
+     "name": "MagnetRipLevel",
+     "type": "number",
+     "value": 3
     }
    ]
   },
@@ -8606,6 +8611,23 @@
       },
       {
        "name": "OffsetText"
+      },
+      {
+       "name": "InfoButton"
+      },
+      {
+       "name": "InfoButtonText"
+      }
+     ]
+    },
+    {
+     "name": "InfoUI",
+     "objects": [
+      {
+       "name": "InfoPanel"
+      },
+      {
+       "name": "InfoText"
       }
      ]
     },
@@ -9697,6 +9719,36 @@
     },
     {
      "name": "BlowerUses",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InfoOpen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InfoOpens",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InfoCount",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InfoCountP",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "InfoLines",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "GemsRipped",
      "type": "number",
      "value": 0
     },
@@ -11026,7 +11078,7 @@
      "name": "PerkDesc",
      "persistentUuid": "21b15340-a7ac-5a19-a53c-b38e2caaec61",
      "x": 70,
-     "y": 386,
+     "y": 380,
      "zOrder": 42,
      "numberProperties": [],
      "stringProperties": [],
@@ -11092,7 +11144,7 @@
      "name": "PerkDesc",
      "persistentUuid": "412b8eba-9789-5eec-afa3-61af9148f123",
      "x": 70,
-     "y": 506,
+     "y": 500,
      "zOrder": 42,
      "numberProperties": [],
      "stringProperties": [],
@@ -11158,7 +11210,7 @@
      "name": "PerkDesc",
      "persistentUuid": "7287f818-00ae-5fa7-b2f6-abbfb416ca31",
      "x": 70,
-     "y": 626,
+     "y": 620,
      "zOrder": 42,
      "numberProperties": [],
      "stringProperties": [],
@@ -11422,6 +11474,70 @@
      "x": 284,
      "y": 14,
      "zOrder": 5,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 50,
+     "width": 76,
+     "layer": "UI",
+     "locked": false,
+     "name": "InfoButton",
+     "persistentUuid": "7dfdf6ae-372f-5242-aaa9-6c7a9464c6d4",
+     "x": 200,
+     "y": 14,
+     "zOrder": 5,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "InfoButtonText",
+     "persistentUuid": "5f2236bf-37bf-5d4f-9dc6-f3f7279471ea",
+     "x": 212,
+     "y": 26,
+     "zOrder": 6,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 600,
+     "width": 500,
+     "layer": "UI",
+     "locked": false,
+     "name": "InfoPanel",
+     "persistentUuid": "db6fa018-7723-52c9-8c2c-111f358f96b6",
+     "x": 20,
+     "y": 110,
+     "zOrder": 80,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "InfoText",
+     "persistentUuid": "7ad2d819-398a-58d2-b907-1d9b840ceeb3",
+     "x": 44,
+     "y": 132,
+     "zOrder": 81,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
@@ -12985,7 +13101,7 @@
       "font": "",
       "textAlignment": "left",
       "verticalTextAlignment": "top",
-      "characterSize": 18,
+      "characterSize": 16,
       "lineHeight": 0,
       "color": "45;85;25"
      }
@@ -15658,6 +15774,102 @@
     },
     {
      "assetStoreId": "",
+     "name": "InfoButton",
+     "persistentUuid": "bdb61558-0a6d-5a7a-8ef8-e29cf858756e",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 76,
+     "height": 50,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "InfoButtonText",
+     "persistentUuid": "d926d3a4-1018-53a9-b51d-0ba8f45cef86",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "INFO",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 17,
+      "lineHeight": 0,
+      "color": "255;255;255"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "InfoPanel",
+     "persistentUuid": "2205fb99-c522-5eea-9796-3eadaabad282",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "panel_9slice.png",
+     "width": 500,
+     "height": 600,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "InfoText",
+     "persistentUuid": "c5d07af2-02ec-5608-8115-65b3bfabec3c",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "INFO",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 16,
+      "lineHeight": 0,
+      "color": "28;22;16"
+     }
+    },
+    {
+     "assetStoreId": "",
      "name": "SoundText",
      "persistentUuid": "af7ce8f0-069e-5059-bae2-98822a8431b0",
      "type": "TextObject::Text",
@@ -16579,6 +16791,18 @@
       "objectName": "SoundButton"
      },
      {
+      "objectName": "InfoButton"
+     },
+     {
+      "objectName": "InfoButtonText"
+     },
+     {
+      "objectName": "InfoPanel"
+     },
+     {
+      "objectName": "InfoText"
+     },
+     {
       "objectName": "SoundText"
      },
      {
@@ -16693,6 +16917,13 @@
       "includeConfig": 0
      },
      "target": "ShopSystem"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
+     "target": "InfoSystem"
     },
     {
      "type": "BuiltinCommonInstructions::Link",
@@ -21439,6 +21670,2471 @@
   {
    "associatedLayout": "Game",
    "lastChangeTimeStamp": 0,
+   "name": "InfoSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "INFO SYSTEM - owns: InfoOpen (0 closed, 2 opened this frame, 1 open, 3 closed this frame), InfoLines, InfoCount, InfoCountP and the InfoButton, InfoButtonText, InfoPanel and InfoText objects.\nThe INFO button in the top bar pauses the run (RunManager sets Dt to 0 while InfoOpen > 0; firing, powers and level-up choices wait) and shows how to play, then each power the player has this run (what it does, how long it lasts, its recharge and its own upgrades) and each upgrade with its level and value. The next tap anywhere closes it."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SceneJustBegins"
+       },
+       "parameters": [
+        ""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "InfoUI"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextObject::SetWrapping"
+       },
+       "parameters": [
+        "InfoText",
+        "yes"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextObject::WrappingWidth"
+       },
+       "parameters": [
+        "InfoText",
+        "=",
+        "452"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "Last frame's opening/closing tap is done: 2 -> 1 and 3 -> 0 here, at the start of a frame, so the rest of the frame that opened or closed the panel still sees it as open (that tap picks no card, fires nothing)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "2"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "3"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "InfoButton"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "InfoButtonText"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Ready\""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "InfoButton",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "InfoButtonText",
+        ""
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "InfoButton",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "InfoButtonText",
+        ""
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "MouseButtonFromTextReleased"
+       },
+       "parameters": [
+        "",
+        "\"Left\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "IsCursorOnObject"
+       },
+       "parameters": [
+        "InfoButton",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Visible"
+       },
+       "parameters": [
+        "InfoButton"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoOpens",
+        "+",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "InfoUI",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoCount",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoCountP",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "=",
+          "\"HOW TO PLAY\nYour tower drives right by itself. Touch and hold to fire, drag to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP. Each level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: tap one when it is charged.\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "=",
+          "\"HOW TO PLAY\nYour tower drives right by itself. Click and hold to fire, move the mouse to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP. Each level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged.\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\n\nYOUR POWERS\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Ram",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nRAM: plough crushes low pieces as you drive\n   \" + \"Lasts \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_RamSize",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + RAM SIZE: \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_RamDuration",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + RAM DURATION: \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_RamDamage",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + RAM DAMAGE: \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage)])) + \"/s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_RamRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + RAM RECHARGE: \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Salvo",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nROCKETS: a salvo of exploding rockets\n   \" + \"Recharges in \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SalvoRockets",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + MORE ROCKETS: \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])) + \"\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SalvoBlast",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + BIGGER BLASTS: \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast)])) + \" px\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SalvoRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + ROCKET RECHARGE: \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Laser",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nLASER: a beam that cuts through anything\n   \" + \"Lasts \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_LaserDuration",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + LASER DURATION: \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_LaserWidth",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + WIDER LASER: \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth)])) + \" px\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_LaserRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + LASER RECHARGE: \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Overdrive",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nOVERDRIVE: double fire rate, +1 damage for a while\n   \" + \"Lasts \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_OverdriveDuration",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + LONGER OVERDRIVE: \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_OverdriveRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + OVERDRIVE RECHARGE: \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Blower",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nGAS BLOWER: shove the gas cloud back\n   \" + \"Recharges in \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_BlowerPush",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + STRONGER BLOWER: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_BlowerRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + BLOWER RECHARGE: \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Shock",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nSHOCKWAVE: blast everything just ahead of you\n   \" + \"Recharges in \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_ShockRadius",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + WIDER SHOCKWAVE: \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius)])) + \" px\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_ShockRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + SHOCK RECHARGE: \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Mortar",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nMORTAR: shells arc over and smash the top floors\n   \" + \"Recharges in \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_MortarShells",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + MORE SHELLS: \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])) + \"\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_MortarBlast",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + BIGGER SHELLS: \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast)])) + \" px\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_MortarRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + MORTAR RECHARGE: \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Saw",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nSAW BLADE: a blade rolls ahead cutting a low tunnel\n   \" + \"Recharges in \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SawSize",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + BIGGER BLADE: \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])) + \" px\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SawRange",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + SAW RANGE: \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange)])) + \" m\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SawRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + SAW RECHARGE: \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Drill",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nDRILL: bores through at full height, but slower\n   \" + \"Lasts \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_DrillDuration",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + DRILL DURATION: \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_DrillPower",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + DRILL POWER: \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower)])) + \"/s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_DrillRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + DRILL RECHARGE: \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Magnet",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nMAGNET PULSE: pulls every loose gem to you\n   \" + \"Recharges in \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_MagnetRadius",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + MAGNET REACH: \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius)])) + \" m\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_MagnetRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + MAGNET RECHARGE: \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Slow",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nTIME SLOW: the gas crawls for a few seconds\n   \" + \"Lasts \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SlowDuration",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + LONGER SLOW: \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SlowPower",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + DEEPER SLOW: \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower)])) + \"%\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_SlowRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + SLOW RECHARGE: \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PowerLv_Drone",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nTURRET DRONE: a helper gun shoots the pieces in your way\n   \" + \"Lasts \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_DroneDuration",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + DRONE DURATION: \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_DroneRate",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + DRONE FIRE RATE: \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate)])) + \"/s\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "ModLv_DroneRecharge",
+            ">=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + DRONE RECHARGE: \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoCount",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nNone yet: level up to choose one.\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\n\nYOUR UPGRADES\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Lv_Damage)",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nGUN DAMAGE  LV \" + ToString(Variable(Lv_Damage)) + \": more damage per shot (\" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage)])) + \")\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCountP",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Lv_FireRate)",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nFIRE RATE  LV \" + ToString(Variable(Lv_FireRate)) + \": more shots per second (\" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate)])) + \" shots/s)\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCountP",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Lv_Accuracy)",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nACCURACY  LV \" + ToString(Variable(Lv_Accuracy)) + \": less bullet spread (\" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy)])) + \" deg)\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCountP",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Lv_TrackSpeed)",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nTRACK SPEED  LV \" + ToString(Variable(Lv_TrackSpeed)) + \": drive faster (\" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed)])) + \" px/s)\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCountP",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Lv_PickupRadius)",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nGEM MAGNET  LV \" + ToString(Variable(Lv_PickupRadius)) + \": pull gems from further away (\" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px)\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCountP",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(Lv_PickupRadius)",
+            ">=",
+            "GlobalVariable(Tuning.MagnetRipLevel)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "InfoLines",
+            "+",
+            "\"\n   + rips gems out of buildings\""
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoCountP",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nNone yet.\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\n\nTap anywhere to close.\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\n\nClick anywhere to close.\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "InfoText",
+          "Text",
+          "=",
+          "VariableString(InfoLines)"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "ResizableCapability::ResizableBehavior::SetHeight"
+       },
+       "parameters": [
+        "InfoPanel",
+        "Resizable",
+        "=",
+        "InfoText.Height() + 44"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "Opening takes this frame's tap; the next tap anywhere closes it."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "MouseButtonFromTextReleased"
+       },
+       "parameters": [
+        "",
+        "\"Left\""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "3"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "InfoUI"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "A run that ends while it is open (it cannot: nothing moves) or a restart closes it."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Over\""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "InfoOpen",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "InfoUI"
+       ]
+      }
+     ],
+     "events": []
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
    "name": "UpgradeManager",
    "events": [
     {
@@ -21934,6 +24630,17 @@
         {
          "type": {
           "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
           "value": "HasAnyTouchOrMouseStarted"
          },
          "parameters": [
@@ -22044,6 +24751,48 @@
           "Paused",
           "=",
           "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Dt",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "The INFO panel (InfoSystem) pauses the run too."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          ">",
+          "0"
          ]
         }
        ],
@@ -27636,6 +30385,17 @@
         {
          "type": {
           "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
           "value": "MouseButtonFromTextReleased"
          },
          "parameters": [
@@ -28038,7 +30798,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"more damage per shot: \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage)])) + \" > \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage) + 1])) + \"\""
+            "\"more damage per shot\n\" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage)])) + \" > \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage) + 1])) + \"\""
            ]
           }
          ],
@@ -28185,7 +30945,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"more shots per second: \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate)])) + \" shots/s > \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate) + 1])) + \" shots/s\""
+            "\"more shots per second\n\" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate)])) + \" shots/s > \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate) + 1])) + \" shots/s\""
            ]
           }
          ],
@@ -28332,7 +31092,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"less bullet spread: \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy)])) + \" deg > \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy) + 1])) + \" deg\""
+            "\"less bullet spread\n\" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy)])) + \" deg > \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy) + 1])) + \" deg\""
            ]
           }
          ],
@@ -28479,7 +31239,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"drive faster: \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed)])) + \" px/s > \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed) + 1])) + \" px/s\""
+            "\"drive faster\n\" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed)])) + \" px/s > \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed) + 1])) + \" px/s\""
            ]
           }
          ],
@@ -28626,11 +31386,43 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pull gems from further away: \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
+            "\"pull gems from further away\n\" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
            ]
           }
          ],
-         "events": []
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(Lv_PickupRadius) + 1",
+              "=",
+              "GlobalVariable(Tuning.MagnetRipLevel)"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+             },
+             "parameters": [
+              "PerkDesc",
+              "Text",
+              "=",
+              "\"NOW RIPS GEMS OUT OF BUILDINGS!\n\" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
         },
         {
          "type": "BuiltinCommonInstructions::Standard",
@@ -28805,7 +31597,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"plough crushes low pieces as you drive\""
+            "\"plough crushes low pieces as you drive\n\" + \"lasts \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s\""
            ]
           }
          ],
@@ -29016,7 +31808,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a salvo of exploding rockets\""
+            "\"a salvo of exploding rockets\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s\""
            ]
           }
          ],
@@ -29227,7 +32019,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a beam that cuts through anything\""
+            "\"a beam that cuts through anything\n\" + \"lasts \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s\""
            ]
           }
          ],
@@ -29438,7 +32230,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"double fire rate, +1 damage for a while\""
+            "\"double fire rate, +1 damage for a while\n\" + \"lasts \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s\""
            ]
           }
          ],
@@ -29649,7 +32441,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shove the gas cloud back\""
+            "\"shove the gas cloud back\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s\""
            ]
           }
          ],
@@ -29860,7 +32652,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"blast everything just ahead of you\""
+            "\"blast everything just ahead of you\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s\""
            ]
           }
          ],
@@ -30071,7 +32863,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shells arc over and smash the top floors\""
+            "\"shells arc over and smash the top floors\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s\""
            ]
           }
          ],
@@ -30282,7 +33074,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a blade rolls ahead cutting a low tunnel\""
+            "\"a blade rolls ahead cutting a low tunnel\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s\""
            ]
           }
          ],
@@ -30493,7 +33285,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"bores through at full height, but slower\""
+            "\"bores through at full height, but slower\n\" + \"lasts \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s\""
            ]
           }
          ],
@@ -30704,7 +33496,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pulls every loose gem to you\""
+            "\"pulls every loose gem to you\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s\""
            ]
           }
          ],
@@ -30915,7 +33707,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the gas crawls for a few seconds\""
+            "\"the gas crawls for a few seconds\n\" + \"lasts \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s\""
            ]
           }
          ],
@@ -31126,7 +33918,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a helper gun shoots the pieces in your way\""
+            "\"a helper gun shoots the pieces in your way\n\" + \"lasts \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s\""
            ]
           }
          ],
@@ -31305,7 +34097,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough covers more of the tower (up to half): \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
+            "\"the plough covers more of the tower (up to half)\n\" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -31452,7 +34244,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough stays out longer: \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration) + 1])) + \" s\""
+            "\"the plough stays out longer\n\" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -31599,7 +34391,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"crushes tougher pieces faster: \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage)])) + \"/s > \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage) + 1])) + \"/s\""
+            "\"crushes tougher pieces faster\n\" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage)])) + \"/s > \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage) + 1])) + \"/s\""
            ]
           }
          ],
@@ -31746,7 +34538,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -31893,7 +34685,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"rockets per salvo: \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])) + \" > \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets) + 1])) + \"\""
+            "\"rockets per salvo\n\" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])) + \" > \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets) + 1])) + \"\""
            ]
           }
          ],
@@ -32040,7 +34832,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"rocket blast radius: \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast) + 1])) + \" px\""
+            "\"rocket blast radius\n\" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast) + 1])) + \" px\""
            ]
           }
          ],
@@ -32187,7 +34979,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -32334,7 +35126,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the beam lasts longer: \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration) + 1])) + \" s\""
+            "\"the beam lasts longer\n\" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -32481,7 +35273,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the beam cuts a wider path: \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth)])) + \" px > \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth) + 1])) + \" px\""
+            "\"the beam cuts a wider path\n\" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth)])) + \" px > \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth) + 1])) + \" px\""
            ]
           }
          ],
@@ -32628,7 +35420,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -32775,7 +35567,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"overdrive lasts longer: \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration) + 1])) + \" s\""
+            "\"overdrive lasts longer\n\" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -32922,7 +35714,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -33069,7 +35861,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
+            "\"pushes the gas further back\n\" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
            ]
           }
          ],
@@ -33216,7 +36008,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -33363,7 +36155,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shockwave radius: \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius)])) + \" px > \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius) + 1])) + \" px\""
+            "\"shockwave radius\n\" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius)])) + \" px > \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius) + 1])) + \" px\""
            ]
           }
          ],
@@ -33510,7 +36302,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -33657,7 +36449,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shells per barrage: \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])) + \" > \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells) + 1])) + \"\""
+            "\"shells per barrage\n\" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])) + \" > \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells) + 1])) + \"\""
            ]
           }
          ],
@@ -33804,7 +36596,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shell blast radius: \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast) + 1])) + \" px\""
+            "\"shell blast radius\n\" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast) + 1])) + \" px\""
            ]
           }
          ],
@@ -33951,7 +36743,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -34098,7 +36890,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"cuts a taller tunnel: \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])) + \" px > \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize) + 1])) + \" px\""
+            "\"cuts a taller tunnel\n\" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])) + \" px > \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -34245,7 +37037,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the blade rolls further: \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange)])) + \" m > \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange) + 1])) + \" m\""
+            "\"the blade rolls further\n\" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange)])) + \" m > \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange) + 1])) + \" m\""
            ]
           }
          ],
@@ -34392,7 +37184,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -34539,7 +37331,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drill runs longer: \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration) + 1])) + \" s\""
+            "\"the drill runs longer\n\" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -34686,7 +37478,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"bores tougher pieces faster: \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower)])) + \"/s > \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower) + 1])) + \"/s\""
+            "\"bores tougher pieces faster\n\" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower)])) + \"/s > \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower) + 1])) + \"/s\""
            ]
           }
          ],
@@ -34833,7 +37625,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -34980,7 +37772,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pulls gems from further away: \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius)])) + \" m > \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius) + 1])) + \" m\""
+            "\"pulls gems from further away\n\" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius)])) + \" m > \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius) + 1])) + \" m\""
            ]
           }
          ],
@@ -35127,7 +37919,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -35274,7 +38066,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"time stays slow longer: \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration) + 1])) + \" s\""
+            "\"time stays slow longer\n\" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -35421,7 +38213,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"gas speed while slowed: \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower)])) + \"% > \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower) + 1])) + \"%\""
+            "\"gas speed while slowed\n\" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower)])) + \"% > \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower) + 1])) + \"%\""
            ]
           }
          ],
@@ -35568,7 +38360,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -35715,7 +38507,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drone stays longer: \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration) + 1])) + \" s\""
+            "\"the drone stays longer\n\" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -35862,7 +38654,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drone shoots faster: \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate)])) + \"/s > \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate) + 1])) + \"/s\""
+            "\"the drone shoots faster\n\" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate)])) + \"/s > \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate) + 1])) + \"/s\""
            ]
           }
          ],
@@ -36009,7 +38801,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -36276,7 +39068,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"more damage per shot: \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage)])) + \" > \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage) + 1])) + \"\""
+            "\"more damage per shot\n\" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage)])) + \" > \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage) + 1])) + \"\""
            ]
           }
          ],
@@ -36423,7 +39215,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"more shots per second: \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate)])) + \" shots/s > \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate) + 1])) + \" shots/s\""
+            "\"more shots per second\n\" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate)])) + \" shots/s > \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate) + 1])) + \" shots/s\""
            ]
           }
          ],
@@ -36570,7 +39362,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"less bullet spread: \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy)])) + \" deg > \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy) + 1])) + \" deg\""
+            "\"less bullet spread\n\" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy)])) + \" deg > \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy) + 1])) + \" deg\""
            ]
           }
          ],
@@ -36717,7 +39509,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"drive faster: \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed)])) + \" px/s > \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed) + 1])) + \" px/s\""
+            "\"drive faster\n\" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed)])) + \" px/s > \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed) + 1])) + \" px/s\""
            ]
           }
          ],
@@ -36864,11 +39656,43 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pull gems from further away: \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
+            "\"pull gems from further away\n\" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
            ]
           }
          ],
-         "events": []
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(Lv_PickupRadius) + 1",
+              "=",
+              "GlobalVariable(Tuning.MagnetRipLevel)"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+             },
+             "parameters": [
+              "PerkDesc",
+              "Text",
+              "=",
+              "\"NOW RIPS GEMS OUT OF BUILDINGS!\n\" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
         },
         {
          "type": "BuiltinCommonInstructions::Standard",
@@ -37043,7 +39867,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"plough crushes low pieces as you drive\""
+            "\"plough crushes low pieces as you drive\n\" + \"lasts \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s\""
            ]
           }
          ],
@@ -37254,7 +40078,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a salvo of exploding rockets\""
+            "\"a salvo of exploding rockets\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s\""
            ]
           }
          ],
@@ -37465,7 +40289,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a beam that cuts through anything\""
+            "\"a beam that cuts through anything\n\" + \"lasts \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s\""
            ]
           }
          ],
@@ -37676,7 +40500,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"double fire rate, +1 damage for a while\""
+            "\"double fire rate, +1 damage for a while\n\" + \"lasts \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s\""
            ]
           }
          ],
@@ -37887,7 +40711,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shove the gas cloud back\""
+            "\"shove the gas cloud back\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s\""
            ]
           }
          ],
@@ -38098,7 +40922,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"blast everything just ahead of you\""
+            "\"blast everything just ahead of you\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s\""
            ]
           }
          ],
@@ -38309,7 +41133,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shells arc over and smash the top floors\""
+            "\"shells arc over and smash the top floors\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s\""
            ]
           }
          ],
@@ -38520,7 +41344,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a blade rolls ahead cutting a low tunnel\""
+            "\"a blade rolls ahead cutting a low tunnel\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s\""
            ]
           }
          ],
@@ -38731,7 +41555,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"bores through at full height, but slower\""
+            "\"bores through at full height, but slower\n\" + \"lasts \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s\""
            ]
           }
          ],
@@ -38942,7 +41766,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pulls every loose gem to you\""
+            "\"pulls every loose gem to you\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s\""
            ]
           }
          ],
@@ -39153,7 +41977,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the gas crawls for a few seconds\""
+            "\"the gas crawls for a few seconds\n\" + \"lasts \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s\""
            ]
           }
          ],
@@ -39364,7 +42188,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a helper gun shoots the pieces in your way\""
+            "\"a helper gun shoots the pieces in your way\n\" + \"lasts \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s\""
            ]
           }
          ],
@@ -39543,7 +42367,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough covers more of the tower (up to half): \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
+            "\"the plough covers more of the tower (up to half)\n\" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -39690,7 +42514,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough stays out longer: \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration) + 1])) + \" s\""
+            "\"the plough stays out longer\n\" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -39837,7 +42661,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"crushes tougher pieces faster: \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage)])) + \"/s > \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage) + 1])) + \"/s\""
+            "\"crushes tougher pieces faster\n\" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage)])) + \"/s > \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage) + 1])) + \"/s\""
            ]
           }
          ],
@@ -39984,7 +42808,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -40131,7 +42955,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"rockets per salvo: \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])) + \" > \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets) + 1])) + \"\""
+            "\"rockets per salvo\n\" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])) + \" > \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets) + 1])) + \"\""
            ]
           }
          ],
@@ -40278,7 +43102,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"rocket blast radius: \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast) + 1])) + \" px\""
+            "\"rocket blast radius\n\" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast) + 1])) + \" px\""
            ]
           }
          ],
@@ -40425,7 +43249,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -40572,7 +43396,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the beam lasts longer: \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration) + 1])) + \" s\""
+            "\"the beam lasts longer\n\" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -40719,7 +43543,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the beam cuts a wider path: \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth)])) + \" px > \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth) + 1])) + \" px\""
+            "\"the beam cuts a wider path\n\" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth)])) + \" px > \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth) + 1])) + \" px\""
            ]
           }
          ],
@@ -40866,7 +43690,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -41013,7 +43837,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"overdrive lasts longer: \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration) + 1])) + \" s\""
+            "\"overdrive lasts longer\n\" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -41160,7 +43984,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -41307,7 +44131,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
+            "\"pushes the gas further back\n\" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
            ]
           }
          ],
@@ -41454,7 +44278,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -41601,7 +44425,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shockwave radius: \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius)])) + \" px > \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius) + 1])) + \" px\""
+            "\"shockwave radius\n\" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius)])) + \" px > \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius) + 1])) + \" px\""
            ]
           }
          ],
@@ -41748,7 +44572,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -41895,7 +44719,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shells per barrage: \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])) + \" > \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells) + 1])) + \"\""
+            "\"shells per barrage\n\" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])) + \" > \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells) + 1])) + \"\""
            ]
           }
          ],
@@ -42042,7 +44866,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shell blast radius: \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast) + 1])) + \" px\""
+            "\"shell blast radius\n\" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast) + 1])) + \" px\""
            ]
           }
          ],
@@ -42189,7 +45013,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -42336,7 +45160,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"cuts a taller tunnel: \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])) + \" px > \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize) + 1])) + \" px\""
+            "\"cuts a taller tunnel\n\" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])) + \" px > \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -42483,7 +45307,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the blade rolls further: \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange)])) + \" m > \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange) + 1])) + \" m\""
+            "\"the blade rolls further\n\" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange)])) + \" m > \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange) + 1])) + \" m\""
            ]
           }
          ],
@@ -42630,7 +45454,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -42777,7 +45601,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drill runs longer: \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration) + 1])) + \" s\""
+            "\"the drill runs longer\n\" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -42924,7 +45748,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"bores tougher pieces faster: \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower)])) + \"/s > \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower) + 1])) + \"/s\""
+            "\"bores tougher pieces faster\n\" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower)])) + \"/s > \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower) + 1])) + \"/s\""
            ]
           }
          ],
@@ -43071,7 +45895,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -43218,7 +46042,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pulls gems from further away: \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius)])) + \" m > \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius) + 1])) + \" m\""
+            "\"pulls gems from further away\n\" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius)])) + \" m > \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius) + 1])) + \" m\""
            ]
           }
          ],
@@ -43365,7 +46189,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -43512,7 +46336,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"time stays slow longer: \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration) + 1])) + \" s\""
+            "\"time stays slow longer\n\" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -43659,7 +46483,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"gas speed while slowed: \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower)])) + \"% > \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower) + 1])) + \"%\""
+            "\"gas speed while slowed\n\" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower)])) + \"% > \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower) + 1])) + \"%\""
            ]
           }
          ],
@@ -43806,7 +46630,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -43953,7 +46777,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drone stays longer: \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration) + 1])) + \" s\""
+            "\"the drone stays longer\n\" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -44100,7 +46924,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drone shoots faster: \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate)])) + \"/s > \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate) + 1])) + \"/s\""
+            "\"the drone shoots faster\n\" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate)])) + \"/s > \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate) + 1])) + \"/s\""
            ]
           }
          ],
@@ -44247,7 +47071,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -44514,7 +47338,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"more damage per shot: \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage)])) + \" > \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage) + 1])) + \"\""
+            "\"more damage per shot\n\" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage)])) + \" > \" + ToString(GlobalVariable(Upgrades.Damage.Values[Variable(Lv_Damage) + 1])) + \"\""
            ]
           }
          ],
@@ -44661,7 +47485,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"more shots per second: \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate)])) + \" shots/s > \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate) + 1])) + \" shots/s\""
+            "\"more shots per second\n\" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate)])) + \" shots/s > \" + ToString(GlobalVariable(Upgrades.FireRate.Values[Variable(Lv_FireRate) + 1])) + \" shots/s\""
            ]
           }
          ],
@@ -44808,7 +47632,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"less bullet spread: \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy)])) + \" deg > \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy) + 1])) + \" deg\""
+            "\"less bullet spread\n\" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy)])) + \" deg > \" + ToString(GlobalVariable(Upgrades.Accuracy.Values[Variable(Lv_Accuracy) + 1])) + \" deg\""
            ]
           }
          ],
@@ -44955,7 +47779,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"drive faster: \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed)])) + \" px/s > \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed) + 1])) + \" px/s\""
+            "\"drive faster\n\" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed)])) + \" px/s > \" + ToString(GlobalVariable(Upgrades.TrackSpeed.Values[Variable(Lv_TrackSpeed) + 1])) + \" px/s\""
            ]
           }
          ],
@@ -45102,11 +47926,43 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pull gems from further away: \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
+            "\"pull gems from further away\n\" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
            ]
           }
          ],
-         "events": []
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(Lv_PickupRadius) + 1",
+              "=",
+              "GlobalVariable(Tuning.MagnetRipLevel)"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+             },
+             "parameters": [
+              "PerkDesc",
+              "Text",
+              "=",
+              "\"NOW RIPS GEMS OUT OF BUILDINGS!\n\" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])) + \" px > \" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius) + 1])) + \" px\""
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
         },
         {
          "type": "BuiltinCommonInstructions::Standard",
@@ -45281,7 +48137,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"plough crushes low pieces as you drive\""
+            "\"plough crushes low pieces as you drive\n\" + \"lasts \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s\""
            ]
           }
          ],
@@ -45492,7 +48348,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a salvo of exploding rockets\""
+            "\"a salvo of exploding rockets\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s\""
            ]
           }
          ],
@@ -45703,7 +48559,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a beam that cuts through anything\""
+            "\"a beam that cuts through anything\n\" + \"lasts \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s\""
            ]
           }
          ],
@@ -45914,7 +48770,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"double fire rate, +1 damage for a while\""
+            "\"double fire rate, +1 damage for a while\n\" + \"lasts \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s\""
            ]
           }
          ],
@@ -46125,7 +48981,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shove the gas cloud back\""
+            "\"shove the gas cloud back\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s\""
            ]
           }
          ],
@@ -46336,7 +49192,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"blast everything just ahead of you\""
+            "\"blast everything just ahead of you\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s\""
            ]
           }
          ],
@@ -46547,7 +49403,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shells arc over and smash the top floors\""
+            "\"shells arc over and smash the top floors\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s\""
            ]
           }
          ],
@@ -46758,7 +49614,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a blade rolls ahead cutting a low tunnel\""
+            "\"a blade rolls ahead cutting a low tunnel\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s\""
            ]
           }
          ],
@@ -46969,7 +49825,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"bores through at full height, but slower\""
+            "\"bores through at full height, but slower\n\" + \"lasts \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s\""
            ]
           }
          ],
@@ -47180,7 +50036,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pulls every loose gem to you\""
+            "\"pulls every loose gem to you\n\" + \"recharges in \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s\""
            ]
           }
          ],
@@ -47391,7 +50247,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the gas crawls for a few seconds\""
+            "\"the gas crawls for a few seconds\n\" + \"lasts \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s\""
            ]
           }
          ],
@@ -47602,7 +50458,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"a helper gun shoots the pieces in your way\""
+            "\"a helper gun shoots the pieces in your way\n\" + \"lasts \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s, recharges in \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s\""
            ]
           }
          ],
@@ -47781,7 +50637,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough covers more of the tower (up to half): \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
+            "\"the plough covers more of the tower (up to half)\n\" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize)])) + \" px > \" + ToString(GlobalVariable(Mods.RamSize.Values[Variable(ModLv_RamSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -47928,7 +50784,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the plough stays out longer: \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration) + 1])) + \" s\""
+            "\"the plough stays out longer\n\" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.RamDuration.Values[Variable(ModLv_RamDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -48075,7 +50931,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"crushes tougher pieces faster: \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage)])) + \"/s > \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage) + 1])) + \"/s\""
+            "\"crushes tougher pieces faster\n\" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage)])) + \"/s > \" + ToString(GlobalVariable(Mods.RamDamage.Values[Variable(ModLv_RamDamage) + 1])) + \"/s\""
            ]
           }
          ],
@@ -48222,7 +51078,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.RamRecharge.Values[Variable(ModLv_RamRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -48369,7 +51225,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"rockets per salvo: \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])) + \" > \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets) + 1])) + \"\""
+            "\"rockets per salvo\n\" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets)])) + \" > \" + ToString(GlobalVariable(Mods.SalvoRockets.Values[Variable(ModLv_SalvoRockets) + 1])) + \"\""
            ]
           }
          ],
@@ -48516,7 +51372,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"rocket blast radius: \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast) + 1])) + \" px\""
+            "\"rocket blast radius\n\" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.SalvoBlast.Values[Variable(ModLv_SalvoBlast) + 1])) + \" px\""
            ]
           }
          ],
@@ -48663,7 +51519,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SalvoRecharge.Values[Variable(ModLv_SalvoRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -48810,7 +51666,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the beam lasts longer: \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration) + 1])) + \" s\""
+            "\"the beam lasts longer\n\" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserDuration.Values[Variable(ModLv_LaserDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -48957,7 +51813,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the beam cuts a wider path: \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth)])) + \" px > \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth) + 1])) + \" px\""
+            "\"the beam cuts a wider path\n\" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth)])) + \" px > \" + ToString(GlobalVariable(Mods.LaserWidth.Values[Variable(ModLv_LaserWidth) + 1])) + \" px\""
            ]
           }
          ],
@@ -49104,7 +51960,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.LaserRecharge.Values[Variable(ModLv_LaserRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -49251,7 +52107,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"overdrive lasts longer: \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration) + 1])) + \" s\""
+            "\"overdrive lasts longer\n\" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveDuration.Values[Variable(ModLv_OverdriveDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -49398,7 +52254,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.OverdriveRecharge.Values[Variable(ModLv_OverdriveRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -49545,7 +52401,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pushes the gas further back: \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
+            "\"pushes the gas further back\n\" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush)])) + \" m > \" + ToString(GlobalVariable(Mods.BlowerPush.Values[Variable(ModLv_BlowerPush) + 1])) + \" m\""
            ]
           }
          ],
@@ -49692,7 +52548,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.BlowerRecharge.Values[Variable(ModLv_BlowerRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -49839,7 +52695,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shockwave radius: \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius)])) + \" px > \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius) + 1])) + \" px\""
+            "\"shockwave radius\n\" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius)])) + \" px > \" + ToString(GlobalVariable(Mods.ShockRadius.Values[Variable(ModLv_ShockRadius) + 1])) + \" px\""
            ]
           }
          ],
@@ -49986,7 +52842,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.ShockRecharge.Values[Variable(ModLv_ShockRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -50133,7 +52989,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shells per barrage: \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])) + \" > \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells) + 1])) + \"\""
+            "\"shells per barrage\n\" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells)])) + \" > \" + ToString(GlobalVariable(Mods.MortarShells.Values[Variable(ModLv_MortarShells) + 1])) + \"\""
            ]
           }
          ],
@@ -50280,7 +53136,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"shell blast radius: \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast) + 1])) + \" px\""
+            "\"shell blast radius\n\" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast)])) + \" px > \" + ToString(GlobalVariable(Mods.MortarBlast.Values[Variable(ModLv_MortarBlast) + 1])) + \" px\""
            ]
           }
          ],
@@ -50427,7 +53283,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MortarRecharge.Values[Variable(ModLv_MortarRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -50574,7 +53430,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"cuts a taller tunnel: \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])) + \" px > \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize) + 1])) + \" px\""
+            "\"cuts a taller tunnel\n\" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize)])) + \" px > \" + ToString(GlobalVariable(Mods.SawSize.Values[Variable(ModLv_SawSize) + 1])) + \" px\""
            ]
           }
          ],
@@ -50721,7 +53577,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the blade rolls further: \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange)])) + \" m > \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange) + 1])) + \" m\""
+            "\"the blade rolls further\n\" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange)])) + \" m > \" + ToString(GlobalVariable(Mods.SawRange.Values[Variable(ModLv_SawRange) + 1])) + \" m\""
            ]
           }
          ],
@@ -50868,7 +53724,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SawRecharge.Values[Variable(ModLv_SawRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -51015,7 +53871,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drill runs longer: \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration) + 1])) + \" s\""
+            "\"the drill runs longer\n\" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillDuration.Values[Variable(ModLv_DrillDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -51162,7 +54018,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"bores tougher pieces faster: \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower)])) + \"/s > \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower) + 1])) + \"/s\""
+            "\"bores tougher pieces faster\n\" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower)])) + \"/s > \" + ToString(GlobalVariable(Mods.DrillPower.Values[Variable(ModLv_DrillPower) + 1])) + \"/s\""
            ]
           }
          ],
@@ -51309,7 +54165,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DrillRecharge.Values[Variable(ModLv_DrillRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -51456,7 +54312,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"pulls gems from further away: \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius)])) + \" m > \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius) + 1])) + \" m\""
+            "\"pulls gems from further away\n\" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius)])) + \" m > \" + ToString(GlobalVariable(Mods.MagnetRadius.Values[Variable(ModLv_MagnetRadius) + 1])) + \" m\""
            ]
           }
          ],
@@ -51603,7 +54459,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.MagnetRecharge.Values[Variable(ModLv_MagnetRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -51750,7 +54606,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"time stays slow longer: \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration) + 1])) + \" s\""
+            "\"time stays slow longer\n\" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowDuration.Values[Variable(ModLv_SlowDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -51897,7 +54753,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"gas speed while slowed: \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower)])) + \"% > \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower) + 1])) + \"%\""
+            "\"gas speed while slowed\n\" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower)])) + \"% > \" + ToString(GlobalVariable(Mods.SlowPower.Values[Variable(ModLv_SlowPower) + 1])) + \"%\""
            ]
           }
          ],
@@ -52044,7 +54900,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.SlowRecharge.Values[Variable(ModLv_SlowRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -52191,7 +55047,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drone stays longer: \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration) + 1])) + \" s\""
+            "\"the drone stays longer\n\" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneDuration.Values[Variable(ModLv_DroneDuration) + 1])) + \" s\""
            ]
           }
          ],
@@ -52338,7 +55194,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"the drone shoots faster: \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate)])) + \"/s > \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate) + 1])) + \"/s\""
+            "\"the drone shoots faster\n\" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate)])) + \"/s > \" + ToString(GlobalVariable(Mods.DroneRate.Values[Variable(ModLv_DroneRate) + 1])) + \"/s\""
            ]
           }
          ],
@@ -52485,7 +55341,7 @@
             "PerkDesc",
             "Text",
             "=",
-            "\"ready again sooner: \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge) + 1])) + \" s\""
+            "\"ready again sooner\n\" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge)])) + \" s > \" + ToString(GlobalVariable(Mods.DroneRecharge.Values[Variable(ModLv_DroneRecharge) + 1])) + \" s\""
            ]
           }
          ],
@@ -52666,6 +55522,17 @@
           "LevelTime",
           ">",
           "0.4"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
          ]
         }
        ],
@@ -58554,6 +61421,17 @@
           "LevelTime",
           ">",
           "0.4"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
          ]
         }
        ],
@@ -68715,6 +71593,17 @@
         {
          "type": {
           "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
           "value": "BuiltinCommonInstructions::CompareNumbers"
          },
          "parameters": [
@@ -69195,6 +72084,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -69973,6 +72873,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Ram_Cool",
           "<=",
           "0"
@@ -70069,6 +72980,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -70220,6 +73142,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Ram_Cool",
           "<=",
           "0"
@@ -70316,6 +73249,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -70467,6 +73411,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Ram_Cool",
           "<=",
           "0"
@@ -70563,6 +73518,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -70726,6 +73692,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Salvo_Cool",
           "<=",
           "0"
@@ -70844,6 +73821,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -71007,6 +73995,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -71145,6 +74144,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Salvo_Cool",
           "<=",
           "0"
@@ -71308,6 +74318,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Salvo_Cool",
           "<=",
           "0"
@@ -71426,6 +74447,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -71611,6 +74643,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Laser_Cool",
           "<=",
           "0"
@@ -71707,6 +74750,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -71858,6 +74912,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Laser_Cool",
           "<=",
           "0"
@@ -71954,6 +75019,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -72105,6 +75181,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Laser_Cool",
           "<=",
           "0"
@@ -72201,6 +75288,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -72364,6 +75462,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Overdrive_Cool",
           "<=",
           "0"
@@ -72460,6 +75569,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -72611,6 +75731,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Overdrive_Cool",
           "<=",
           "0"
@@ -72707,6 +75838,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -72858,6 +76000,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Overdrive_Cool",
           "<=",
           "0"
@@ -72954,6 +76107,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -73117,6 +76281,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Blower_Cool",
           "<=",
           "0"
@@ -73235,6 +76410,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -73408,6 +76594,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Blower_Cool",
           "<=",
           "0"
@@ -73526,6 +76723,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -73699,6 +76907,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Blower_Cool",
           "<=",
           "0"
@@ -73817,6 +77036,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -74002,6 +77232,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Shock_Cool",
           "<=",
           "0"
@@ -74109,6 +77350,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -74271,6 +77523,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Shock_Cool",
           "<=",
           "0"
@@ -74378,6 +77641,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -74540,6 +77814,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Shock_Cool",
           "<=",
           "0"
@@ -74647,6 +77932,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -74821,6 +78117,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Mortar_Cool",
           "<=",
           "0"
@@ -74961,6 +78268,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -75156,6 +78474,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Mortar_Cool",
           "<=",
           "0"
@@ -75296,6 +78625,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -75491,6 +78831,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Mortar_Cool",
           "<=",
           "0"
@@ -75631,6 +78982,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -75838,6 +79200,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Saw_Cool",
           "<=",
           "0"
@@ -75945,6 +79318,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -76107,6 +79491,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Saw_Cool",
           "<=",
           "0"
@@ -76214,6 +79609,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -76376,6 +79782,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Saw_Cool",
           "<=",
           "0"
@@ -76483,6 +79900,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -76657,6 +80085,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Drill_Cool",
           "<=",
           "0"
@@ -76753,6 +80192,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -76904,6 +80354,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Drill_Cool",
           "<=",
           "0"
@@ -77000,6 +80461,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -77151,6 +80623,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Drill_Cool",
           "<=",
           "0"
@@ -77247,6 +80730,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -77410,6 +80904,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Magnet_Cool",
           "<=",
           "0"
@@ -77528,6 +81033,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -77701,6 +81217,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Magnet_Cool",
           "<=",
           "0"
@@ -77819,6 +81346,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -77992,6 +81530,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Magnet_Cool",
           "<=",
           "0"
@@ -78110,6 +81659,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -78295,6 +81855,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Slow_Cool",
           "<=",
           "0"
@@ -78391,6 +81962,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -78542,6 +82124,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Slow_Cool",
           "<=",
           "0"
@@ -78638,6 +82231,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -78789,6 +82393,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Slow_Cool",
           "<=",
           "0"
@@ -78885,6 +82500,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -79048,6 +82674,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Drone_Cool",
           "<=",
           "0"
@@ -79155,6 +82792,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -79317,6 +82965,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Drone_Cool",
           "<=",
           "0"
@@ -79424,6 +83083,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -79586,6 +83256,17 @@
           "value": "NumberVariable"
          },
          "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
           "Drone_Cool",
           "<=",
           "0"
@@ -79693,6 +83374,17 @@
          },
          "parameters": [
           "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
           "=",
           "0"
          ]
@@ -92683,6 +96375,324 @@
        "events": []
       }
      ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "GEM MAGNET rips gems out of buildings (from level Tuning.MagnetRipLevel)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Lv_PickupRadius)",
+          ">=",
+          "GlobalVariable(Tuning.MagnetRipLevel)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Dt",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::ForEach",
+         "object": "GemMark",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "sqrt(pow(GemMark.X() + 4 - Tower.X(), 2) + pow(GemMark.Y() + 4 - Tower.Y() + 48, 2))",
+            "<",
+            "Variable(PickupRadius)"
+           ]
+          }
+         ],
+         "actions": [],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "LinkedObjects::PickObjectsLinkedTo"
+             },
+             "parameters": [
+              "",
+              "Cell",
+              "GemMark",
+              ""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Gem",
+              ">",
+              "0"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Create"
+             },
+             "parameters": [
+              "",
+              "Gem",
+              "GemMark.X()",
+              "GemMark.Y()",
+              "\"\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Gem",
+              "Type",
+              "=",
+              "Cell.Variable(Gem)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Gem",
+              "VX",
+              "=",
+              "RandomFloatInRange(-90, -30)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Gem",
+              "VY",
+              "=",
+              "RandomFloatInRange(-220, -140)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetZOrder"
+             },
+             "parameters": [
+              "Gem",
+              "=",
+              "27"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+             },
+             "parameters": [
+              "Gem",
+              "Animation",
+              "=",
+              "Gem.Variable(Type) - 1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Gem",
+              "=",
+              "0"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "GemsReleased",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "GemsRipped",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "Delete"
+             },
+             "parameters": [
+              "GemMark",
+              ""
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberObjectVariable"
+               },
+               "parameters": [
+                "Gem",
+                "Type",
+                "=",
+                "1"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Gem",
+                "Value",
+                "=",
+                "GlobalVariable(Gems.Common.Value)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberObjectVariable"
+               },
+               "parameters": [
+                "Gem",
+                "Type",
+                "=",
+                "2"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Gem",
+                "Value",
+                "=",
+                "GlobalVariable(Gems.Rare.Value)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberObjectVariable"
+               },
+               "parameters": [
+                "Gem",
+                "Type",
+                "=",
+                "3"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Gem",
+                "Value",
+                "=",
+                "GlobalVariable(Gems.Legendary.Value)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -95437,6 +99447,19 @@
           "OffsetButton.X() + (OffsetButton.Width() - OffsetText.Width()) / 2",
           "=",
           "OffsetButton.Y() + (OffsetButton.Height() - OffsetText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "InfoButtonText",
+          "=",
+          "InfoButton.X() + (InfoButton.Width() - InfoButtonText.Width()) / 2",
+          "=",
+          "InfoButton.Y() + (InfoButton.Height() - InfoButtonText.Height()) / 2 - 2"
          ]
         },
         {

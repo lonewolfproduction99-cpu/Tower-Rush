@@ -570,7 +570,7 @@ def run_manager():
             comment("Then it waits on screen (State Ready, nothing moves) until the first press in the play area: "
                     "the player sees the road, the Bridge's loading screen has gone, and that press starts firing."),
             ev([iss("State", q("Boot")), isv("SaveLoaded", "=", "1")], [sets("State", q("Ready"))]),
-            ev([iss("State", q("Ready")), C("HasAnyTouchOrMouseStarted"), cmp('CursorY("UI", 0)', ">", "96"),
+            ev([iss("State", q("Ready")), isv("InfoOpen", "=", "0"), C("HasAnyTouchOrMouseStarted"), cmp('CursorY("UI", 0)', ">", "96"),
                 cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [sets("State", q("Run"))]),
         ]),
         group("Frame time", [
@@ -579,6 +579,8 @@ def run_manager():
             ev([], [setv("Dt", "=", "min(TimeDelta(), %s)" % tune("MaxFrameTime"))]),
             comment("A level-up choice pauses the run: nothing moves while Paused (LevelSystem) is 1."),
             ev([isv("Paused", "=", "1")], [setv("Dt", "=", "0")]),
+            comment("The INFO panel (InfoSystem) pauses the run too."),
+            ev([isv("InfoOpen", ">", "0")], [setv("Dt", "=", "0")]),
             comment("Nothing moves while booting or while the platform pauses the game (an ad, a hidden tab)."),
             ev([iss("State", q("Boot"))], [setv("Dt", "=", "0")]),
             ev([iss("State", q("Down"))], [setv("Dt", "=", "0")]),
@@ -844,6 +846,14 @@ def perk_level_var(pk):
     return {"passive": "Lv_", "active": "PowerLv_", "mod": "ModLv_"}[pk["Kind"]] + pk["Key"]
 
 
+def active_card_desc(k, desc):
+    """A new active's card: what it does, then how long it lasts and how often it recharges."""
+    has_dur = k + "Duration" in MODS or float(DATA["PowerUps"][k].get("Duration", 0)) > 0
+    tail = ('"lasts " + ToString(%s) + " s, recharges in " + ToString(%s) + " s"' % (duration(k), eff_cooldown(k)) if has_dur
+            else '"recharges in " + ToString(%s) + " s"' % eff_cooldown(k))
+    return '"%s\n" + %s' % (desc, tail)
+
+
 def level_system():
     n = len(PERKS)
     slots = int(T.get("ActiveSlots", 3))
@@ -869,7 +879,7 @@ def level_system():
                 table = "Upgrades" if pk["Kind"] == "passive" else "Mods"
                 u = DATA[table][pk["Key"]]
                 val = lambda idx, table=table: "ToString(GlobalVariable(%s.%s.Values[%s]))" % (table, pk["Key"], idx)
-                desc = '"%s: " + %s + "%s > " + %s + "%s"' % (pk["Desc"], val(lv), u["Unit"], val(lv + " + 1"), u["Unit"])
+                desc = '"%s\n" + %s + "%s > " + %s + "%s"' % (pk["Desc"], val(lv), u["Unit"], val(lv + " + 1"), u["Unit"])
                 name = '"%s   LV " + ToString(%s + 1)' % (pk["Name"], lv)
             else:
                 desc = q(pk["Desc"])
@@ -879,9 +889,13 @@ def level_system():
                 if pk["Kind"] == "active" else []
             texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkName", "Row", "=", str(c))],
                             [A("Show", "PerkName"), set_text("PerkName", name)], owned_name))
-            adesc = desc if pk["Kind"] in ("passive", "mod") else q(pk["Desc"])
+            adesc = desc if pk["Kind"] in ("passive", "mod") else active_card_desc(pk["Key"], pk["Desc"])
             owned_desc = [ev([isv(perk_level_var(pk), ">=", "1")], [set_text("PerkDesc", q("recharges faster"))])] \
                 if pk["Kind"] == "active" else []
+            if pk["Key"] == "PickupRadius":  # the level that starts ripping gems out of buildings says so
+                owned_desc = [ev([cmp(lv + " + 1", "=", tune("MagnetRipLevel"))], [set_text("PerkDesc",
+                    '"NOW RIPS GEMS OUT OF BUILDINGS!\n" + ToString(GlobalVariable(Upgrades.PickupRadius.Values[%s])) + " px > " + '
+                    'ToString(GlobalVariable(Upgrades.PickupRadius.Values[%s + 1])) + " px"' % (lv, lv))])]
             texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkDesc", "Row", "=", str(c))],
                             [A("Show", "PerkDesc"), set_text("PerkDesc", adesc)], owned_desc))
             texts.append(ev([isv("Card%d" % c, "=", str(i)), isov("PerkCard", "Row", "=", str(c))], [A("Show", "PerkCard")]))
@@ -960,7 +974,7 @@ def level_system():
                [A("Show", "RerollButton"), A("Show", "RerollText"), set_text("RerollText", '"REROLL (" + ToString(Variable(RerollsLeft)) + ")"')]),
             ev([isv("RerollsLeft", "<=", "0")], [A("Hide", "RerollButton"), A("Hide", "RerollText")]),
             ev([isv("Paused", "=", "0")], [A("Hide", "RerollButton"), A("Hide", "RerollText")]),
-            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("RerollsLeft", ">", "0"), isv("LevelTime", ">", "0.4"),
+            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("RerollsLeft", ">", "0"), isv("LevelTime", ">", "0.4"), isv("InfoOpen", "=", "0"),
                 C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RerollButton")],
                [setv("RerollsLeft", "-", "1"), setv("Rerolls", "+", "1"), setv("Card0", "=", "-1"), setv("Card1", "=", "-1"),
                 setv("Card2", "=", "-1"), setv("RollCards", "=", "1"), setv("LevelTime", "=", "0")]),
@@ -972,14 +986,14 @@ def level_system():
             ev([isv("Paused", "=", "1"), isv("SwapPending", ">", "0")], [A("Hide", "LevelUI"), A("Show", "SwapUI")]),
         ]),
         group("Choosing a card (tap, or keys 1-3)", [
-            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("LevelTime", ">", "0.4")], [], choose),
+            ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("LevelTime", ">", "0.4"), isv("InfoOpen", "=", "0")], [], choose),
             ev([isv("Applied", "=", "0"), isv("Chosen", ">=", "0")], [], apply_ev + [
                 ev([isv("Applied", "=", "1"), isv("SwapPending", "=", "0")], [setv("Paused", "=", "0")]),
                 ev([], [setv("Chosen", "=", "-1")]),
             ]),
         ]),
         group("Swapping an active (all slots full)", [
-            ev([isv("Paused", "=", "1"), isv("SwapPending", ">", "0"), isv("LevelTime", ">", "0.4")], [], swap + [
+            ev([isv("Paused", "=", "1"), isv("SwapPending", ">", "0"), isv("LevelTime", ">", "0.4"), isv("InfoOpen", "=", "0")], [], swap + [
                 ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SkipButton")],
                    [setv("SwapPending", "=", "0"), setv("Paused", "=", "0")]),
             ]),
@@ -1058,7 +1072,7 @@ def power_ups():
             start += [setv("MagnetPulses", "+", "1"), setv("Magnet_Fire", "=", "1")]
         if k == "Drone":
             start += [setv("Drone_Timer", "=", "0")]
-        ready = [iss("State", q("Run")), isv("Paused", "=", "0"), isv(k + "_Cool", "<=", "0")]
+        ready = [iss("State", q("Run")), isv("Paused", "=", "0"), isv("InfoOpen", "=", "0"), isv(k + "_Cool", "<=", "0")]
         acts = []
         for j in range(1, slots + 1):
             acts += [
@@ -1400,7 +1414,7 @@ def turret_controller():
             ev([], [setv("PivotX", "=", pivot_x), setv("PivotY", "=", pivot_y)]),
             comment("AimHeld: a press that STARTED in the play area keeps aiming and firing wherever the finger "
                     "goes (into the button strip or the top bar) until it is lifted, so low shots work."),
-            ev([C("HasAnyTouchOrMouseStarted"), cmp('CursorY("UI", 0)', ">", "96"),
+            ev([C("HasAnyTouchOrMouseStarted"), isv("InfoOpen", "=", "0"), cmp('CursorY("UI", 0)', ">", "96"),
                 cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [setv("AimHeld", "=", "1")]),
             ev([C("MouseButtonFromTextPressed", q("Left"), inv=True)], [setv("AimHeld", "=", "0")]),
             comment("Otherwise taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."),
@@ -1432,7 +1446,7 @@ def turret_controller():
         group("Fire", [
             ev([], [setv("Firing", "=", "0"), setv("FireCooldown", "-", DT)]),
             ev([iss("State", q("Run")), isv("HasAimed", "=", "1"), isv("AimHeld", "=", "1"),
-                isv("Laser_Time", "<=", "0"), isv("Paused", "=", "0")], [setv("Firing", "=", "1")]),
+                isv("Laser_Time", "<=", "0"), isv("Paused", "=", "0"), isv("InfoOpen", "=", "0")], [setv("Firing", "=", "1")]),
             ev([isv("Firing", "=", "0"), isv("FireCooldown", "<", "0")], [setv("FireCooldown", "=", "0")]),
             ev([isv("Firing", "=", "1"), isv("FireCooldown", "<=", "0")], [
                 setv("FireCooldown", "+", "1 / %s" % V("FireRate")),
@@ -1872,7 +1886,8 @@ def camera_and_hud():
                     for b, t in (("RestartButton", "RestartText"), ("CreditsButton", "CreditsTitle"), ("ShopButton", "ShopButtonText"),
                                  ("LeaderButton", "LeaderTitle"), ("DoubleButton", "DoubleText"), ("ReviveButton", "ReviveText"),
                                  ("GiveUpButton", "GiveUpText"), ("ShopCloseButton", "ShopCloseText"), ("RerollButton", "RerollText"),
-                                 ("SoundButton", "SoundText"), ("OffsetButton", "OffsetText"))]
+                                 ("SoundButton", "SoundText"), ("OffsetButton", "OffsetText"),
+                                 ("InfoButton", "InfoButtonText"))]
                 + [set_xy(t, "270 - %s.Width() / 2" % t, "%s.Y()" % t) for t in ("GameOverTitle", "DownTitle")]),
             ev([isv("CloudGap", "<", warn)], [A("TextObject::ChangeColor", "GasText", q("255;80;60"))]),
             ev([isv("CloudGap", ">=", warn)], [A("TextObject::ChangeColor", "GasText", q("200;235;150"))]),
@@ -2070,11 +2085,109 @@ def shop_system():
         ]),
     ]
 
+HOW_TO = {
+    "touch": "Your tower drives right by itself. Touch and hold to fire, drag to aim.",
+    "mouse": "Your tower drives right by itself. Click and hold to fire, move the mouse to aim.",
+}
+
+
+def info_system():
+    """The INFO button (top bar): pauses the run and shows how to play plus everything the player has this run."""
+    rip = tune("MagnetRipLevel")
+    passives = [pk for pk in PERKS if pk["Kind"] == "passive"]
+    add = lambda expr: A("SetStringVariable", "InfoLines", "+", expr)
+    build = []
+    for k in POWER_ORDER:
+        pk = next((x for x in PERKS if x["Kind"] == "active" and x["Key"] == k), None)
+        if not pk:
+            continue
+        has_dur = k + "Duration" in MODS or float(DATA["PowerUps"][k].get("Duration", 0)) > 0
+        line = ('"\n%s: %s\n   " + %s' % (pk["Name"], pk["Desc"],
+                ('"Lasts " + ToString(%s) + " s, recharges in " + ToString(%s) + " s"' % (duration(k), eff_cooldown(k))) if has_dur
+                else '"Recharges in " + ToString(%s) + " s"' % eff_cooldown(k)))
+        mods = [ev([isv("ModLv_" + mk, ">=", "1")], [add('"\n   + %s: " + ToString(%s) + "%s"' % (m["Name"], mod(mk), m["Unit"]))])
+                for mk, m in MODS.items() if m.get("For") == k]
+        build.append(ev([isv("PowerLv_" + k, ">=", "1")], [add(line), setv("InfoCount", "+", "1")], mods))
+    build_p = []
+    for pk in passives:
+        u = DATA["Upgrades"][pk["Key"]]; lv = V("Lv_" + pk["Key"])
+        line = '"\n%s  LV " + ToString(%s) + ": %s (" + ToString(GlobalVariable(Upgrades.%s.Values[%s])) + "%s)"' % (
+            pk["Name"], lv, pk["Desc"], pk["Key"], lv, u["Unit"])
+        extra = [ev([cmp(lv, ">=", rip)], [add(q("\n   + rips gems out of buildings"))])] if pk["Key"] == "PickupRadius" else []
+        build_p.append(ev([cmp(lv, ">=", "1")], [add(line), setv("InfoCountP", "+", "1")], extra))
+    howto_rest = ("\nBlast a gap 7 blocks high through each building and stay ahead of the red gas."
+                  "\nBroken blocks give XP. Each level-up offers 3 choices: new powers or upgrades."
+                  "\nCollect gems and spend them in the SHOP after a run.")
+    return [
+        comment("INFO SYSTEM - owns: InfoOpen (0 closed, 2 opened this frame, 1 open, 3 closed this frame), InfoLines, "
+                "InfoCount, InfoCountP and the InfoButton, InfoButtonText, InfoPanel and InfoText objects.\n"
+                "The INFO button in the top bar pauses the run (RunManager sets Dt to 0 while InfoOpen > 0; firing, "
+                "powers and level-up choices wait) and shows how to play, then each power the player has this run "
+                "(what it does, how long it lasts, its recharge and its own upgrades) and each upgrade with its "
+                "level and value. The next tap anywhere closes it."),
+        ev([C("SceneJustBegins")], [setv("InfoOpen", "=", "0"), A("Hide", "InfoUI"),
+                                    A("TextObject::SetWrapping", "InfoText", "yes"),
+                                    A("TextObject::WrappingWidth", "InfoText", "=", "452")]),
+        comment("Last frame's opening/closing tap is done: 2 -> 1 and 3 -> 0 here, at the start of a frame, so the rest of "
+                "the frame that opened or closed the panel still sees it as open (that tap picks no card, fires nothing)."),
+        ev([isv("InfoOpen", "=", "2")], [setv("InfoOpen", "=", "1")]),
+        ev([isv("InfoOpen", "=", "3")], [setv("InfoOpen", "=", "0")]),
+        ev([], [A("Hide", "InfoButton"), A("Hide", "InfoButtonText")]),
+        ev([iss("State", q("Ready"))], [A("Show", "InfoButton"), A("Show", "InfoButtonText")]),
+        ev([iss("State", q("Run"))], [A("Show", "InfoButton"), A("Show", "InfoButtonText")]),
+        ev([isv("InfoOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "InfoButton"),
+            C("Visible", "InfoButton")], [setv("InfoOpen", "=", "2"), setv("InfoOpens", "+", "1"), A("Show", "InfoUI"),
+                                          setv("InfoCount", "=", "0"), setv("InfoCountP", "=", "0")], [
+            ev([isv("TouchDevice", "=", "1")], [sets("InfoLines", q("HOW TO PLAY\n" + HOW_TO["touch"] + howto_rest +
+                                                                   "\nPowers are the buttons at the bottom: tap one when it is charged."))]),
+            ev([isv("TouchDevice", "=", "0")], [sets("InfoLines", q("HOW TO PLAY\n" + HOW_TO["mouse"] + howto_rest +
+                                                                   "\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged."))]),
+            ev([], [add(q("\n\nYOUR POWERS"))]),
+        ] + build + [
+            ev([isv("InfoCount", "=", "0")], [add(q("\nNone yet: level up to choose one."))]),
+            ev([], [add(q("\n\nYOUR UPGRADES"))]),
+        ] + build_p + [
+            ev([isv("InfoCountP", "=", "0")], [add(q("\nNone yet."))]),
+            ev([isv("TouchDevice", "=", "1")], [add(q("\n\nTap anywhere to close."))]),
+            ev([isv("TouchDevice", "=", "0")], [add(q("\n\nClick anywhere to close."))]),
+            ev([], [set_text("InfoText", "VariableString(InfoLines)")]),
+        ]),
+        ev([isv("InfoOpen", ">", "0")], [
+            A("ResizableCapability::ResizableBehavior::SetHeight", "InfoPanel", "Resizable", "=", "InfoText.Height() + 44")]),
+        comment("Opening takes this frame's tap; the next tap anywhere closes it."),
+        ev([isv("InfoOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left"))], [setv("InfoOpen", "=", "3"), A("Hide", "InfoUI")]),
+        comment("A run that ends while it is open (it cannot: nothing moves) or a restart closes it."),
+        ev([iss("State", q("Over"))], [setv("InfoOpen", "=", "0"), A("Hide", "InfoUI")]),
+    ]
+
+
+def magnet_rip():
+    """GEM MAGNET at level Tuning.MagnetRipLevel or more: gems in buildings within the pickup radius are ripped out
+    (their cell stays). Loops over the few GemMark objects, never over every cell."""
+    return [group("GEM MAGNET rips gems out of buildings (from level Tuning.MagnetRipLevel)", [
+        ev([cmp(V("Lv_PickupRadius"), ">=", tune("MagnetRipLevel")), iss("State", q("Run")), isv("Dt", ">", "0")], [], [
+            foreach("GemMark", [cmp("sqrt(pow(GemMark.X() + 4 - Tower.X(), 2) + pow(GemMark.Y() + 4 - Tower.Y() + 48, 2))", "<", V("PickupRadius"))], [], [
+                ev([C("LinkedObjects::PickObjectsLinkedTo", "Cell", "GemMark"), isov("Cell", "Gem", ">", "0")], [
+                    A("Create", "Gem", "GemMark.X()", "GemMark.Y()", q("")),
+                    setov("Gem", "Type", "=", "Cell.Variable(Gem)"),
+                    setov("Gem", "VX", "=", "RandomFloatInRange(-90, -30)"),
+                    setov("Gem", "VY", "=", "RandomFloatInRange(-220, -140)"),
+                    A("SetZOrder", "Gem", "=", "27"),
+                    A("AnimatableCapability::AnimatableBehavior::SetIndex", "Gem", "Animation", "=", "Gem.Variable(Type) - 1"),
+                    setov("Cell", "Gem", "=", "0"),
+                    setv("GemsReleased", "+", "1"), setv("GemsRipped", "+", "1"),
+                    A("Delete", "GemMark"),
+                ], [ev([isov("Gem", "Type", "=", str(i + 1))], [setov("Gem", "Value", "=", "GlobalVariable(Gems.%s.Value)" % n)])
+                    for i, (n, _) in enumerate(GEM_TYPES)]),
+            ]),
+        ]),
+    ])]
+
 
 SYSTEMS = [
-    ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
+    ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("InfoSystem", info_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller),
-    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", obstacle_grid),
+    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
     ("CameraAndHUD", camera_and_hud), ("TutorialSystem", tutorial_system), ("AudioSystem", audio_system),
 ]
@@ -2101,6 +2214,7 @@ SCENE_VARS = {
     "BlockBlinks": 0, "GasPushTotal": 0, "GasPushApplied": 0, "GasPushShown": 0, "Shock_Fire": 0, "Shocks": 0, "Mortar_Left": 0, "Mortar_Timer": 0, "MortarTX": 0, "MortarTY": 0,
     "ShellsFired": 0, "MortarBlasts": 0, "Booms": 0, "Saw_Fire": 0, "SawsThrown": 0, "SawSpeed": 0, "MagnetPulses": 0,
     "MagnetPulsesApplied": 0, "Magnet_Fire": 0, "GemsMagnetised": 0, "Drone_Timer": 0, "DroneShots": 0, "BlowerUses": 0,
+    "InfoOpen": 0, "InfoOpens": 0, "InfoCount": 0, "InfoCountP": 0, "InfoLines": "", "GemsRipped": 0,
     "XP": 0, "Level": 1, "XPNext": 25, "Paused": 0, "LevelTime": 0, "LevelUps": 0, "Card0": -1, "Card1": -1, "Card2": -1,
     "PickR": 0, "PickOk": 0, "PickDone": 0, "Chosen": -1, "Applied": 1, "SwapPending": 0, "Swaps": 0,
     "Slot1": 0, "Slot2": 0, "Slot3": 0, "BrokenHP": 0, "LastBrokenHP": 0,
@@ -2228,7 +2342,7 @@ def nine_slice(name, texture, w, h, mx, my, variables=None, tiled=True):
 
 BUTTON9 = os.path.exists(os.path.join(ROOT, "art", "ui", "button_9slice.png"))
 BUTTON_SIZE = {"SkipButton": (150, 50), "OffsetButton": (150, 50), "RestartButton": (240, 64), "SoundButton": (82, 50),
-               "CreditsButton": (96, 34), "ShopButton": (140, 46), "LeaderButton": (140, 46), "DoubleButton": (240, 50),
+               "CreditsButton": (96, 34), "InfoButton": (76, 50), "ShopButton": (140, 46), "LeaderButton": (140, 46), "DoubleButton": (240, 50),
                "ReviveButton": (320, 64), "GiveUpButton": (200, 50), "ShopCloseButton": (150, 50), "RerollButton": (150, 50)}
 
 
@@ -2305,7 +2419,7 @@ def build_objects():
         ptext("LevelTitle", 30, "40;100;20", "170;255;140", "LEVEL UP!"),
         panel("PerkCard", "panel_row.png", 440, 104, {"Row": 0}),
         dict(ptext("PerkName", 24, "28;22;16", "255;255;255", "PERK"), variables=[var("Row", 0)]),
-        dict(ptext("PerkDesc", 18, "45;85;25", "200;235;150", "what it does"), variables=[var("Row", 0)]),
+        dict(ptext("PerkDesc", 16, "45;85;25", "200;235;150", "what it does"), variables=[var("Row", 0)]),
         text("SwapText", 24, "255;225;150", "All slots full: tap a button below\nto replace it with the new active"),
         button("SkipButton", "button_small.png", *BUTTON_SIZE["SkipButton"]),
         text("SkipText", 22, "255;255;255", "SKIP"),
@@ -2359,6 +2473,10 @@ def build_objects():
         button("RestartButton", "button.png", *BUTTON_SIZE["RestartButton"]),
         text("RestartText", 28, "40;24;8", "RESTART", outline=False),
         button("SoundButton", "button_small.png", *BUTTON_SIZE["SoundButton"]),
+        button("InfoButton", "button_small.png", *BUTTON_SIZE["InfoButton"]),
+        text("InfoButtonText", 17, string="INFO"),
+        panel("InfoPanel", "panel.png", 500, 600),
+        ptext("InfoText", 16, "28;22;16", "255;255;255", "INFO"),
         text("SoundText", 17, string="SOUND"),
         button("CreditsButton", "button_small.png", *BUTTON_SIZE["CreditsButton"]),
         text("CreditsTitle", 16, "40;24;8", "CREDITS", outline=False),
@@ -2445,6 +2563,10 @@ def build_instances():
         inst("RestartButton", 150, 515, 11, "UI", w=240, h=64),
         inst("RestartText", 210, 530, 12, "UI"),
         inst("SoundButton", 284, 14, 5, "UI", w=82, h=50),
+        inst("InfoButton", 200, 14, 5, "UI", w=76, h=50),
+        inst("InfoButtonText", 212, 26, 6, "UI"),
+        inst("InfoPanel", 20, 110, 80, "UI", w=500, h=600),
+        inst("InfoText", 44, 132, 81, "UI"),
         inst("SoundText", 292, 26, 6, "UI"),
         inst("ShopButton", 50, 612, 11, "UI", w=140, h=46),
         inst("ShopButtonText", 90, 622, 12, "UI"),
@@ -2490,7 +2612,7 @@ def level_card_instances():
     for c in range(3):
         y = 330 + c * 120
         for o in (inst("PerkCard", 50, y, 41, "UI", w=440, h=104), inst("PerkName", 70, y + 14, 42, "UI"),
-                  inst("PerkDesc", 70, y + 56, 42, "UI")):
+                  inst("PerkDesc", 70, y + 50, 42, "UI")):
             o["initialVariables"] = [var("Row", c)]
             o["persistentUuid"] = uid("card-%s-%d" % (o["name"], c))
             out.append(o)
@@ -2639,7 +2761,8 @@ def build_project():
                         {"name": "ShopUI", "objects": [{"name": n} for n in ("ShopPanel", "ShopTitle", "ShopNote", "ShopCard", "ShopName", "ShopDesc", "ShopCloseButton", "ShopCloseText")]},
                         {"name": "LeaderUI", "objects": [{"name": n} for n in ("LeaderPanel", "LeaderText")]},
                         {"name": "TopHUD", "objects": [{"name": n} for n in ("DistanceText", "BestText", "GasText", "GemText", "XPBack", "XPFill",
-                                                                             "LevelText", "SoundButton", "SoundText", "OffsetButton", "OffsetText")]},
+                                                                             "LevelText", "SoundButton", "SoundText", "OffsetButton", "OffsetText", "InfoButton", "InfoButtonText")]},
+                        {"name": "InfoUI", "objects": [{"name": n} for n in ("InfoPanel", "InfoText")]},
                         {"name": "BottomHUD", "objects": [{"name": n} for n in ("PowerButton", "PowerShade", "PowerKey")]},
                         {"name": "CreditsUI", "objects": [{"name": n} for n in ("CreditsPanel", "CreditsText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
                         {"name": "SwapUI", "objects": [{"name": n} for n in ("SwapText", "SkipButton", "SkipText")]}],

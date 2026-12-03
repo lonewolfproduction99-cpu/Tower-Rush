@@ -952,6 +952,68 @@ async function levelScenario(browser) {
   }
 }
 
+// INFO panel (pauses, how to play, the player's powers and upgrades), level-up card details, GEM MAGNET ripping gems out.
+async function infoScenario(browser) {
+  const G = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8'));
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900,
+    { GemChance: 1, GemsMin: 3, GemsMax: 3, GemAboveLaneChance: 0, ClusterChance: 0, XPBase: 999999, LevelCap: 99 });
+  const st = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+    const vis = (o) => s.getObjects(o).filter((x) => !x.isHidden()).length;
+    const descs = s.getObjects('PerkDesc').filter((x) => !x.isHidden()).map((x) => ({ row: x.getVariables().get('Row').getAsNumber(), text: x.getText() })).sort((a, b) => a.row - b.row);
+    return { open: v('InfoOpen'), panel: vis('InfoPanel'), btn: vis('InfoButton'), text: s.getObjects('InfoText')[0].getText(),
+      x: s.getObjects('Tower')[0].getX(), shots: v('ShotsFired'), paused: v('Paused'), descs, ripped: v('GemsRipped'), run: v('RunGems'),
+      marks: s.getObjects('GemMark').length, blocked: v('Blocked'), state: s.getVariables().get('State').getAsString(),
+      panelH: s.getObjects('InfoPanel')[0].getHeight(), textH: s.getObjects('InfoText')[0].getHeight() }; });
+  const setv = (vals) => page.evaluate((vals) => { const v = window.__scene.getVariables(); for (const [k, x] of Object.entries(vals)) v.get(k).setNumber(x); }, vals);
+  const tap = async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(80); await page.mouse.up(); await wait(250); };
+  const salvo = Object.keys(G.PowerUps).indexOf('Salvo') + 1;
+  await setv({ Slot1: salvo, PowerLv_Salvo: 1, ModLv_SalvoRockets: 1, Lv_Damage: 2 });
+  await wait(300);
+  const a0 = await st();
+  await tap(238, 39);
+  const a1 = await st();
+  await page.screenshot({ path: path.join(OUT, 'info_1_panel.png') });
+  await page.mouse.move(400, 500); await page.mouse.down(); await wait(700); const a2 = await st(); await page.mouse.up(); await wait(200);
+  const a3 = await st();
+  check('I1', 'INFO (top bar) opens the panel and pauses the run: nothing moves, holding does not fire',
+    a0.btn === 1 && a1.open === 1 && a1.panel === 1 && Math.abs(a2.x - a1.x) < 0.01 && a2.shots === a1.shots && a3.panelH >= a3.textH,
+    `button ${a0.btn}, open ${a1.open}, panel ${a1.panel}; while open: tower moved ${(a2.x - a1.x).toFixed(2)}, shots ${a2.shots - a1.shots}`);
+  check('I2', 'The panel shows how to play, the powers owned (with their upgrades) and the upgrades with levels',
+    /HOW TO PLAY/.test(a1.text) && /Click and hold to fire/.test(a1.text) && /ROCKETS: a salvo of exploding rockets\n   Recharges in 15 s/.test(a1.text) &&
+    /MORE ROCKETS: 8/.test(a1.text) && /GUN DAMAGE  LV 2: .*\(1\.5\)/.test(a1.text) && !/LASER:/.test(a1.text),
+    a1.text.replace(/\n/g, ' | ').slice(0, 400));
+  const b0 = await st(); await wait(400); const b1 = await st();
+  check('I3', 'A tap anywhere closes it and the run goes on', b0.open === 0 && b0.panel === 0 && b1.x !== b0.x && b1.state === 'Run',
+    `open ${b0.open}, tower moved ${(b1.x - b0.x).toFixed(1)} px after closing`);
+  // Level-up cards: every card has a second line with numbers; the magnet card at the rip level says it rips gems out.
+  const magnetIdx = G.Perks.findIndex((p) => p.Key === 'PickupRadius'), laserIdx = G.Perks.findIndex((p) => p.Key === 'Laser');
+  await setv({ Lv_PickupRadius: G.Tuning.MagnetRipLevel - 1 });
+  await page.evaluate(() => { const v = window.__scene.getVariables(); v.get('XP').setNumber(v.get('XPNext').getAsNumber()); });
+  await wait(400);
+  await setv({ Card0: magnetIdx, Card1: laserIdx }); await wait(300);
+  const c1 = await st();
+  await page.screenshot({ path: path.join(OUT, 'info_2_cards.png') });
+  check('I4', 'Level-up cards show the numbers: a new power its recharge, an upgrade its before > after',
+    c1.paused === 1 && c1.descs.length === 3 && c1.descs.every((d) => d.text.split('\n').length === 2) && /recharges in 22 s/.test(c1.descs[1].text),
+    c1.descs.map((d) => '"' + d.text.replace(/\n/g, ' / ') + '"').join(', '));
+  check('I5', 'The GEM MAGNET card for the rip level says it rips gems out of buildings', /^NOW RIPS GEMS OUT OF BUILDINGS!\n140 px > 170 px$/.test(c1.descs[0].text),
+    `"${c1.descs[0].text.replace(/\n/g, ' / ')}"`);
+  await tap(238, 39); const c2 = await st(); await tap(270, 382 + 240); const c3 = await st(); await tap(270, 382 + 240); const c4 = await st();
+  check('I6', 'INFO also opens during a level-up; the tap that closes it does not pick a card', c2.open === 1 && c3.open === 0 && c3.paused === 1 && c4.paused === 0,
+    `open ${c2.open}; after the closing tap: still choosing ${c3.paused === 1}; next tap picks: ${c4.paused === 0}`);
+  // GEM MAGNET ripping: below the rip level gems stay in the buildings; at it they fly out.
+  await setv({ Lv_PickupRadius: 0 });
+  const r0 = await waitFor(page, (s) => s.blocked === 1, 20000);
+  await wait(600); const m0 = await st();
+  await setv({ Lv_PickupRadius: G.Tuning.MagnetRipLevel }); await wait(1500); const m1 = await st();
+  await page.screenshot({ path: path.join(OUT, 'info_3_rip.png') });
+  check('M1', 'GEM MAGNET at the rip level pulls gems out of the buildings (the blocks stay); below it, it does not',
+    m0.ripped === 0 && m0.marks > 0 && m1.ripped > 0 && m1.run > m0.run && m1.marks < m0.marks,
+    `below: ripped ${m0.ripped} (${m0.marks} gems in blocks); at level ${G.Tuning.MagnetRipLevel}: ripped ${m1.ripped}, run gems ${m0.run} -> ${m1.run}`);
+  check('I7', 'No script errors (info)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
 // Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
 async function zoneScenario(browser) {
@@ -1079,6 +1141,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'store') await storeScenario(browser);
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
+    else if (SCENARIO === 'info') await infoScenario(browser);
     else { await aimChecks(browser); await phase1(browser); }
   } catch (e) {
     console.error(e);

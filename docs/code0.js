@@ -43856,7 +43856,7 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(168).getAsNumber() == 1);
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(149).setString("BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through");
+{runtimeScene.getScene().getVariables().getFromIndex(149).setString("BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through");
 }
 }
 
@@ -43871,7 +43871,7 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getScene().getVariables().getFromIndex(168).getAsNumber() == 0);
 }
 if (isConditionTrue_0) {
-{runtimeScene.getScene().getVariables().getFromIndex(149).setString("BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through");
+{runtimeScene.getScene().getVariables().getFromIndex(149).setString("BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through");
 }
 }
 

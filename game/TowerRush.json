@@ -13192,9 +13192,9 @@
       "underlined": false,
       "text": "TIP",
       "font": "",
-      "textAlignment": "left",
+      "textAlignment": "center",
       "verticalTextAlignment": "top",
-      "characterSize": 24,
+      "characterSize": 22,
       "lineHeight": 0,
       "color": "255;240;170"
      }
@@ -96207,7 +96207,7 @@
          "parameters": [
           "Tip",
           "=",
-          "\"BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through\""
+          "\"BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through\""
          ]
         }
        ],
@@ -96237,7 +96237,7 @@
          "parameters": [
           "Tip",
           "=",
-          "\"BLAST A TUNNEL!\nYour tower needs 7 blocks of space to fit through\""
+          "\"BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through\""
          ]
         }
        ],

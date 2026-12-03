@@ -3,7 +3,10 @@ nearest-neighbour, so the pixel art stays sharp), the title, short captions, an 
 and sound effects mixed back in at the times the game played them.
 
     node tools/publish/make_trailer.js docs <dir> 34 30
-    python3 tools/publish/make_trailer.py <dir> [out.mp4]
+    node tools/publish/make_trailer.js docs <vdir> 34 30 360 110
+    python3 tools/publish/make_trailer.py <vdir> [out.mp4] --vertical
+
+--vertical: 1080 x 1920 for TikTok / Shorts / Reels (a 540 x 960 window, the phone view, at 2x).
 
 Music: 'Act of War' by Alexandr Zhelanov (CC BY 3.0), credited on the end card. Effects: Juhani Junkala (CC0).
 """
@@ -60,16 +63,29 @@ def smooth(x):
 
 
 def main():
-    src = sys.argv[1]
-    out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(src, "trailer.mp4")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    vertical = "--vertical" in sys.argv
+    src = args[0]
+    out = args[1] if len(args) > 1 else os.path.join(src, "trailer_vertical.mp4" if vertical else "trailer.mp4")
+    # Window on the 1707 x 960 frame: (x, y) normally and while the level-up cards show; size; output size.
+    if vertical:  # exactly the phone view (x 583..1123 of the frame); record with the gas closer (gas_to 110)
+        normal, cards, size, outsz = (583, 0), (583, 0), (540, 960), (1080, 1920)
+    else:
+        normal, cards, size, outsz = (CROP_X, CROP_Y), (CROP_X, CROP_UP), (960, 540), (1920, 1080)
+    OW, OH = outsz
     frames = sorted(glob.glob(os.path.join(src, "frames", "f*.jpg")))
     events = json.load(open(os.path.join(src, "events.json")))
     sounds = json.load(open(os.path.join(src, "sounds.json")))
     n = len(frames)
     dur = n / FPS
     card = next((e["t"] for e in events if e["e"] == "card"), None)
-    big, mid, small = ImageFont.truetype(FONT_TITLE, 150), ImageFont.truetype(FONT_TITLE, 70), ImageFont.truetype(FONT_TAG, 50)
+    k_ = 0.8 if vertical else 1.0
+    big, mid, small = (ImageFont.truetype(FONT_TITLE, int(150 * k_)), ImageFont.truetype(FONT_TITLE, int(70 * k_)),
+                       ImageFont.truetype(FONT_TAG, int(50 * k_)))
     tiny = ImageFont.truetype(FONT_TAG, 24)
+    cx = OW // 2
+    title_y, tag_y, cap_y = (560, 670, 560) if vertical else (250, 380, 120)
+    end_y = OH // 2
     end_at = dur - 3.6
     tmp = os.path.join(src, "edit")
     os.makedirs(tmp, exist_ok=True)
@@ -80,21 +96,26 @@ def main():
         up = 0.0
         if card is not None:  # pan up to show the level-up cards (the panel opens ~2.2 s before the pick)
             up = smooth((t - (card - 2.6)) / 0.5) * (1 - smooth((t - (card + 0.2)) / 0.5))
-        y = round(CROP_Y - (CROP_Y - CROP_UP) * up)
-        im = Image.open(path).convert("RGB").crop((CROP_X, y, CROP_X + 960, y + 540)).resize((1920, 1080), Image.NEAREST).convert("RGBA")
+        x = round(normal[0] + (cards[0] - normal[0]) * up)
+        y = round(normal[1] + (cards[1] - normal[1]) * up)
+        im = Image.open(path).convert("RGB").crop((x, y, x + size[0], y + size[1])).resize(outsz, Image.NEAREST).convert("RGBA")
         if t < 3.2:  # title over the opening
-            im.alpha_composite(overlay(im.size, [("TOWER RUSH", big, FILL, 12, (960, 250)),
-                                                 ("Blast through. Outrun the gas.", small, WHITE, 6, (960, 380))], ramp(t, -1, 3.2, 0.5)))
+            im.alpha_composite(overlay(im.size, [("TOWER RUSH", big, FILL, 12, (cx, title_y)),
+                                                 ("Blast through. Outrun the gas.", small, WHITE, 6, (cx, tag_y))], ramp(t, -1, 3.2, 0.5)))
         for a, b, s in CAPTIONS:
+            if vertical and s == "OUTRUN THE GAS":  # the narrow phone view rarely shows the gas itself
+                s = "HOW FAR CAN YOU GO?"
             if a <= t <= b:
-                im.alpha_composite(overlay(im.size, [(s, mid, WHITE, 7, (960, 120))], ramp(t, a, b)))
+                im.alpha_composite(overlay(im.size, [(s, mid, WHITE, 7, (cx, cap_y))], ramp(t, a, b)))
         if t >= end_at:  # end card
             k = smooth((t - end_at) / 0.6)
             im.alpha_composite(Image.new("RGBA", im.size, (14, 12, 18, int(200 * k))))
-            im.alpha_composite(overlay(im.size, [("TOWER RUSH", big, FILL, 12, (960, 430)),
-                                                 ("PLAY FREE NOW", mid, WHITE, 7, (960, 590))], k))
+            im.alpha_composite(overlay(im.size, [("TOWER RUSH", big, FILL, 12, (cx, end_y - 80)),
+                                                 ("PLAY FREE NOW", mid, WHITE, 7, (cx, end_y + 80))], k))
             d = ImageDraw.Draw(im)
-            d.text((960, 1030), CREDIT, font=tiny, fill=(220, 220, 220, int(255 * k)), anchor="mm")
+            for j, line in enumerate(CREDIT.split("   ") if vertical else [CREDIT]):
+                d.text((cx, OH - 50 - 34 * (len(CREDIT.split("   ")) - 1 - j if vertical else 0)), line, font=tiny,
+                       fill=(220, 220, 220, int(255 * k)), anchor="mm")
         im.convert("RGB").save(os.path.join(tmp, "e%05d.png" % i), compress_level=1)
     # Audio: the game's own files, at the volumes and times it played them.
     cache = {}

@@ -1,7 +1,8 @@
 // Gameplay trailer frames from the real game, recorded in virtual time: requestAnimationFrame is replaced so each
 // video frame advances the game by exactly 1/FPS s, whatever the (software) renderer's speed. Every sound the game
 // plays is logged with its time, so make_trailer.py can mix the game's own music and effects back in.
-//   node tools/publish/make_trailer.js [docs] [out_dir] [seconds=34] [fps=30]
+//   node tools/publish/make_trailer.js [docs] [out_dir] [seconds=34] [fps=30] [gas_from=470] [gas_to=300]
+// (vertical cut: gas 360 -> 110, so the gas shows in the narrow phone view)
 // The random numbers are seeded and the gas is held behind the tower (see below), so the run is the same each time.
 // Writes out_dir/frames/f00000.jpg ... and out_dir/sounds.json, out_dir/events.json.
 const { chromium } = require('playwright');
@@ -13,6 +14,7 @@ const DOCS = path.resolve(process.argv[2] || 'docs');
 const OUT = path.resolve(process.argv[3] || 'trailer');
 const SECONDS = Number(process.argv[4] || 34);
 const FPS = Number(process.argv[5] || 30);
+const GAS_FROM = Number(process.argv[6] || 470), GAS_TO = Number(process.argv[7] || 300); // gas gap (world px) at the start and end
 // The buildings shown, in order (Tuning.TestFormation is switched to the next one as each is spawned).
 const SHOW = ['gen_z4_house', 'gen_z2_house_01', 'gen_z3_car_01', 'gen_z3_house_02', 'gen_z3_bunker_04', 'gen_z1_house_00', 'gen_z3_house_05', 'gen_z2_house_05'];
 function formationIndex(name) {
@@ -92,7 +94,7 @@ const INIT = `(() => {
       if (!started && sec >= 0.6) { await page.mouse.click(W / 2, 300); started = true; events.push({ t: sec, e: 'start' }); }
       // The gas: held a set distance behind the tower, closing in over the trailer (on screen, never the end of the run).
       if (started && s.state === 'Run') await page.evaluate(([tx, gap]) => window.__scene.getVariables().get('CloudX').setNumber(tx - gap),
-        [s.tx, 470 - 170 * Math.min(1, sec / SECONDS)]);
+        [s.tx, GAS_FROM - (GAS_FROM - GAS_TO) * Math.min(1, sec / SECONDS)]);
       if (started && s.state === 'Run' && !s.paused) {
         if (f % 3 === 0) {
           const [x, y] = s.cell ? toScreen(s, s.cell[0], s.cell[1]) : toScreen(s, s.tx + 260, 740);

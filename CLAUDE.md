@@ -121,3 +121,10 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Level-up cards are two lines (`active_card_desc()`: what it does, then lasts/recharge; passives/mods: desc, then before > after). The GEM MAGNET card for level `Tuning.MagnetRipLevel` says it rips gems out.
 - `magnet_rip()` (appended to ObstacleGrid): with `Lv_PickupRadius >= Tuning.MagnetRipLevel` each GemMark within PickupRadius of the tower centre releases its gem (cell stays, `Cell.Gem` = 0, `GemsRipped`). It loops over GemMark, never over every Cell.
 - Test `info` (8 checks).
+
+## Phones: one tap = one press (Dec 2026)
+
+- `tools/web/touchguard.js` is copied into the export and loaded first by `index.html` (`tools/export.sh` adds the tag; the link build picks it up with the other script tags). It drops mouse events within 800 ms of a touch (a phone's imitation click made GDevelop see one tap twice: SOUND flipped back, INFO opened and closed) and blocks the long-press menu / text selection (contextmenu, `-webkit-touch-callout`, `user-select`, `touch-action`).
+- Test `touch` (5 checks): CDP touch + a real mouse click 120 ms later, a long press, then plain mouse still works.
+- SOUND ignores the tap that closes INFO (`InfoOpen = 0` condition).
+- Store media: `tools/publish/make_covers.js/.py`, `store_screenshots.js`, `make_trailer.js/.py` (virtual time, seeded random, gas held behind the tower; `--vertical` for TikTok). Outputs in `art/store/`.

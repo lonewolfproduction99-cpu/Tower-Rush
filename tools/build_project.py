@@ -1960,7 +1960,8 @@ def audio_system():
         ev([C("SceneJustBegins"), isv("MusicStarted", "=", "1")],
            [A("PlayMusicOnChannel", "music_run.mp3", "0", "yes", "45", "1")]),
         group("Mute (SOUND button in the top bar)", [
-            ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SoundButton")],
+            comment("Not while INFO is open or closing: that tap only closes the panel."),
+            ev([isv("InfoOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SoundButton")],
                [setv("Muted", "=", "1 - Variable(Muted)")]),
             restore("muted", "Muted"),
             ev([isv("Muted", "=", "1")], [set_text("SoundText", q("MUTED"))]),

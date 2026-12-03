@@ -22,6 +22,17 @@ mkdir -p "$ROOT/$OUT"
 cp -r "$WORK/build/." "$ROOT/$OUT/"
 # The Playgama Bridge reads its config next to index.html (written by build_project.py).
 if [ -f "$ROOT/game/playgama-bridge-config.json" ]; then cp "$ROOT/game/playgama-bridge-config.json" "$ROOT/$OUT/"; fi
+# Phones: one tap = one press, no long-press menu (tools/web/touchguard.js), loaded before everything else.
+cp "$ROOT/tools/web/touchguard.js" "$ROOT/$OUT/"
+python3 - "$ROOT/$OUT/index.html" <<'PY'
+import sys
+p = sys.argv[1]; s = open(p).read()
+tag = '<script src="touchguard.js" crossorigin="anonymous"></script>'
+if tag not in s:
+    i = s.index("<!-- Libs and GDJS core files : -->")
+    s = s[:i] + tag + "\n    " + s[i:]
+    open(p, "w").write(s)
+PY
 touch "$ROOT/$OUT/.nojekyll"
 rm -rf "$WORK"
 echo "Exported to $OUT ($(du -sh "$ROOT/$OUT" | cut -f1))"

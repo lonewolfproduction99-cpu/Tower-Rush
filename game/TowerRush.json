@@ -101292,8 +101292,31 @@
      "creationTime": 0,
      "events": [
       {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Not while INFO is open or closing: that tap only closes the panel."
+      },
+      {
        "type": "BuiltinCommonInstructions::Standard",
        "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
         {
          "type": {
           "inverted": false,

@@ -1014,6 +1014,40 @@ async function infoScenario(browser) {
   await ctx.close();
 }
 
+// Phones: one tap = one press (tools/web/touchguard.js). A phone may follow a tap with imitation mouse events;
+// GDevelop would see the tap twice (SOUND flips on and back off, INFO opens and closes). A long press is one press
+// and opens no browser menu. Real touches through CDP; the imitation click is a real mouse click 120 ms later.
+async function touchScenario(browser) {
+  const { ctx, page, errors } = await openGame(browser, { hasTouch: true, isMobile: true, userAgent: PHONE_UA, noStart: true }, genIndex('gen_z1_rubble'), 900);
+  const cdp = await ctx.newCDPSession(page);
+  const v = () => page.evaluate(() => { const g = window.__scene.getVariables(); return { muted: g.get('Muted').getAsNumber(), info: g.get('InfoOpen').getAsNumber(),
+    state: g.get('State').getAsString(), dropped: window.__ghostMouseDropped || 0 }; });
+  const touch = async (x, y, ms) => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await wait(ms);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
+  const SOUND = [325, 39], INFO = [238, 39];
+  const s0 = await v();
+  await touch(...SOUND, 60); await wait(120); await page.mouse.click(...SOUND); await wait(600);
+  const s1 = await v();
+  check('T1', 'A tap on SOUND followed by the phone\'s imitation click toggles the sound once', s0.muted === 0 && s1.muted === 1 && s1.dropped >= 2,
+    `muted ${s0.muted} -> ${s1.muted}, imitation mouse events dropped ${s1.dropped}`);
+  await touch(...INFO, 60); await wait(120); await page.mouse.click(...INFO); await wait(600);
+  const s2 = await v();
+  check('T2', 'A tap on INFO (plus the imitation click) opens the panel and it stays open', s2.info === 1, `InfoOpen ${s2.info}`);
+  await touch(400, 500, 60); await wait(900);
+  await touch(...SOUND, 650); await wait(900);
+  const s3 = await v();
+  const menu = await page.evaluate(() => { const c = document.querySelector('canvas'); const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    c.dispatchEvent(e); return { prevented: e.defaultPrevented, select: getComputedStyle(c).userSelect, action: getComputedStyle(document.body).touchAction }; });
+  check('T3', 'A long press on SOUND is one press, and no browser menu or text selection', s3.muted === 0 && s3.info === 0 && menu.prevented && menu.select === 'none' && menu.action === 'none',
+    `muted ${s3.muted}, info ${s3.info}, menu blocked ${menu.prevented}, user-select ${menu.select}, touch-action ${menu.action}`);
+  await wait(1000);
+  await page.mouse.click(...SOUND); await wait(500);
+  const s4 = await v();
+  check('T4', 'A real mouse click (no touch just before) still works', s4.muted === 1, `muted ${s3.muted} -> ${s4.muted}`);
+  check('T5', 'No script errors (touch)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
 // Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
 async function zoneScenario(browser) {
@@ -1142,6 +1176,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else if (SCENARIO === 'info') await infoScenario(browser);
+    else if (SCENARIO === 'touch') await touchScenario(browser);
     else { await aimChecks(browser); await phase1(browser); }
   } catch (e) {
     console.error(e);

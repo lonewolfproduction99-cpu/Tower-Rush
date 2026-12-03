@@ -616,7 +616,7 @@ async function audioScenario(browser) {
   await waitFor(page, (s) => s.state === 'Over', 40000, 250); await wait(900);
   const o = await st();
   check('A4', 'Game over switches to the wasteland theme', /music_over/.test(o.musicName), o.musicName);
-  await page.mouse.click(420, 635); await wait(300); const c1 = await st();
+  await page.mouse.click(482, 933); await wait(300); const c1 = await st();
   await page.screenshot({ path: path.join(OUT, 'audio_credits.png') });
   await page.mouse.click(270, 547); await wait(300); const c2 = await st();
   check('A5', 'CREDITS opens the credits; the next tap closes them without restarting',

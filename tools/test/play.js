@@ -692,7 +692,7 @@ async function storeScenario(browser) {
       x1.gemsText.indexOf('x2') >= 0, `button ${x0.dbl} -> ${x1.dbl}, total ${x0.total} -> ${x1.total} (run ${x0.runGems}), "${x1.gemsText}"`);
     check('LB1', 'The run distance goes to the leaderboard at game over', x1.ads.scores.length === 1 && x1.ads.scores[0][0] === 'best_distance' && x1.ads.scores[0][1] > 0,
       `scores sent ${JSON.stringify(x1.ads.scores)}`);
-    await tap(page, 270, 635); await wait(600);
+    await tap(page, 420, 635); await wait(600);
     const l1 = await st(page);
     await page.screenshot({ path: path.join(OUT, 'store_3_leaderboard.png') });
     await tap(page, 270, 300); await wait(300); const l2 = await st(page);

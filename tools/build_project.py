@@ -1865,11 +1865,14 @@ def camera_and_hud():
             ev([iss("State", q("Dying"))], [A("Hide", "WarningEdge")]),
             ev([iss("State", q("Over"))], [A("Hide", "WarningEdge")]),
             ev([], [set_text("GemText", '"GEMS " + ToString(Variable(RunGems))')]),
+            comment("CREDITS is a small button in the bottom-right corner of the screen (any screen shape)."),
+            ev([], [set_xy("CreditsButton", "270 + %s - CreditsButton.Width() - 10" % HALF_W, "480 + %s - CreditsButton.Height() - 10" % HALF_H)]),
             comment("Button labels sit in the middle of their buttons."),
             ev([], [set_xy(t, "%s.X() + (%s.Width() - %s.Width()) / 2" % (b, b, t), "%s.Y() + (%s.Height() - %s.Height()) / 2 - 2" % (b, b, t))
                     for b, t in (("RestartButton", "RestartText"), ("CreditsButton", "CreditsTitle"), ("ShopButton", "ShopButtonText"),
                                  ("LeaderButton", "LeaderTitle"), ("DoubleButton", "DoubleText"), ("ReviveButton", "ReviveText"),
-                                 ("GiveUpButton", "GiveUpText"), ("ShopCloseButton", "ShopCloseText"), ("RerollButton", "RerollText"))]
+                                 ("GiveUpButton", "GiveUpText"), ("ShopCloseButton", "ShopCloseText"), ("RerollButton", "RerollText"),
+                                 ("SoundButton", "SoundText"), ("OffsetButton", "OffsetText"))]
                 + [set_xy(t, "270 - %s.Width() / 2" % t, "%s.Y()" % t) for t in ("GameOverTitle", "DownTitle")]),
             ev([isv("CloudGap", "<", warn)], [A("TextObject::ChangeColor", "GasText", q("255;80;60"))]),
             ev([isv("CloudGap", ">=", warn)], [A("TextObject::ChangeColor", "GasText", q("200;235;150"))]),
@@ -2225,7 +2228,7 @@ def nine_slice(name, texture, w, h, mx, my, variables=None, tiled=True):
 
 BUTTON9 = os.path.exists(os.path.join(ROOT, "art", "ui", "button_9slice.png"))
 BUTTON_SIZE = {"SkipButton": (150, 50), "OffsetButton": (150, 50), "RestartButton": (240, 64), "SoundButton": (82, 50),
-               "CreditsButton": (140, 46), "ShopButton": (140, 46), "LeaderButton": (140, 46), "DoubleButton": (240, 50),
+               "CreditsButton": (96, 34), "ShopButton": (140, 46), "LeaderButton": (140, 46), "DoubleButton": (240, 50),
                "ReviveButton": (320, 64), "GiveUpButton": (200, 50), "ShopCloseButton": (150, 50), "RerollButton": (150, 50)}
 
 
@@ -2356,9 +2359,9 @@ def build_objects():
         button("RestartButton", "button.png", *BUTTON_SIZE["RestartButton"]),
         text("RestartText", 28, "40;24;8", "RESTART", outline=False),
         button("SoundButton", "button_small.png", *BUTTON_SIZE["SoundButton"]),
-        text("SoundText", 20, string="SOUND"),
+        text("SoundText", 17, string="SOUND"),
         button("CreditsButton", "button_small.png", *BUTTON_SIZE["CreditsButton"]),
-        text("CreditsTitle", 22, "40;24;8", "CREDITS", outline=False),
+        text("CreditsTitle", 16, "40;24;8", "CREDITS", outline=False),
         button("ShopButton", "button_small.png", *BUTTON_SIZE["ShopButton"]),
         text("ShopButtonText", 22, "40;24;8", "SHOP", outline=False),
         button("LeaderButton", "button_small.png", *BUTTON_SIZE["LeaderButton"]),
@@ -2445,9 +2448,9 @@ def build_instances():
         inst("SoundText", 292, 26, 6, "UI"),
         inst("ShopButton", 50, 612, 11, "UI", w=140, h=46),
         inst("ShopButtonText", 90, 622, 12, "UI"),
-        inst("LeaderButton", 200, 612, 11, "UI", w=140, h=46),
-        inst("LeaderTitle", 215, 622, 12, "UI"),
-        inst("CreditsButton", 350, 612, 11, "UI", w=140, h=46),
+        inst("LeaderButton", 350, 612, 11, "UI", w=140, h=46),
+        inst("LeaderTitle", 365, 622, 12, "UI"),
+        inst("CreditsButton", 434, 916, 11, "UI", w=96, h=34),
         inst("CreditsTitle", 370, 622, 12, "UI"),
         inst("DownPanel", 80, 330, 30, "UI", w=380, h=260),
         inst("DownTitle", 110, 352, 31, "UI"),

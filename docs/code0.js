@@ -43543,6 +43543,21 @@ gdjs.copyArray(runtimeScene.getObjects("GemText"), gdjs.GameCode.GDGemTextObject
 let isConditionTrue_0 = false;
 {
 gdjs.copyArray(runtimeScene.getObjects("CreditsButton"), gdjs.GameCode.GDCreditsButtonObjects2);
+{for(var i = 0, len = gdjs.GameCode.GDCreditsButtonObjects2.length ;i < len;++i) {
+    gdjs.GameCode.GDCreditsButtonObjects2[i].setPosition(270 + gdjs.evtTools.window.getGameResolutionWidth(runtimeScene) / 2 - (gdjs.GameCode.GDCreditsButtonObjects2[i].getWidth()) - 10,480 + gdjs.evtTools.window.getGameResolutionHeight(runtimeScene) / 2 - (gdjs.GameCode.GDCreditsButtonObjects2[i].getHeight()) - 10);
+}
+}
+}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+{
+gdjs.copyArray(runtimeScene.getObjects("CreditsButton"), gdjs.GameCode.GDCreditsButtonObjects2);
 gdjs.copyArray(runtimeScene.getObjects("CreditsTitle"), gdjs.GameCode.GDCreditsTitleObjects2);
 gdjs.copyArray(runtimeScene.getObjects("DoubleButton"), gdjs.GameCode.GDDoubleButtonObjects2);
 gdjs.copyArray(runtimeScene.getObjects("DoubleText"), gdjs.GameCode.GDDoubleTextObjects2);
@@ -43552,6 +43567,8 @@ gdjs.copyArray(runtimeScene.getObjects("GiveUpButton"), gdjs.GameCode.GDGiveUpBu
 gdjs.copyArray(runtimeScene.getObjects("GiveUpText"), gdjs.GameCode.GDGiveUpTextObjects2);
 gdjs.copyArray(runtimeScene.getObjects("LeaderButton"), gdjs.GameCode.GDLeaderButtonObjects2);
 gdjs.copyArray(runtimeScene.getObjects("LeaderTitle"), gdjs.GameCode.GDLeaderTitleObjects2);
+gdjs.copyArray(runtimeScene.getObjects("OffsetButton"), gdjs.GameCode.GDOffsetButtonObjects2);
+gdjs.copyArray(runtimeScene.getObjects("OffsetText"), gdjs.GameCode.GDOffsetTextObjects2);
 gdjs.copyArray(runtimeScene.getObjects("RerollButton"), gdjs.GameCode.GDRerollButtonObjects2);
 gdjs.copyArray(runtimeScene.getObjects("RerollText"), gdjs.GameCode.GDRerollTextObjects2);
 gdjs.copyArray(runtimeScene.getObjects("RestartButton"), gdjs.GameCode.GDRestartButtonObjects2);
@@ -43562,6 +43579,8 @@ gdjs.copyArray(runtimeScene.getObjects("ShopButton"), gdjs.GameCode.GDShopButton
 gdjs.copyArray(runtimeScene.getObjects("ShopButtonText"), gdjs.GameCode.GDShopButtonTextObjects2);
 gdjs.copyArray(runtimeScene.getObjects("ShopCloseButton"), gdjs.GameCode.GDShopCloseButtonObjects2);
 gdjs.copyArray(runtimeScene.getObjects("ShopCloseText"), gdjs.GameCode.GDShopCloseTextObjects2);
+gdjs.copyArray(runtimeScene.getObjects("SoundButton"), gdjs.GameCode.GDSoundButtonObjects2);
+gdjs.copyArray(runtimeScene.getObjects("SoundText"), gdjs.GameCode.GDSoundTextObjects2);
 {for(var i = 0, len = gdjs.GameCode.GDRestartTextObjects2.length ;i < len;++i) {
     gdjs.GameCode.GDRestartTextObjects2[i].setPosition((( gdjs.GameCode.GDRestartButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRestartButtonObjects2[0].getX()) + ((( gdjs.GameCode.GDRestartButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRestartButtonObjects2[0].getWidth()) - (gdjs.GameCode.GDRestartTextObjects2[i].getWidth())) / 2,(( gdjs.GameCode.GDRestartButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRestartButtonObjects2[0].getY()) + ((( gdjs.GameCode.GDRestartButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRestartButtonObjects2[0].getHeight()) - (gdjs.GameCode.GDRestartTextObjects2[i].getHeight())) / 2 - 2);
 }
@@ -43596,6 +43615,14 @@ gdjs.copyArray(runtimeScene.getObjects("ShopCloseText"), gdjs.GameCode.GDShopClo
 }
 {for(var i = 0, len = gdjs.GameCode.GDRerollTextObjects2.length ;i < len;++i) {
     gdjs.GameCode.GDRerollTextObjects2[i].setPosition((( gdjs.GameCode.GDRerollButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRerollButtonObjects2[0].getX()) + ((( gdjs.GameCode.GDRerollButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRerollButtonObjects2[0].getWidth()) - (gdjs.GameCode.GDRerollTextObjects2[i].getWidth())) / 2,(( gdjs.GameCode.GDRerollButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRerollButtonObjects2[0].getY()) + ((( gdjs.GameCode.GDRerollButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDRerollButtonObjects2[0].getHeight()) - (gdjs.GameCode.GDRerollTextObjects2[i].getHeight())) / 2 - 2);
+}
+}
+{for(var i = 0, len = gdjs.GameCode.GDSoundTextObjects2.length ;i < len;++i) {
+    gdjs.GameCode.GDSoundTextObjects2[i].setPosition((( gdjs.GameCode.GDSoundButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDSoundButtonObjects2[0].getX()) + ((( gdjs.GameCode.GDSoundButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDSoundButtonObjects2[0].getWidth()) - (gdjs.GameCode.GDSoundTextObjects2[i].getWidth())) / 2,(( gdjs.GameCode.GDSoundButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDSoundButtonObjects2[0].getY()) + ((( gdjs.GameCode.GDSoundButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDSoundButtonObjects2[0].getHeight()) - (gdjs.GameCode.GDSoundTextObjects2[i].getHeight())) / 2 - 2);
+}
+}
+{for(var i = 0, len = gdjs.GameCode.GDOffsetTextObjects2.length ;i < len;++i) {
+    gdjs.GameCode.GDOffsetTextObjects2[i].setPosition((( gdjs.GameCode.GDOffsetButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDOffsetButtonObjects2[0].getX()) + ((( gdjs.GameCode.GDOffsetButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDOffsetButtonObjects2[0].getWidth()) - (gdjs.GameCode.GDOffsetTextObjects2[i].getWidth())) / 2,(( gdjs.GameCode.GDOffsetButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDOffsetButtonObjects2[0].getY()) + ((( gdjs.GameCode.GDOffsetButtonObjects2.length === 0 ) ? 0 :gdjs.GameCode.GDOffsetButtonObjects2[0].getHeight()) - (gdjs.GameCode.GDOffsetTextObjects2[i].getHeight())) / 2 - 2);
 }
 }
 {for(var i = 0, len = gdjs.GameCode.GDGameOverTitleObjects2.length ;i < len;++i) {

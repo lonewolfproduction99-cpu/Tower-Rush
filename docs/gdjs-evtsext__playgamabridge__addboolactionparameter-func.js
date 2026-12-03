@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__AddBoolActionParameter = {};
 gdjs.evtsExt__PlaygamaBridge__AddBoolActionParameter.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__AddBoolActionParameter.userFunc0x2152640 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__AddBoolActionParameter.userFunc0x2154c68 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const path = eventsFunctionContext.getArgument("Path");
 const value = eventsFunctionContext.getArgument("Value");
@@ -22,7 +22,7 @@ gdjs.evtsExt__PlaygamaBridge__AddBoolActionParameter.eventsList0 = function(runt
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__AddBoolActionParameter.userFunc0x2152640(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__AddBoolActionParameter.userFunc0x2154c68(runtimeScene, eventsFunctionContext);
 
 }
 

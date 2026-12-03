@@ -11482,8 +11482,8 @@
      "layer": "UI",
      "locked": false,
      "name": "LeaderButton",
-     "persistentUuid": "3afce7b8-3f6a-5d0b-96b7-cb9e14c480d1",
-     "x": 200,
+     "persistentUuid": "40275c92-14cb-5edd-a042-299a7f37a1f6",
+     "x": 350,
      "y": 612,
      "zOrder": 11,
      "numberProperties": [],
@@ -11498,8 +11498,8 @@
      "layer": "UI",
      "locked": false,
      "name": "LeaderTitle",
-     "persistentUuid": "7b9e1bab-806b-53da-b523-8ff9f5f30922",
-     "x": 215,
+     "persistentUuid": "f433c29f-fdbb-51f8-ab61-0d5f123f752e",
+     "x": 365,
      "y": 622,
      "zOrder": 12,
      "numberProperties": [],
@@ -11509,14 +11509,14 @@
     {
      "angle": 0,
      "customSize": true,
-     "height": 46,
-     "width": 140,
+     "height": 34,
+     "width": 96,
      "layer": "UI",
      "locked": false,
      "name": "CreditsButton",
-     "persistentUuid": "d3e9a500-ef8b-55ca-bf59-fdbf5f962d6e",
-     "x": 350,
-     "y": 612,
+     "persistentUuid": "d8442438-5c67-54f0-85f8-2bb921bdf779",
+     "x": 434,
+     "y": 916,
      "zOrder": 11,
      "numberProperties": [],
      "stringProperties": [],
@@ -15682,7 +15682,7 @@
       "font": "",
       "textAlignment": "left",
       "verticalTextAlignment": "top",
-      "characterSize": 20,
+      "characterSize": 17,
       "lineHeight": 0,
       "color": "255;255;255"
      }
@@ -15696,8 +15696,8 @@
      "effects": [],
      "behaviors": [],
      "texture": "button_9slice.png",
-     "width": 140,
-     "height": 46,
+     "width": 96,
+     "height": 34,
      "leftMargin": 12,
      "topMargin": 12,
      "rightMargin": 12,
@@ -15730,7 +15730,7 @@
       "font": "",
       "textAlignment": "left",
       "verticalTextAlignment": "top",
-      "characterSize": 22,
+      "characterSize": 16,
       "lineHeight": 0,
       "color": "40;24;8"
      }
@@ -95258,6 +95258,38 @@
         "textG": 0,
         "textR": 0
        },
+       "comment": "CREDITS is a small button in the bottom-right corner of the screen (any screen shape)."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "CreditsButton",
+          "=",
+          "270 + SceneWindowWidth() / 2 - CreditsButton.Width() - 10",
+          "=",
+          "480 + SceneWindowHeight() / 2 - CreditsButton.Height() - 10"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
        "comment": "Button labels sit in the middle of their buttons."
       },
       {
@@ -95379,6 +95411,32 @@
           "RerollButton.X() + (RerollButton.Width() - RerollText.Width()) / 2",
           "=",
           "RerollButton.Y() + (RerollButton.Height() - RerollText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "SoundText",
+          "=",
+          "SoundButton.X() + (SoundButton.Width() - SoundText.Width()) / 2",
+          "=",
+          "SoundButton.Y() + (SoundButton.Height() - SoundText.Height()) / 2 - 2"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "OffsetText",
+          "=",
+          "OffsetButton.X() + (OffsetButton.Width() - OffsetText.Width()) / 2",
+          "=",
+          "OffsetButton.Y() + (OffsetButton.Height() - OffsetText.Height()) / 2 - 2"
          ]
         },
         {

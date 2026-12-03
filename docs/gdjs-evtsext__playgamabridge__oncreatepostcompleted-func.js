@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__OnCreatePostCompleted = {};
 gdjs.evtsExt__PlaygamaBridge__OnCreatePostCompleted.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__OnCreatePostCompleted.userFunc0x2385988 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__OnCreatePostCompleted.userFunc0x23867c8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.isCreatePostCompleted;
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__OnCreatePostCompleted.eventsList0 = function(runti
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__OnCreatePostCompleted.userFunc0x2385988(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__OnCreatePostCompleted.userFunc0x23867c8(runtimeScene, eventsFunctionContext);
 
 }
 

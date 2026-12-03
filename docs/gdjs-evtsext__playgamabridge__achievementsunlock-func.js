@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__AchievementsUnlock = {};
 gdjs.evtsExt__PlaygamaBridge__AchievementsUnlock.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__AchievementsUnlock.userFunc0x1e676c8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__AchievementsUnlock.userFunc0x1e68508 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false;
 
@@ -32,7 +32,7 @@ gdjs.evtsExt__PlaygamaBridge__AchievementsUnlock.eventsList0 = function(runtimeS
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__AchievementsUnlock.userFunc0x1e676c8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__AchievementsUnlock.userFunc0x1e68508(runtimeScene, eventsFunctionContext);
 
 }
 

@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsExternalCallsSupported = {};
 gdjs.evtsExt__PlaygamaBridge__IsExternalCallsSupported.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsExternalCallsSupported.userFunc0x22f8720 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsExternalCallsSupported.userFunc0x22f9560 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.platform.isExternalCallsSupported;
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__PlaygamaBridge__IsExternalCallsSupported.eventsList0 = function(ru
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsExternalCallsSupported.userFunc0x22f8720(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsExternalCallsSupported.userFunc0x22f9560(runtimeScene, eventsFunctionContext);
 
 }
 

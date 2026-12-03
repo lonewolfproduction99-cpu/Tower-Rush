@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__DailyRewardsCurrentReward = {};
 gdjs.evtsExt__PlaygamaBridge__DailyRewardsCurrentReward.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__DailyRewardsCurrentReward.userFunc0x248a018 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__DailyRewardsCurrentReward.userFunc0x248ae58 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const reward = gdjs._playgamaBridgeExtension.dailyRewardsCurrentReward;
 eventsFunctionContext.returnValue = reward ? reward : "";
@@ -20,7 +20,7 @@ gdjs.evtsExt__PlaygamaBridge__DailyRewardsCurrentReward.eventsList0 = function(r
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__DailyRewardsCurrentReward.userFunc0x248a018(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__DailyRewardsCurrentReward.userFunc0x248ae58(runtimeScene, eventsFunctionContext);
 
 }
 

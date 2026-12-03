@@ -34,4 +34,19 @@ page = """<title>Tower Rush</title>
 </style>
 """ + "\n".join(scripts) + "\n" + inline
 open(os.path.join(out, "tower-rush.html"), "w").write(page)
+
+# The Playgama Bridge script normally loads from bridge.playgama.com, which the artifact page may not allow:
+# ship a copy next to the game and load it from there (local play = the Bridge's mock platform).
+BRIDGE_URL = "https://bridge.playgama.com/v2/stable/playgama-bridge.js"
+loader = os.path.join(build, "gdjs-evtsext__playgamabridge__onfirstsceneloaded-func.js")
+if os.path.exists(loader) and BRIDGE_URL in open(loader).read():
+    import urllib.request
+    try:
+        data = urllib.request.urlopen(BRIDGE_URL, timeout=30).read()
+        open(os.path.join(build, "playgama-bridge.js"), "wb").write(data)
+        code = open(loader).read().replace(BRIDGE_URL, "playgama-bridge.js")
+        open(loader, "w").write(code)
+        print("Bundled the Playgama Bridge script (%d KB)" % (len(data) // 1024))
+    except Exception as e:
+        print("WARNING: could not download the Bridge script (%s); the link build loads it from Playgama" % e)
 print("Wrote", os.path.join(out, "tower-rush.html"), "and", build)

@@ -41,14 +41,16 @@ def text_layer(size, lines, centre_x, top):
     return shadow
 
 
-def cover(frame, box, out_size, title_px, tag_px, top):
+def cover(frame, box, out_size, title_px, tag_px, top, tagline=True):
     im = frame.crop(box)
     if im.size != out_size:
         im = im.resize(out_size, Image.LANCZOS)
     im = im.convert("RGBA")
     t = ImageFont.truetype(FONT_TITLE, title_px)
     g = ImageFont.truetype(FONT_TAG, tag_px)
-    lines = [(TITLE, t, FILL, max(4, title_px // 12)), (TAGLINE, g, TAG_FILL, max(3, tag_px // 9))]
+    lines = [(TITLE, t, FILL, max(4, title_px // 12))]
+    if tagline:  # CrazyGames covers allow the title only
+        lines.append((TAGLINE, g, TAG_FILL, max(3, tag_px // 9)))
     im.alpha_composite(text_layer(im.size, lines, im.width / 2, top))
     return im.convert("RGB")
 

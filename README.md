@@ -255,3 +255,11 @@ The game talks to both platforms through the **Playgama Bridge** (`tools/vendor/
 **Upload:** `python3 tools/build_project.py`, `tools/export.sh <gdevelop> docs`, then `python3 tools/publish/make_playgama_zip.py` writes the zip (it checks the file names, the Bridge config and the size).
 
 **Settings:** `Tuning.SaveProgress` 1 (0 = playtest, nothing saved), `Tuning.AdsEnabled` 1, `Tuning.RevivePushM` (how far a revive blows the gas back, 30 m).
+
+### CrazyGames submission kit
+
+`python3 tools/publish/make_crazygames.py <cover frames> <landscape recording> <phone recording>` (see its header) writes
+`art/store/crazygames/`: covers 1920 × 1080, 800 × 1200 and 800 × 800 (title only, as CrazyGames requires), silent
+19 s preview videos 1920 × 1080 and 1080 × 1620 that open on the cover, and `tower-rush-crazygames.zip` (the export with
+`Tuning.AdsEnabled` = 0: Basic Launch has no ads, and a rewarded button that does nothing is a rejection). Upload at
+developer.crazygames.com (a person signs in and submits). For Full Launch, build with ads on again.

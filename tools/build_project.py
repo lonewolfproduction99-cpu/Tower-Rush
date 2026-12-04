@@ -387,8 +387,12 @@ DT = V("Dt")
 CAM_X = 'CameraX("", 0)'
 # The game keeps its 540 x 960 design fully visible and fills any screen (resolution mode scaleOuter): a wider
 # window shows more world to the sides, a taller one more above and below. These are the real half sizes.
-HALF_W = "SceneWindowWidth() / 2"
-HALF_H = "SceneWindowHeight() / 2"
+# Half the VISIBLE width / height in world pixels. Zoom (CameraAndHUD) is 1 on portrait screens and
+# Tuning.LandscapeZoom on wide ones (desktop), where every layer is zoomed in so the game is bigger.
+HALF_W = "(SceneWindowWidth() / 2 / Variable(Zoom))"
+HALF_H = "(SceneWindowHeight() / 2 / Variable(Zoom))"
+# The world and sky camera's centre Y: 480 at zoom 1; zoomed in, it moves down so the ground stays at the bottom.
+WORLD_CY = "(480 + SceneWindowHeight() / 2 - %s)" % HALF_H
 GROUND = tune("GroundY")
 
 
@@ -570,8 +574,8 @@ def run_manager():
             comment("Then it waits on screen (State Ready, nothing moves) until the first press in the play area: "
                     "the player sees the road, the Bridge's loading screen has gone, and that press starts firing."),
             ev([iss("State", q("Boot")), isv("SaveLoaded", "=", "1")], [sets("State", q("Ready"))]),
-            ev([iss("State", q("Ready")), isv("InfoOpen", "=", "0"), C("HasAnyTouchOrMouseStarted"), cmp('CursorY("UI", 0)', ">", "96"),
-                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [sets("State", q("Run"))]),
+            ev([iss("State", q("Ready")), isv("InfoOpen", "=", "0"), C("HasAnyTouchOrMouseStarted"), cmp('CursorY("UI", 0)', ">", "96 + Variable(UiTop)"),
+                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [sets("State", q("Run"))]),
         ]),
         group("Frame time", [
             comment("Dt is the frame time, capped so a slow frame can never make the tower or a bullet skip "
@@ -1078,7 +1082,7 @@ def power_ups():
             acts += [
                 ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PowerButton"),
                     isov("PowerButton", "Row", "=", str(j - 1)), isv("Slot%d" % j, "=", num),
-                    cmp('CursorY("UI", 0)', ">=", strip)] + ready, start),
+                    cmp('CursorY("UI", 0)', ">=", strip + " + Variable(UiBottom)")] + ready, start),
                 ev([C("KeyFromTextJustPressed", q("Num%d" % j)), isv("Slot%d" % j, "=", num)] + ready, start),
             ]
         out.append(group("Activate " + v["Label"] + " (from whichever slot holds it)", acts))
@@ -1414,11 +1418,11 @@ def turret_controller():
             ev([], [setv("PivotX", "=", pivot_x), setv("PivotY", "=", pivot_y)]),
             comment("AimHeld: a press that STARTED in the play area keeps aiming and firing wherever the finger "
                     "goes (into the button strip or the top bar) until it is lifted, so low shots work."),
-            ev([C("HasAnyTouchOrMouseStarted"), isv("InfoOpen", "=", "0"), cmp('CursorY("UI", 0)', ">", "96"),
-                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [setv("AimHeld", "=", "1")]),
+            ev([C("HasAnyTouchOrMouseStarted"), isv("InfoOpen", "=", "0"), cmp('CursorY("UI", 0)', ">", "96 + Variable(UiTop)"),
+                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [setv("AimHeld", "=", "1")]),
             ev([C("MouseButtonFromTextPressed", q("Left"), inv=True)], [setv("AimHeld", "=", "0")]),
             comment("Otherwise taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."),
-            ev([cmp('CursorY("UI", 0)', "<", tune("ButtonStripY"))], [setv("AimFollow", "=", "1")]),
+            ev([cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [setv("AimFollow", "=", "1")]),
             ev([isv("AimHeld", "=", "1")], [setv("AimFollow", "=", "1")]),
             ev([isv("AimFollow", "=", "1")], [setv("AimFollow", "=", "0"),
                 setv("AimX", "=", 'CursorX("", 0)'),
@@ -1815,10 +1819,10 @@ def cloud_controller():
            [setv("CloudX", "+", "%s * 2 * %s" % (V("RegionCloudSpeed"), DT))]),
         ev([], [
             setv("CloudGap", "=", "Tower.X() - 22 - Variable(CloudX)"),
-            set_xy("Cloud", V("CloudX"), "480 - %s - 20 + sin(TimeFromStart() * 1.7) * 8" % HALF_H),
+            set_xy("Cloud", V("CloudX"), "%s - %s - 20 + sin(TimeFromStart() * 1.7) * 8" % (WORLD_CY, HALF_H)),
             A("ResizableCapability::ResizableBehavior::SetHeight", "Cloud", "Resizable", "=", "SceneWindowHeight() + 40"),
             comment("The gas goes on behind its front: a band of the cloud's own colour fills the screen to its left."),
-            set_xy("GasFill", "%s - %s - 20" % (CAM_X, HALF_W), "480 - %s - 20" % HALF_H),
+            set_xy("GasFill", "%s - %s - 20" % (CAM_X, HALF_W), "%s - %s - 20" % (WORLD_CY, HALF_H)),
             A("ResizableCapability::ResizableBehavior::SetSize", "GasFill", "Resizable",
               "max(1, Variable(CloudX) - %d - (%s - %s - 20) + 4)" % (CLOUD_ORIGIN[0] * CLOUD_SCALE, CAM_X, HALF_W), "SceneWindowHeight() + 40"),
         ]),
@@ -1833,25 +1837,33 @@ def camera_and_hud():
                 "The camera follows the tower horizontally with the tower in the left part of the screen "
                 "(Tuning.CameraLead), so the next formations are visible. The ground is a tiled "
                 "sprite that follows the camera."),
+        comment("Wide screens (desktop, landscape): every layer is zoomed in by Tuning.LandscapeZoom, so the tower, the "
+                "buildings and the text are bigger; the visible height is then 960 / Zoom design pixels (HALF_W/HALF_H "
+                "everywhere are the zoomed visible half sizes). Portrait screens: Zoom 1."),
+        ev([], [setv("Zoom", "=", "1")]),
+        ev([cmp("SceneWindowWidth()", ">", "SceneWindowHeight() * %s" % tune("LandscapeAspect"))], [setv("Zoom", "=", tune("LandscapeZoom"))]),
         ev([], [
             A("SetCameraCenterX", "=", "Tower.X() + %s" % tune("CameraLead"), q(""), "0"),
-            comment("Any screen shape: the world and the sky stay centred on the 540 x 960 design (480 = its middle); "
-                    "the UI layer too, with the top bar pinned to the top and the power buttons to the bottom."),
-            A("SetCameraCenterY", "=", "480", q(""), "0"),
-            A("SetCameraCenterX", "=", "270", q("Sky"), "0"), A("SetCameraCenterY", "=", "480", q("Sky"), "0"),
+            comment("Any screen shape: the UI layer stays centred on the 540 x 960 design (480 = its middle), with the top "
+                    "bar pinned to the top and the power buttons to the bottom. The world and the sky keep the ground at the "
+                    "bottom of the screen (WORLD_CY: 480 at zoom 1)."),
+            A("SetCameraCenterY", "=", WORLD_CY, q(""), "0"),
+            A("SetCameraCenterX", "=", "270", q("Sky"), "0"), A("SetCameraCenterY", "=", WORLD_CY, q("Sky"), "0"),
             A("SetCameraCenterX", "=", "270", q("UI"), "0"), A("SetCameraCenterY", "=", "480", q("UI"), "0"),
+            A("ZoomCamera", "Variable(Zoom)", q(""), "0"), A("ZoomCamera", "Variable(Zoom)", q("Sky"), "0"),
+            A("ZoomCamera", "Variable(Zoom)", q("UI"), "0"),
             comment("The ground covers the screen and slides its picture with the world. Any image width tiles seamlessly."),
             set_xy("Ground", "%s - %s" % (CAM_X, HALF_W), GROUND),
             A("TiledSpriteObject::XOffset", "Ground", "=", "%s - %s" % (CAM_X, HALF_W)),
             A("ResizableCapability::ResizableBehavior::SetWidth", "Ground", "Resizable", "=", "SceneWindowWidth() + 2"),
             set_xy("GroundFill", "%s - %s" % (CAM_X, HALF_W), "%s + %d" % (GROUND, GROUND_H)),
             A("ResizableCapability::ResizableBehavior::SetSize", "GroundFill", "Resizable", "SceneWindowWidth() + 2",
-              "max(1, 480 + %s - %s - %d)" % (HALF_H, GROUND, GROUND_H)),
+              "max(1, %s + %s - %s - %d)" % (WORLD_CY, HALF_H, GROUND, GROUND_H)),
             set_xy("SkyWide", "270 - %s" % HALF_W, "0"),
             A("TiledSpriteObject::XOffset", "SkyWide", "=", "270 - %s" % HALF_W),
             A("ResizableCapability::ResizableBehavior::SetWidth", "SkyWide", "Resizable", "=", "SceneWindowWidth() + 2"),
-            set_xy("SkyTop", "270 - %s" % HALF_W, "480 - %s - 2" % HALF_H),
-            A("ResizableCapability::ResizableBehavior::SetSize", "SkyTop", "Resizable", "SceneWindowWidth() + 2", "max(1, %s - 480 + 4)" % HALF_H),
+            set_xy("SkyTop", "270 - %s" % HALF_W, "%s - %s - 2" % (WORLD_CY, HALF_H)),
+            A("ResizableCapability::ResizableBehavior::SetSize", "SkyTop", "Resizable", "SceneWindowWidth() + 2", "max(1, %s - %s + 4)" % (HALF_H, WORLD_CY)),
             setv("UiTopNew", "=", "480 - %s" % HALF_H), setv("UiBottomNew", "=", "%s - 480" % HALF_H),
         ]),
         ev([cmp(V("UiTopNew"), "!=", V("UiTop"))], [
@@ -1860,9 +1872,9 @@ def camera_and_hud():
             A("MettreY", "BottomHUD", "+", "Variable(UiBottomNew) - Variable(UiBottom)"), setv("UiBottom", "=", V("UiBottomNew"))]),
         ev([], [
             set_xy("WarningEdge", "270 - %s" % HALF_W, "480 - %s" % HALF_H),
-            A("ResizableCapability::ResizableBehavior::SetHeight", "WarningEdge", "Resizable", "=", "SceneWindowHeight()"),
+            A("ResizableCapability::ResizableBehavior::SetHeight", "WarningEdge", "Resizable", "=", "2 * %s" % HALF_H),
             set_xy("SlowTint", "270 - %s" % HALF_W, "480 - %s" % HALF_H),
-            A("ResizableCapability::ResizableBehavior::SetSize", "SlowTint", "Resizable", "SceneWindowWidth()", "SceneWindowHeight()"),
+            A("ResizableCapability::ResizableBehavior::SetSize", "SlowTint", "Resizable", "2 * %s" % HALF_W, "2 * %s" % HALF_H),
         ]),
         group("HUD", [
             ev([], [
@@ -1902,7 +1914,9 @@ def camera_and_hud():
             comment("The start prompt names the controls of this device (no mouse hints on phones)."),
             ev([isv("TouchDevice", "=", "1")], [set_text("HintText", q("TOUCH AND HOLD TO START\nDrag to aim, hold to fire"))]),
             ev([isv("TouchDevice", "=", "0")], [set_text("HintText", q("CLICK AND HOLD TO START\nMove the mouse to aim, hold to fire"))]),
-            ev([], [set_xy("HintText", "270 - HintText.Width() / 2", "380")]),
+            comment("Below the region banner (190 + UiTop) on every screen shape; the INFO panel hangs under the top bar."),
+            ev([], [set_xy("HintText", "270 - HintText.Width() / 2", "max(380, Variable(UiTop) + 240)"),
+                    set_xy("InfoPanel", "20", "110 + Variable(UiTop)"), set_xy("InfoText", "44", "132 + Variable(UiTop)")]),
             ev([iss("State", q("Run"))], [A("Hide", "HintText")]),
             ev([iss("State", q("Over"))], [A("Hide", "HintText")]),
         ]),
@@ -2194,6 +2208,7 @@ SYSTEMS = [
 ]
 
 SCENE_VARS = {
+    "Zoom": 1,  # never 0: HALF_W / HALF_H divide by it
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
     **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
     **{"Heard_" + c: 0 for c in AUDIO_COUNTERS}, **{"SndGap_" + c: 0 for c in AUDIO_COUNTERS},

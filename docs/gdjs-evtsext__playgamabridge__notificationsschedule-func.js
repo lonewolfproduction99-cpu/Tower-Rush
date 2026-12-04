@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__NotificationsSchedule = {};
 gdjs.evtsExt__PlaygamaBridge__NotificationsSchedule.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__NotificationsSchedule.userFunc0x1f4d0b0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__NotificationsSchedule.userFunc0x1f53968 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false;
 
@@ -33,7 +33,7 @@ gdjs.evtsExt__PlaygamaBridge__NotificationsSchedule.eventsList0 = function(runti
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__NotificationsSchedule.userFunc0x1f4d0b0(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__NotificationsSchedule.userFunc0x1f53968(runtimeScene, eventsFunctionContext);
 
 }
 

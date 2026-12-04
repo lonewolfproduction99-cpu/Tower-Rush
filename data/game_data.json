@@ -14,6 +14,8 @@
   "AimOffsetStep": 40,
   "AimOffsetMax": 160,
   "CameraLead": 140,
+    "LandscapeZoom": 1.5,
+    "LandscapeAspect": 1.2,
   "SpawnAhead": 320,
   "FirstFormationAt": 360,
   "GapMin": 240,

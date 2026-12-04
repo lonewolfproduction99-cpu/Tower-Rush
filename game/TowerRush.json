@@ -1152,6 +1152,16 @@
      "value": 140
     },
     {
+     "name": "LandscapeZoom",
+     "type": "number",
+     "value": 1.5
+    },
+    {
+     "name": "LandscapeAspect",
+     "type": "number",
+     "value": 1.2
+    },
+    {
      "name": "SpawnAhead",
      "type": "number",
      "value": 320
@@ -8692,6 +8702,11 @@
     }
    ],
    "variables": [
+    {
+     "name": "Zoom",
+     "type": "number",
+     "value": 1
+    },
     {
      "name": "Lv_Damage",
      "type": "number",
@@ -24655,7 +24670,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">",
-          "96"
+          "96 + Variable(UiTop)"
          ]
         },
         {
@@ -24666,7 +24681,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           "<",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         }
        ],
@@ -64127,7 +64142,7 @@
          "parameters": [
           "Variable(NextFormationX)",
           "<",
-          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + GlobalVariable(Tuning.SpawnAhead)"
+          "CameraX(\"\", 0) + (SceneWindowWidth() / 2 / Variable(Zoom)) + GlobalVariable(Tuning.SpawnAhead)"
          ]
         }
        ],
@@ -70989,7 +71004,7 @@
          "parameters": [
           "Cell",
           "<",
-          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
+          "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 60"
          ]
         }
        ],
@@ -71018,7 +71033,7 @@
          "parameters": [
           "Crack",
           "<",
-          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
+          "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 60"
          ]
         }
        ],
@@ -71047,7 +71062,7 @@
          "parameters": [
           "GemMark",
           "<",
-          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
+          "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 60"
          ]
         }
        ],
@@ -71609,7 +71624,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">",
-          "96"
+          "96 + Variable(UiTop)"
          ]
         },
         {
@@ -71620,7 +71635,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           "<",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         }
        ],
@@ -71691,7 +71706,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           "<",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         }
        ],
@@ -72842,7 +72857,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -73111,7 +73126,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -73380,7 +73395,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -73661,7 +73676,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -73974,7 +73989,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -74287,7 +74302,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -74612,7 +74627,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -74881,7 +74896,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -75150,7 +75165,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -75431,7 +75446,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -75700,7 +75715,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -75969,7 +75984,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -76250,7 +76265,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -76563,7 +76578,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -76876,7 +76891,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -77201,7 +77216,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -77492,7 +77507,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -77783,7 +77798,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -78086,7 +78101,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -78443,7 +78458,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -78800,7 +78815,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -79169,7 +79184,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -79460,7 +79475,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -79751,7 +79766,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -80054,7 +80069,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -80323,7 +80338,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -80592,7 +80607,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -80873,7 +80888,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -81186,7 +81201,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -81499,7 +81514,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -81824,7 +81839,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -82093,7 +82108,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -82362,7 +82377,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -82643,7 +82658,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -82934,7 +82949,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -83225,7 +83240,7 @@
          "parameters": [
           "CursorY(\"UI\", 0)",
           ">=",
-          "GlobalVariable(Tuning.ButtonStripY)"
+          "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
         },
         {
@@ -84062,7 +84077,7 @@
          "parameters": [
           "Rocket",
           ">",
-          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + 50"
+          "CameraX(\"\", 0) + (SceneWindowWidth() / 2 / Variable(Zoom)) + 50"
          ]
         }
        ],
@@ -85152,7 +85167,7 @@
          "parameters": [
           "SawBlade",
           ">",
-          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + 60"
+          "CameraX(\"\", 0) + (SceneWindowWidth() / 2 / Variable(Zoom)) + 60"
          ]
         }
        ],
@@ -94792,7 +94807,7 @@
          "parameters": [
           "Bullet",
           ">",
-          "CameraX(\"\", 0) + SceneWindowWidth() / 2 + 50"
+          "CameraX(\"\", 0) + (SceneWindowWidth() / 2 / Variable(Zoom)) + 50"
          ]
         }
        ],
@@ -94821,7 +94836,7 @@
          "parameters": [
           "Bullet",
           "<",
-          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 50"
+          "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 50"
          ]
         }
        ],
@@ -96133,7 +96148,7 @@
          "parameters": [
           "Regrowth",
           "<",
-          "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
+          "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 60"
          ]
         }
        ],
@@ -97558,7 +97573,7 @@
        "parameters": [
         "Gem",
         "<",
-        "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 60"
+        "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 60"
        ]
       }
      ],
@@ -98570,7 +98585,7 @@
         "=",
         "Variable(CloudX)",
         "=",
-        "480 - SceneWindowHeight() / 2 - 20 + sin(TimeFromStart() * 1.7) * 8"
+        "(480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom))) - (SceneWindowHeight() / 2 / Variable(Zoom)) - 20 + sin(TimeFromStart() * 1.7) * 8"
        ]
       },
       {
@@ -98605,9 +98620,9 @@
        "parameters": [
         "GasFill",
         "=",
-        "CameraX(\"\", 0) - SceneWindowWidth() / 2 - 20",
+        "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 20",
         "=",
-        "480 - SceneWindowHeight() / 2 - 20"
+        "(480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom))) - (SceneWindowHeight() / 2 / Variable(Zoom)) - 20"
        ]
       },
       {
@@ -98618,7 +98633,7 @@
        "parameters": [
         "GasFill",
         "Resizable",
-        "max(1, Variable(CloudX) - 594 - (CameraX(\"\", 0) - SceneWindowWidth() / 2 - 20) + 4)",
+        "max(1, Variable(CloudX) - 594 - (CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 20) + 4)",
         "SceneWindowHeight() + 40"
        ]
       }
@@ -98686,6 +98701,66 @@
      "comment": "CAMERA AND HUD - reads the other systems' variables, owns nothing else.\nThe camera follows the tower horizontally with the tower in the left part of the screen (Tuning.CameraLead), so the next formations are visible. The ground is a tiled sprite that follows the camera."
     },
     {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "Wide screens (desktop, landscape): every layer is zoomed in by Tuning.LandscapeZoom, so the tower, the buildings and the text are bigger; the visible height is then 960 / Zoom design pixels (HALF_W/HALF_H everywhere are the zoomed visible half sizes). Portrait screens: Zoom 1."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Zoom",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "SceneWindowWidth()",
+        ">",
+        "SceneWindowHeight() * GlobalVariable(Tuning.LandscapeAspect)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Zoom",
+        "=",
+        "GlobalVariable(Tuning.LandscapeZoom)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
      "type": "BuiltinCommonInstructions::Standard",
      "conditions": [],
      "actions": [
@@ -98712,7 +98787,7 @@
         "textG": 0,
         "textR": 0
        },
-       "comment": "Any screen shape: the world and the sky stay centred on the 540 x 960 design (480 = its middle); the UI layer too, with the top bar pinned to the top and the power buttons to the bottom."
+       "comment": "Any screen shape: the UI layer stays centred on the 540 x 960 design (480 = its middle), with the top bar pinned to the top and the power buttons to the bottom. The world and the sky keep the ground at the bottom of the screen (WORLD_CY: 480 at zoom 1)."
       },
       {
        "type": {
@@ -98722,7 +98797,7 @@
        "parameters": [
         "",
         "=",
-        "480",
+        "(480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom)))",
         "\"\"",
         "0"
        ]
@@ -98748,7 +98823,7 @@
        "parameters": [
         "",
         "=",
-        "480",
+        "(480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom)))",
         "\"Sky\"",
         "0"
        ]
@@ -98780,6 +98855,42 @@
        ]
       },
       {
+       "type": {
+        "inverted": false,
+        "value": "ZoomCamera"
+       },
+       "parameters": [
+        "",
+        "Variable(Zoom)",
+        "\"\"",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ZoomCamera"
+       },
+       "parameters": [
+        "",
+        "Variable(Zoom)",
+        "\"Sky\"",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ZoomCamera"
+       },
+       "parameters": [
+        "",
+        "Variable(Zoom)",
+        "\"UI\"",
+        "0"
+       ]
+      },
+      {
        "type": "BuiltinCommonInstructions::Comment",
        "color": {
         "b": 109,
@@ -98799,7 +98910,7 @@
        "parameters": [
         "Ground",
         "=",
-        "CameraX(\"\", 0) - SceneWindowWidth() / 2",
+        "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom))",
         "=",
         "GlobalVariable(Tuning.GroundY)"
        ]
@@ -98812,7 +98923,7 @@
        "parameters": [
         "Ground",
         "=",
-        "CameraX(\"\", 0) - SceneWindowWidth() / 2"
+        "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom))"
        ]
       },
       {
@@ -98835,7 +98946,7 @@
        "parameters": [
         "GroundFill",
         "=",
-        "CameraX(\"\", 0) - SceneWindowWidth() / 2",
+        "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom))",
         "=",
         "GlobalVariable(Tuning.GroundY) + 162"
        ]
@@ -98849,7 +98960,7 @@
         "GroundFill",
         "Resizable",
         "SceneWindowWidth() + 2",
-        "max(1, 480 + SceneWindowHeight() / 2 - GlobalVariable(Tuning.GroundY) - 162)"
+        "max(1, (480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom))) + (SceneWindowHeight() / 2 / Variable(Zoom)) - GlobalVariable(Tuning.GroundY) - 162)"
        ]
       },
       {
@@ -98860,7 +98971,7 @@
        "parameters": [
         "SkyWide",
         "=",
-        "270 - SceneWindowWidth() / 2",
+        "270 - (SceneWindowWidth() / 2 / Variable(Zoom))",
         "=",
         "0"
        ]
@@ -98873,7 +98984,7 @@
        "parameters": [
         "SkyWide",
         "=",
-        "270 - SceneWindowWidth() / 2"
+        "270 - (SceneWindowWidth() / 2 / Variable(Zoom))"
        ]
       },
       {
@@ -98896,9 +99007,9 @@
        "parameters": [
         "SkyTop",
         "=",
-        "270 - SceneWindowWidth() / 2",
+        "270 - (SceneWindowWidth() / 2 / Variable(Zoom))",
         "=",
-        "480 - SceneWindowHeight() / 2 - 2"
+        "(480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom))) - (SceneWindowHeight() / 2 / Variable(Zoom)) - 2"
        ]
       },
       {
@@ -98910,7 +99021,7 @@
         "SkyTop",
         "Resizable",
         "SceneWindowWidth() + 2",
-        "max(1, SceneWindowHeight() / 2 - 480 + 4)"
+        "max(1, (SceneWindowHeight() / 2 / Variable(Zoom)) - (480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom))) + 4)"
        ]
       },
       {
@@ -98921,7 +99032,7 @@
        "parameters": [
         "UiTopNew",
         "=",
-        "480 - SceneWindowHeight() / 2"
+        "480 - (SceneWindowHeight() / 2 / Variable(Zoom))"
        ]
       },
       {
@@ -98932,7 +99043,7 @@
        "parameters": [
         "UiBottomNew",
         "=",
-        "SceneWindowHeight() / 2 - 480"
+        "(SceneWindowHeight() / 2 / Variable(Zoom)) - 480"
        ]
       }
      ],
@@ -99032,9 +99143,9 @@
        "parameters": [
         "WarningEdge",
         "=",
-        "270 - SceneWindowWidth() / 2",
+        "270 - (SceneWindowWidth() / 2 / Variable(Zoom))",
         "=",
-        "480 - SceneWindowHeight() / 2"
+        "480 - (SceneWindowHeight() / 2 / Variable(Zoom))"
        ]
       },
       {
@@ -99046,7 +99157,7 @@
         "WarningEdge",
         "Resizable",
         "=",
-        "SceneWindowHeight()"
+        "2 * (SceneWindowHeight() / 2 / Variable(Zoom))"
        ]
       },
       {
@@ -99057,9 +99168,9 @@
        "parameters": [
         "SlowTint",
         "=",
-        "270 - SceneWindowWidth() / 2",
+        "270 - (SceneWindowWidth() / 2 / Variable(Zoom))",
         "=",
-        "480 - SceneWindowHeight() / 2"
+        "480 - (SceneWindowHeight() / 2 / Variable(Zoom))"
        ]
       },
       {
@@ -99070,8 +99181,8 @@
        "parameters": [
         "SlowTint",
         "Resizable",
-        "SceneWindowWidth()",
-        "SceneWindowHeight()"
+        "2 * (SceneWindowWidth() / 2 / Variable(Zoom))",
+        "2 * (SceneWindowHeight() / 2 / Variable(Zoom))"
        ]
       }
      ],
@@ -99282,9 +99393,9 @@
          "parameters": [
           "CreditsButton",
           "=",
-          "270 + SceneWindowWidth() / 2 - CreditsButton.Width() - 10",
+          "270 + (SceneWindowWidth() / 2 / Variable(Zoom)) - CreditsButton.Width() - 10",
           "=",
-          "480 + SceneWindowHeight() / 2 - CreditsButton.Height() - 10"
+          "480 + (SceneWindowHeight() / 2 / Variable(Zoom)) - CreditsButton.Height() - 10"
          ]
         }
        ],
@@ -99985,6 +100096,18 @@
        "events": []
       },
       {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Below the region banner (190 + UiTop) on every screen shape; the INFO panel hangs under the top bar."
+      },
+      {
        "type": "BuiltinCommonInstructions::Standard",
        "conditions": [],
        "actions": [
@@ -99998,7 +100121,33 @@
           "=",
           "270 - HintText.Width() / 2",
           "=",
-          "380"
+          "max(380, Variable(UiTop) + 240)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "InfoPanel",
+          "=",
+          "20",
+          "=",
+          "110 + Variable(UiTop)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "InfoText",
+          "=",
+          "44",
+          "=",
+          "132 + Variable(UiTop)"
          ]
         }
        ],

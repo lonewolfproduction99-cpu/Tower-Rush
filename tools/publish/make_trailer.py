@@ -62,6 +62,36 @@ def smooth(x):
     return x * x * (3 - 2 * x)
 
 
+def mix_audio(sounds, dur, wav):
+    """The game's own sound files, at the volumes and times it played them, faded out at the end, to wav (f32le)."""
+    cache = {}
+
+    def load(name):
+        if name not in cache:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(DOCS, name), "-f", "f32le", "-ac", "2", "-ar", str(RATE), "-"],
+                                 capture_output=True, check=True).stdout
+            cache[name] = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2)
+        return cache[name]
+    mix = np.zeros((int(dur * RATE) + RATE, 2), dtype=np.float32)
+    for s in sounds:
+        if s["kind"] not in ("sound", "music") or s["t"] >= dur:
+            continue
+        clip = load(s["name"]) * (s["vol"] / 100.0) * (0.8 if s["kind"] == "music" else 0.7)
+        if s["kind"] == "music":  # loops
+            reps = int(np.ceil(len(mix) / len(clip))) + 1
+            clip = np.tile(clip, (reps, 1))
+        at = int(s["t"] * RATE)
+        seg = clip[: len(mix) - at]
+        mix[at: at + len(seg)] += seg
+    mix = mix[: int(dur * RATE)]
+    fade = int(1.5 * RATE)
+    mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    peak = np.abs(mix).max()
+    if peak > 0:
+        mix *= 0.95 / peak  # normalised to just under full scale
+    mix.astype(np.float32).tofile(wav)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     vertical = "--vertical" in sys.argv
@@ -117,34 +147,8 @@ def main():
                 d.text((cx, OH - 50 - 34 * (len(CREDIT.split("   ")) - 1 - j if vertical else 0)), line, font=tiny,
                        fill=(220, 220, 220, int(255 * k)), anchor="mm")
         im.convert("RGB").save(os.path.join(tmp, "e%05d.png" % i), compress_level=1)
-    # Audio: the game's own files, at the volumes and times it played them.
-    cache = {}
-
-    def load(name):
-        if name not in cache:
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(DOCS, name), "-f", "f32le", "-ac", "2", "-ar", str(RATE), "-"],
-                                 capture_output=True, check=True).stdout
-            cache[name] = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2)
-        return cache[name]
-    mix = np.zeros((int(dur * RATE) + RATE, 2), dtype=np.float32)
-    for s in sounds:
-        if s["kind"] not in ("sound", "music") or s["t"] >= dur:
-            continue
-        clip = load(s["name"]) * (s["vol"] / 100.0) * (0.8 if s["kind"] == "music" else 0.7)
-        if s["kind"] == "music":  # loops
-            reps = int(np.ceil(len(mix) / len(clip))) + 1
-            clip = np.tile(clip, (reps, 1))
-        at = int(s["t"] * RATE)
-        seg = clip[: len(mix) - at]
-        mix[at: at + len(seg)] += seg
-    mix = mix[: int(dur * RATE)]
-    fade = int(1.5 * RATE)
-    mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
-    peak = np.abs(mix).max()
-    if peak > 0:
-        mix *= 0.95 / peak  # normalised to just under full scale
     wav = os.path.join(tmp, "audio.f32")
-    mix.astype(np.float32).tofile(wav)
+    mix_audio(sounds, dur, wav)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "e%05d.png"),
                     "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", wav,
                     "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",

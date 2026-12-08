@@ -13,6 +13,8 @@ Game art by the owner (tower, tiles, sky, ground). Code-drawn placeholders are m
 - **16 Toon Muzzle Flash** by zisongbr, CC0 (https://opengameart.org/content/16-toon-muzzle-flash). Used for the muzzle flash.
 - **Pixel Drone** by knik1985, CC0 (https://opengameart.org/content/pixel-drone). Used for the turret drone (animated propellers).
 - **Lasers and beams** by Rawdanitsu, CC0 (https://opengameart.org/content/lasers-and-beams). Used for the laser beam.
+- **Metal Blocks and misc elements** by Kutejnikov, CC0 (https://opengameart.org/content/metal-blocks-and-misc-elements). Used for the STEEL, BRASS and RUBY tower skins (the owner's tower with its body re-plated).
+- **16x16 Block Texture Set** by Kutejnikov, CC0 (https://opengameart.org/content/16x16-block-texture-set). Used for the OAK, MARBLE, GLACIER, AMETHYST and OBSIDIAN tower skins.
 
 ## Sound and music (human-made)
 

@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__CrossPromoGetGamesList = {};
 gdjs.evtsExt__PlaygamaBridge__CrossPromoGetGamesList.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__CrossPromoGetGamesList.userFunc0x24c4488 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__CrossPromoGetGamesList.userFunc0x2507360 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false;
 
@@ -32,7 +32,7 @@ gdjs.evtsExt__PlaygamaBridge__CrossPromoGetGamesList.eventsList0 = function(runt
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__CrossPromoGetGamesList.userFunc0x24c4488(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__CrossPromoGetGamesList.userFunc0x2507360(runtimeScene, eventsFunctionContext);
 
 }
 

@@ -108,6 +108,39 @@ def markers():
     save(icon("lorc_trophy", 36, (255, 200, 60)), "mission_trophy.png")
 
 
+def skins():
+    """Tower skins: the owner's tower frames (art/tower/tower_<n>.png, read only) with the brown body re-surfaced by a
+    16 x 16 texture of a third-party pack (data Skins[].Texture = [pack, file, x, y]); the outline is a dark shade of
+    that texture, the tracks stay as drawn. Writes tower_skin_<key>_<n>.png."""
+    import glob
+    data = json.load(open(os.path.join(ROOT, "data", "game_data.json"), encoding="utf-8"))
+    frames_src = sorted(glob.glob(os.path.join(ROOT, "art", "tower", "tower_[0-9]*.png")))
+    body = lambda c: c[0] > c[1] + 15 and c[0] > c[2] + 25  # the brown shades; tracks and rivets are grey or black
+    for sk in data.get("Skins", []):
+        if not sk.get("Texture"):
+            continue
+        pack, name, tx, ty = sk["Texture"]
+        tex = Image.open(src(pack, name)).convert("RGBA").crop((tx, ty, tx + 16, ty + 16))
+        t = tex.load()
+        cols = [t[x, y][:3] for x in range(16) for y in range(16)]
+        dark = tuple(int(sum(c[i] for c in cols) / len(cols) * 0.45) for i in range(3))
+        for f in frames_src:
+            tower = Image.open(f).convert("RGBA")
+            w, h = tower.size
+            s, im = tower.load(), tower.copy()
+            px = im.load()
+            for y in range(h):
+                for x in range(w):
+                    r, g, b, a = s[x, y]
+                    if not (a and body((r, g, b))):
+                        continue
+                    edge = any(not (0 <= x + dx < w and 0 <= y + dy < h) or s[x + dx, y + dy][3] == 0
+                               for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                    px[x, y] = (dark if edge else t[(x - 8) % 16, (y - 9) % 16][:3]) + (255,)
+            n = os.path.basename(f)[len("tower_"):-4]
+            save(im, "tower_skin_%s_%s.png" % (sk["Key"].lower(), n))
+
+
 # ------------------------------------------------------------------ effects
 def explosions():
     big = Image.open(src("ansimuz-explosions", "explosion-2.png")).convert("RGBA")
@@ -206,6 +239,7 @@ def credits():
 def main():
     buttons()
     markers()
+    skins()
     explosions()
     rocket()
     turret()

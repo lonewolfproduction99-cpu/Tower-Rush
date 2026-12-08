@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__OnLeaderboardsShowNativePopupCompleted = {};
 gdjs.evtsExt__PlaygamaBridge__OnLeaderboardsShowNativePopupCompleted.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__OnLeaderboardsShowNativePopupCompleted.userFunc0x1daa308 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__OnLeaderboardsShowNativePopupCompleted.userFunc0x266c1b8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.isLeaderboardsShowNativePopupCompleted;
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__OnLeaderboardsShowNativePopupCompleted.eventsList0
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__OnLeaderboardsShowNativePopupCompleted.userFunc0x1daa308(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__OnLeaderboardsShowNativePopupCompleted.userFunc0x266c1b8(runtimeScene, eventsFunctionContext);
 
 }
 

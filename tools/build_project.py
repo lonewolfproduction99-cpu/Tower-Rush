@@ -399,7 +399,8 @@ GROUND = tune("GroundY")
 # Saved values: key in the platform storage -> the variable that holds it in a run (owned by that system).
 SHOP = DATA.get("Shop", {}).get("Boosters", [])
 SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone"), ("boosted", "BoostTaught"),
-             ("m1", "M1"), ("m2", "M2"), ("m3", "M3"), ("mt1", "MT1"), ("mt2", "MT2"), ("mt3", "MT3")] + [
+             ("m1", "M1"), ("m2", "M2"), ("m3", "M3"), ("mt1", "MT1"), ("mt2", "MT2"), ("mt3", "MT3"),
+             ("skin", "Skin")] + [("sk_" + sk["Key"].lower(), "SkinOwned_" + sk["Key"]) for sk in DATA["Skins"][1:]] + [
     ("b_" + b["Key"].lower(), "Boost_" + b["Key"]) for b in SHOP]
 
 
@@ -527,7 +528,7 @@ def platform_bridge():
                 ev([streq("PlaygamaBridge::LeaderboardsType()", "in_game")], [A("Show", "LeaderButton"), A("Show", "LeaderTitle")]),
                 ev([streq("PlaygamaBridge::LeaderboardsType()", "native_popup")], [A("Show", "LeaderButton"), A("Show", "LeaderTitle")]),
             ]),
-            ev([iss("State", q("Over")), isv("LeaderOpen", "=", "0"), isv("MenuOpen", "=", "0"), isv("CreditsOpen", "=", "0"), isv("OverTime", ">", "0.5"),
+            ev([iss("State", q("Over")), isv("LeaderOpen", "=", "0"), isv("GarageOpen", "=", "0"), isv("MenuOpen", "=", "0"), isv("CreditsOpen", "=", "0"), isv("OverTime", ">", "0.5"),
                 C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "LeaderButton"), C("Visible", "LeaderButton")], [], [
                 ev([streq("PlaygamaBridge::LeaderboardsType()", "native_popup")],
                    [BA("LeaderboardsShowNativePopup", q(DATA.get("Platform", {}).get("Leaderboard", "best_distance")))]),
@@ -674,7 +675,7 @@ def run_manager():
                     "stops the finger that was firing when the cloud hit from pressing Restart by accident."),
             comment("Restart asks PlatformBridge for an interstitial first (RestartWanted); it answers with RestartGo."),
             ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), isv("CreditsOpen", "=", "0"), isv("MenuOpen", "=", "0"),
-                isv("LeaderOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RestartButton")],
+                isv("LeaderOpen", "=", "0"), isv("GarageOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RestartButton")],
                [setv("RestartWanted", "=", "1")]),
             ev([iss("State", q("Over")), isv("OverTime", ">", "0.5"), isv("MenuOpen", "=", "0"), C("KeyFromTextJustPressed", q("r"))],
                [setv("RestartWanted", "=", "1")]),
@@ -1393,6 +1394,9 @@ def tower_controller():
                 "(the chassis, 44 x 80 px) now overlaps any surviving Cell it moves back and counts as blocked. "
                 "A step is at most TowerSpeed x MaxFrameTime (about 4 px), smaller than a cell, so it can never "
                 "skip through one. The tower fits through an opening at least 7 cells (84 px) high."),
+        comment("The look chosen in the GARAGE (GarageSystem's Skin): one animation per skin."),
+        ev([cmp(V("Skin"), "!=", V("TowerSkinShown"))], [setv("TowerSkinShown", "=", V("Skin")),
+                A("AnimatableCapability::AnimatableBehavior::SetIndex", "Tower", "Animation", "=", V("Skin"))]),
         ev([iss("State", q("Run"))], [
             setv("TowerStep", "=", "%s * %s" % (V("TowerSpeed"), DT)),
             setv("Blocked", "=", "0"),
@@ -1816,7 +1820,7 @@ def gem_system():
                 cmp(V("RunGems"), ">", "0")], [A("Show", "DoubleButton"), A("Show", "DoubleText")]),
             ev([isv("DoubleUsed", "!=", "0")], [A("Hide", "DoubleButton"), A("Hide", "DoubleText")]),
             ev([isv("RewardedOK", "=", "0")], [A("Hide", "DoubleButton"), A("Hide", "DoubleText")]),
-            ev([iss("State", q("Over")), isv("DoubleUsed", "=", "0"), isv("MenuOpen", "=", "0"), isv("OverTime", ">", "0.5"),
+            ev([iss("State", q("Over")), isv("DoubleUsed", "=", "0"), isv("MenuOpen", "=", "0"), isv("GarageOpen", "=", "0"), isv("OverTime", ">", "0.5"),
                 C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "DoubleButton"), C("Visible", "DoubleButton")],
                [setv("DoubleWanted", "+", "1"), setv("DoubleUsed", "=", "2"), setv("DoubleEndsAtAsk", "=", V("RewardEnds"))]),
             ev([cmp(V("DoublesGranted"), ">", V("DoublesApplied"))],
@@ -2029,7 +2033,7 @@ def heard(counter, name, throttle=None):
 
 
 AUDIO_COUNTERS = ["ShotsFired", "CellsDestroyed", "RocketsFired", "ShellsFired", "Blasts", "MortarBlasts", "Explosions",
-                  "GemsCollected", "LevelUps", "Region", "BoostsUsed", "ComboTiers", "NewBestHits", "MissionsCompleted"] + ["Used_" + k for k in POWER_SFX]
+                  "GemsCollected", "LevelUps", "Region", "BoostsUsed", "ComboTiers", "NewBestHits", "MissionsCompleted", "SkinBuys"] + ["Used_" + k for k in POWER_SFX]
 
 
 def audio_system():
@@ -2073,6 +2077,7 @@ def audio_system():
             heard("BoostsUsed", "overdrive"),
             heard("NewBestHits", "newbest"),
             heard("MissionsCompleted", "mission"),
+            heard("SkinBuys", "levelup"),
             [ev([cmp(V("ComboTiers"), ">", V("Heard_ComboTiers"))], [setv("Heard_ComboTiers", "=", V("ComboTiers")),
                 A("PlaySound", "sfx_combo.mp3", "no", str(40), "1 + 0.08 * min(Variable(ComboTier), 12)")])],
         ] + [heard("Used_" + k, n) for k, n in POWER_SFX.items() if k in POWER_KEYS], []) + [
@@ -2093,7 +2098,7 @@ def audio_system():
         ]),
         group("Credits (game-over screen)", [
             ev([iss("State", q("Over")), isv("CreditsOpen", "=", "0"), isv("OverTime", ">", "0.5"), isv("MenuOpen", "=", "0"),
-                isv("LeaderOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "CreditsButton")],
+                isv("LeaderOpen", "=", "0"), isv("GarageOpen", "=", "0"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "CreditsButton")],
                [setv("CreditsOpen", "=", "2"), A("Show", "CreditsUI")]),
             comment("Opening takes this frame's tap; the next tap anywhere closes it."),
             ev([isv("CreditsOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left"))],
@@ -2176,7 +2181,7 @@ def shop_system():
             ev([iss("State", q("Run")), isv("BoostsApplied", "=", "0")], [setv("BoostsApplied", "=", "1")], use),
         ]),
         group("The shop panel (game-over screen)", [
-            ev([iss("State", q("Over")), isv("MenuOpen", "=", "0"), isv("CreditsOpen", "=", "0"), isv("LeaderOpen", "=", "0"),
+            ev([iss("State", q("Over")), isv("MenuOpen", "=", "0"), isv("CreditsOpen", "=", "0"), isv("LeaderOpen", "=", "0"), isv("GarageOpen", "=", "0"),
                 isv("OverTime", ">", "0.5"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "ShopButton")],
                [setv("MenuOpen", "=", "2"), A("Show", "ShopUI"), sets("ShopMsg", q("Tap a booster to buy it.")), setv("ShopMsgTime", "=", "999")]),
             ev([isv("MenuOpen", "=", "1"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "ShopCloseButton")],
@@ -2514,7 +2519,7 @@ def mission_system():
         ev([iss("State", q("Over"))], [setv("MissionY", "=", "668")]),
         ev([], [set_xy("MissionPanel", "50", V("MissionY")), set_xy("MissionIcon", "444", "Variable(MissionY) + 10"),
                 set_xy("MissionText", "72", "Variable(MissionY) + 18")]),
-        ev([iss("State", q("Over")), isv("MenuOpen", "=", "0"), isv("LeaderOpen", "=", "0"), isv("CreditsOpen", "=", "0"),
+        ev([iss("State", q("Over")), isv("MenuOpen", "=", "0"), isv("LeaderOpen", "=", "0"), isv("GarageOpen", "=", "0"), isv("CreditsOpen", "=", "0"),
             isv("InfoOpen", "=", "0"), isv("M1", ">", "0")], [A("Show", "MissionUI")]),
     ]))
     roll = []
@@ -2531,10 +2536,83 @@ def mission_system():
         ev([iss("State", q("Over")), isv("MissionRolled", "=", "0")], [setv("MissionRolled", "=", "1")], roll)]))
     return out
 
+
+SKINS = DATA["Skins"]
+
+
+def tower_animations():
+    """The tower's animations: Drive (the owner's own look) then one per skin (tools/import_third_party.py skins())."""
+    frames = tower_frames()
+    nums = [re.findall(r"\d+", f)[0] for f in frames]
+    out = [("Drive", frames)]
+    for sk in SKINS[1:]:
+        out.append(("Skin_" + sk["Key"], ["tower_skin_%s_%s.png" % (sk["Key"].lower(), n) for n in nums]))
+    return out
+
+
+def garage_system():
+    n = len(SKINS)
+    rel = lambda o: [C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", o)]
+    per = []
+    for i, sk in enumerate(SKINS):
+        owned = "1" if i == 0 else V("SkinOwned_" + sk["Key"])
+        own_c = [] if i == 0 else [isv("SkinOwned_" + sk["Key"], "=", "1")]
+        per.append(ev([isv("GarageIdx", "=", str(i))], [
+            set_text("GarageName", q(sk["Name"])),
+            A("AnimatableCapability::AnimatableBehavior::SetIndex", "GaragePreview", "Animation", "=", str(i)),
+        ], [
+            ev(own_c + [isv("Skin", "=", str(i))], [set_text("GarageActText", q("IN USE")), sets("GarageInfo", q("This is your tower now."))]),
+            ev(own_c + [isv("Skin", "!=", str(i))], [set_text("GarageActText", q("USE")), sets("GarageInfo", q("Owned. Tap USE to drive it."))]),
+        ] + ([] if i == 0 else [
+            ev([isv("SkinOwned_" + sk["Key"], "=", "0")], [set_text("GarageActText", q("BUY  %d" % sk["Cost"])),
+                                                         sets("GarageInfo", q("%d gems. A new look for your tower." % sk["Cost"]))]),
+        ]) + [
+            ev([isv("GarageOpen", "=", "1")] + rel("GarageActButton"), [], [
+                ev(own_c, [setv("Skin", "=", str(i))]),
+            ] + ([] if i == 0 else [
+                ev([isv("SkinOwned_" + sk["Key"], "=", "0"), cmp(V("TotalGems"), ">=", str(sk["Cost"]))],
+                   [setv("SkinOwned_" + sk["Key"], "=", "1"), setv("GemsSpent", "+", str(sk["Cost"])), setv("Skin", "=", str(i)),
+                    setv("SkinBuys", "+", "1"), sets("GarageMsg", q("Bought %s! Your tower wears it now." % sk["Name"])), setv("GarageMsgTime", "=", "2.5")]),
+                ev([isv("SkinOwned_" + sk["Key"], "=", "0"), cmp(V("TotalGems"), "<", str(sk["Cost"]))],
+                   [sets("GarageMsg", q("Not enough gems yet: collect more in your runs.")), setv("GarageMsgTime", "=", "2.5")]),
+            ])),
+        ]))
+    return [
+        comment("GARAGE SYSTEM - owns: Skin (saved: the look the tower wears, 0 = the owner's own), SkinOwned_<Key> (saved), "
+                "GarageOpen (0 closed, 2 opened this frame, 1 open, 3 closed this frame), GarageIdx, GarageInfo, GarageMsg, "
+                "GarageMsgTime, SkinBuys and the GarageUI objects.\n"
+                "Tower skins (data Skins) bought with gems on the game-over screen: GARAGE shows one look at a time (< and >), "
+                "BUY spends the gems (GemsSpent -> GemSystem) and puts it on, USE switches to one already owned. "
+                "TowerController shows the skin on the tower."),
+        ev([C("SceneJustBegins")], [setv("GarageOpen", "=", "0"), A("Hide", "GarageUI")]),
+        restore("skin", "Skin"),
+    ] + [restore("sk_" + sk["Key"].lower(), "SkinOwned_" + sk["Key"]) for sk in SKINS[1:]] + [
+        ev([isv("GarageOpen", "=", "2")], [setv("GarageOpen", "=", "1")]),
+        ev([isv("GarageOpen", "=", "3")], [setv("GarageOpen", "=", "0")]),
+        ev([iss("State", q("Over")), isv("MenuOpen", "=", "0"), isv("CreditsOpen", "=", "0"), isv("LeaderOpen", "=", "0"), isv("GarageOpen", "=", "0"),
+            isv("OverTime", ">", "0.5")] + rel("GarageButton"),
+           [setv("GarageOpen", "=", "2"), setv("GarageIdx", "=", V("Skin")), A("Show", "GarageUI"), setv("GarageMsgTime", "=", "0")]),
+        ev([isv("GarageOpen", "=", "1")] + rel("GarageCloseButton"), [setv("GarageOpen", "=", "3"), A("Hide", "GarageUI")]),
+        ev([isv("GarageOpen", "=", "1")] + rel("GaragePrevButton"), [setv("GarageIdx", "=", "mod(Variable(GarageIdx) + %d, %d)" % (n - 1, n))]),
+        ev([isv("GarageOpen", "=", "1")] + rel("GarageNextButton"), [setv("GarageIdx", "=", "mod(Variable(GarageIdx) + 1, %d)" % n)]),
+        ev([isv("GarageOpen", ">", "0")], [set_text("GarageTitle", '"GARAGE      GEMS " + ToString(Variable(TotalGems))'),
+                                          set_text("GarageCount", 'ToString(Variable(GarageIdx) + 1) + " / %d"' % n),
+                                          setv("GarageMsgTime", "-", "TimeDelta()")], per + [
+            ev([isv("GarageMsgTime", ">", "0")], [set_text("GarageNote", "VariableString(GarageMsg)")]),
+            ev([isv("GarageMsgTime", "<=", "0")], [set_text("GarageNote", "VariableString(GarageInfo)")]),
+            ev([], [set_xy(t, "270 - %s.Width() / 2" % t, "%s.Y()" % t) for t in ("GarageName", "GarageNote", "GarageCount")] +
+                   [set_xy(t, "%s.X() + (%s.Width() - %s.Width()) / 2" % (b, b, t), "%s.Y() + (%s.Height() - %s.Height()) / 2 - 2" % (b, b, t))
+                    for b, t in (("GarageActButton", "GarageActText"), ("GarageCloseButton", "GarageCloseText"),
+                                 ("GaragePrevButton", "GaragePrevText"), ("GarageNextButton", "GarageNextText"))]),
+        ]),
+        ev([], [set_xy("GarageButtonText", "GarageButton.X() + (GarageButton.Width() - GarageButtonText.Width()) / 2",
+                       "GarageButton.Y() + (GarageButton.Height() - GarageButtonText.Height()) / 2 - 2")]),
+    ]
+
 SYSTEMS = [
     ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("InfoSystem", info_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("BoostSystem", boost_system), ("TurretController", turret_controller),
-    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()), ("ComboSystem", combo_system), ("MarkerSystem", marker_system), ("MissionSystem", mission_system),
+    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()), ("ComboSystem", combo_system), ("MarkerSystem", marker_system), ("MissionSystem", mission_system), ("GarageSystem", garage_system),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
     ("CameraAndHUD", camera_and_hud), ("TutorialSystem", tutorial_system), ("AudioSystem", audio_system),
 ]
@@ -2546,7 +2624,9 @@ SCENE_VARS = {
                       "ComboPopTime", "ShakeAmp", "ShakeX", "ShakeY", "HitStop", "HitStopGap", "BlastSeen", "ComboGemsApplied",
                       "MissionGems", "MissionGemsApplied", "PassedBest", "NewBestHits", "MarkerBannerTime", "MarkerM",
                       "M1", "M2", "M3", "MT1", "MT2", "MT3", "MProg1", "MProg2", "MProg3", "MDone1", "MDone2", "MDone3",
-                      "MissionsCompleted", "MissionRolled", "MissionBannerTime", "MPick", "MissionY")}, "MissionLines": "",
+                      "MissionsCompleted", "MissionRolled", "MissionBannerTime", "MPick", "MissionY",
+                      "Skin", "GarageOpen", "GarageIdx", "GarageMsgTime", "SkinBuys")}, "TowerSkinShown": -1, "GarageInfo": "", "GarageMsg": "",
+    **{"SkinOwned_" + sk["Key"]: 0 for sk in DATA["Skins"][1:]}, "MissionLines": "",
     **{k: 0 for k in ("Fuel", "FuelSeen", "BoostHeld", "BoostTouch", "BoostMouse", "BoostOn", "BoostWas", "BoostsUsed",
                       "BoostSeconds", "BoostIdx", "BoostId", "TipBoost", "BoostTaught")},
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
@@ -2699,7 +2779,9 @@ def nine_slice(name, texture, w, h, mx, my, variables=None, tiled=True):
 BUTTON9 = os.path.exists(os.path.join(ROOT, "art", "ui", "button_9slice.png"))
 BUTTON_SIZE = {"SkipButton": (150, 50), "OffsetButton": (150, 50), "RestartButton": (240, 64), "SoundButton": (82, 50),
                "CreditsButton": (96, 34), "InfoButton": (76, 50), "ShopButton": (140, 46), "LeaderButton": (140, 46), "DoubleButton": (240, 50),
-               "ReviveButton": (320, 64), "GiveUpButton": (200, 50), "ShopCloseButton": (150, 50), "RerollButton": (150, 50), "BoostButton": (BOOST_BTN[2], BOOST_BTN[3])}
+               "ReviveButton": (320, 64), "GiveUpButton": (200, 50), "ShopCloseButton": (150, 50), "RerollButton": (150, 50), "BoostButton": (BOOST_BTN[2], BOOST_BTN[3]),
+               "GarageButton": (140, 46), "GaragePrevButton": (70, 70), "GarageNextButton": (70, 70), "GarageActButton": (200, 56),
+               "GarageCloseButton": (150, 50)}
 
 
 def button(name, fallback_image, w, h):
@@ -2759,7 +2841,7 @@ def build_objects():
     cell["variables"] = [var(k, v) for k, v in {"HP": 1, "MaxHP": 1, "Material": "Stone", "Flash": 0, "Stage": 0,
                                                  "HasCrack": 0, "Batch": 0, "Gem": 0, "FormIdx": 0, "Regrown": 0, "SliceX": 0, "SliceY": 0}.items()]
     return [
-        sprite("Tower", [("Drive", tower_frames())], loop_time=DATA.get("TowerArt", {}).get("TrackFrameTime", 0.09),
+        sprite("Tower", tower_animations(), loop_time=DATA.get("TowerArt", {}).get("TrackFrameTime", 0.09),
                origin=(30, 96),
                mask=tower_mask, points={"TurretMount": tuple(MOUNT)}),
         sprite("Turret", [("Idle", ["turret.png"])], origin=TURRET_PIVOT, points={"Muzzle": (TURRET_PIVOT[0] + 34, TURRET_PIVOT[1])}),
@@ -2851,6 +2933,22 @@ def build_objects():
         text("CreditsTitle", 16, "40;24;8", "CREDITS", outline=False),
         button("ShopButton", "button_small.png", *BUTTON_SIZE["ShopButton"]),
         text("ShopButtonText", 22, "40;24;8", "SHOP", outline=False),
+        button("GarageButton", "button_small.png", *BUTTON_SIZE["GarageButton"]),
+        text("GarageButtonText", 22, "40;24;8", "GARAGE", outline=False),
+        panel("GaragePanel", "panel.png", 500, 560),
+        ptext("GarageTitle", 28, "28;22;16", "255;225;150", "GARAGE"),
+        sprite("GaragePreview", tower_animations(), loop_time=DATA.get("TowerArt", {}).get("TrackFrameTime", 0.09)),
+        ptext("GarageName", 28, "28;22;16", "255;255;255", "RUST BUCKET"),
+        ptext("GarageNote", 17, "60;50;40", "220;220;210", "", bold=False),
+        ptext("GarageCount", 17, "60;50;40", "220;220;210", "1 / 9", bold=False),
+        button("GaragePrevButton", "button_small.png", *BUTTON_SIZE["GaragePrevButton"]),
+        text("GaragePrevText", 34, "40;24;8", "<", outline=False),
+        button("GarageNextButton", "button_small.png", *BUTTON_SIZE["GarageNextButton"]),
+        text("GarageNextText", 34, "40;24;8", ">", outline=False),
+        button("GarageActButton", "button_small.png", *BUTTON_SIZE["GarageActButton"]),
+        text("GarageActText", 24, "40;24;8", "USE", outline=False),
+        button("GarageCloseButton", "button_small.png", *BUTTON_SIZE["GarageCloseButton"]),
+        text("GarageCloseText", 22, "40;24;8", "CLOSE", outline=False),
         button("LeaderButton", "button_small.png", *BUTTON_SIZE["LeaderButton"]),
         text("LeaderTitle", 22, "40;24;8", "TOP RUNS", outline=False),
         button("DoubleButton", "button_small.png", *BUTTON_SIZE["DoubleButton"]),
@@ -2952,6 +3050,22 @@ def build_instances():
         inst("InfoText", 44, 132, 81, "UI"),
         inst("SoundText", 292, 26, 6, "UI"),
         inst("ShopButton", 50, 612, 11, "UI", w=140, h=46),
+        inst("GarageButton", 200, 612, 11, "UI", w=140, h=46),
+        inst("GarageButtonText", 220, 622, 12, "UI"),
+        inst("GaragePanel", 20, 170, 54, "UI", w=500, h=560),
+        inst("GarageTitle", 44, 190, 55, "UI"),
+        inst("GarageCount", 250, 232, 55, "UI"),
+        inst("GaragePreview", 180, 256, 55, "UI", w=180, h=288),
+        inst("GaragePrevButton", 44, 365, 55, "UI", w=70, h=70),
+        inst("GaragePrevText", 64, 375, 56, "UI"),
+        inst("GarageNextButton", 426, 365, 55, "UI", w=70, h=70),
+        inst("GarageNextText", 446, 375, 56, "UI"),
+        inst("GarageName", 200, 552, 55, "UI"),
+        inst("GarageNote", 100, 590, 55, "UI"),
+        inst("GarageActButton", 170, 616, 55, "UI", w=200, h=56),
+        inst("GarageActText", 220, 628, 56, "UI"),
+        inst("GarageCloseButton", 195, 676, 55, "UI", w=150, h=50),
+        inst("GarageCloseText", 235, 688, 56, "UI"),
         inst("ShopButtonText", 90, 622, 12, "UI"),
         inst("LeaderButton", 350, 612, 11, "UI", w=140, h=46),
         inst("LeaderTitle", 365, 622, 12, "UI"),
@@ -3140,7 +3254,10 @@ def build_project():
                        [var(k, v) for k, v in SCENE_VARS.items()],
                        [{"name": "GameOverUI", "objects": [{"name": n} for n in (
                            "Panel", "GameOverTitle", "ResultText", "BestResultText", "GemsResultText", "RestartButton",
-                           "RestartText", "CreditsButton", "CreditsTitle", "ShopButton", "ShopButtonText")]},
+                           "RestartText", "CreditsButton", "CreditsTitle", "ShopButton", "ShopButtonText", "GarageButton", "GarageButtonText")]},
+                        {"name": "GarageUI", "objects": [{"name": n} for n in ("GaragePanel", "GarageTitle", "GarageCount", "GaragePreview",
+                            "GaragePrevButton", "GaragePrevText", "GarageNextButton", "GarageNextText", "GarageName", "GarageNote",
+                            "GarageActButton", "GarageActText", "GarageCloseButton", "GarageCloseText")]},
                         {"name": "DownUI", "objects": [{"name": n} for n in ("DownPanel", "DownTitle", "ReviveButton", "ReviveText", "GiveUpButton", "GiveUpText")]},
                         {"name": "ShopUI", "objects": [{"name": n} for n in ("ShopPanel", "ShopTitle", "ShopNote", "ShopCard", "ShopName", "ShopDesc", "ShopCloseButton", "ShopCloseText")]},
                         {"name": "LeaderUI", "objects": [{"name": n} for n in ("LeaderPanel", "LeaderText")]},

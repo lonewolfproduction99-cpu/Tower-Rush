@@ -28,6 +28,10 @@ All gameplay is **native GDevelop events**, with no JavaScript blocks. Each syst
 | `PowerUps` | <Power>_Time, <Power>_Cool, Salvo_Left/Timer, PowerUsed, RocketsFired, Blasts | the power buttons, ram, rockets and blasts, laser beam |
 | `TowerController` | TowerStep, Blocked | auto-drive, stop on any cell in the way |
 | `BoostSystem` | Fuel, Boost*, BoostButton/Text/Fill | fuel from broken pieces, BOOST input (Space / button / its own finger), boosting and ramming |
+| `ComboSystem` | Combo*, Shake*, HitStop | SMASH combos (bonus gems), screen shake, hit-stop |
+| `MarkerSystem` | PassedBest, NewBestHits | best-distance flag, NEW BEST!, 100 m signs |
+| `MissionSystem` | M1..3, MT1..3 (saved), MissionGems | three goals that pay gems and get harder |
+| `GarageSystem` | Skin, SkinOwned_* (saved), GarageOpen | tower skins bought with gems |
 | `TurretController` | Aim*, Pivot*, TurretAngle, InputTouch, Firing, FireCooldown, AimOffset | mouse/touch aim, smooth turning, chassis-safe angles, firing, muzzle flash |
 | `ProjectileSystem` | BulletStep, BulletHit, HitX/Y | ray-cast bullets (no tunnelling), damage |
 | `ObstacleGrid` | CellsDestroyed + Cell variables | breaks every cell whose HP reached 0 (from any weapon): gem release, debris; hit flash, sparks |

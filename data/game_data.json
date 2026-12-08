@@ -1459,5 +1459,101 @@
   20,
   30,
   40
+ ],
+ "Skins": [
+  {
+   "Key": "Rust",
+   "Name": "RUST BUCKET",
+   "Cost": 0,
+   "Texture": null
+  },
+  {
+   "Key": "Oak",
+   "Name": "OAK",
+   "Cost": 50,
+   "Texture": [
+    "kutejnikov-16x16-blocks",
+    "oak_planks.png",
+    0,
+    0
+   ]
+  },
+  {
+   "Key": "Marble",
+   "Name": "MARBLE",
+   "Cost": 80,
+   "Texture": [
+    "kutejnikov-16x16-blocks",
+    "marble_bricks.png",
+    0,
+    0
+   ]
+  },
+  {
+   "Key": "Steel",
+   "Name": "STEEL",
+   "Cost": 100,
+   "Texture": [
+    "kutejnikov-metal-blocks",
+    "metal_blocks.png",
+    1,
+    1
+   ]
+  },
+  {
+   "Key": "Ice",
+   "Name": "GLACIER",
+   "Cost": 150,
+   "Texture": [
+    "kutejnikov-16x16-blocks",
+    "ice_glacier.png",
+    0,
+    0
+   ]
+  },
+  {
+   "Key": "Brass",
+   "Name": "BRASS",
+   "Cost": 200,
+   "Texture": [
+    "kutejnikov-metal-blocks",
+    "metal_blocks.png",
+    18,
+    18
+   ]
+  },
+  {
+   "Key": "Amethyst",
+   "Name": "AMETHYST",
+   "Cost": 250,
+   "Texture": [
+    "kutejnikov-16x16-blocks",
+    "amethyst.png",
+    0,
+    0
+   ]
+  },
+  {
+   "Key": "Obsidian",
+   "Name": "OBSIDIAN",
+   "Cost": 300,
+   "Texture": [
+    "kutejnikov-16x16-blocks",
+    "obsidian.png",
+    0,
+    0
+   ]
+  },
+  {
+   "Key": "Ruby",
+   "Name": "RUBY",
+   "Cost": 400,
+   "Texture": [
+    "kutejnikov-metal-blocks",
+    "metal_blocks.png",
+    18,
+    35
+   ]
+  }
  ]
 }

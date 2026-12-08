@@ -106,6 +106,27 @@
       "attribution_required": false,
       "used_for": "the laser beam",
       "credit": "Laser: Rawdanitsu (CC0)"
+    },
+    "kutejnikov-metal-blocks": {
+      "title": "Metal Blocks and misc elements",
+      "authors": "Kutejnikov",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/metal-blocks-and-misc-elements",
+      "published": "2020-07-16",
+      "attribution_required": false,
+      "used_for": "the STEEL, BRASS and RUBY tower skins (the owner's tower with its body re-plated)",
+      "credit": "Tower skin plates: Kutejnikov (CC0)"
+    },
+    "kutejnikov-16x16-blocks": {
+      "title": "16x16 Block Texture Set",
+      "authors": "Kutejnikov",
+      "licence": "CC0",
+      "url": "https://opengameart.org/content/16x16-block-texture-set",
+      "published": "2023-07-30",
+      "attribution_required": false,
+      "note": "Published after 2022, by an artist publishing hand-made pixel art on OpenGameArt since 2020 (a fixed Comfy52 palette).",
+      "used_for": "the OAK, MARBLE, GLACIER, AMETHYST and OBSIDIAN tower skins",
+      "credit": "Tower skin textures: Kutejnikov (CC0)"
     }
   }
 }

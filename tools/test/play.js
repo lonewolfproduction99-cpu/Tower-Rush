@@ -1267,6 +1267,44 @@ async function missionScenario(browser) {
   await ctx.close();
 }
 
+// GARAGE: tower skins bought with gems on the game-over screen, worn by the tower, saved.
+async function garageScenario(browser) {
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { SaveProgress: 1 });
+  const v = () => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber(), o = (k) => s.getObjects(k)[0];
+    return { state: g.get('State').getAsString(), gems: n('TotalGems'), skin: n('Skin'), oak: n('SkinOwned_Oak'), ruby: n('SkinOwned_Ruby'), open: n('GarageOpen'),
+      idx: n('GarageIdx'), name: o('GarageName').getText(), note: o('GarageNote').getText(), act: o('GarageActText').getText(),
+      panel: o('GaragePanel').isVisible(), btn: o('GarageButton').isVisible(), anim: o('Tower').getAnimationIndex ? o('Tower').getAnimationIndex() : o('Tower').getBehavior('Animation').getAnimationIndex(),
+      saved: s.getGame().getVariables().get('Save').getChild('sk_oak').getAsNumber() }; });
+  const center = (name) => page.evaluate((nm) => { const o = window.__scene.getObjects(nm)[0]; return [o.getX() + o.getWidth() / 2, o.getY() + o.getHeight() / 2]; }, name);
+  const click = async (name) => { const [x, y] = await center(name); await page.mouse.click(x, y); await wait(250); };
+  await page.evaluate(() => window.__scene.getVariables().get('TotalGems').setNumber(100));
+  await page.evaluate(() => window.__scene.getVariables().get('CloudX').setNumber(window.__scene.getObjects('Tower')[0].getX()));
+  await waitFor(page, (s) => s.state === 'Over', 20000, 100); await wait(1200);
+  const a = await v();
+  await click('GarageButton'); const b = await v();
+  await click('GarageNextButton'); const c = await v();
+  await page.screenshot({ path: path.join(OUT, 'garage.png') });
+  await click('GarageActButton'); await wait(150); const d = await v();
+  check('G1', 'GARAGE opens on the game-over screen and shows one look at a time (> goes to the next)',
+    a.btn && b.open === 1 && b.panel && /RUST/.test(b.name) && c.idx === 1 && /OAK/.test(c.name) && /BUY\s+50/.test(c.act),
+    `button ${a.btn}; open ${b.open}, "${b.name}" -> "${c.name}" (${c.act})`);
+  check('G2', 'BUY spends the gems, the tower wears the new look at once, and it is saved',
+    d.oak === 1 && d.skin === 1 && d.gems === a.gems - 50 && d.anim === 1 && /IN USE/.test(d.act),
+    `owned ${d.oak}, skin ${d.skin}, gems ${a.gems} -> ${d.gems}, tower animation ${d.anim}, button "${d.act}"`);
+  await click('GaragePrevButton'); await click('GaragePrevButton'); const e = await v();
+  await click('GarageActButton'); const f = await v();
+  check('G3', 'Too few gems: nothing is bought and the player is told', /RUBY/.test(e.name) && f.ruby === 0 && f.gems === d.gems && f.skin === 1 && /Not enough gems/.test(f.note),
+    `"${e.name}": owned ${f.ruby}, gems ${f.gems}, note "${f.note}"`);
+  await click('GarageCloseButton'); const g = await v();
+  await page.mouse.click(270, 547);
+  await waitFor(page, (s) => s.state === 'Ready', 10000, 50); await wait(500);
+  const h = await v();
+  check('G4', 'CLOSE, then a new run: the tower keeps the bought look (from the save)', g.open === 0 && !g.panel && h.skin === 1 && h.oak === 1 && h.anim === 1 && h.saved === 1,
+    `closed ${g.open === 0}; next run skin ${h.skin}, owned ${h.oak}, tower animation ${h.anim}, saved ${h.saved}`);
+  check('G5', 'No script errors (garage)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
 // Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
 async function zoneScenario(browser) {
@@ -1397,6 +1435,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'boost') await boostScenario(browser);
     else if (SCENARIO === 'juice') await juiceScenario(browser);
     else if (SCENARIO === 'missions') await missionScenario(browser);
+    else if (SCENARIO === 'garage') await garageScenario(browser);
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else if (SCENARIO === 'info') await infoScenario(browser);

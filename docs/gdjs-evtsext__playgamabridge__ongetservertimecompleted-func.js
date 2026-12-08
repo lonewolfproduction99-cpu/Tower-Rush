@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__OnGetServerTimeCompleted = {};
 gdjs.evtsExt__PlaygamaBridge__OnGetServerTimeCompleted.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__OnGetServerTimeCompleted.userFunc0x2737e30 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__OnGetServerTimeCompleted.userFunc0x285bdb0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.isGetServerTimeCompleted;
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__PlaygamaBridge__OnGetServerTimeCompleted.eventsList0 = function(ru
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__OnGetServerTimeCompleted.userFunc0x2737e30(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__OnGetServerTimeCompleted.userFunc0x285bdb0(runtimeScene, eventsFunctionContext);
 
 }
 

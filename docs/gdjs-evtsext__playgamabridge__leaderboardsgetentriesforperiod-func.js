@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__LeaderboardsGetEntriesForPeriod = {};
 gdjs.evtsExt__PlaygamaBridge__LeaderboardsGetEntriesForPeriod.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__LeaderboardsGetEntriesForPeriod.userFunc0x1df2c68 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__LeaderboardsGetEntriesForPeriod.userFunc0x1f41028 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const id = eventsFunctionContext.getArgument('Id');
 const period = eventsFunctionContext.getArgument('Period') || 'permanent';
@@ -20,7 +20,7 @@ gdjs.evtsExt__PlaygamaBridge__LeaderboardsGetEntriesForPeriod.eventsList0 = func
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__LeaderboardsGetEntriesForPeriod.userFunc0x1df2c68(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__LeaderboardsGetEntriesForPeriod.userFunc0x1f41028(runtimeScene, eventsFunctionContext);
 
 }
 

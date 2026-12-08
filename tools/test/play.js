@@ -1220,12 +1220,12 @@ async function juiceScenario(browser) {
   const want = (Math.floor(m.dist / 100) + 1) * 100;
   check('J4', 'A sign on the ground shows the next 100 m', m.marks.some((k) => k.t === want + ' m' && Math.abs(k.x - (m.startX + want * ppm)) < 2),
     `distance ${m.dist.toFixed(0)}; signs ${JSON.stringify(m.marks.map((k) => k.t))}`);
-  // A 25-piece combo pays 2 gems when it ends.
+  // A 45-piece combo pays 2 gems when it ends (ComboMin 30, one gem per ComboGemEvery 20).
   await wait(1500);
   const a = await v();
-  await page.evaluate(() => { const g = window.__scene.getVariables(); g.get('CellsDestroyed').add(25); });
+  await page.evaluate(() => { const g = window.__scene.getVariables(); g.get('CellsDestroyed').add(45); });
   await wait(200); const b = await v(); await wait(1400); const c = await v();
-  check('J5', 'A 25-piece SMASH combo shows on screen and pays 2 gems when it ends', b.ctOn && /COMBO 25/.test(b.ctText) && c.cgems === a.cgems + 2 && c.run >= a.run + 2 && /SMASH x25/.test(c.pop) && c.tiers >= a.tiers + 1,
+  check('J5', 'A 45-piece SMASH combo shows on screen and pays 2 gems when it ends', b.ctOn && /COMBO 45/.test(b.ctText) && c.cgems === a.cgems + 2 && c.run >= a.run + 2 && /SMASH x45/.test(c.pop) && c.tiers >= a.tiers + 1,
     `on screen "${b.ctText}" ${b.ctOn}; combo gems ${a.cgems} -> ${c.cgems}; run gems ${a.run} -> ${c.run}; popup "${c.pop}"`);
   // A blast shakes the camera and gives a short hit-stop, then the shake settles.
   await page.evaluate(() => window.__scene.getVariables().get('Explosions').add(1));
@@ -1250,7 +1250,8 @@ async function missionScenario(browser) {
     `missions ${a.m}; text "${a.text.replace(/\n/g, ' | ')}"`);
   await page.evaluate(() => window.__scene.getVariables().get('BoostsUsed').setNumber(3)); await wait(250);
   const b = await v();
-  check('MI2', 'Reaching a goal pays its gems at once with a MISSION DONE banner', b.done[2] === 1 && b.mg === a.mg + 10 && b.run >= a.run + 10 && /MISSION DONE/.test(b.banner),
+  const MR0 = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8')).MissionRewards[0];
+  check('MI2', 'Reaching a goal pays its gems at once with a MISSION DONE banner', b.done[2] === 1 && b.mg === a.mg + MR0 && b.run >= a.run + MR0 && /MISSION DONE/.test(b.banner),
     `done ${b.done}; mission gems ${a.mg} -> ${b.mg}; run gems ${a.run} -> ${b.run}; banner "${b.banner.replace(/\n/g, ' | ')}"`);
   await page.evaluate(() => window.__scene.getVariables().get('CloudX').setNumber(window.__scene.getObjects('Tower')[0].getX()));
   await waitFor(page, (s) => s.state === 'Over', 20000, 100); await wait(1500);

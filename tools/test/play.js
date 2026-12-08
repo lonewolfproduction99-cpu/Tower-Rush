@@ -995,7 +995,7 @@ async function infoScenario(browser) {
     const descs = s.getObjects('PerkDesc').filter((x) => !x.isHidden()).map((x) => ({ row: x.getVariables().get('Row').getAsNumber(), text: x.getText() })).sort((a, b) => a.row - b.row);
     return { open: v('InfoOpen'), panel: vis('InfoPanel'), btn: vis('InfoButton'), text: s.getObjects('InfoText')[0].getText(),
       x: s.getObjects('Tower')[0].getX(), shots: v('ShotsFired'), paused: v('Paused'), descs, ripped: v('GemsRipped'), run: v('RunGems'),
-      marks: s.getObjects('GemMark').length, blocked: v('Blocked'), state: s.getVariables().get('State').getAsString(),
+      dbg: [v('Dt'), v('Paused'), v('PickupRadius'), v('Lv_PickupRadius'), v('HitStop'), s.getVariables().get('State').getAsString()].join(','), marks: s.getObjects('GemMark').length, blocked: v('Blocked'), state: s.getVariables().get('State').getAsString(),
       panelH: s.getObjects('InfoPanel')[0].getHeight(), textH: s.getObjects('InfoText')[0].getHeight() }; });
   const setv = (vals) => page.evaluate((vals) => { const v = window.__scene.getVariables(); for (const [k, x] of Object.entries(vals)) v.get(k).setNumber(x); }, vals);
   const tap = async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); await wait(80); await page.mouse.up(); await wait(250); };
@@ -1031,7 +1031,9 @@ async function infoScenario(browser) {
     c1.descs.map((d) => '"' + d.text.replace(/\n/g, ' / ') + '"').join(', '));
   check('I5', 'The GEM MAGNET card for the rip level says it rips gems out of buildings', /^NOW RIPS GEMS OUT OF BUILDINGS!\n140 px > 170 px$/.test(c1.descs[0].text),
     `"${c1.descs[0].text.replace(/\n/g, ' / ')}"`);
-  await tap(238, 39); const c2 = await st(); await tap(270, 382 + 240); const c3 = await st(); await tap(270, 382 + 240); const c4 = await st();
+  await tap(238, 39); const c2 = await st(); await tap(270, 382 + 240); const c3 = await st();
+  await setv({ Card0: laserIdx });  // the pick below must not raise GEM MAGNET to its rip level before M1 measures 'below it'
+  await tap(270, 382 + 240); const c4 = await st();
   check('I6', 'INFO also opens during a level-up; the tap that closes it does not pick a card', c2.open === 1 && c3.open === 0 && c3.paused === 1 && c4.paused === 0,
     `open ${c2.open}; after the closing tap: still choosing ${c3.paused === 1}; next tap picks: ${c4.paused === 0}`);
   // GEM MAGNET ripping: below the rip level gems stay in the buildings; at it they fly out.
@@ -1042,7 +1044,7 @@ async function infoScenario(browser) {
   await page.screenshot({ path: path.join(OUT, 'info_3_rip.png') });
   check('M1', 'GEM MAGNET at the rip level pulls gems out of the buildings (the blocks stay); below it, it does not',
     m0.ripped === 0 && m0.marks > 0 && m1.ripped > 0 && m1.run > m0.run && m1.marks < m0.marks,
-    `below: ripped ${m0.ripped} (${m0.marks} gems in blocks); at level ${G.Tuning.MagnetRipLevel}: ripped ${m1.ripped}, run gems ${m0.run} -> ${m1.run}`);
+    `[${m0.dbg} / ${m1.dbg}] below: ripped ${m0.ripped} (${m0.marks} gems in blocks); at level ${G.Tuning.MagnetRipLevel}: ripped ${m1.ripped}, run gems ${m0.run} -> ${m1.run}`);
   check('I7', 'No script errors (info)', errors.length === 0, errors.slice(0, 3).join(' | '));
   await ctx.close();
 }

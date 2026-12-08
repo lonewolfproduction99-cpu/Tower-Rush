@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__onFirstSceneLoaded = {};
 gdjs.evtsExt__PlaygamaBridge__onFirstSceneLoaded.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__onFirstSceneLoaded.userFunc0x26e80f8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__onFirstSceneLoaded.userFunc0x2716fd0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 window.bridgeOptions = {
     "advertisement": {
@@ -29,7 +29,17 @@ window.bridgeOptions = {
             "isMain": true
         }
     ],
-    "sendAnalyticsEvents": true
+    "sendAnalyticsEvents": true,
+    "saas": {
+        "publicToken": "cmx7zo1b90z86gu0hzi6nthkc",
+        "leaderboards": {
+            "platforms": [
+                "playgama",
+                "crazy_games",
+                "qa_tool"
+            ]
+        }
+    }
 }
 
 gdjs._playgamaBridgeExtension = {
@@ -846,7 +856,7 @@ gdjs.evtsExt__PlaygamaBridge__onFirstSceneLoaded.eventsList0 = function(runtimeS
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__onFirstSceneLoaded.userFunc0x26e80f8(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__onFirstSceneLoaded.userFunc0x2716fd0(runtimeScene, eventsFunctionContext);
 
 }
 

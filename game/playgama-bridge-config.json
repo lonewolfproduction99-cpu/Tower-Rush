@@ -16,5 +16,15 @@
             "isMain": true
         }
     ],
-    "sendAnalyticsEvents": true
+    "sendAnalyticsEvents": true,
+    "saas": {
+        "publicToken": "cmx7zo1b90z86gu0hzi6nthkc",
+        "leaderboards": {
+            "platforms": [
+                "playgama",
+                "crazy_games",
+                "qa_tool"
+            ]
+        }
+    }
 }

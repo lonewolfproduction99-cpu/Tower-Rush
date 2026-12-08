@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__TasksAddProgress = {};
 gdjs.evtsExt__PlaygamaBridge__TasksAddProgress.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__TasksAddProgress.userFunc0x1e46220 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__TasksAddProgress.userFunc0x1e750f8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const metric = eventsFunctionContext.getArgument("Metric");
 const amount = eventsFunctionContext.getArgument("Amount");
@@ -32,7 +32,7 @@ gdjs.evtsExt__PlaygamaBridge__TasksAddProgress.eventsList0 = function(runtimeSce
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__TasksAddProgress.userFunc0x1e46220(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__TasksAddProgress.userFunc0x1e750f8(runtimeScene, eventsFunctionContext);
 
 }
 

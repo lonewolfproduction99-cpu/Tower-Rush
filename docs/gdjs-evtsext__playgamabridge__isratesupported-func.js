@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsRateSupported = {};
 gdjs.evtsExt__PlaygamaBridge__IsRateSupported.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsRateSupported.userFunc0x22de788 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsRateSupported.userFunc0x230d660 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.social.isRateSupported;
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsRateSupported.eventsList0 = function(runtimeScen
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsRateSupported.userFunc0x22de788(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsRateSupported.userFunc0x230d660(runtimeScene, eventsFunctionContext);
 
 }
 

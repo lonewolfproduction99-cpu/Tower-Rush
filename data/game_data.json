@@ -14,8 +14,8 @@
   "AimOffsetStep": 40,
   "AimOffsetMax": 160,
   "CameraLead": 140,
-    "LandscapeZoom": 1.5,
-    "LandscapeAspect": 1.2,
+  "LandscapeZoom": 1.5,
+  "LandscapeAspect": 1.2,
   "SpawnAhead": 320,
   "FirstFormationAt": 360,
   "GapMin": 240,
@@ -52,7 +52,9 @@
   "LevelCap": 15,
   "RevivePushM": 30,
   "AdsEnabled": 1,
-  "MagnetRipLevel": 3
+  "MagnetRipLevel": 3,
+  "ReviveLateWait": 2,
+  "ReviveBlastRadius": 110
  },
  "Materials": {
   "Stone": {
@@ -1294,7 +1296,7 @@
  },
  "Platform": {
   "Leaderboard": "best_distance",
-  "SaasPublicToken": "",
+  "SaasPublicToken": "cmx7zo1b90z86gu0hzi6nthkc",
   "SaasPlatforms": [
    "playgama",
    "crazy_games",

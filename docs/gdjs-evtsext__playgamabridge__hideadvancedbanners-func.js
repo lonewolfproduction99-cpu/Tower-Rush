@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__HideAdvancedBanners = {};
 gdjs.evtsExt__PlaygamaBridge__HideAdvancedBanners.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__HideAdvancedBanners.userFunc0x2205140 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__HideAdvancedBanners.userFunc0x2234018 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 bridge.advertisement.hideAdvancedBanners();
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__PlaygamaBridge__HideAdvancedBanners.eventsList0 = function(runtime
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__HideAdvancedBanners.userFunc0x2205140(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__HideAdvancedBanners.userFunc0x2234018(runtimeScene, eventsFunctionContext);
 
 }
 

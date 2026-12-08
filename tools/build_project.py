@@ -426,8 +426,8 @@ def platform_bridge():
         comment("PLATFORM BRIDGE - owns: the global variables SaveLoaded, SaveAsked, BridgeOff, GameReadySent and Save "
                 "(the loaded/last saved values), and the scene variables BootTime, SaveSync, SaveDirty, PlatformMuted, "
                 "PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent, RewardedOK, InterstitialOK, LeaderType, "
-                "ReviveAsked, DoubleAsked, RevivesGranted, DoublesGranted, RewardEnds, InterAsked, InterTimer, RestartGo, "
-                "ScoreSent, LeaderOpen, LeaderLines, LeaderRow and the LeaderUI objects.\n"
+                "ReviveAsked, DoubleAsked, RevivesGranted, DoublesGranted, RewardEnds, RewardedClosed, LateReward, InterAsked, InterTimer, RestartGo, "
+                "ScoreSent, LeaderOpen, LeaderLines, LeaderRow, LeaderName and the LeaderUI objects.\n"
                 "Ads: rewarded ads only when the player asks (ReviveWanted by RunManager, DoubleWanted by GemSystem) "
                 "and the reward only on 'rewarded'; an interstitial when the player restarts (RestartWanted), then "
                 "RestartGo. Leaderboard: the run's distance at game over; TOP RUNS where the platform allows.\n"
@@ -493,8 +493,15 @@ def platform_bridge():
                 ev([streq("PlaygamaBridge::RewardedPlacement()", "revive")], [setv("RevivesGranted", "+", "1")]),
                 ev([streq("PlaygamaBridge::RewardedPlacement()", "double_gems")], [setv("DoublesGranted", "+", "1")]),
             ]),
-            ev([BC("OnRewardedClosed")], [setv("RewardEnds", "+", "1")]),
-            ev([BC("OnRewardedFailed")], [setv("RewardEnds", "+", "1")]),
+            ev([BC("OnRewardedClosed")], [setv("RewardEnds", "+", "1"), setv("RewardedClosed", "=", "1")]),
+            ev([BC("OnRewardedFailed")], [setv("RewardEnds", "+", "1"), setv("RewardedClosed", "=", "1")]),
+            ev([BC("OnRewardedOpened")], [setv("RewardedClosed", "=", "0"), setv("LateReward", "=", "0")]),
+            comment("Some ad networks send 'rewarded' after 'closed'. The Bridge pauses and mutes the game while the "
+                    "rewarded state is 'opened' or 'rewarded', so such a late reward would leave the game paused for good "
+                    "(a frozen tower after a revive). After a late reward, that pause and mute are ignored until the next ad."),
+            ev([BC("OnRewardedRewarded"), isv("RewardedClosed", "=", "1")], [setv("LateReward", "=", "1")]),
+            ev([BC("OnInterstitialStateChanged"), streq("PlaygamaBridge::InterstitialState()", "opened")], [setv("LateReward", "=", "0")]),
+            ev([isv("LateReward", "=", "1")], [setv("PlatformPaused", "=", "0"), setv("PlatformMuted", "=", "0")]),
         ]),
         group("Interstitial on restart (the Bridge decides how often; a skipped call fails at once)", [
             ev([isv("RestartWanted", "=", "1"), isv("InterAsked", "=", "0")], [setv("InterAsked", "=", "1"), setv("InterTimer", "=", "0")], [
@@ -529,10 +536,15 @@ def platform_bridge():
             ]),
             ev([BC("OnLeaderboardsGetEntriesCompleted")], [sets("LeaderLines", q("TOP RUNS\n")), setv("LeaderRow", "=", "0")], [
                 ev([BC("IsLastActionCompletedSuccessfully")], [], [
+                    comment("Guests on the Playgama-hosted leaderboard may have no name: shown as Guest."),
                     repeat("min(10, PlaygamaBridge::LeaderboardEntriesCount())", [
-                        A("SetStringVariable", "LeaderLines", "+", '"\n" + PlaygamaBridge::LeaderboardEntryRank(Variable(LeaderRow)) + ".  " + '
-                          'PlaygamaBridge::LeaderboardEntryName(Variable(LeaderRow)) + "   " + PlaygamaBridge::LeaderboardEntryScore(Variable(LeaderRow)) + " m"'),
-                        setv("LeaderRow", "+", "1")]),
+                        sets("LeaderName", "PlaygamaBridge::LeaderboardEntryName(Variable(LeaderRow))")], [
+                        ev([streq("VariableString(LeaderName)", "")], [sets("LeaderName", q("Guest"))]),
+                        ev([], [
+                            A("SetStringVariable", "LeaderLines", "+", '"\n" + PlaygamaBridge::LeaderboardEntryRank(Variable(LeaderRow)) + ".  " + '
+                              'VariableString(LeaderName) + "   " + PlaygamaBridge::LeaderboardEntryScore(Variable(LeaderRow)) + " m"'),
+                            setv("LeaderRow", "+", "1")]),
+                    ]),
                     ev([isv("LeaderRow", "=", "0")], [A("SetStringVariable", "LeaderLines", "+", q("\nNo runs yet: be the first!"))]),
                 ]),
                 ev([BC("IsLastActionCompletedSuccessfully", inv=True)], [A("SetStringVariable", "LeaderLines", "+", q("\nThe leaderboard is not available right now."))]),
@@ -557,7 +569,7 @@ def platform_bridge():
 def run_manager():
     return [
         comment("RUN MANAGER - owns: State (\"Run\" / \"Over\"), Dt, StartX, Distance, BestDistance, NewBest, "
-                "OverTime.\nStarts the run, ends it (GameOver is requested by CloudController through State), "
+                "OverTime, DownTime, ReviveTry, ReviveWait, ReviveEndWait, Revived, RevivePush, ReviveBlast.\nStarts the run, ends it (GameOver is requested by CloudController through State), "
                 "saves the best distance (storage \"TowerRush\") and restarts the scene."),
         group("Start of the run", [
             comment("The run waits in State Boot until the save is loaded (PlatformBridge), then starts."),
@@ -601,6 +613,11 @@ def run_manager():
                [sets("State", q("Down")), setv("DownTime", "=", "0"), setv("ReviveTry", "=", "0"), A("Show", "DownUI")]),
             ev([iss("State", q("Dying"))], [sets("State", q("Lost"))]),
             ev([iss("State", q("Down"))], [setv("DownTime", "+", "TimeDelta()")]),
+            comment("ReviveWait: the time waited for the ad's answer, but never while an ad is on screen or the platform "
+                    "pauses the game (a 30 s ad with its loading must not end the run under the ad)."),
+            ev([iss("State", q("Down")), isv("ReviveTry", "=", "1"), isv("PlatformPaused", "=", "0"),
+                C("BuiltinCommonInstructions::CompareStrings", "PlaygamaBridge::RewardedState()", "!=", q("opened"))],
+               [setv("ReviveWait", "+", "TimeDelta()")]),
             ev([iss("State", q("Down")), isv("DownTime", ">", "0.5"), isv("ReviveTry", "=", "0"),
                 C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "ReviveButton")],
                [setv("ReviveTry", "=", "1"), setv("ReviveWanted", "+", "1"), setv("RewardEndsAtAsk", "=", V("RewardEnds")),
@@ -608,17 +625,25 @@ def run_manager():
             ev([iss("State", q("Down")), isv("DownTime", ">", "0.5"), isv("ReviveTry", "=", "0"),
                 C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "GiveUpButton")],
                [sets("State", q("Lost")), A("Hide", "DownUI")]),
-            comment("Watched to the end: the gas is blown back and the run goes on."),
-            ev([cmp(V("RevivesGranted"), ">", V("RevivesApplied"))],
-               [setv("RevivesApplied", "=", V("RevivesGranted")), setv("Revived", "=", "1"),
-                setv("RevivePush", "+", "%s * %s" % (tune("RevivePushM"), tune("PixelsPerMeter"))),
-                sets("State", q("Run")), A("Hide", "DownUI")]),
-            comment("The ad closed or failed without a reward: the run ends (after a short wait for a late reward)."),
-            ev([iss("State", q("Down")), isv("ReviveTry", "=", "1"), cmp(V("RewardEnds"), ">", V("RewardEndsAtAsk"))],
-               [setv("ReviveEndWait", "+", "TimeDelta()")], [
-                ev([isv("ReviveEndWait", ">", "0.5")], [sets("State", q("Lost")), A("Hide", "DownUI")]),
+            comment("Watched to the end: the gas is blown back, the pieces around the tower are cleared (ReviveBlast, "
+                    "done by PowerUps) so it can drive on, and the run goes on. Only from the revive screen: a reward "
+                    "can never bring a finished run back under the game-over menu."),
+            ev([cmp(V("RevivesGranted"), ">", V("RevivesApplied"))], [setv("RevivesApplied", "=", V("RevivesGranted"))], [
+                ev([iss("State", q("Down"))],
+                   [setv("Revived", "=", "1"),
+                    setv("RevivePush", "+", "%s * %s" % (tune("RevivePushM"), tune("PixelsPerMeter"))),
+                    setv("ReviveBlast", "+", "1"),
+                    sets("State", q("Run")), A("Hide", "DownUI")]),
             ]),
-            ev([iss("State", q("Down")), isv("ReviveTry", "=", "1"), isv("DownTime", ">", "45")],
+            comment("The ad closed or failed without a reward: the run ends, after Tuning.ReviveLateWait s for a late reward "
+                    "(some ad networks send it after 'closed'); paused time does not count."),
+            ev([iss("State", q("Down")), isv("ReviveTry", "=", "1"), cmp(V("RewardEnds"), ">", V("RewardEndsAtAsk")),
+                isv("PlatformPaused", "=", "0")],
+               [setv("ReviveEndWait", "+", "TimeDelta()")], [
+                ev([cmp(V("ReviveEndWait"), ">", tune("ReviveLateWait"))], [sets("State", q("Lost")), A("Hide", "DownUI")]),
+            ]),
+            comment("No answer at all from the platform (no ad opened, nothing closed): give up after 15 s of waiting."),
+            ev([iss("State", q("Down")), isv("ReviveTry", "=", "1"), isv("ReviveWait", ">", "15")],
                [sets("State", q("Lost")), A("Hide", "DownUI")]),
         ]),
         group("Game over", [
@@ -919,15 +944,15 @@ def level_system():
             apply_ev.append(ev([isv("Chosen", "=", str(i))], [], sub))
     choose = []
     for c in range(3):
-        start = [setv("Chosen", "=", V("Card%d" % c)), setv("Applied", "=", "0")]
-        choose.append(ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PerkCard"),
+        start = [setv("Chosen", "=", V("Card%d" % c)), setv("Applied", "=", "0"), setv("FreshPress", "=", "0"), setv("LevelTime", "=", "0")]
+        choose.append(ev([isv("FreshPress", "=", "1"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PerkCard"),
                           isov("PerkCard", "Row", "=", str(c))], start))
         choose.append(ev([C("KeyFromTextJustPressed", q("Num%d" % (c + 1)))], start))
     swap = []
     for j in range(1, slots + 1):
         old = [ev([isv("Slot%d" % j, "=", str(POWER_ORDER.index(k) + 1))], [setv("PowerLv_" + k, "=", "0")]) for k in POWER_ORDER]
         new = [ev([isv("SwapPending", "=", str(POWER_ORDER.index(k) + 1))], [setv("PowerLv_" + k, "=", "1")]) for k in POWER_ORDER]
-        swap.append(ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PowerButton"),
+        swap.append(ev([isv("FreshPress", "=", "1"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "PowerButton"),
                         isov("PowerButton", "Row", "=", str(j - 1)), isv("Slot%d" % j, ">", "0")], [], old + [
             ev([], [setv("Slot%d" % j, "=", V("SwapPending"))], new + [
                 ev([], [setv("SwapPending", "=", "0"), setv("Paused", "=", "0"), setv("Swaps", "+", "1")])]),
@@ -937,7 +962,7 @@ def level_system():
     for j, k in enumerate(POWER_ORDER[:slots]):
         start_actives += [setv("Slot%d" % (j + 1), "=", str(j + 1)), setv("PowerLv_" + k, "=", "1")]
     return [
-        comment("LEVEL SYSTEM - owns: XP, Level, XPNext, ModLv_<Perk> (each active's own perks), Paused, LevelTime, LevelUps, Card0..2, Chosen, Applied, "
+        comment("LEVEL SYSTEM - owns: XP, Level, XPNext, ModLv_<Perk> (each active's own perks), Paused, LevelTime, FreshPress, LevelUps, Card0..2, Chosen, Applied, "
                 "SwapPending, Swaps, the per-run perk levels Lv_<Upgrade> (passives) and PowerLv_<Power> (actives), and "
                 "the active slots Slot1..3 (0 = empty, else the power's number in PowerUps).\n"
                 "Every broken piece gives XP = its strength (ObstacleGrid counts BrokenHP). A full bar pauses the run "
@@ -964,7 +989,7 @@ def level_system():
                 cmp(V("Level"), "<", tune("LevelCap"))], [
                 setv("Level", "+", "1"), setv("XP", "-", V("XPNext")),
                 setv("XPNext", "=", "round(%s * pow(%s, Variable(Level) - 1))" % (tune("XPBase"), tune("XPGrowth"))),
-                setv("Paused", "=", "1"), setv("LevelTime", "=", "0"), setv("LevelUps", "+", "1"),
+                setv("Paused", "=", "1"), setv("LevelTime", "=", "0"), setv("LevelUps", "+", "1"), setv("FreshPress", "=", "0"),
                 setv("Card0", "=", "-1"), setv("Card1", "=", "-1"), setv("Card2", "=", "-1"), setv("SwapPending", "=", "0"),
                 set_text("LevelTitle", '"LEVEL " + ToString(Variable(Level)) + "!   CHOOSE ONE"'), setv("RollCards", "=", "1"),
             ]),
@@ -979,10 +1004,15 @@ def level_system():
             ev([isv("RerollsLeft", "<=", "0")], [A("Hide", "RerollButton"), A("Hide", "RerollText")]),
             ev([isv("Paused", "=", "0")], [A("Hide", "RerollButton"), A("Hide", "RerollText")]),
             ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0"), isv("RerollsLeft", ">", "0"), isv("LevelTime", ">", "0.4"), isv("InfoOpen", "=", "0"),
-                C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RerollButton")],
-               [setv("RerollsLeft", "-", "1"), setv("Rerolls", "+", "1"), setv("Card0", "=", "-1"), setv("Card1", "=", "-1"),
+                isv("FreshPress", "=", "1"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "RerollButton")],
+               [setv("FreshPress", "=", "0"), setv("RerollsLeft", "-", "1"), setv("Rerolls", "+", "1"), setv("Card0", "=", "-1"), setv("Card1", "=", "-1"),
                 setv("Card2", "=", "-1"), setv("RollCards", "=", "1"), setv("LevelTime", "=", "0")]),
             ev([isv("Paused", "=", "1")], [setv("LevelTime", "+", "TimeDelta()")]),
+            comment("FreshPress: a click or tap that STARTED while the cards are up (0.25 s after they appear). Only such a "
+                    "press picks a card, rerolls or swaps, so a player still holding fire never picks the card that pops "
+                    "up under the crosshair by letting go."),
+            ev([isv("Paused", "=", "1"), isv("LevelTime", ">", "0.25"), C("HasAnyTouchOrMouseStarted")], [setv("FreshPress", "=", "1")]),
+            ev([isv("Paused", "=", "0")], [setv("FreshPress", "=", "0")]),
         ]),
         group("The cards", [
             ev([isv("Paused", "=", "1"), isv("SwapPending", "=", "0")], [A("Show", "LevelUI")], texts),
@@ -998,7 +1028,7 @@ def level_system():
         ]),
         group("Swapping an active (all slots full)", [
             ev([isv("Paused", "=", "1"), isv("SwapPending", ">", "0"), isv("LevelTime", ">", "0.4"), isv("InfoOpen", "=", "0")], [], swap + [
-                ev([C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SkipButton")],
+                ev([isv("FreshPress", "=", "1"), C("MouseButtonFromTextReleased", q("Left")), C("IsCursorOnObject", "SkipButton")],
                    [setv("SwapPending", "=", "0"), setv("Paused", "=", "0")]),
             ]),
         ]),
@@ -1044,7 +1074,7 @@ def power_ups():
     strip = tune("ButtonStripY")
     out = [
         comment("POWER-UPS - owns: <Power>_Time (seconds left active), <Power>_Cool (seconds until ready), "
-                "Salvo_Left, Salvo_Timer, PowerUsed, RocketsFired, Blasts, and the Ram, Rocket, Blast, LaserBeam "
+                "Salvo_Left, Salvo_Timer, PowerUsed, RocketsFired, Blasts, ReviveBlastApplied, and the Ram, Rocket, Blast, LaserBeam "
                 "objects and the power buttons.\n"
                 "Tap a button in the bottom strip (or press 1/2/3) when it is ready: it fires, then recharges for "
                 "PowerUps.<Power>.Cooldown seconds (the dark shade drains). Settings: the global variable PowerUps "
@@ -1177,6 +1207,18 @@ def power_ups():
                    [setov("Cell", "HP", "-", pu("Shock", "Damage"))]),
             ]),
         ]))
+    out.append(group("Revive blast: a revive (RunManager's ReviveBlast) clears the pieces around the tower", [
+        ev([cmp(V("ReviveBlast"), ">", V("ReviveBlastApplied"))], [
+            setv("ReviveBlastApplied", "=", V("ReviveBlast")),
+            A("Create", "Blast", "Tower.X() + 20", "Tower.Y() - 42", q("")),
+            A("SetZOrder", "Blast", "=", "28"),
+            A("ResizableCapability::ResizableBehavior::SetSize", "Blast", "Resizable",
+              "%s * 2" % tune("ReviveBlastRadius"), "%s * 2" % tune("ReviveBlastRadius")),
+        ], [
+            ev([C("PickAllInstances", "Cell"), C("Distance", "Cell", "Blast", tune("ReviveBlastRadius"))],
+               [setov("Cell", "HP", "=", "0")]),
+        ]),
+    ]))
     if "Blower" in POWER_KEYS:
         out.append(group("Gas blower: CloudController pushes the gas back by GasPushTotal (shown as a popup)", [
             ev([isv("Blower_Time", "<=", "0"), cmp(V("GasPushTotal"), ">", V("GasPushShown"))], [
@@ -1378,7 +1420,7 @@ def turret_controller():
     maxdown = tune("TurretMaxDown")
     return [
         comment("TURRET CONTROLLER - owns: PivotX/Y, AimX/Y, TargetAngle, TurretAngle, InputTouch, "
-                "LastTouchTime, HasAimed, AimHeld, AimFollow, Firing, FireCooldown, AimOffset, ShotsFired.\n"
+                "LastTouchTime, HasAimed, AimHeld, AimFollow, AimTouch, TouchIdx, TouchIdx2, Firing, FireCooldown, AimOffset, ShotsFired.\n"
                 "Mouse: the cursor is the aim point, hold the left button to fire.\n"
                 "Touch: press anywhere below the top bar and drag; the aim point is AimOffset px above the finger "
                 "so the target stays visible (change it with the AIM button, saved in storage).\n"
@@ -1418,16 +1460,39 @@ def turret_controller():
             ev([], [setv("PivotX", "=", pivot_x), setv("PivotY", "=", pivot_y)]),
             comment("AimHeld: a press that STARTED in the play area keeps aiming and firing wherever the finger "
                     "goes (into the button strip or the top bar) until it is lifted, so low shots work."),
-            ev([C("HasAnyTouchOrMouseStarted"), isv("InfoOpen", "=", "0"), cmp('CursorY("UI", 0)', ">", "96 + Variable(UiTop)"),
+            comment("Mouse: the cursor aims; the left button held (pressed in the play area) fires."),
+            ev([isv("InputTouch", "=", "0"), C("HasAnyTouchOrMouseStarted"), isv("InfoOpen", "=", "0"), cmp('CursorY("UI", 0)', ">", "96 + Variable(UiTop)"),
                 cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [setv("AimHeld", "=", "1")]),
-            ev([C("MouseButtonFromTextPressed", q("Left"), inv=True)], [setv("AimHeld", "=", "0")]),
-            comment("Otherwise taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."),
-            ev([cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [setv("AimFollow", "=", "1")]),
-            ev([isv("AimHeld", "=", "1")], [setv("AimFollow", "=", "1")]),
+            ev([isv("InputTouch", "=", "0"), C("MouseButtonFromTextPressed", q("Left"), inv=True)], [setv("AimHeld", "=", "0")]),
+            comment("Otherwise clicks in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."),
+            ev([isv("InputTouch", "=", "0"), cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [setv("AimFollow", "=", "1")]),
+            ev([isv("InputTouch", "=", "0"), isv("AimHeld", "=", "1")], [setv("AimFollow", "=", "1")]),
             ev([isv("AimFollow", "=", "1")], [setv("AimFollow", "=", "0"),
                 setv("AimX", "=", 'CursorX("", 0)'),
-                setv("AimY", "=", 'CursorY("", 0) - Variable(AimOffset) * Variable(InputTouch)'),
+                setv("AimY", "=", 'CursorY("", 0)'),
             ]),
+            comment("Touch: like a virtual joystick, the finger that STARTED in the play area is the aim finger "
+                    "(AimTouch, its touch id). Only that finger moves the aim and fires, wherever it goes, until it is "
+                    "lifted. Other fingers (tapping a power button) never move the aim or stop the firing. GDevelop "
+                    "moves its one 'cursor' to the latest finger and releases the simulated mouse button when ANY finger "
+                    "lifts, so touch aiming never reads the cursor or the mouse button."),
+            ev([isv("InputTouch", "=", "1"), isv("AimTouch", ">", "0"), C("HasTouchEnded", "Variable(AimTouch)")],
+               [setv("AimTouch", "=", "0"), setv("AimHeld", "=", "0")]),
+            ev([isv("InputTouch", "=", "1"), isv("InfoOpen", "=", "0")], [setv("TouchIdx", "=", "0")], [
+                repeat("StartedTouchOrMouseCount()", [setv("TouchIdx2", "=", "StartedTouchOrMouseId(Variable(TouchIdx))")], [
+                    ev([isv("TouchIdx2", ">", "1"),
+                        cmp('TouchY(Variable(TouchIdx2), "UI", 0)', ">", "96 + Variable(UiTop)"),
+                        cmp('TouchY(Variable(TouchIdx2), "UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")],
+                       [setv("AimTouch", "=", "Variable(TouchIdx2)"), setv("AimHeld", "=", "1")]),
+                    ev([], [setv("TouchIdx", "+", "1")]),
+                ]),
+            ]),
+            ev([isv("InputTouch", "=", "1"), isv("AimHeld", "=", "1"), isv("AimTouch", ">", "0")], [
+                setv("AimX", "=", 'TouchX(Variable(AimTouch), "", 0)'),
+                setv("AimY", "=", 'TouchY(Variable(AimTouch), "", 0) - Variable(AimOffset)'),
+            ]),
+            comment("Switching from mouse to touch (or back) drops the aim finger."),
+            ev([isv("InputTouch", "=", "0")], [setv("AimTouch", "=", "0")]),
             ev([isv("HasAimed", "=", "0")], [
                 setv("AimX", "=", "Variable(PivotX) + 200"),
                 setv("AimY", "=", "Variable(PivotY)"),
@@ -2216,10 +2281,10 @@ SCENE_VARS = {
     **{k: 0 for k in ("RewardedOK", "InterstitialOK", "ReviveAsked", "DoubleAsked", "RevivesGranted", "DoublesGranted", "RewardEnds",
                       "InterAsked", "InterTimer", "RestartGo", "ScoreSent", "LeaderOpen", "LeaderRow", "ReviveWanted", "DoubleWanted",
                       "DownTime", "ReviveTry", "RewardEndsAtAsk", "RevivesApplied", "Revived", "RevivePush", "RevivePushApplied",
-                      "ReviveEndWait", "RestartWanted", "GemsSpent", "GemsSpentApplied", "DoubleUsed", "DoubleEndsAtAsk",
+                      "ReviveEndWait", "ReviveWait", "ReviveBlast", "RewardedClosed", "LateReward", "ReviveBlastApplied", "RestartWanted", "GemsSpent", "GemsSpentApplied", "DoubleUsed", "DoubleEndsAtAsk",
                       "DoublesApplied", "DoubleWait", "BoostsApplied", "ShopBuys", "MenuOpen", "ShopMsgTime", "RollCards",
                       "RerollsLeft", "Rerolls", "BoostersDone", "BoostPick")},
-    "LeaderType": "", "LeaderLines": "", "ShopMsg": "",
+    "LeaderType": "", "LeaderLines": "", "LeaderName": "", "ShopMsg": "",
     **{"Boost_" + b["Key"]: 0 for b in DATA.get("Shop", {}).get("Boosters", [])},
     **{"Use_" + b["Key"]: 0 for b in DATA.get("Shop", {}).get("Boosters", [])},
     "TutorialDone": 0, "Tip": "", "TipTime": 0, "TipBlocked": 0, "TipGas": 0, "TipPower": 0, "TipGems": 0, "TipPowerDone": 0,
@@ -2231,7 +2296,7 @@ SCENE_VARS = {
     "ShellsFired": 0, "MortarBlasts": 0, "Booms": 0, "Saw_Fire": 0, "SawsThrown": 0, "SawSpeed": 0, "MagnetPulses": 0,
     "MagnetPulsesApplied": 0, "Magnet_Fire": 0, "GemsMagnetised": 0, "Drone_Timer": 0, "DroneShots": 0, "BlowerUses": 0,
     "InfoOpen": 0, "InfoOpens": 0, "InfoCount": 0, "InfoCountP": 0, "InfoLines": "", "GemsRipped": 0,
-    "XP": 0, "Level": 1, "XPNext": 25, "Paused": 0, "LevelTime": 0, "LevelUps": 0, "Card0": -1, "Card1": -1, "Card2": -1,
+    "XP": 0, "Level": 1, "XPNext": 25, "Paused": 0, "LevelTime": 0, "FreshPress": 0, "LevelUps": 0, "Card0": -1, "Card1": -1, "Card2": -1,
     "PickR": 0, "PickOk": 0, "PickDone": 0, "Chosen": -1, "Applied": 1, "SwapPending": 0, "Swaps": 0,
     "Slot1": 0, "Slot2": 0, "Slot3": 0, "BrokenHP": 0, "LastBrokenHP": 0,
     "State": "", "Dt": 0, "StartX": 0, "Distance": 0, "BestDistance": 0, "OverTime": 0,
@@ -2239,7 +2304,7 @@ SCENE_VARS = {
     "SpawnX": 0, "FormationArt": 0, "Idx": 0, "Col": 0, "Row": 0, "Ch": "", "CellsSpawned": 0,
     "TowerStep": 0, "Blocked": 0,
     "PivotX": 0, "PivotY": 0, "AimX": 0, "AimY": 0, "TargetAngle": 0, "TurretAngle": 0, "InputTouch": 0,
-    "LastTouchTime": -10, "HasAimed": 0, "AimHeld": 0, "AimFollow": 0, "Firing": 0, "FireCooldown": 0, "AimOffset": 0, "ShotsFired": 0,
+    "LastTouchTime": -10, "HasAimed": 0, "AimHeld": 0, "AimFollow": 0, "AimTouch": 0, "TouchIdx": 0, "TouchIdx2": 0, "Firing": 0, "FireCooldown": 0, "AimOffset": 0, "ShotsFired": 0,
     "BulletStep": 0, "BulletHit": 0, "HitX": 0, "HitY": 0, "ShotsHit": 0,
     "CellsDestroyed": 0, "CloudX": 0, "CloudGap": 0, "LastFormation": -1,
     "GemsToPlace": 0, "GemPlaced": 0, "GemRoll": 0, "GemType": 0, "GemsReleased": 0,

@@ -636,14 +636,47 @@ async function fakePlatform(page) {
     ad.showRewarded = (pl) => { window.__ads.rewarded.push(pl);
       Object.defineProperty(ad, 'rewardedPlacement', { get: () => pl, configurable: true });
       pb._setRewardedState('loading');
+      // window.__adMs: how long the ad stays open (default 300 ms); window.__lateMs: the reward comes that long AFTER 'closed'.
+      const late = window.__lateMs || 0;
       setTimeout(() => { pb._setRewardedState('opened'); pb._setPauseState(true);
-        setTimeout(() => { if (window.__grant !== false) pb._setRewardedState('rewarded'); pb._setRewardedState('closed'); pb._setPauseState(false); }, 300); }, 100); };
+        setTimeout(() => { if (window.__grant !== false && !late) pb._setRewardedState('rewarded'); pb._setRewardedState('closed'); pb._setPauseState(false);
+          if (window.__grant !== false && late) setTimeout(() => pb._setRewardedState('rewarded'), late); }, window.__adMs || 300); }, 100); };
     ad.showInterstitial = () => { window.__ads.inter++; pb._setInterstitialState('loading');
       setTimeout(() => { pb._setInterstitialState('opened'); setTimeout(() => pb._setInterstitialState('closed'), 300); }, 100); };
     Object.defineProperty(lb, 'type', { get: () => 'in_game', configurable: true });
     lb.setScore = (id, score) => { window.__ads.scores.push([id, score]); return Promise.resolve(); };
     lb.getEntries = () => Promise.resolve([{ id: '1', name: 'ACE', rank: 1, score: 1234, photo: '' }, { id: '2', name: 'You', rank: 2, score: 99, photo: '' }]);
   });
+}
+
+// Revive with a slow ad network: a long ad (longer than the 15 s give-up wait) whose reward comes 1.2 s after 'closed'.
+// The run must still be revived (not ended under the ad), with no game-over menu, and the tower must drive on.
+async function reviveScenario(browser) {
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 60, { ClusterChance: 0, AdsEnabled: 1 });
+  await fakePlatform(page);
+  await page.evaluate(() => { window.__adMs = 17000; window.__lateMs = 1200; });
+  const st = () => page.evaluate(() => { const s = window.__scene, v = (n) => s.getVariables().get(n).getAsNumber();
+    const shown = (o) => s.getObjects(o).some((x) => !x.isHidden()); const t = s.getObjects('Tower')[0];
+    const near = s.getObjects('Cell').filter((c) => Math.abs(c.getX() + 6 - (t.getX() + 20)) < 60 && c.getY() > 700).length;
+    return { state: s.getVariables().get('State').getAsString(), x: t.getX(), gap: v('CloudGap'), revived: v('Revived'),
+      down: shown('DownPanel'), over: shown('Panel'), restart: shown('RestartButton'), near, blocked: v('Blocked'), dt: v('Dt'), pp: v('PlatformPaused'), paused: v('Paused'), info: v('InfoOpen') }; });
+  const d0 = await waitFor(page, (s) => s.state === 'Down' || s.state === 'Over', 40000, 100);
+  await wait(700);
+  const a = await st();
+  await page.mouse.move(270, 447); await page.mouse.down(); await wait(60); await page.mouse.up();
+  const t0 = Date.now(); let ended = null;
+  while (Date.now() - t0 < 22000) { const s = await st(); if (s.state !== 'Down') { ended = s; break; } await wait(200); }
+  const waited = (Date.now() - t0) / 1000;
+  await wait(1500); const b = await st(); await wait(1500); const c = await st();
+  await page.screenshot({ path: path.join(OUT, 'revive_after.png') });
+  check('RV1', 'A long ad (17 s) does not end the run while it plays; its late reward (1.2 s after closing) still revives',
+    a.state === 'Down' && ended && ended.state === 'Run' && waited > 17 && b.revived === 1,
+    `before: ${a.state} (blocked ${a.blocked}); left Down after ${waited.toFixed(1)} s to ${ended && ended.state}, revived ${b.revived}`);
+  check('RV2', 'After the revive no game-over menu is shown, the pieces at the tower are cleared and it drives on',
+    !b.over && !b.restart && !b.down && b.near === 0 && c.x > b.x + 20 && c.state === 'Run',
+    `menu ${b.over}/${b.restart}, revive panel ${b.down}, pieces at the tower ${b.near}, tower x ${b.x.toFixed(0)} -> ${c.x.toFixed(0)}, state ${c.state}, dt ${c.dt} platformPaused ${c.pp} paused ${c.paused} info ${c.info} blocked ${c.blocked}`);
+  check('RV3', 'No script errors (revive)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
 }
 
 async function storeScenario(browser) {
@@ -1048,6 +1081,58 @@ async function touchScenario(browser) {
   await ctx.close();
 }
 
+// Input: two fingers on a phone (aim + a power button), and the level-up cards with the fire button held (desktop).
+async function inputScenario(browser) {
+  {
+    const { ctx, page, errors } = await openGame(browser, { hasTouch: true, isMobile: true, userAgent: PHONE_UA, noStart: true }, genIndex('gen_z1_rubble'), 900);
+    const cdp = await ctx.newCDPSession(page);
+    const v = () => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber(), l = s.getLayer('');
+      return { state: g.get('State').getAsString(), aimX: n('AimX'), aimY: n('AimY'), held: n('AimHeld'), firing: n('Firing'), shots: n('ShotsFired'),
+        used: n('Used_Salvo'), off: n('AimOffset'), cx: l.getCameraX(), cy: l.getCameraY() }; });
+    const A = { x: 420, y: 560, id: 0 }, B = { x: 97, y: 922, id: 1 };  // aim finger; power button 1
+    const tp = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+    await tp('touchStart', [A]); await wait(700);
+    await page.evaluate(() => { const g = window.__scene.getVariables(); g.get('Slot1').setNumber(2); g.get('PowerLv_Salvo').setNumber(1); g.get('Salvo_Cool').setNumber(0); });
+    await wait(200);
+    const a = await v();
+    // finger A to world: world x = camX + (screenX - 270), y = camY + (screenY - 480); the aim is AimOffset above the finger
+    const wantX = (s) => s.cx + (A.x - 270), wantY = (s) => s.cy + (A.y - 480) - s.off;
+    await tp('touchStart', [A, B]); await wait(250);
+    const b = await v();
+    await tp('touchEnd', [B]); await wait(400);  // (CDP: touchEnd lists the fingers that lift)
+    const c = await v(); await wait(400); const d = await v();
+    await tp('touchEnd', [A]); await wait(300); const e = await v();
+    check('IN1', 'Phone: a second finger on a power button fires the power without moving the aim (the aim finger keeps it)',
+      a.state === 'Run' && a.held === 1 && c.used === a.used + 1 && Math.abs(b.aimX - wantX(b)) < 3 && Math.abs(b.aimY - wantY(b)) < 3 &&
+      Math.abs(c.aimX - wantX(c)) < 3,
+      `state ${a.state}; rockets used ${a.used} -> ${c.used}; aim during the tap (${b.aimX.toFixed(0)}, ${b.aimY.toFixed(0)}) vs aim finger (${wantX(b).toFixed(0)}, ${wantY(b).toFixed(0)})`);
+    check('IN2', 'Phone: lifting the button finger does not stop the aim finger firing; lifting the aim finger does',
+      c.held === 1 && d.shots > c.shots && e.held === 0, `held after the button finger lifts ${c.held}, shots ${c.shots} -> ${d.shots}; held after the aim finger lifts ${e.held}`);
+    check('IN3', 'No script errors (two fingers)', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  {
+    const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { XPBase: 999999 });
+    const v = () => page.evaluate(() => { const g = window.__scene.getVariables(), n = (k) => g.get(k).getAsNumber();
+      return { paused: n('Paused'), level: n('Level'), ups: [n('Lv_Damage'), n('Lv_FireRate'), n('Lv_Spread'), n('Lv_TowerSpeed'), n('Lv_PickupRadius')].join(','),
+        slots: [n('Slot1'), n('Slot2'), n('Slot3')].join(','), card: (() => { const c = window.__scene.getObjects('PerkCard').filter((o) => o.isVisible() && o.getVariables().get('Row').getAsNumber() === 1)[0];
+          return c ? [c.getX() + c.getWidth() / 2, c.getY() + c.getHeight() / 2] : null; })() }; });
+    await page.mouse.move(270, 500); await page.mouse.down(); await wait(400);
+    await page.evaluate(() => { const g = window.__scene.getVariables(); g.get('XP').setNumber(g.get('XPNext').getAsNumber()); });
+    await wait(700);
+    const a = await v();
+    await page.mouse.move(a.card[0], a.card[1]); await wait(200); await page.mouse.up(); await wait(400);
+    const b = await v();
+    await page.mouse.click(a.card[0], a.card[1]); await wait(400);
+    const c = await v();
+    check('IN4', 'Desktop: letting go of the held fire button over a level-up card does not pick it; a new click does',
+      a.paused === 1 && b.paused === 1 && b.ups === a.ups && b.slots === a.slots && c.paused === 0 && (c.ups !== a.ups || c.slots !== a.slots),
+      `paused ${a.paused} -> after the release ${b.paused} -> after a click ${c.paused}; perks ${a.ups} | ${a.slots} -> ${c.ups} | ${c.slots}`);
+    check('IN5', 'No script errors (level-up)', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+}
+
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
 // Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
 async function zoneScenario(browser) {
@@ -1173,6 +1258,8 @@ async function artScenario(browser) {
     else if (SCENARIO === 'zones') await zoneScenario(browser);
     else if (SCENARIO === 'audio') await audioScenario(browser);
     else if (SCENARIO === 'store') await storeScenario(browser);
+    else if (SCENARIO === 'revive') await reviveScenario(browser);
+    else if (SCENARIO === 'input') await inputScenario(browser);
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else if (SCENARIO === 'info') await infoScenario(browser);

@@ -1345,6 +1345,16 @@
      "name": "MagnetRipLevel",
      "type": "number",
      "value": 3
+    },
+    {
+     "name": "ReviveLateWait",
+     "type": "number",
+     "value": 2
+    },
+    {
+     "name": "ReviveBlastRadius",
+     "type": "number",
+     "value": 110
     }
    ]
   },
@@ -9323,6 +9333,31 @@
      "value": 0
     },
     {
+     "name": "ReviveWait",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ReviveBlast",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RewardedClosed",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "LateReward",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ReviveBlastApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "RestartWanted",
      "type": "number",
      "value": 0
@@ -9409,6 +9444,11 @@
     },
     {
      "name": "LeaderLines",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "LeaderName",
      "type": "string",
      "value": ""
     },
@@ -9793,6 +9833,11 @@
      "value": 0
     },
     {
+     "name": "FreshPress",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "LevelUps",
      "type": "number",
      "value": 0
@@ -10029,6 +10074,21 @@
     },
     {
      "name": "AimFollow",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "AimTouch",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TouchIdx",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TouchIdx2",
      "type": "number",
      "value": 0
     },
@@ -17154,7 +17214,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "PLATFORM BRIDGE - owns: the global variables SaveLoaded, SaveAsked, BridgeOff, GameReadySent and Save (the loaded/last saved values), and the scene variables BootTime, SaveSync, SaveDirty, PlatformMuted, PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent, RewardedOK, InterstitialOK, LeaderType, ReviveAsked, DoubleAsked, RevivesGranted, DoublesGranted, RewardEnds, InterAsked, InterTimer, RestartGo, ScoreSent, LeaderOpen, LeaderLines, LeaderRow and the LeaderUI objects.\nAds: rewarded ads only when the player asks (ReviveWanted by RunManager, DoubleWanted by GemSystem) and the reward only on 'rewarded'; an interstitial when the player restarts (RestartWanted), then RestartGo. Leaderboard: the run's distance at game over; TOP RUNS where the platform allows.\nEverything the platform (Playgama Bridge: Playgama, CrazyGames, ...) needs: the save is read once per session through the Bridge storage, before the run starts (RunManager waits in State Boot); each system copies its own value from Save when SaveLoaded is 1. Afterwards the save is written in one request whenever one of those values changes (never every frame). Platform mute and pause are followed (PlatformMuted, PlatformPaused). game_ready is sent once, when the first run starts. With Tuning.SaveProgress = 0 (playtest) nothing is read or written."
+     "comment": "PLATFORM BRIDGE - owns: the global variables SaveLoaded, SaveAsked, BridgeOff, GameReadySent and Save (the loaded/last saved values), and the scene variables BootTime, SaveSync, SaveDirty, PlatformMuted, PlatformPaused, TouchDevice, LevelStartSent, LevelFailSent, RewardedOK, InterstitialOK, LeaderType, ReviveAsked, DoubleAsked, RevivesGranted, DoublesGranted, RewardEnds, RewardedClosed, LateReward, InterAsked, InterTimer, RestartGo, ScoreSent, LeaderOpen, LeaderLines, LeaderRow, LeaderName and the LeaderUI objects.\nAds: rewarded ads only when the player asks (ReviveWanted by RunManager, DoubleWanted by GemSystem) and the reward only on 'rewarded'; an interstitial when the player restarts (RestartWanted), then RestartGo. Leaderboard: the run's distance at game over; TOP RUNS where the platform allows.\nEverything the platform (Playgama Bridge: Playgama, CrazyGames, ...) needs: the save is read once per session through the Bridge storage, before the run starts (RunManager waits in State Boot); each system copies its own value from Save when SaveLoaded is 1. Afterwards the save is written in one request whenever one of those values changes (never every frame). Platform mute and pause are followed (PlatformMuted, PlatformPaused). game_ready is sent once, when the first run starts. With Tuning.SaveProgress = 0 (playtest) nothing is read or written."
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -19015,6 +19075,17 @@
           "+",
           "1"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RewardedClosed",
+          "=",
+          "1"
+         ]
         }
        ],
        "events": []
@@ -19042,6 +19113,187 @@
           "RewardEnds",
           "+",
           "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RewardedClosed",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnRewardedOpened"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "RewardedClosed",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LateReward",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Some ad networks send 'rewarded' after 'closed'. The Bridge pauses and mutes the game while the rewarded state is 'opened' or 'rewarded', so such a late reward would leave the game paused for good (a frozen tower after a revive). After a late reward, that pause and mute are ignored until the next ad."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnRewardedRewarded"
+         },
+         "parameters": [
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "RewardedClosed",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LateReward",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaygamaBridge::OnInterstitialStateChanged"
+         },
+         "parameters": [
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareStrings"
+         },
+         "parameters": [
+          "PlaygamaBridge::InterstitialState()",
+          "=",
+          "\"opened\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "LateReward",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LateReward",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "PlatformPaused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "PlatformMuted",
+          "=",
+          "0"
          ]
         }
        ],
@@ -19842,6 +20094,18 @@
          "actions": [],
          "events": [
           {
+           "type": "BuiltinCommonInstructions::Comment",
+           "color": {
+            "b": 109,
+            "g": 230,
+            "r": 255,
+            "textB": 0,
+            "textG": 0,
+            "textR": 0
+           },
+           "comment": "Guests on the Playgama-hosted leaderboard may have no name: shown as Guest."
+          },
+          {
            "type": "BuiltinCommonInstructions::Repeat",
            "repeatExpression": "min(10, PlaygamaBridge::LeaderboardEntriesCount())",
            "conditions": [],
@@ -19852,24 +20116,73 @@
               "value": "SetStringVariable"
              },
              "parameters": [
-              "LeaderLines",
-              "+",
-              "\"\n\" + PlaygamaBridge::LeaderboardEntryRank(Variable(LeaderRow)) + \".  \" + PlaygamaBridge::LeaderboardEntryName(Variable(LeaderRow)) + \"   \" + PlaygamaBridge::LeaderboardEntryScore(Variable(LeaderRow)) + \" m\""
-             ]
-            },
-            {
-             "type": {
-              "inverted": false,
-              "value": "SetNumberVariable"
-             },
-             "parameters": [
-              "LeaderRow",
-              "+",
-              "1"
+              "LeaderName",
+              "=",
+              "PlaygamaBridge::LeaderboardEntryName(Variable(LeaderRow))"
              ]
             }
            ],
-           "events": []
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareStrings"
+               },
+               "parameters": [
+                "VariableString(LeaderName)",
+                "=",
+                "\"\""
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetStringVariable"
+               },
+               "parameters": [
+                "LeaderName",
+                "=",
+                "\"Guest\""
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetStringVariable"
+               },
+               "parameters": [
+                "LeaderLines",
+                "+",
+                "\"\n\" + PlaygamaBridge::LeaderboardEntryRank(Variable(LeaderRow)) + \".  \" + VariableString(LeaderName) + \"   \" + PlaygamaBridge::LeaderboardEntryScore(Variable(LeaderRow)) + \" m\""
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "LeaderRow",
+                "+",
+                "1"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
           },
           {
            "type": "BuiltinCommonInstructions::Standard",
@@ -24350,7 +24663,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "RUN MANAGER - owns: State (\"Run\" / \"Over\"), Dt, StartX, Distance, BestDistance, NewBest, OverTime.\nStarts the run, ends it (GameOver is requested by CloudController through State), saves the best distance (storage \"TowerRush\") and restarts the scene."
+     "comment": "RUN MANAGER - owns: State (\"Run\" / \"Over\"), Dt, StartX, Distance, BestDistance, NewBest, OverTime, DownTime, ReviveTry, ReviveWait, ReviveEndWait, Revived, RevivePush, ReviveBlast.\nStarts the run, ends it (GameOver is requested by CloudController through State), saves the best distance (storage \"TowerRush\") and restarts the scene."
     },
     {
      "type": "BuiltinCommonInstructions::Group",
@@ -25168,6 +25481,81 @@
        "events": []
       },
       {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "ReviveWait: the time waited for the ad's answer, but never while an ad is on screen or the platform pauses the game (a 30 s ad with its loading must not end the run under the ad)."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Down\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ReviveTry",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PlatformPaused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareStrings"
+         },
+         "parameters": [
+          "PlaygamaBridge::RewardedState()",
+          "!=",
+          "\"opened\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ReviveWait",
+          "+",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
        "type": "BuiltinCommonInstructions::Standard",
        "conditions": [
         {
@@ -25368,7 +25756,7 @@
         "textG": 0,
         "textR": 0
        },
-       "comment": "Watched to the end: the gas is blown back and the run goes on."
+       "comment": "Watched to the end: the gas is blown back, the pieces around the tower are cleared (ReviveBlast, done by PowerUps) so it can drive on, and the run goes on. Only from the revive screen: a reward can never bring a finished run back under the game-over menu."
       },
       {
        "type": "BuiltinCommonInstructions::Standard",
@@ -25396,51 +25784,82 @@
           "=",
           "Variable(RevivesGranted)"
          ]
-        },
-        {
-         "type": {
-          "inverted": false,
-          "value": "SetNumberVariable"
-         },
-         "parameters": [
-          "Revived",
-          "=",
-          "1"
-         ]
-        },
-        {
-         "type": {
-          "inverted": false,
-          "value": "SetNumberVariable"
-         },
-         "parameters": [
-          "RevivePush",
-          "+",
-          "GlobalVariable(Tuning.RevivePushM) * GlobalVariable(Tuning.PixelsPerMeter)"
-         ]
-        },
-        {
-         "type": {
-          "inverted": false,
-          "value": "SetStringVariable"
-         },
-         "parameters": [
-          "State",
-          "=",
-          "\"Run\""
-         ]
-        },
-        {
-         "type": {
-          "inverted": false,
-          "value": "Hide"
-         },
-         "parameters": [
-          "DownUI"
-         ]
         }
        ],
-       "events": []
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "StringVariable"
+           },
+           "parameters": [
+            "State",
+            "=",
+            "\"Down\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Revived",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "RevivePush",
+            "+",
+            "GlobalVariable(Tuning.RevivePushM) * GlobalVariable(Tuning.PixelsPerMeter)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "ReviveBlast",
+            "+",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "State",
+            "=",
+            "\"Run\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "Hide"
+           },
+           "parameters": [
+            "DownUI"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
       },
       {
        "type": "BuiltinCommonInstructions::Comment",
@@ -25452,7 +25871,7 @@
         "textG": 0,
         "textR": 0
        },
-       "comment": "The ad closed or failed without a reward: the run ends (after a short wait for a late reward)."
+       "comment": "The ad closed or failed without a reward: the run ends, after Tuning.ReviveLateWait s for a late reward (some ad networks send it after 'closed'); paused time does not count."
       },
       {
        "type": "BuiltinCommonInstructions::Standard",
@@ -25489,6 +25908,17 @@
           ">",
           "Variable(RewardEndsAtAsk)"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PlatformPaused",
+          "=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -25511,12 +25941,12 @@
           {
            "type": {
             "inverted": false,
-            "value": "NumberVariable"
+            "value": "BuiltinCommonInstructions::CompareNumbers"
            },
            "parameters": [
-            "ReviveEndWait",
+            "Variable(ReviveEndWait)",
             ">",
-            "0.5"
+            "GlobalVariable(Tuning.ReviveLateWait)"
            ]
           }
          ],
@@ -25545,6 +25975,18 @@
          "events": []
         }
        ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "No answer at all from the platform (no ad opened, nothing closed): give up after 15 s of waiting."
       },
       {
        "type": "BuiltinCommonInstructions::Standard",
@@ -25577,9 +26019,9 @@
           "value": "NumberVariable"
          },
          "parameters": [
-          "DownTime",
+          "ReviveWait",
           ">",
-          "45"
+          "15"
          ]
         }
        ],
@@ -26376,7 +26818,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "LEVEL SYSTEM - owns: XP, Level, XPNext, ModLv_<Perk> (each active's own perks), Paused, LevelTime, LevelUps, Card0..2, Chosen, Applied, SwapPending, Swaps, the per-run perk levels Lv_<Upgrade> (passives) and PowerLv_<Power> (actives), and the active slots Slot1..3 (0 = empty, else the power's number in PowerUps).\nEvery broken piece gives XP = its strength (ObstacleGrid counts BrokenHP). A full bar pauses the run (Paused; RunManager sets Dt to 0) and offers 3 random perks from the global Perks: passives raise an upgrade level, actives fill a free slot (a button at the bottom) or level up (faster recharge). With every slot full, a new active asks which button to replace (or SKIP). Everything resets each run."
+     "comment": "LEVEL SYSTEM - owns: XP, Level, XPNext, ModLv_<Perk> (each active's own perks), Paused, LevelTime, FreshPress, LevelUps, Card0..2, Chosen, Applied, SwapPending, Swaps, the per-run perk levels Lv_<Upgrade> (passives) and PowerLv_<Power> (actives), and the active slots Slot1..3 (0 = empty, else the power's number in PowerUps).\nEvery broken piece gives XP = its strength (ObstacleGrid counts BrokenHP). A full bar pauses the run (Paused; RunManager sets Dt to 0) and offers 3 random perks from the global Perks: passives raise an upgrade level, actives fill a free slot (a button at the bottom) or level up (faster recharge). With every slot full, a new active asks which button to replace (or SKIP). Everything resets each run."
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -27369,6 +27811,17 @@
           "LevelUps",
           "+",
           "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "FreshPress",
+          "=",
+          "0"
          ]
         },
         {
@@ -30411,6 +30864,17 @@
         {
          "type": {
           "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "FreshPress",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
           "value": "MouseButtonFromTextReleased"
          },
          "parameters": [
@@ -30432,6 +30896,17 @@
         }
        ],
        "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "FreshPress",
+          "=",
+          "0"
+         ]
+        },
         {
          "type": {
           "inverted": false,
@@ -30537,6 +31012,98 @@
           "LevelTime",
           "+",
           "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "FreshPress: a click or tap that STARTED while the cards are up (0.25 s after they appear). Only such a press picks a card, rerolls or swaps, so a player still holding fire never picks the card that pops up under the crosshair by letting go."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Paused",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LevelTime",
+          ">",
+          "0.25"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "HasAnyTouchOrMouseStarted"
+         },
+         "parameters": [
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "FreshPress",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Paused",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "FreshPress",
+          "=",
+          "0"
          ]
         }
        ],
@@ -55559,6 +56126,17 @@
           {
            "type": {
             "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
             "value": "MouseButtonFromTextReleased"
            },
            "parameters": [
@@ -55613,6 +56191,28 @@
             "=",
             "0"
            ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "LevelTime",
+            "=",
+            "0"
+           ]
           }
          ],
          "events": []
@@ -55653,6 +56253,28 @@
             "=",
             "0"
            ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "LevelTime",
+            "=",
+            "0"
+           ]
           }
          ],
          "events": []
@@ -55660,6 +56282,17 @@
         {
          "type": "BuiltinCommonInstructions::Standard",
          "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "1"
+           ]
+          },
           {
            "type": {
             "inverted": false,
@@ -55717,6 +56350,28 @@
             "=",
             "0"
            ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "LevelTime",
+            "=",
+            "0"
+           ]
           }
          ],
          "events": []
@@ -55757,6 +56412,28 @@
             "=",
             "0"
            ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "LevelTime",
+            "=",
+            "0"
+           ]
           }
          ],
          "events": []
@@ -55764,6 +56441,17 @@
         {
          "type": "BuiltinCommonInstructions::Standard",
          "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "1"
+           ]
+          },
           {
            "type": {
             "inverted": false,
@@ -55821,6 +56509,28 @@
             "=",
             "0"
            ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "LevelTime",
+            "=",
+            "0"
+           ]
           }
          ],
          "events": []
@@ -55858,6 +56568,28 @@
            },
            "parameters": [
             "Applied",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "LevelTime",
             "=",
             "0"
            ]
@@ -61458,6 +62190,17 @@
           {
            "type": {
             "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
             "value": "MouseButtonFromTextReleased"
            },
            "parameters": [
@@ -62287,6 +63030,17 @@
         {
          "type": "BuiltinCommonInstructions::Standard",
          "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "1"
+           ]
+          },
           {
            "type": {
             "inverted": false,
@@ -63122,6 +63876,17 @@
           {
            "type": {
             "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
             "value": "MouseButtonFromTextReleased"
            },
            "parameters": [
@@ -63951,6 +64716,17 @@
         {
          "type": "BuiltinCommonInstructions::Standard",
          "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "FreshPress",
+            "=",
+            "1"
+           ]
+          },
           {
            "type": {
             "inverted": false,
@@ -71099,7 +71875,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "TURRET CONTROLLER - owns: PivotX/Y, AimX/Y, TargetAngle, TurretAngle, InputTouch, LastTouchTime, HasAimed, AimHeld, AimFollow, Firing, FireCooldown, AimOffset, ShotsFired.\nMouse: the cursor is the aim point, hold the left button to fire.\nTouch: press anywhere below the top bar and drag; the aim point is AimOffset px above the finger so the target stays visible (change it with the AIM button, saved in storage).\nThe turret pivots on the Tower sprite's point TurretMount (move it in the sprite editor to match the art). The turret and bullets never collide with the tower: bullets only ray-cast against Cells and are drawn above the tower. The angle is kept between straight left (-180), up, and TurretMaxDown (88 = almost straight down, in front), turning through the top only."
+     "comment": "TURRET CONTROLLER - owns: PivotX/Y, AimX/Y, TargetAngle, TurretAngle, InputTouch, LastTouchTime, HasAimed, AimHeld, AimFollow, AimTouch, TouchIdx, TouchIdx2, Firing, FireCooldown, AimOffset, ShotsFired.\nMouse: the cursor is the aim point, hold the left button to fire.\nTouch: press anywhere below the top bar and drag; the aim point is AimOffset px above the finger so the target stays visible (change it with the AIM button, saved in storage).\nThe turret pivots on the Tower sprite's point TurretMount (move it in the sprite editor to match the art). The turret and bullets never collide with the tower: bullets only ray-cast against Cells and are drawn above the tower. The angle is kept between straight left (-180), up, and TurretMaxDown (88 = almost straight down, in front), turning through the top only."
     },
     {
      "type": "BuiltinCommonInstructions::Group",
@@ -71594,8 +72370,31 @@
        "comment": "AimHeld: a press that STARTED in the play area keeps aiming and firing wherever the finger goes (into the button strip or the top bar) until it is lifted, so low shots work."
       },
       {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Mouse: the cursor aims; the left button held (pressed in the play area) fires."
+      },
+      {
        "type": "BuiltinCommonInstructions::Standard",
        "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        },
         {
          "type": {
           "inverted": false,
@@ -71659,6 +72458,17 @@
        "conditions": [
         {
          "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
           "inverted": true,
           "value": "MouseButtonFromTextPressed"
          },
@@ -71693,11 +72503,22 @@
         "textG": 0,
         "textR": 0
        },
-       "comment": "Otherwise taps in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."
+       "comment": "Otherwise clicks in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."
       },
       {
        "type": "BuiltinCommonInstructions::Standard",
        "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        },
         {
          "type": {
           "inverted": false,
@@ -71728,6 +72549,17 @@
       {
        "type": "BuiltinCommonInstructions::Standard",
        "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        },
         {
          "type": {
           "inverted": false,
@@ -71801,7 +72633,329 @@
          "parameters": [
           "AimY",
           "=",
-          "CursorY(\"\", 0) - Variable(AimOffset) * Variable(InputTouch)"
+          "CursorY(\"\", 0)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Touch: like a virtual joystick, the finger that STARTED in the play area is the aim finger (AimTouch, its touch id). Only that finger moves the aim and fires, wherever it goes, until it is lifted. Other fingers (tapping a power button) never move the aim or stop the firing. GDevelop moves its one 'cursor' to the latest finger and releases the simulated mouse button when ANY finger lifts, so touch aiming never reads the cursor or the mouse button."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "AimTouch",
+          ">",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "HasTouchEnded"
+         },
+         "parameters": [
+          "",
+          "Variable(AimTouch)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimTouch",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimHeld",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "TouchIdx",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Repeat",
+         "repeatExpression": "StartedTouchOrMouseCount()",
+         "conditions": [],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "TouchIdx2",
+            "=",
+            "StartedTouchOrMouseId(Variable(TouchIdx))"
+           ]
+          }
+         ],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "TouchIdx2",
+              ">",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "TouchY(Variable(TouchIdx2), \"UI\", 0)",
+              ">",
+              "96 + Variable(UiTop)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "TouchY(Variable(TouchIdx2), \"UI\", 0)",
+              "<",
+              "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "AimTouch",
+              "=",
+              "Variable(TouchIdx2)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "AimHeld",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "TouchIdx",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "AimHeld",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "AimTouch",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimX",
+          "=",
+          "TouchX(Variable(AimTouch), \"\", 0)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimY",
+          "=",
+          "TouchY(Variable(AimTouch), \"\", 0) - Variable(AimOffset)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Switching from mouse to touch (or back) drops the aim finger."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "AimTouch",
+          "=",
+          "0"
          ]
         }
        ],
@@ -72369,7 +73523,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "POWER-UPS - owns: <Power>_Time (seconds left active), <Power>_Cool (seconds until ready), Salvo_Left, Salvo_Timer, PowerUsed, RocketsFired, Blasts, and the Ram, Rocket, Blast, LaserBeam objects and the power buttons.\nTap a button in the bottom strip (or press 1/2/3) when it is ready: it fires, then recharges for PowerUps.<Power>.Cooldown seconds (the dark shade drains). Settings: the global variable PowerUps (Unlocked = 1 shows the button). Power-ups only lower Cell.HP; ObstacleGrid breaks the cells."
+     "comment": "POWER-UPS - owns: <Power>_Time (seconds left active), <Power>_Cool (seconds until ready), Salvo_Left, Salvo_Timer, PowerUsed, RocketsFired, Blasts, ReviveBlastApplied, and the Ram, Rocket, Blast, LaserBeam objects and the power buttons.\nTap a button in the bottom strip (or press 1/2/3) when it is ready: it fires, then recharges for PowerUps.<Power>.Cooldown seconds (the dark shade drains). Settings: the global variable PowerUps (Unlocked = 1 shows the button). Power-ups only lower Cell.HP; ObstacleGrid breaks the cells."
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -84460,6 +85614,127 @@
             "HP",
             "-",
             "GlobalVariable(PowerUps.Shock.Damage)"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Revive blast: a revive (RunManager's ReviveBlast) clears the pieces around the tower",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(ReviveBlast)",
+          ">",
+          "Variable(ReviveBlastApplied)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ReviveBlastApplied",
+          "=",
+          "Variable(ReviveBlast)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Create"
+         },
+         "parameters": [
+          "",
+          "Blast",
+          "Tower.X() + 20",
+          "Tower.Y() - 42",
+          "\"\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetZOrder"
+         },
+         "parameters": [
+          "Blast",
+          "=",
+          "28"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "ResizableCapability::ResizableBehavior::SetSize"
+         },
+         "parameters": [
+          "Blast",
+          "Resizable",
+          "GlobalVariable(Tuning.ReviveBlastRadius) * 2",
+          "GlobalVariable(Tuning.ReviveBlastRadius) * 2"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PickAllInstances"
+           },
+           "parameters": [
+            "",
+            "Cell"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "Distance"
+           },
+           "parameters": [
+            "Cell",
+            "Blast",
+            "GlobalVariable(Tuning.ReviveBlastRadius)",
+            ""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberObjectVariable"
+           },
+           "parameters": [
+            "Cell",
+            "HP",
+            "=",
+            "0"
            ]
           }
          ],
@@ -103369,7 +104644,17 @@
         "            \"isMain\": true",
         "        }",
         "    ],",
-        "    \"sendAnalyticsEvents\": true",
+        "    \"sendAnalyticsEvents\": true,",
+        "    \"saas\": {",
+        "        \"publicToken\": \"cmx7zo1b90z86gu0hzi6nthkc\",",
+        "        \"leaderboards\": {",
+        "            \"platforms\": [",
+        "                \"playgama\",",
+        "                \"crazy_games\",",
+        "                \"qa_tool\"",
+        "            ]",
+        "        }",
+        "    }",
         "}",
         "",
         "gdjs._playgamaBridgeExtension = {",

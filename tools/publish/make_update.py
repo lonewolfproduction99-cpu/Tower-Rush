@@ -21,7 +21,7 @@ from make_trailer import FILL, FONT_TAG, FONT_TITLE, FPS, RATE, WHITE, mix_audio
 CREDIT = ["Music: 'Act of War' by Alexandr Zhelanov (CC BY 3.0)", "Sound effects: Juhani Junkala (CC0)",
           "Icons: Lorc & Delapouite, game-icons.net (CC BY 3.0)"]
 REDDIT_Y = 280  # the 4:5 window's top in the 1080 x 1920 frame (UI y 140 .. 815)
-CAP_UI_Y, TITLE_UI_Y = 330, 470  # caption / title heights in the game's 960-high UI (sky above the buildings)
+CAP_UI_Y, TITLE_UI_Y, LOW_UI_Y = 330, 540, 770  # LOW: under the garage panel  # caption / title heights in the game's 960-high UI (sky above the buildings)
 YELLOW, RED, ORANGE, BLUE, GREEN = FILL, (255, 110, 110), (255, 180, 80), (130, 185, 255), (150, 255, 170)
 
 
@@ -29,23 +29,23 @@ def captions(events):
     at = {e["e"]: e["t"] for e in events}
     out = []
 
-    def add(key, lines, colour=WHITE, before=0.2, length=2.8):
+    def add(key, lines, colour=WHITE, before=0.2, length=2.8, ui_y=CAP_UI_Y):
         if key in at:
-            out.append((at[key] - before, at[key] - before + length, lines, colour))
+            out.append((at[key] - before, at[key] - before + length, lines, colour, ui_y))
     add("boost", ["NEW: BOOST", "SMASH FORWARD"], YELLOW, 0.1, 2.6)
     add("power1_6.4", ["CHAIN SMASH COMBOS", "FOR BONUS GEMS"], WHITE, 0.0, 3.6)
     add("gascan", ["SKULL BLOCK", "PULLS THE GAS CLOSER"], RED, 0.5, 2.8)
     add("tar", ["TAR BLOCK", "SLOWS YOU DOWN"], ORANGE, 0.5, 2.8)
     add("jam", ["LIGHTNING BLOCK", "JAMS YOUR POWERS"], BLUE, 0.5, 3.0)
     add("catchup", ["NO HIDING FROM THE GAS:", "IT CATCHES UP NOW"], RED, 0.0, 2.6)
-    add("garage", ["NEW: TOWER SKINS"], GREEN, -0.3, 4.2)
+    add("garage", ["NEW: TOWER SKINS"], GREEN, -0.3, 4.2, LOW_UI_Y)
     if "hazards" in at and "gascan" in at and at["gascan"] - at["hazards"] > 1.2:  # a heads-up while aiming at it
-        out.append((at["hazards"], min(at["gascan"] - 0.6, at["hazards"] + 2.2), ["NEW HAZARD BLOCKS!"], YELLOW))
+        out.append((at["hazards"], min(at["gascan"] - 0.6, at["hazards"] + 2.2), ["NEW HAZARD BLOCKS!"], YELLOW, CAP_UI_Y))
     # No two captions at once: each one ends when the next starts.
     out.sort()
     for i in range(len(out) - 1):
-        a, b, l, c = out[i]
-        out[i] = (a, min(b, out[i + 1][0]), l, c)
+        a, b, l, c, y = out[i]
+        out[i] = (a, min(b, out[i + 1][0]), l, c, y)
     return out
 
 
@@ -59,7 +59,6 @@ def render(src, out, top, height, events, sounds):
     big, mid, tiny = ImageFont.truetype(FONT_TITLE, int(150 * k)), ImageFont.truetype(FONT_TITLE, int(64 * k)), ImageFont.truetype(FONT_TAG, 26)
     small = ImageFont.truetype(FONT_TAG, int(50 * k))
     cx = OW // 2
-    cap_y = CAP_UI_Y * 2 - top
     title_y = TITLE_UI_Y * 2 - top
     caps = captions(events)
     tmp = os.path.join(src, "edit_%d" % height)
@@ -75,7 +74,8 @@ def render(src, out, top, height, events, sounds):
         if t < 2.6:
             im.alpha_composite(overlay(im.size, [("TOWER RUSH", big, FILL, 12, (cx, title_y)),
                                                  ("NEW UPDATE", mid, WHITE, 7, (cx, title_y + 120))], ramp(t, -1, 2.6, 0.4)))
-        for a, b, lines, colour in caps:
+        for a, b, lines, colour, ui_y in caps:
+            cap_y = ui_y * 2 - top
             if a <= t <= b:
                 items = [(s, mid, colour if j == 0 else WHITE, 7, (cx, cap_y + j * 72)) for j, s in enumerate(lines)]
                 im.alpha_composite(overlay(im.size, items, ramp(t, a, b, 0.25)))

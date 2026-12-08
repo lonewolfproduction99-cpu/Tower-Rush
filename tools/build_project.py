@@ -398,7 +398,8 @@ GROUND = tune("GroundY")
 
 # Saved values: key in the platform storage -> the variable that holds it in a run (owned by that system).
 SHOP = DATA.get("Shop", {}).get("Boosters", [])
-SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone"), ("boosted", "BoostTaught")] + [
+SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone"), ("boosted", "BoostTaught"),
+             ("m1", "M1"), ("m2", "M2"), ("m3", "M3"), ("mt1", "MT1"), ("mt2", "MT2"), ("mt3", "MT3")] + [
     ("b_" + b["Key"].lower(), "Boost_" + b["Key"]) for b in SHOP]
 
 
@@ -2028,7 +2029,7 @@ def heard(counter, name, throttle=None):
 
 
 AUDIO_COUNTERS = ["ShotsFired", "CellsDestroyed", "RocketsFired", "ShellsFired", "Blasts", "MortarBlasts", "Explosions",
-                  "GemsCollected", "LevelUps", "Region", "BoostsUsed", "ComboTiers", "NewBestHits"] + ["Used_" + k for k in POWER_SFX]
+                  "GemsCollected", "LevelUps", "Region", "BoostsUsed", "ComboTiers", "NewBestHits", "MissionsCompleted"] + ["Used_" + k for k in POWER_SFX]
 
 
 def audio_system():
@@ -2071,6 +2072,7 @@ def audio_system():
             heard("Region", "region"),
             heard("BoostsUsed", "overdrive"),
             heard("NewBestHits", "newbest"),
+            heard("MissionsCompleted", "mission"),
             [ev([cmp(V("ComboTiers"), ">", V("Heard_ComboTiers"))], [setv("Heard_ComboTiers", "=", V("ComboTiers")),
                 A("PlaySound", "sfx_combo.mp3", "no", str(40), "1 + 0.08 * min(Variable(ComboTier), 12)")])],
         ] + [heard("Used_" + k, n) for k, n in POWER_SFX.items() if k in POWER_KEYS], []) + [
@@ -2458,10 +2460,81 @@ def marker_system():
         ]),
     ]
 
+
+MISSIONS = DATA["Missions"]
+
+
+def mission_system():
+    n = len(MISSIONS)
+    top = len(DATA["MissionRewards"]) - 1
+    tgt = lambda i: "GlobalVariable(Missions[Variable(M%d) - 1].Targets[Variable(MT%d)])" % (i, i)
+    rew = lambda i: "GlobalVariable(MissionRewards[Variable(MT%d)])" % i
+    txt = lambda i: 'StrReplaceOne(GlobalVariableString(Missions[Variable(M%d) - 1].Text), "{n}", ToString(%s))' % (i, tgt(i))
+    out = [
+        comment("MISSION SYSTEM - owns: M1..M3 (saved: mission number + 1, 0 = none yet), MT1..MT3 (saved: each slot's "
+                "tier), MProg1..3, MDone1..3, MissionGems, MissionsCompleted, MissionRolled, MissionBannerTime, MPick and the "
+                "MissionPanel, MissionText, MissionIcon and MissionBanner objects.\n"
+                "Three goals at a time (data Missions: a text, the counter another system keeps, a target per tier). Each "
+                "counts within one run. A goal reached pays MissionRewards[tier] gems at once (MissionGems -> GemSystem). "
+                "At game over every finished goal is replaced by a new one (different from the other two), one tier harder. "
+                "The panel shows on the start screen and the game-over screen."),
+        ev([C("SceneJustBegins")], [A("Hide", "MissionBanner"), setv("MissionRolled", "=", "0")]),
+    ]
+    out += [restore(k, v) for k, v in (("m1", "M1"), ("m2", "M2"), ("m3", "M3"), ("mt1", "MT1"), ("mt2", "MT2"), ("mt3", "MT3"))]
+    out.append(comment("First play: the starting three (reach a distance, break blocks, boost)."))
+    out.append(ev([isv("Restored_M1", "=", "1"), isv("M1", "=", "0")], [setv("M1", "=", "1"), setv("M2", "=", "2"), setv("M3", "=", "3")]))
+    prog = []
+    for i in (1, 2, 3):
+        for k, m in enumerate(MISSIONS):
+            prog.append(ev([isv("M%d" % i, "=", str(k + 1))], [setv("MProg%d" % i, "=", "floor(Variable(%s))" % m["Counter"])]))
+    out.append(group("Progress (each mission's counter, this run)", prog))
+    done = []
+    for i in (1, 2, 3):
+        done.append(ev([iss("State", q("Run")), isv("M%d" % i, ">", "0"), isv("MDone%d" % i, "=", "0"), cmp(V("MProg%d" % i), ">=", tgt(i))],
+                       [setv("MDone%d" % i, "=", "1"), setv("MissionGems", "+", rew(i)), setv("MissionsCompleted", "+", "1"),
+                        set_text("MissionBanner", '"MISSION DONE!\n" + %s + "   +" + ToString(%s) + " GEMS"' % (txt(i), rew(i))),
+                        setv("MissionBannerTime", "=", "2.5"), A("Show", "MissionBanner")]))
+    out.append(group("Goal reached", done + [
+        ev([], [setv("MissionBannerTime", "-", "TimeDelta()")]),
+        ev([isv("MissionBannerTime", ">", "0")], [set_xy("MissionBanner", "270 - MissionBanner.Width() / 2", "360 + Variable(UiTop)"),
+                                                  set_opacity("MissionBanner", "min(255, Variable(MissionBannerTime) * 400)")]),
+        ev([isv("MissionBannerTime", "<=", "0")], [A("Hide", "MissionBanner")]),
+    ]))
+    line = lambda i: ('"\n" + %s + "   " + ToString(min(Variable(MProg%d), %s)) + "/" + ToString(%s)' % (txt(i), i, tgt(i), tgt(i)))
+    lines = [ev([isv("MissionRolled", "=", "0"), isv("M1", ">", "0")], [sets("MissionLines", q("MISSIONS"))], [
+        sub for i in (1, 2, 3) for sub in (
+            ev([isv("MDone%d" % i, "=", "0")], [sets("MissionLines", "VariableString(MissionLines) + " + line(i) + ' + "   +" + ToString(%s)' % rew(i))]),
+            ev([isv("MDone%d" % i, "=", "1")], [sets("MissionLines", 'VariableString(MissionLines) + "\n" + %s + "   DONE!"' % txt(i))]))
+    ] + [ev([], [set_text("MissionText", "VariableString(MissionLines)")])])]
+    out.append(group("The panel (start screen and game over)", lines + [
+        ev([], [A("Hide", "MissionUI")]),
+        ev([iss("State", q("Ready")), isv("InfoOpen", "=", "0"), isv("M1", ">", "0")], [A("Show", "MissionUI")]),
+        comment("Start screen: high up, so the tower and the road stay in view; game over: under the SHOP button."),
+        ev([iss("State", q("Ready"))], [setv("MissionY", "=", "246")]),
+        ev([iss("State", q("Over"))], [setv("MissionY", "=", "668")]),
+        ev([], [set_xy("MissionPanel", "50", V("MissionY")), set_xy("MissionIcon", "444", "Variable(MissionY) + 10"),
+                set_xy("MissionText", "72", "Variable(MissionY) + 18")]),
+        ev([iss("State", q("Over")), isv("MenuOpen", "=", "0"), isv("LeaderOpen", "=", "0"), isv("CreditsOpen", "=", "0"),
+            isv("InfoOpen", "=", "0"), isv("M1", ">", "0")], [A("Show", "MissionUI")]),
+    ]))
+    roll = []
+    for i in (1, 2, 3):
+        a, b = [j for j in (1, 2, 3) if j != i]
+        roll.append(ev([isv("MDone%d" % i, "=", "1")], [setv("MT%d" % i, "=", "min(Variable(MT%d) + 1, %d)" % (i, top)),
+                                                     setv("MPick", "=", "RandomInRange(1, %d)" % n)], [
+            repeat("12", [], [ev([cmp(V("MPick"), "=", V("M%d" % a))], [setv("MPick", "=", "RandomInRange(1, %d)" % n)]),
+                              ev([cmp(V("MPick"), "=", V("M%d" % b))], [setv("MPick", "=", "RandomInRange(1, %d)" % n)]),
+                              ev([cmp(V("MPick"), "=", V("M%d" % i))], [setv("MPick", "=", "RandomInRange(1, %d)" % n)])]),
+            ev([], [setv("M%d" % i, "=", V("MPick"))]),
+        ]))
+    out.append(group("Game over: finished goals are replaced (saved), one tier harder", [
+        ev([iss("State", q("Over")), isv("MissionRolled", "=", "0")], [setv("MissionRolled", "=", "1")], roll)]))
+    return out
+
 SYSTEMS = [
     ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("InfoSystem", info_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("BoostSystem", boost_system), ("TurretController", turret_controller),
-    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()), ("ComboSystem", combo_system), ("MarkerSystem", marker_system),
+    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()), ("ComboSystem", combo_system), ("MarkerSystem", marker_system), ("MissionSystem", mission_system),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
     ("CameraAndHUD", camera_and_hud), ("TutorialSystem", tutorial_system), ("AudioSystem", audio_system),
 ]
@@ -2471,7 +2544,9 @@ SCENE_VARS = {
     "FuelMax": 100,
     **{k: 0 for k in ("Combo", "ComboTime", "ComboTier", "ComboTiers", "ComboBest", "ComboGems", "ComboLast", "ComboSeen", "ComboPulse",
                       "ComboPopTime", "ShakeAmp", "ShakeX", "ShakeY", "HitStop", "HitStopGap", "BlastSeen", "ComboGemsApplied",
-                      "MissionGems", "MissionGemsApplied", "PassedBest", "NewBestHits", "MarkerBannerTime", "MarkerM")},
+                      "MissionGems", "MissionGemsApplied", "PassedBest", "NewBestHits", "MarkerBannerTime", "MarkerM",
+                      "M1", "M2", "M3", "MT1", "MT2", "MT3", "MProg1", "MProg2", "MProg3", "MDone1", "MDone2", "MDone3",
+                      "MissionsCompleted", "MissionRolled", "MissionBannerTime", "MPick", "MissionY")}, "MissionLines": "",
     **{k: 0 for k in ("Fuel", "FuelSeen", "BoostHeld", "BoostTouch", "BoostMouse", "BoostOn", "BoostWas", "BoostsUsed",
                       "BoostSeconds", "BoostIdx", "BoostId", "TipBoost", "BoostTaught")},
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
@@ -2734,6 +2809,10 @@ def build_objects():
         text("BestFlagText", 16, "255;210;80", "BEST"),
         dict(text("MarkerText", 16, "230;230;220", "100 m"), variables=[var("Row", 0)]),
         text("MarkerBanner", 40, "255;210;80", "NEW BEST!"),
+        panel("MissionPanel", "panel.png", 440, 128),
+        ptext("MissionText", 19, "28;22;16", "255;255;255", "MISSIONS"),
+        sprite("MissionIcon", [("Idle", ["mission_trophy.png"])]),
+        text("MissionBanner", 24, "120;255;160", "MISSION DONE!"),
         text("ComboPop", 20, "120;230;255", "SMASH!"),
         sprite("Debris", [("Chip%d" % i, [f]) for i, f in enumerate(anim("debris"))], {"VX": 0, "VY": 0, "Life": 0},
                origin=centre(anim("debris")[0])),
@@ -2838,6 +2917,10 @@ def build_instances():
         inst("ComboText", 380, 60, 8, "UI"),
         inst("ComboPop", 380, 104, 8, "UI"),
         inst("MarkerBanner", 160, 300, 9, "UI"),
+        inst("MissionPanel", 50, 668, 11, "UI", w=440, h=128),
+        inst("MissionIcon", 444, 678, 12, "UI"),
+        inst("MissionText", 72, 686, 12, "UI"),
+        inst("MissionBanner", 120, 360, 9, "UI"),
         inst("XPBack", XP_X, XP_Y, 5, "UI", w=XP_W, h=XP_H),
         inst("XPFill", XP_FILL[0], XP_FILL[1], 6, "UI", w=1, h=XP_FILL[3]),
         inst("BoostButton", BOOST_BTN[0], BOOST_BTN[1], 20, "UI", w=BOOST_BTN[2], h=BOOST_BTN[3]),
@@ -2998,6 +3081,7 @@ def global_variables():
     return [var("Tuning", T), var("Materials", DATA["Materials"]), var("Formations", forms),
             var("FormationDeck", deck), var("EasyDeck", easy), var("Gems", DATA["Gems"]),
             var("Upgrades", DATA["Upgrades"]), var("PowerUps", DATA["PowerUps"]), var("Regions", DATA["Regions"]), var("Mods", DATA.get("Mods", {})),
+            var("Missions", DATA["Missions"]), var("MissionRewards", DATA["MissionRewards"]),
             var("RegionDecks", region_decks), var("SaveLoaded", 0), var("SaveAsked", 0), var("BridgeOff", 0),
             var("GameReadySent", 0), var("MusicStarted", 0), var("Save", {k: 0 for k, _v in SAVE_KEYS})]
 
@@ -3064,6 +3148,7 @@ def build_project():
                                                                              "LevelText", "SoundButton", "SoundText", "OffsetButton", "OffsetText", "InfoButton", "InfoButtonText")]},
                         {"name": "InfoUI", "objects": [{"name": n} for n in ("InfoPanel", "InfoText")]},
                         {"name": "BottomHUD", "objects": [{"name": n} for n in ("PowerButton", "PowerShade", "PowerKey", "BoostButton", "BoostText", "BoostFill")]},
+                        {"name": "MissionUI", "objects": [{"name": n} for n in ("MissionPanel", "MissionText", "MissionIcon")]},
                         {"name": "BoostUI", "objects": [{"name": n} for n in ("BoostButton", "BoostText", "BoostFill")]},
                         {"name": "CreditsUI", "objects": [{"name": n} for n in ("CreditsPanel", "CreditsText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
                         {"name": "SwapUI", "objects": [{"name": n} for n in ("SwapText", "SkipButton", "SkipText")]}],

@@ -1362,5 +1362,102 @@
     "Cost": 15
    }
   ]
- }
+ },
+ "Missions": [
+  {
+   "Text": "REACH {n} m",
+   "Counter": "Distance",
+   "Targets": [
+    150,
+    250,
+    400,
+    600,
+    900
+   ]
+  },
+  {
+   "Text": "BREAK {n} BLOCKS",
+   "Counter": "CellsDestroyed",
+   "Targets": [
+    150,
+    300,
+    500,
+    800,
+    1200
+   ]
+  },
+  {
+   "Text": "BOOST {n} TIMES",
+   "Counter": "BoostsUsed",
+   "Targets": [
+    3,
+    5,
+    8,
+    12,
+    16
+   ]
+  },
+  {
+   "Text": "SMASH A {n} COMBO",
+   "Counter": "ComboBest",
+   "Targets": [
+    20,
+    35,
+    50,
+    75,
+    100
+   ]
+  },
+  {
+   "Text": "COLLECT {n} GEMS",
+   "Counter": "GemsCollected",
+   "Targets": [
+    10,
+    20,
+    35,
+    50,
+    80
+   ]
+  },
+  {
+   "Text": "USE POWERS {n} TIMES",
+   "Counter": "PowerUsed",
+   "Targets": [
+    3,
+    6,
+    10,
+    15,
+    20
+   ]
+  },
+  {
+   "Text": "REACH LEVEL {n}",
+   "Counter": "Level",
+   "Targets": [
+    3,
+    5,
+    7,
+    9,
+    11
+   ]
+  },
+  {
+   "Text": "BLOW UP {n} EXPLOSIVES",
+   "Counter": "Explosions",
+   "Targets": [
+    3,
+    6,
+    10,
+    15,
+    25
+   ]
+  }
+ ],
+ "MissionRewards": [
+  10,
+  15,
+  20,
+  30,
+  40
+ ]
 }

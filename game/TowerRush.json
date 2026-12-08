@@ -8024,6 +8024,366 @@
    ]
   },
   {
+   "name": "Missions",
+   "type": "array",
+   "children": [
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "REACH {n} m"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "Distance"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 150
+        },
+        {
+         "type": "number",
+         "value": 250
+        },
+        {
+         "type": "number",
+         "value": 400
+        },
+        {
+         "type": "number",
+         "value": 600
+        },
+        {
+         "type": "number",
+         "value": 900
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "BREAK {n} BLOCKS"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "CellsDestroyed"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 150
+        },
+        {
+         "type": "number",
+         "value": 300
+        },
+        {
+         "type": "number",
+         "value": 500
+        },
+        {
+         "type": "number",
+         "value": 800
+        },
+        {
+         "type": "number",
+         "value": 1200
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "BOOST {n} TIMES"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "BoostsUsed"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 3
+        },
+        {
+         "type": "number",
+         "value": 5
+        },
+        {
+         "type": "number",
+         "value": 8
+        },
+        {
+         "type": "number",
+         "value": 12
+        },
+        {
+         "type": "number",
+         "value": 16
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "SMASH A {n} COMBO"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "ComboBest"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 20
+        },
+        {
+         "type": "number",
+         "value": 35
+        },
+        {
+         "type": "number",
+         "value": 50
+        },
+        {
+         "type": "number",
+         "value": 75
+        },
+        {
+         "type": "number",
+         "value": 100
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "COLLECT {n} GEMS"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "GemsCollected"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 10
+        },
+        {
+         "type": "number",
+         "value": 20
+        },
+        {
+         "type": "number",
+         "value": 35
+        },
+        {
+         "type": "number",
+         "value": 50
+        },
+        {
+         "type": "number",
+         "value": 80
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "USE POWERS {n} TIMES"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "PowerUsed"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 3
+        },
+        {
+         "type": "number",
+         "value": 6
+        },
+        {
+         "type": "number",
+         "value": 10
+        },
+        {
+         "type": "number",
+         "value": 15
+        },
+        {
+         "type": "number",
+         "value": 20
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "REACH LEVEL {n}"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "Level"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 3
+        },
+        {
+         "type": "number",
+         "value": 5
+        },
+        {
+         "type": "number",
+         "value": 7
+        },
+        {
+         "type": "number",
+         "value": 9
+        },
+        {
+         "type": "number",
+         "value": 11
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "children": [
+      {
+       "name": "Text",
+       "type": "string",
+       "value": "BLOW UP {n} EXPLOSIVES"
+      },
+      {
+       "name": "Counter",
+       "type": "string",
+       "value": "Explosions"
+      },
+      {
+       "name": "Targets",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 3
+        },
+        {
+         "type": "number",
+         "value": 6
+        },
+        {
+         "type": "number",
+         "value": 10
+        },
+        {
+         "type": "number",
+         "value": 15
+        },
+        {
+         "type": "number",
+         "value": 25
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MissionRewards",
+   "type": "array",
+   "children": [
+    {
+     "type": "number",
+     "value": 10
+    },
+    {
+     "type": "number",
+     "value": 15
+    },
+    {
+     "type": "number",
+     "value": 20
+    },
+    {
+     "type": "number",
+     "value": 30
+    },
+    {
+     "type": "number",
+     "value": 40
+    }
+   ]
+  },
+  {
    "name": "RegionDecks",
    "type": "array",
    "children": [
@@ -8634,6 +8994,36 @@
      "value": 0
     },
     {
+     "name": "m1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "m2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "m3",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "mt1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "mt2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "mt3",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "b_level",
      "type": "number",
      "value": 0
@@ -8860,6 +9250,20 @@
      ]
     },
     {
+     "name": "MissionUI",
+     "objects": [
+      {
+       "name": "MissionPanel"
+      },
+      {
+       "name": "MissionText"
+      },
+      {
+       "name": "MissionIcon"
+      }
+     ]
+    },
+    {
      "name": "BoostUI",
      "objects": [
       {
@@ -9044,6 +9448,96 @@
      "name": "MarkerM",
      "type": "number",
      "value": 0
+    },
+    {
+     "name": "M1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "M2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "M3",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MT1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MT2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MT3",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MProg1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MProg2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MProg3",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MDone1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MDone2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MDone3",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MissionsCompleted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MissionRolled",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MissionBannerTime",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MPick",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MissionY",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MissionLines",
+     "type": "string",
+     "value": ""
     },
     {
      "name": "Fuel",
@@ -9431,6 +9925,11 @@
      "value": 0
     },
     {
+     "name": "Heard_MissionsCompleted",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Heard_Used_Ram",
      "type": "number",
      "value": 0
@@ -9537,6 +10036,11 @@
     },
     {
      "name": "SndGap_NewBestHits",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_MissionsCompleted",
      "type": "number",
      "value": 0
     },
@@ -10062,6 +10566,36 @@
     },
     {
      "name": "Restored_BoostTaught",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_M1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_M2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_M3",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_MT1",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_MT2",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_MT3",
      "type": "number",
      "value": 0
     },
@@ -11571,6 +12105,70 @@
      "persistentUuid": "02f80b70-94fd-5ccc-bba7-ff5e9d0720b0",
      "x": 160,
      "y": 300,
+     "zOrder": 9,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 128,
+     "width": 440,
+     "layer": "UI",
+     "locked": false,
+     "name": "MissionPanel",
+     "persistentUuid": "595e18c1-3fed-5671-81e6-6dc12109143e",
+     "x": 50,
+     "y": 668,
+     "zOrder": 11,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "MissionIcon",
+     "persistentUuid": "8d99bf5f-5072-554e-8f02-74762cd051ae",
+     "x": 444,
+     "y": 678,
+     "zOrder": 12,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "MissionText",
+     "persistentUuid": "bbbec4eb-2891-517c-8fa9-4a90813a57a7",
+     "x": 72,
+     "y": 686,
+     "zOrder": 12,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "MissionBanner",
+     "persistentUuid": "901f606e-88fa-5f55-be78-10378c0cb0a1",
+     "x": 120,
+     "y": 360,
      "zOrder": 9,
      "numberProperties": [],
      "stringProperties": [],
@@ -15872,6 +16470,127 @@
     },
     {
      "assetStoreId": "",
+     "name": "MissionPanel",
+     "persistentUuid": "2648dc80-66e2-597a-9ad3-2d7486f1b3e7",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "panel_9slice.png",
+     "width": 440,
+     "height": 128,
+     "leftMargin": 13,
+     "topMargin": 13,
+     "rightMargin": 13,
+     "bottomMargin": 13,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "MissionText",
+     "persistentUuid": "baebcffa-01be-575f-a195-c4cf0c3abb6d",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": false,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "MISSIONS",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 19,
+      "lineHeight": 0,
+      "color": "28;22;16"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "MissionIcon",
+     "persistentUuid": "dd6e5831-9d90-5f3e-86e7-ef123a01f0b2",
+     "type": "Sprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "adaptCollisionMaskAutomatically": false,
+     "updateIfNotVisible": false,
+     "animations": [
+      {
+       "name": "Idle",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "mission_trophy.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "assetStoreId": "",
+     "name": "MissionBanner",
+     "persistentUuid": "824c5e51-8072-568a-9c6a-c98fc06bc931",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "MISSION DONE!",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 24,
+      "lineHeight": 0,
+      "color": "120;255;160"
+     }
+    },
+    {
+     "assetStoreId": "",
      "name": "ComboPop",
      "persistentUuid": "eb4bbd99-4364-5514-81c1-3946df6c22bb",
      "type": "TextObject::Text",
@@ -17713,6 +18432,18 @@
       "objectName": "MarkerBanner"
      },
      {
+      "objectName": "MissionPanel"
+     },
+     {
+      "objectName": "MissionText"
+     },
+     {
+      "objectName": "MissionIcon"
+     },
+     {
+      "objectName": "MissionBanner"
+     },
+     {
       "objectName": "ComboPop"
      },
      {
@@ -18008,6 +18739,13 @@
       "includeConfig": 0
      },
      "target": "MarkerSystem"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
+     "target": "MissionSystem"
     },
     {
      "type": "BuiltinCommonInstructions::Link",
@@ -18322,6 +19060,66 @@
            },
            "parameters": [
             "",
+            "\"m1\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"m2\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"m3\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"mt1\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"mt2\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"mt3\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
             "\"b_level\""
            ]
           },
@@ -18596,6 +19394,180 @@
             "Save.boosted",
             "=",
             "ToNumber(PlaygamaBridge::StorageData(\"boosted\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"m1\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.m1",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"m1\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"m2\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.m2",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"m2\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"m3\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.m3",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"m3\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"mt1\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.mt1",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"mt1\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"mt2\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.mt2",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"mt2\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"mt3\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.mt3",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"mt3\"))"
            ]
           }
          ],
@@ -19057,6 +20029,186 @@
             "value": "BuiltinCommonInstructions::CompareNumbers"
            },
            "parameters": [
+            "Variable(M1)",
+            "!=",
+            "GlobalVariable(Save.m1)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(M2)",
+            "!=",
+            "GlobalVariable(Save.m2)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(M3)",
+            "!=",
+            "GlobalVariable(Save.m3)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(MT1)",
+            "!=",
+            "GlobalVariable(Save.mt1)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(MT2)",
+            "!=",
+            "GlobalVariable(Save.mt2)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(MT3)",
+            "!=",
+            "GlobalVariable(Save.mt3)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
             "Variable(Boost_Level)",
             "!=",
             "GlobalVariable(Save.b_level)"
@@ -19226,6 +20378,72 @@
             "value": "SetNumberVariable"
            },
            "parameters": [
+            "Save.m1",
+            "=",
+            "Variable(M1)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.m2",
+            "=",
+            "Variable(M2)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.m3",
+            "=",
+            "Variable(M3)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.mt1",
+            "=",
+            "Variable(MT1)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.mt2",
+            "=",
+            "Variable(MT2)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.mt3",
+            "=",
+            "Variable(MT3)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
             "Save.b_level",
             "=",
             "Variable(Boost_Level)"
@@ -19317,6 +20535,72 @@
             "",
             "\"boosted\"",
             "ToString(Variable(BoostTaught))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"m1\"",
+            "ToString(Variable(M1))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"m2\"",
+            "ToString(Variable(M2))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"m3\"",
+            "ToString(Variable(M3))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"mt1\"",
+            "ToString(Variable(MT1))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"mt2\"",
+            "ToString(Variable(MT2))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"mt3\"",
+            "ToString(Variable(MT3))"
            ]
           },
           {
@@ -101509,7 +102793,7 @@
           "=",
           "524 - ComboText.Width()",
           "=",
-          "60 + Variable(UiTop)"
+          "166 + Variable(UiTop)"
          ]
         }
        ],
@@ -101598,7 +102882,7 @@
           "=",
           "524 - ComboPop.Width()",
           "=",
-          "104 + Variable(UiTop) - (1.6 - Variable(ComboPopTime)) * 12"
+          "206 + Variable(UiTop) - (1.6 - Variable(ComboPopTime)) * 12"
          ]
         },
         {
@@ -102357,6 +103641,2687 @@
         }
        ],
        "events": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
+   "name": "MissionSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "MISSION SYSTEM - owns: M1..M3 (saved: mission number + 1, 0 = none yet), MT1..MT3 (saved: each slot's tier), MProg1..3, MDone1..3, MissionGems, MissionsCompleted, MissionRolled, MissionBannerTime, MPick and the MissionPanel, MissionText, MissionIcon and MissionBanner objects.\nThree goals at a time (data Missions: a text, the counter another system keeps, a target per tier). Each counts within one run. A goal reached pays MissionRewards[tier] gems at once (MissionGems -> GemSystem). At game over every finished goal is replaced by a new one (different from the other two), one tier harder. The panel shows on the start screen and the game-over screen."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SceneJustBegins"
+       },
+       "parameters": [
+        ""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "MissionBanner"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "MissionRolled",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_M1",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "M1",
+        "=",
+        "GlobalVariable(Save.m1)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_M1",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_M2",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "M2",
+        "=",
+        "GlobalVariable(Save.m2)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_M2",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_M3",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "M3",
+        "=",
+        "GlobalVariable(Save.m3)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_M3",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_MT1",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "MT1",
+        "=",
+        "GlobalVariable(Save.mt1)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_MT1",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_MT2",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "MT2",
+        "=",
+        "GlobalVariable(Save.mt2)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_MT2",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_MT3",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "MT3",
+        "=",
+        "GlobalVariable(Save.mt3)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_MT3",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "First play: the starting three (reach a distance, break blocks, boost)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_M1",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "M1",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "M1",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "M2",
+        "=",
+        "2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "M3",
+        "=",
+        "3"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Progress (each mission's counter, this run)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(Distance))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "2"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(CellsDestroyed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "3"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(BoostsUsed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "4"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(ComboBest))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "5"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(GemsCollected))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "6"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(PowerUsed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "7"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(Level))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          "=",
+          "8"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg1",
+          "=",
+          "floor(Variable(Explosions))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(Distance))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "2"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(CellsDestroyed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "3"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(BoostsUsed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "4"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(ComboBest))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "5"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(GemsCollected))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "6"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(PowerUsed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "7"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(Level))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          "=",
+          "8"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg2",
+          "=",
+          "floor(Variable(Explosions))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(Distance))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "2"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(CellsDestroyed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "3"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(BoostsUsed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "4"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(ComboBest))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "5"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(GemsCollected))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "6"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(PowerUsed))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "7"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(Level))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          "=",
+          "8"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MProg3",
+          "=",
+          "floor(Variable(Explosions))"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Goal reached",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          ">",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MDone1",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(MProg1)",
+          ">=",
+          "GlobalVariable(Missions[Variable(M1) - 1].Targets[Variable(MT1)])"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MDone1",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionGems",
+          "+",
+          "GlobalVariable(MissionRewards[Variable(MT1)])"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionsCompleted",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "MissionBanner",
+          "Text",
+          "=",
+          "\"MISSION DONE!\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M1) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M1) - 1].Targets[Variable(MT1)]))) + \"   +\" + ToString(GlobalVariable(MissionRewards[Variable(MT1)])) + \" GEMS\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionBannerTime",
+          "=",
+          "2.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "MissionBanner",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M2",
+          ">",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MDone2",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(MProg2)",
+          ">=",
+          "GlobalVariable(Missions[Variable(M2) - 1].Targets[Variable(MT2)])"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MDone2",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionGems",
+          "+",
+          "GlobalVariable(MissionRewards[Variable(MT2)])"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionsCompleted",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "MissionBanner",
+          "Text",
+          "=",
+          "\"MISSION DONE!\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M2) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M2) - 1].Targets[Variable(MT2)]))) + \"   +\" + ToString(GlobalVariable(MissionRewards[Variable(MT2)])) + \" GEMS\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionBannerTime",
+          "=",
+          "2.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "MissionBanner",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M3",
+          ">",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MDone3",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(MProg3)",
+          ">=",
+          "GlobalVariable(Missions[Variable(M3) - 1].Targets[Variable(MT3)])"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MDone3",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionGems",
+          "+",
+          "GlobalVariable(MissionRewards[Variable(MT3)])"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionsCompleted",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "MissionBanner",
+          "Text",
+          "=",
+          "\"MISSION DONE!\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M3) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M3) - 1].Targets[Variable(MT3)]))) + \"   +\" + ToString(GlobalVariable(MissionRewards[Variable(MT3)])) + \" GEMS\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionBannerTime",
+          "=",
+          "2.5"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "MissionBanner",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionBannerTime",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MissionBannerTime",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "MissionBanner",
+          "=",
+          "270 - MissionBanner.Width() / 2",
+          "=",
+          "360 + Variable(UiTop)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "OpacityCapability::OpacityBehavior::SetValue"
+         },
+         "parameters": [
+          "MissionBanner",
+          "Opacity",
+          "=",
+          "min(255, Variable(MissionBannerTime) * 400)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MissionBannerTime",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "MissionBanner"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "The panel (start screen and game over)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MissionRolled",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "MissionLines",
+          "=",
+          "\"MISSIONS\""
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone1",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "MissionLines",
+            "=",
+            "VariableString(MissionLines) + \"\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M1) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M1) - 1].Targets[Variable(MT1)]))) + \"   \" + ToString(min(Variable(MProg1), GlobalVariable(Missions[Variable(M1) - 1].Targets[Variable(MT1)]))) + \"/\" + ToString(GlobalVariable(Missions[Variable(M1) - 1].Targets[Variable(MT1)])) + \"   +\" + ToString(GlobalVariable(MissionRewards[Variable(MT1)]))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone1",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "MissionLines",
+            "=",
+            "VariableString(MissionLines) + \"\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M1) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M1) - 1].Targets[Variable(MT1)]))) + \"   DONE!\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone2",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "MissionLines",
+            "=",
+            "VariableString(MissionLines) + \"\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M2) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M2) - 1].Targets[Variable(MT2)]))) + \"   \" + ToString(min(Variable(MProg2), GlobalVariable(Missions[Variable(M2) - 1].Targets[Variable(MT2)]))) + \"/\" + ToString(GlobalVariable(Missions[Variable(M2) - 1].Targets[Variable(MT2)])) + \"   +\" + ToString(GlobalVariable(MissionRewards[Variable(MT2)]))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone2",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "MissionLines",
+            "=",
+            "VariableString(MissionLines) + \"\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M2) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M2) - 1].Targets[Variable(MT2)]))) + \"   DONE!\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone3",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "MissionLines",
+            "=",
+            "VariableString(MissionLines) + \"\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M3) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M3) - 1].Targets[Variable(MT3)]))) + \"   \" + ToString(min(Variable(MProg3), GlobalVariable(Missions[Variable(M3) - 1].Targets[Variable(MT3)]))) + \"/\" + ToString(GlobalVariable(Missions[Variable(M3) - 1].Targets[Variable(MT3)])) + \"   +\" + ToString(GlobalVariable(MissionRewards[Variable(MT3)]))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone3",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetStringVariable"
+           },
+           "parameters": [
+            "MissionLines",
+            "=",
+            "VariableString(MissionLines) + \"\n\" + StrReplaceOne(GlobalVariableString(Missions[Variable(M3) - 1].Text), \"{n}\", ToString(GlobalVariable(Missions[Variable(M3) - 1].Targets[Variable(MT3)]))) + \"   DONE!\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "MissionText",
+            "Text",
+            "=",
+            "VariableString(MissionLines)"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "MissionUI"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Ready\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "MissionUI",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Start screen: high up, so the tower and the road stay in view; game over: under the SHOP button."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Ready\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionY",
+          "=",
+          "246"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionY",
+          "=",
+          "668"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "MissionPanel",
+          "=",
+          "50",
+          "=",
+          "Variable(MissionY)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "MissionIcon",
+          "=",
+          "444",
+          "=",
+          "Variable(MissionY) + 10"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "MissionText",
+          "=",
+          "72",
+          "=",
+          "Variable(MissionY) + 18"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MenuOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "LeaderOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "CreditsOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "M1",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "MissionUI",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Game over: finished goals are replaced (saved), one tier harder",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Over\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MissionRolled",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MissionRolled",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone1",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "MT1",
+            "=",
+            "min(Variable(MT1) + 1, 4)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "MPick",
+            "=",
+            "RandomInRange(1, 8)"
+           ]
+          }
+         ],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Repeat",
+           "repeatExpression": "12",
+           "conditions": [],
+           "actions": [],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M2)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M3)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M1)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "M1",
+              "=",
+              "Variable(MPick)"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone2",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "MT2",
+            "=",
+            "min(Variable(MT2) + 1, 4)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "MPick",
+            "=",
+            "RandomInRange(1, 8)"
+           ]
+          }
+         ],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Repeat",
+           "repeatExpression": "12",
+           "conditions": [],
+           "actions": [],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M1)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M3)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M2)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "M2",
+              "=",
+              "Variable(MPick)"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "MDone3",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "MT3",
+            "=",
+            "min(Variable(MT3) + 1, 4)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "MPick",
+            "=",
+            "RandomInRange(1, 8)"
+           ]
+          }
+         ],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Repeat",
+           "repeatExpression": "12",
+           "conditions": [],
+           "actions": [],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M1)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M2)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+               },
+               "parameters": [
+                "Variable(MPick)",
+                "=",
+                "Variable(M3)"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "MPick",
+                "=",
+                "RandomInRange(1, 8)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "M3",
+              "=",
+              "Variable(MPick)"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -107267,6 +111232,17 @@
         "value": "SetNumberVariable"
        },
        "parameters": [
+        "Heard_MissionsCompleted",
+        "=",
+        "Variable(MissionsCompleted)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
         "Heard_Used_Ram",
         "=",
         "Variable(Used_Ram)"
@@ -108461,6 +112437,49 @@
           "sfx_newbest.mp3",
           "no",
           "70",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(MissionsCompleted)",
+          ">",
+          "Variable(Heard_MissionsCompleted)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_MissionsCompleted",
+          "=",
+          "Variable(MissionsCompleted)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_mission.mp3",
+          "no",
+          "60",
           "1"
          ]
         }

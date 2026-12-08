@@ -1235,6 +1235,38 @@ async function juiceScenario(browser) {
   await ctx.close();
 }
 
+// Missions: three saved goals, paid when reached, replaced (one tier harder) at game over.
+async function missionScenario(browser) {
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { SaveProgress: 1 }, null);
+  const v = () => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber(), o = (k) => s.getObjects(k)[0];
+    return { state: g.get('State').getAsString(), m: [n('M1'), n('M2'), n('M3')], t: [n('MT1'), n('MT2'), n('MT3')], done: [n('MDone1'), n('MDone2'), n('MDone3')],
+      mg: n('MissionGems'), run: n('RunGems'), panel: o('MissionPanel').isVisible(), text: o('MissionText').getText(),
+      banner: o('MissionBanner').isVisible() ? o('MissionBanner').getText() : '', saved: s.getGame().getVariables().get('Save').getChild('m3').getAsNumber() }; });
+  await page.mouse.up();
+  const a = await v();
+  check('MI1', 'Three missions to start with (reach a distance, break blocks, boost)', a.m.join() === '1,2,3' && /REACH 150 m/.test(a.text) && /BREAK 150 BLOCKS/.test(a.text) && /BOOST 3 TIMES/.test(a.text),
+    `missions ${a.m}; text "${a.text.replace(/\n/g, ' | ')}"`);
+  await page.evaluate(() => window.__scene.getVariables().get('BoostsUsed').setNumber(3)); await wait(250);
+  const b = await v();
+  check('MI2', 'Reaching a goal pays its gems at once with a MISSION DONE banner', b.done[2] === 1 && b.mg === a.mg + 10 && b.run >= a.run + 10 && /MISSION DONE/.test(b.banner),
+    `done ${b.done}; mission gems ${a.mg} -> ${b.mg}; run gems ${a.run} -> ${b.run}; banner "${b.banner.replace(/\n/g, ' | ')}"`);
+  await page.evaluate(() => window.__scene.getVariables().get('CloudX').setNumber(window.__scene.getObjects('Tower')[0].getX()));
+  await waitFor(page, (s) => s.state === 'Over', 20000, 100); await wait(1500);
+  const c = await v();
+  await page.screenshot({ path: path.join(OUT, 'missions_over.png') });
+  check('MI3', 'Game over: the panel shows the goal as DONE; it is replaced by a different goal one tier harder, and saved',
+    c.panel && /DONE!/.test(c.text) && c.m[2] !== 3 && c.m[2] !== 1 && c.m[2] !== 2 && c.t[2] === 1,
+    `panel ${c.panel}; text "${c.text.replace(/\n/g, ' | ')}"; missions ${c.m} tiers ${c.t}; saved m3 ${c.saved}`);
+  await page.mouse.click(270, 547);
+  await waitFor(page, (s) => s.state === 'Ready', 10000, 50); await wait(400);
+  const d = await v();
+  await page.screenshot({ path: path.join(OUT, 'missions_start.png') });
+  check('MI4', 'The next start screen lists the new goal (restored from the save after the restart)', d.saved === c.m[2] && d.panel && d.m.join() === c.m.join() && d.done.join() === '0,0,0' && d.text.split('\n').length === 4,
+    `missions ${d.m}; text "${d.text.replace(/\n/g, ' | ')}"`);
+  check('MI5', 'No script errors (missions)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
 // Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
 async function zoneScenario(browser) {
@@ -1364,6 +1396,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'input') await inputScenario(browser);
     else if (SCENARIO === 'boost') await boostScenario(browser);
     else if (SCENARIO === 'juice') await juiceScenario(browser);
+    else if (SCENARIO === 'missions') await missionScenario(browser);
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else if (SCENARIO === 'info') await infoScenario(browser);

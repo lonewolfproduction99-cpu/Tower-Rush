@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsDesktop = {};
 gdjs.evtsExt__PlaygamaBridge__IsDesktop.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsDesktop.userFunc0x21c2d30 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsDesktop.userFunc0x22575b8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.device.type === 'desktop';
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsDesktop.eventsList0 = function(runtimeScene, eve
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsDesktop.userFunc0x21c2d30(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsDesktop.userFunc0x22575b8(runtimeScene, eventsFunctionContext);
 
 }
 

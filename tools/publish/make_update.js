@@ -73,16 +73,18 @@ const INIT = fs.readFileSync(path.join(__dirname, 'make_trailer.js'), 'utf8').ma
     const uiClick = async (name) => { const p = await page.evaluate((name) => { const s = window.__scene, o = s.getObjects(name).filter((x) => x.isVisible())[0], l = s.getLayer('UI');
       return o ? [o.getX() + o.getWidth() / 2 - l.getCameraX() + 270, o.getY() + o.getHeight() / 2 - l.getCameraY() + 480] : null; }, name);
       if (p) { await page.mouse.click(p[0], p[1]); return true; } return false; };
-    let f = 0;
+    let f = 0, fc0 = -1;
     for (; f < 60 * FPS; f++) {
       const sec = f / FPS;
       // The buildings shown, in order; hazards only from the third one, and of the kind being shown next.
       // One hazard in each of the 3rd, 4th and 5th buildings: a gas can, tar, then jam (set before each one spawns).
-      await page.evaluate((order) => { const sc = window.__scene, n = sc.getVariables().get('FormationCount').getAsNumber(), gv = sc.getGame().getVariables();
+      const fcNow = await page.evaluate(([order, fc0]) => { const sc = window.__scene, n = sc.getVariables().get('FormationCount').getAsNumber(), gv = sc.getGame().getVariables();
         gv.get('Tuning').getChild('TestFormation').setNumber(order[(n + 1) % order.length]);
-        const kind = { 2: [0, 0], 3: [1, 0], 4: [0, 1] }[n];
+        const kind = fc0 < 0 ? null : { [fc0 + 2]: [0, 0], [fc0 + 3]: [1, 0], [fc0 + 4]: [0, 1] }[n];
         gv.get('Regions').getChildAt(0).getChild('HazardChance').setNumber(kind ? 1 : 0);
-        if (kind) { gv.get('Tuning').getChild('TarShare').setNumber(kind[0]); gv.get('Tuning').getChild('JamShare').setNumber(kind[1]); } }, order);
+        if (kind) { gv.get('Tuning').getChild('TarShare').setNumber(kind[0]); gv.get('Tuning').getChild('JamShare').setNumber(kind[1]); }
+        return n; }, [order, fc0]);
+      if (fc0 < 0) fc0 = fcNow;  // buildings already spawned before recording started
       const s = await state();
       if (!started && sec >= 1.6) { await page.mouse.move(400, 560); await page.mouse.down(); down = true; started = true; ev('start', sec); }
       if (started && s.state === 'Run') {

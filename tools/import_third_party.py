@@ -110,7 +110,7 @@ def markers():
 
 def hazards():
     """Hazard blocks: the owner's 12 x 12 tiles (art/tiles, read only) recoloured by brightness (metal -> the gas's
-    crimson for the GAS CAN, rubber -> black tar), and a blinking warning mark from game-icons drawn over the block."""
+    crimson for the GAS CAN, rubber -> black tar, metal -> electric blue for the JAM block), and a blinking warning mark from game-icons drawn over the block."""
     def recolour(tile, lo, hi):
         im = Image.open(os.path.join(ROOT, "art", "tiles", tile)).convert("RGBA")
         px = im.load()
@@ -125,6 +125,8 @@ def hazards():
     save(recolour("tile_rubber.png", (14, 10, 6), (78, 56, 28)), "tile_tar.png")
     save(icon("lorc_skull-crossed-bones", 10, (255, 236, 150)), "hazard_gas.png")
     save(icon("lorc_drop", 10, (255, 160, 40)), "hazard_tar.png")
+    save(recolour("tile_metal.png", (22, 30, 80), (80, 150, 255)), "tile_jam.png")
+    save(icon("lorc_focused-lightning", 10, (255, 255, 120)), "hazard_jam.png")
 
 
 def skins():

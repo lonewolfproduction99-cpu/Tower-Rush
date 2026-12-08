@@ -104,7 +104,7 @@ async function tapStart(page) {
   return waitFor(page, (s) => s && s.state === 'Run', 5000, 20);
 }
 async function openGame(browser, opts = {}, testFormation = -1, gap = 0, tuning = {}, storage = null) {
-  tuning = { XPBase: 999999, AdsEnabled: 0, ShakeScale: 0, ...tuning }; // level-ups and ads only in the tests about them
+  tuning = { XPBase: 999999, AdsEnabled: 0, ShakeScale: 0, GasCatchUpRate: 0, ...tuning }; // the gas catch-up only in the hazards test (others start far ahead on purpose) // level-ups and ads only in the tests about them
   const { noStart, ...ctxOpts } = opts;
   const ctx = await browser.newContext({ viewport: { width: 540, height: 960 }, ...ctxOpts });
   const page = await ctx.newPage();
@@ -1275,7 +1275,7 @@ async function hazardScenario(browser) {
   const G = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8'));
   // HazardChance / HazardMax: the first match in data.js is Regions[0] (the region these checks play in).
   const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900,
-    { EasyStart: 1, HazardChance: 1, HazardMax: 3, GemChance: 0 });
+    { EasyStart: 1, HazardChance: 1, HazardMax: 3, GemChance: 0, GasCatchUpRate: 0 });
   const st = () => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber();
     const cells = s.getObjects('Cell').map((c) => ({ m: c.getVariables().get('Material').getAsString(), b: c.getVariables().get('Batch').getAsNumber(),
       hp: c.getVariables().get('HP').getAsNumber(), gem: c.getVariables().get('Gem').getAsNumber() }));
@@ -1293,7 +1293,7 @@ async function hazardScenario(browser) {
   await page.evaluate(() => { const g = window.__scene.getVariables(); g.get('TutorialDone').setNumber(1); g.get('BoostTaught').setNumber(1); g.get('TipTime').setNumber(0); });
   await wait(2500);
   const a = await st();
-  const haz = a.cells.filter((c) => c.m === 'GasCan' || c.m === 'Tar');
+  const haz = a.cells.filter((c) => G.Materials[c.m] && G.Materials[c.m].Hazard);
   check('H1', 'Hazard blocks are placed in formations after the easy start (none in the first), one blinking mark each, never on a gem',
     a.placed > 0 && haz.length === a.marks && haz.every((c) => c.b >= 1 && c.gem === 0 && c.hp === G.Materials[c.m].HP),
     `${a.formations} formations, ${a.placed} hazards placed (${haz.filter((c) => c.m === 'GasCan').length} gas cans, ${haz.filter((c) => c.m === 'Tar').length} tar), marks ${a.marks}, first formation: ${haz.filter((c) => c.b < 1).length}`);
@@ -1321,8 +1321,31 @@ async function hazardScenario(browser) {
   check('H4', `Breaking TAR slows the tower to x${G.Tuning.TarSpeedMult} for ${G.Tuning.TarTime} s (darkened), then it drives at full speed again`,
     Math.abs(d1.speed - d0.speed * G.Tuning.TarSpeedMult) < 0.5 && d1.tar > 0 && d1.pops.some((t) => /TAR/.test(t)) && d2.tar === 0 && Math.abs(d2.speed - d0.speed) < 0.5,
     `speed ${d0.speed.toFixed(0)} -> ${d1.speed.toFixed(1)} (tar ${d1.tar.toFixed(1)} s) -> ${d2.speed.toFixed(0)}`);
-  check('H6', 'No script errors (hazards)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  // JAM: a power can't start while jammed, and can again after JamTime.
+  const salvo = Object.keys(G.PowerUps).indexOf('Salvo') + 1;
+  await page.evaluate((n) => { const g = window.__scene.getVariables(); g.get('Slot1').setNumber(n); g.get('PowerLv_Salvo').setNumber(1); g.get('Salvo_Cool').setNumber(0); }, salvo);
+  const used = () => page.evaluate(() => { const g = window.__scene.getVariables(); return { used: g.get('Used_Salvo').getAsNumber(), jam: g.get('JamLeft').getAsNumber(),
+    pops: window.__scene.getObjects('GemPopup').map((o) => o.getText()), color: window.__scene.getObjects('PowerButton').filter((b) => b.isVisible()).map((b) => b.getColor()) }; });
+  const press = async () => { await page.keyboard.down('Digit1'); await wait(80); await page.keyboard.up('Digit1'); await wait(200); };
+  await breakOne('Jam'); await wait(300); const j0 = await used(); await press(); const j1 = await used();
+  await page.screenshot({ path: path.join(OUT, 'hazards_4_jam.png') });
+  await wait(G.Tuning.JamTime * 1000); await press(); const j2 = await used();
+  check('H7', `Breaking a JAM block stops the powers from starting for ${G.Tuning.JamTime} s (blue buttons, popup); then they work again`,
+    j0.jam > 0 && j1.used === j0.used && j0.pops.some((t) => /JAMMED/.test(t)) && j2.jam === 0 && j2.used === j0.used + 1,
+    `jam ${j0.jam.toFixed(1)} s, button ${JSON.stringify(j0.color)}; power used while jammed: ${j1.used - j0.used}; after: ${j2.used - j0.used}`);
   await ctx.close();
+  {
+    // The gas catches up when it is far behind (here 300 m, the lead the owner reached by boosting).
+    const r = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { GemChance: 0, GasCatchUpRate: G.Tuning.GasCatchUpRate });
+    await r.page.evaluate(() => { const s = window.__scene; s.getVariables().get('CloudX').setNumber(s.getObjects('Tower')[0].getX() - 22 - 3000); });
+    const g0 = await r.page.evaluate(() => window.__scene.getVariables().get('CloudGap').getAsNumber());
+    await wait(3000);
+    const g1 = await r.page.evaluate(() => window.__scene.getVariables().get('CloudGap').getAsNumber());
+    check('H8', `The gas speeds up when it is more than ${G.Tuning.GasCatchUpStartM} m behind: a 300 m lead melts fast`,
+      g0 > 2900 && g1 < 1800 && g1 > G.Tuning.GasCatchUpStartM * 10, `gap ${(g0 / 10).toFixed(0)} m -> ${(g1 / 10).toFixed(0)} m after 3 s`);
+    check('H6', 'No script errors (hazards)', errors.length + r.errors.length === 0, errors.concat(r.errors).slice(0, 3).join(' | '));
+    await r.ctx.close();
+  }
 }
 
 async function garageScenario(browser) {

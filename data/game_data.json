@@ -55,15 +55,15 @@
   "MagnetRipLevel": 3,
   "ReviveLateWait": 2,
   "ReviveBlastRadius": 110,
-  "FuelPerHP": 1.5,
-  "BoostMinStart": 25,
-  "BoostBurn": 55,
-  "BoostSpeedMult": 2.6,
-  "BoostDps": 14,
+  "FuelPerHP": 1.0,
+  "BoostMinStart": 30,
+  "BoostBurn": 70,
+  "BoostSpeedMult": 2.2,
+  "BoostDps": 10,
   "ComboWindow": 1.0,
   "ComboStep": 10,
-  "ComboMin": 20,
-  "ComboGemEvery": 10,
+  "ComboMin": 30,
+  "ComboGemEvery": 20,
   "ShakeScale": 1,
   "ShakeMax": 6,
   "ShakeDecay": 24,
@@ -72,8 +72,12 @@
   "TarTime": 3,
   "TarSpeedMult": 0.45,
   "HazardAboveLaneChance": 0.6,
-  "TarShare": 0.4,
-  "HazardMinGapM": 3
+  "TarShare": 0.3,
+  "HazardMinGapM": 3,
+  "JamTime": 6,
+  "JamShare": 0.3,
+  "GasCatchUpStartM": 40,
+  "GasCatchUpRate": 0.3
  },
  "Materials": {
   "Stone": {
@@ -208,6 +212,15 @@
    "DebrisColor": "40;30;18",
    "Special": "Tar",
    "Hazard": 1
+  },
+  "Jam": {
+   "Char": "J",
+   "HP": 2,
+   "Tile": "tile_jam.png",
+   "MapColor": "#3366ff",
+   "DebrisColor": "80;150;255",
+   "Special": "Jam",
+   "Hazard": 1
   }
  },
  "Formations": [
@@ -301,15 +314,15 @@
  "Gems": {
   "Common": {
    "Value": 1,
-   "Weight": 70
+   "Weight": 75
   },
   "Rare": {
-   "Value": 5,
-   "Weight": 25
+   "Value": 3,
+   "Weight": 21
   },
   "Legendary": {
-   "Value": 25,
-   "Weight": 5
+   "Value": 12,
+   "Weight": 4
   }
  },
  "Upgrades": {
@@ -437,7 +450,7 @@
    "Label": "RAM",
    "Unlocked": 1,
    "Duration": 5,
-   "Cooldown": 18,
+   "Cooldown": 22,
    "Height": 60,
    "Reach": 16,
    "Dps": 40
@@ -446,7 +459,7 @@
    "Label": "ROCKETS",
    "Unlocked": 1,
    "Duration": 0,
-   "Cooldown": 15,
+   "Cooldown": 19,
    "Rockets": 6,
    "Interval": 0.15,
    "Speed": 520,
@@ -458,7 +471,7 @@
    "Label": "LASER",
    "Unlocked": 1,
    "Duration": 2.5,
-   "Cooldown": 22,
+   "Cooldown": 28,
    "Range": 480,
    "Dps": 14
   },
@@ -466,7 +479,7 @@
    "Label": "OVERDRIVE",
    "Unlocked": 1,
    "Duration": 5,
-   "Cooldown": 20,
+   "Cooldown": 25,
    "FireMult": 2,
    "DamageBonus": 1
   },
@@ -474,20 +487,20 @@
    "Label": "GAS BLOWER",
    "Unlocked": 1,
    "Duration": 0,
-   "Cooldown": 25
+   "Cooldown": 31
   },
   "Shock": {
    "Label": "SHOCKWAVE",
    "Unlocked": 1,
    "Duration": 0,
-   "Cooldown": 16,
+   "Cooldown": 20,
    "Damage": 3
   },
   "Mortar": {
    "Label": "MORTAR",
    "Unlocked": 1,
    "Duration": 0,
-   "Cooldown": 20,
+   "Cooldown": 25,
    "Interval": 0.25,
    "Flight": 0.8,
    "Arc": 220,
@@ -498,7 +511,7 @@
    "Label": "SAW BLADE",
    "Unlocked": 1,
    "Duration": 0,
-   "Cooldown": 18,
+   "Cooldown": 22,
    "Speed": 240,
    "GrindSpeed": 70,
    "Dps": 30
@@ -507,7 +520,7 @@
    "Label": "DRILL",
    "Unlocked": 1,
    "Duration": 4,
-   "Cooldown": 22,
+   "Cooldown": 28,
    "Reach": 14,
    "SpeedMult": 0.6
   },
@@ -515,19 +528,19 @@
    "Label": "MAGNET PULSE",
    "Unlocked": 1,
    "Duration": 0,
-   "Cooldown": 20
+   "Cooldown": 25
   },
   "Slow": {
    "Label": "TIME SLOW",
    "Unlocked": 1,
    "Duration": 4,
-   "Cooldown": 24
+   "Cooldown": 30
   },
   "Drone": {
    "Label": "TURRET DRONE",
    "Unlocked": 1,
    "Duration": 8,
-   "Cooldown": 24,
+   "Cooldown": 30,
    "Range": 320
   }
  },
@@ -535,46 +548,46 @@
   {
    "Name": "ROCKY WASTELAND",
    "Start": 0,
-   "CloudSpeed": 60,
-   "GemChance": 0.75,
+   "CloudSpeed": 62,
+   "GemChance": 0.45,
    "Tint": "255;255;255",
-   "HazardChance": 0.3,
+   "HazardChance": 0.4,
    "HazardMax": 1
   },
   {
    "Name": "SCRAP FIELDS",
    "Start": 300,
-   "CloudSpeed": 62,
-   "GemChance": 0.8,
+   "CloudSpeed": 66,
+   "GemChance": 0.5,
    "Tint": "235;220;205",
-   "HazardChance": 0.45,
+   "HazardChance": 0.55,
    "HazardMax": 1
   },
   {
    "Name": "CRYSTAL BADLANDS",
    "Start": 700,
-   "CloudSpeed": 64,
-   "GemChance": 0.85,
+   "CloudSpeed": 70,
+   "GemChance": 0.55,
    "Tint": "210;222;245",
-   "HazardChance": 0.6,
+   "HazardChance": 0.7,
    "HazardMax": 2
   },
   {
    "Name": "TOXIC EXPANSE",
    "Start": 1200,
-   "CloudSpeed": 66,
-   "GemChance": 0.9,
+   "CloudSpeed": 74,
+   "GemChance": 0.6,
    "Tint": "205;235;195",
-   "HazardChance": 0.7,
+   "HazardChance": 0.8,
    "HazardMax": 2
   },
   {
    "Name": "FRACTURE ZONE",
    "Start": 1800,
-   "CloudSpeed": 68,
-   "GemChance": 1.0,
+   "CloudSpeed": 78,
+   "GemChance": 0.65,
    "Tint": "240;205;205",
-   "HazardChance": 0.8,
+   "HazardChance": 0.9,
    "HazardMax": 3
   }
  ],
@@ -1488,11 +1501,11 @@
   }
  ],
  "MissionRewards": [
-  10,
-  15,
-  20,
-  30,
-  40
+  6,
+  9,
+  12,
+  18,
+  25
  ],
  "Skins": [
   {

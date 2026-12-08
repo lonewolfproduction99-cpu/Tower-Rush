@@ -254,6 +254,14 @@
     "userAdded": true
    },
    {
+    "file": "assets/hazard_jam.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "hazard_jam.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/hazard_tar.png",
     "kind": "image",
     "metadata": "",
@@ -762,6 +770,14 @@
     "kind": "image",
     "metadata": "",
     "name": "tile_growth.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/tile_jam.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "tile_jam.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -1693,27 +1709,27 @@
     {
      "name": "FuelPerHP",
      "type": "number",
-     "value": 1.5
+     "value": 1.0
     },
     {
      "name": "BoostMinStart",
      "type": "number",
-     "value": 25
+     "value": 30
     },
     {
      "name": "BoostBurn",
      "type": "number",
-     "value": 55
+     "value": 70
     },
     {
      "name": "BoostSpeedMult",
      "type": "number",
-     "value": 2.6
+     "value": 2.2
     },
     {
      "name": "BoostDps",
      "type": "number",
-     "value": 14
+     "value": 10
     },
     {
      "name": "ComboWindow",
@@ -1728,12 +1744,12 @@
     {
      "name": "ComboMin",
      "type": "number",
-     "value": 20
+     "value": 30
     },
     {
      "name": "ComboGemEvery",
      "type": "number",
-     "value": 10
+     "value": 20
     },
     {
      "name": "ShakeScale",
@@ -1778,12 +1794,32 @@
     {
      "name": "TarShare",
      "type": "number",
-     "value": 0.4
+     "value": 0.3
     },
     {
      "name": "HazardMinGapM",
      "type": "number",
      "value": 3
+    },
+    {
+     "name": "JamTime",
+     "type": "number",
+     "value": 6
+    },
+    {
+     "name": "JamShare",
+     "type": "number",
+     "value": 0.3
+    },
+    {
+     "name": "GasCatchUpStartM",
+     "type": "number",
+     "value": 40
+    },
+    {
+     "name": "GasCatchUpRate",
+     "type": "number",
+     "value": 0.3
     }
    ]
   },
@@ -2376,6 +2412,47 @@
        "name": "Special",
        "type": "string",
        "value": "Tar"
+      },
+      {
+       "name": "Hazard",
+       "type": "number",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "name": "Jam",
+     "type": "structure",
+     "children": [
+      {
+       "name": "Char",
+       "type": "string",
+       "value": "J"
+      },
+      {
+       "name": "HP",
+       "type": "number",
+       "value": 2
+      },
+      {
+       "name": "Tile",
+       "type": "string",
+       "value": "tile_jam.png"
+      },
+      {
+       "name": "MapColor",
+       "type": "string",
+       "value": "#3366ff"
+      },
+      {
+       "name": "DebrisColor",
+       "type": "string",
+       "value": "66;121;213"
+      },
+      {
+       "name": "Special",
+       "type": "string",
+       "value": "Jam"
       },
       {
        "name": "Hazard",
@@ -5744,7 +5821,7 @@
       {
        "name": "Weight",
        "type": "number",
-       "value": 70
+       "value": 75
       }
      ]
     },
@@ -5755,12 +5832,12 @@
       {
        "name": "Value",
        "type": "number",
-       "value": 5
+       "value": 3
       },
       {
        "name": "Weight",
        "type": "number",
-       "value": 25
+       "value": 21
       }
      ]
     },
@@ -5771,12 +5848,12 @@
       {
        "name": "Value",
        "type": "number",
-       "value": 25
+       "value": 12
       },
       {
        "name": "Weight",
        "type": "number",
-       "value": 5
+       "value": 4
       }
      ]
     }
@@ -6268,7 +6345,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 18
+       "value": 22
       },
       {
        "name": "Height",
@@ -6309,7 +6386,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 15
+       "value": 19
       },
       {
        "name": "Rockets",
@@ -6365,7 +6442,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 22
+       "value": 28
       },
       {
        "name": "Range",
@@ -6401,7 +6478,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 20
+       "value": 25
       },
       {
        "name": "FireMult",
@@ -6437,7 +6514,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 25
+       "value": 31
       }
      ]
     },
@@ -6463,7 +6540,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 16
+       "value": 20
       },
       {
        "name": "Damage",
@@ -6494,7 +6571,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 20
+       "value": 25
       },
       {
        "name": "Interval",
@@ -6545,7 +6622,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 18
+       "value": 22
       },
       {
        "name": "Speed",
@@ -6586,7 +6663,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 22
+       "value": 28
       },
       {
        "name": "Reach",
@@ -6622,7 +6699,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 20
+       "value": 25
       }
      ]
     },
@@ -6648,7 +6725,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 24
+       "value": 30
       }
      ]
     },
@@ -6674,7 +6751,7 @@
       {
        "name": "Cooldown",
        "type": "number",
-       "value": 24
+       "value": 30
       },
       {
        "name": "Range",
@@ -6705,12 +6782,12 @@
       {
        "name": "CloudSpeed",
        "type": "number",
-       "value": 60
+       "value": 62
       },
       {
        "name": "GemChance",
        "type": "number",
-       "value": 0.75
+       "value": 0.45
       },
       {
        "name": "Tint",
@@ -6720,7 +6797,7 @@
       {
        "name": "HazardChance",
        "type": "number",
-       "value": 0.3
+       "value": 0.4
       },
       {
        "name": "HazardMax",
@@ -6745,12 +6822,12 @@
       {
        "name": "CloudSpeed",
        "type": "number",
-       "value": 62
+       "value": 66
       },
       {
        "name": "GemChance",
        "type": "number",
-       "value": 0.8
+       "value": 0.5
       },
       {
        "name": "Tint",
@@ -6760,7 +6837,7 @@
       {
        "name": "HazardChance",
        "type": "number",
-       "value": 0.45
+       "value": 0.55
       },
       {
        "name": "HazardMax",
@@ -6785,12 +6862,12 @@
       {
        "name": "CloudSpeed",
        "type": "number",
-       "value": 64
+       "value": 70
       },
       {
        "name": "GemChance",
        "type": "number",
-       "value": 0.85
+       "value": 0.55
       },
       {
        "name": "Tint",
@@ -6800,7 +6877,7 @@
       {
        "name": "HazardChance",
        "type": "number",
-       "value": 0.6
+       "value": 0.7
       },
       {
        "name": "HazardMax",
@@ -6825,12 +6902,12 @@
       {
        "name": "CloudSpeed",
        "type": "number",
-       "value": 66
+       "value": 74
       },
       {
        "name": "GemChance",
        "type": "number",
-       "value": 0.9
+       "value": 0.6
       },
       {
        "name": "Tint",
@@ -6840,7 +6917,7 @@
       {
        "name": "HazardChance",
        "type": "number",
-       "value": 0.7
+       "value": 0.8
       },
       {
        "name": "HazardMax",
@@ -6865,12 +6942,12 @@
       {
        "name": "CloudSpeed",
        "type": "number",
-       "value": 68
+       "value": 78
       },
       {
        "name": "GemChance",
        "type": "number",
-       "value": 1.0
+       "value": 0.65
       },
       {
        "name": "Tint",
@@ -6880,7 +6957,7 @@
       {
        "name": "HazardChance",
        "type": "number",
-       "value": 0.8
+       "value": 0.9
       },
       {
        "name": "HazardMax",
@@ -8813,23 +8890,23 @@
    "children": [
     {
      "type": "number",
-     "value": 10
+     "value": 6
     },
     {
      "type": "number",
-     "value": 15
+     "value": 9
     },
     {
      "type": "number",
-     "value": 20
+     "value": 12
     },
     {
      "type": "number",
-     "value": 30
+     "value": 18
     },
     {
      "type": "number",
-     "value": 40
+     "value": 25
     }
    ]
   },
@@ -10578,6 +10655,11 @@
      "value": 0
     },
     {
+     "name": "Heard_JamHits",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Heard_Used_Ram",
      "type": "number",
      "value": 0
@@ -10704,6 +10786,11 @@
     },
     {
      "name": "SndGap_TarHits",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_JamHits",
      "type": "number",
      "value": 0
     },
@@ -12194,6 +12281,26 @@
     },
     {
      "name": "HazardTaught",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HazRoll",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "JamHits",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "JamSeen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "JamLeft",
      "type": "number",
      "value": 0
     },
@@ -18809,6 +18916,35 @@
           {
            "hasCustomCollisionMask": false,
            "image": "hazard_tar.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Jam",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "hazard_jam.png",
            "points": [],
            "originPoint": {
             "name": "origine",
@@ -29374,7 +29510,7 @@
          "parameters": [
           "InfoLines",
           "=",
-          "\"HOW TO PLAY\nYour tower drives right by itself. Touch and hold to fire, drag to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nWatch for hazard blocks: SKULL blocks pull the gas closer, TAR blocks slow your tower.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: tap one when it is charged.\""
+          "\"HOW TO PLAY\nYour tower drives right by itself. Touch and hold to fire, drag to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nWatch for hazard blocks: SKULL blocks pull the gas closer, TAR blocks slow your tower, LIGHTNING blocks jam your powers for a few seconds. The gas speeds up when it falls far behind.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: tap one when it is charged.\""
          ]
         }
        ],
@@ -29404,7 +29540,7 @@
          "parameters": [
           "InfoLines",
           "=",
-          "\"HOW TO PLAY\nYour tower drives right by itself. Click and hold to fire, move the mouse to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nWatch for hazard blocks: SKULL blocks pull the gas closer, TAR blocks slow your tower.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged.\""
+          "\"HOW TO PLAY\nYour tower drives right by itself. Click and hold to fire, move the mouse to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nWatch for hazard blocks: SKULL blocks pull the gas closer, TAR blocks slow your tower, LIGHTNING blocks jam your powers for a few seconds. The gas speeds up when it falls far behind.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged.\""
          ]
         }
        ],
@@ -79653,6 +79789,382 @@
           },
           {
            "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringVariable"
+             },
+             "parameters": [
+              "Ch",
+              "=",
+              "\"J\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Create"
+             },
+             "parameters": [
+              "",
+              "Cell",
+              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
+              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
+              "\"\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"Jam\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "MaxHP",
+              "=",
+              "GlobalVariable(Materials.Jam.HP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "HP",
+              "=",
+              "GlobalVariable(Materials.Jam.HP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Batch",
+              "=",
+              "Variable(FormationCount)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "FormIdx",
+              "=",
+              "Variable(FormationIndex)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetZOrder"
+             },
+             "parameters": [
+              "Cell",
+              "=",
+              "10"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "CellsSpawned",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "0"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "TiledSpriteObject::SetImageFromResource"
+               },
+               "parameters": [
+                "Cell",
+                "tile_jam.png",
+                ""
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "1"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceX",
+                "=",
+                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceY",
+                "=",
+                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringVariable"
+             },
+             "parameters": [
+              "Ch",
+              "=",
+              "\"j\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Create"
+             },
+             "parameters": [
+              "",
+              "Cell",
+              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
+              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
+              "\"\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"Jam\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "MaxHP",
+              "=",
+              "GlobalVariable(Tuning.PartialHP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "HP",
+              "=",
+              "GlobalVariable(Tuning.PartialHP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Batch",
+              "=",
+              "Variable(FormationCount)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "FormIdx",
+              "=",
+              "Variable(FormationIndex)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetZOrder"
+             },
+             "parameters": [
+              "Cell",
+              "=",
+              "10"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "CellsSpawned",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "0"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "TiledSpriteObject::SetImageFromResource"
+               },
+               "parameters": [
+                "Cell",
+                "tile_jam.png",
+                ""
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "1"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceX",
+                "=",
+                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceY",
+                "=",
+                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
            "conditions": [],
            "actions": [
             {
@@ -79795,7 +80307,7 @@
                  "parameters": [
                   "GemRoll",
                   "<",
-                  "70.0"
+                  "75.0"
                  ]
                 }
                ],
@@ -79825,7 +80337,7 @@
                  "parameters": [
                   "GemRoll",
                   ">=",
-                  "70.0"
+                  "75.0"
                  ]
                 },
                 {
@@ -79836,7 +80348,7 @@
                  "parameters": [
                   "GemRoll",
                   "<",
-                  "95.0"
+                  "96.0"
                  ]
                 }
                ],
@@ -79866,7 +80378,7 @@
                  "parameters": [
                   "GemRoll",
                   ">=",
-                  "95.0"
+                  "96.0"
                  ]
                 }
                ],
@@ -80235,6 +80747,17 @@
                 "=",
                 "\"GasCan\""
                ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "HazRoll",
+                "=",
+                "RandomFloat(1)"
+               ]
               }
              ],
              "events": [
@@ -80244,10 +80767,10 @@
                 {
                  "type": {
                   "inverted": false,
-                  "value": "BuiltinCommonInstructions::CompareNumbers"
+                  "value": "NumberVariable"
                  },
                  "parameters": [
-                  "RandomFloat(1)",
+                  "HazRoll",
                   "<",
                   "GlobalVariable(Tuning.TarShare)"
                  ]
@@ -80263,6 +80786,47 @@
                   "HazKind",
                   "=",
                   "\"Tar\""
+                 ]
+                }
+               ],
+               "events": []
+              },
+              {
+               "type": "BuiltinCommonInstructions::Standard",
+               "conditions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "BuiltinCommonInstructions::CompareNumbers"
+                 },
+                 "parameters": [
+                  "Variable(HazRoll)",
+                  ">=",
+                  "GlobalVariable(Tuning.TarShare)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "BuiltinCommonInstructions::CompareNumbers"
+                 },
+                 "parameters": [
+                  "Variable(HazRoll)",
+                  "<",
+                  "GlobalVariable(Tuning.TarShare) + GlobalVariable(Tuning.JamShare)"
+                 ]
+                }
+               ],
+               "actions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetStringVariable"
+                 },
+                 "parameters": [
+                  "HazKind",
+                  "=",
+                  "\"Jam\""
                  ]
                 }
                ],
@@ -80388,6 +80952,18 @@
                   "Material",
                   "=",
                   "\"Tar\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Jam\""
                  ]
                 },
                 {
@@ -80591,6 +81167,48 @@
                   }
                  ],
                  "events": []
+                },
+                {
+                 "type": "BuiltinCommonInstructions::Standard",
+                 "conditions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "StringVariable"
+                   },
+                   "parameters": [
+                    "HazKind",
+                    "=",
+                    "\"Jam\""
+                   ]
+                  }
+                 ],
+                 "actions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "TiledSpriteObject::SetImageFromResource"
+                   },
+                   "parameters": [
+                    "Cell",
+                    "tile_jam.png",
+                    ""
+                   ]
+                  },
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+                   },
+                   "parameters": [
+                    "HazardMark",
+                    "Animation",
+                    "=",
+                    "2"
+                   ]
+                  }
+                 ],
+                 "events": []
                 }
                ]
               },
@@ -80714,6 +81332,18 @@
                   "Material",
                   "=",
                   "\"Tar\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Jam\""
                  ]
                 }
                ],
@@ -80902,6 +81532,48 @@
                     "Animation",
                     "=",
                     "1"
+                   ]
+                  }
+                 ],
+                 "events": []
+                },
+                {
+                 "type": "BuiltinCommonInstructions::Standard",
+                 "conditions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "StringVariable"
+                   },
+                   "parameters": [
+                    "HazKind",
+                    "=",
+                    "\"Jam\""
+                   ]
+                  }
+                 ],
+                 "actions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "TiledSpriteObject::SetImageFromResource"
+                   },
+                   "parameters": [
+                    "Cell",
+                    "tile_jam.png",
+                    ""
+                   ]
+                  },
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+                   },
+                   "parameters": [
+                    "HazardMark",
+                    "Animation",
+                    "=",
+                    "2"
                    ]
                   }
                  ],
@@ -84649,6 +85321,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -84763,6 +85446,17 @@
          },
          "parameters": [
           "Ram_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -84918,6 +85612,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -85032,6 +85737,17 @@
          },
          "parameters": [
           "Ram_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -85187,6 +85903,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -85301,6 +86028,17 @@
          },
          "parameters": [
           "Ram_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -85468,6 +86206,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -85604,6 +86353,17 @@
          },
          "parameters": [
           "Salvo_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -85778,6 +86538,17 @@
          },
          "parameters": [
           "Salvo_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -85920,6 +86691,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -86094,6 +86876,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -86230,6 +87023,17 @@
          },
          "parameters": [
           "Salvo_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -86419,6 +87223,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -86533,6 +87348,17 @@
          },
          "parameters": [
           "Laser_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -86688,6 +87514,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -86802,6 +87639,17 @@
          },
          "parameters": [
           "Laser_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -86957,6 +87805,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -87071,6 +87930,17 @@
          },
          "parameters": [
           "Laser_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -87238,6 +88108,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -87352,6 +88233,17 @@
          },
          "parameters": [
           "Overdrive_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -87507,6 +88399,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -87621,6 +88524,17 @@
          },
          "parameters": [
           "Overdrive_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -87776,6 +88690,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -87890,6 +88815,17 @@
          },
          "parameters": [
           "Overdrive_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -88057,6 +88993,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -88193,6 +89140,17 @@
          },
          "parameters": [
           "Blower_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -88370,6 +89328,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -88506,6 +89475,17 @@
          },
          "parameters": [
           "Blower_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -88683,6 +89663,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -88819,6 +89810,17 @@
          },
          "parameters": [
           "Blower_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -89008,6 +90010,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -89133,6 +90146,17 @@
          },
          "parameters": [
           "Shock_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -89299,6 +90323,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -89424,6 +90459,17 @@
          },
          "parameters": [
           "Shock_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -89590,6 +90636,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -89715,6 +90772,17 @@
          },
          "parameters": [
           "Shock_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -89893,6 +90961,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -90051,6 +91130,17 @@
          },
          "parameters": [
           "Mortar_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -90250,6 +91340,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -90408,6 +91509,17 @@
          },
          "parameters": [
           "Mortar_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -90607,6 +91719,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -90765,6 +91888,17 @@
          },
          "parameters": [
           "Mortar_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -90976,6 +92110,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -91101,6 +92246,17 @@
          },
          "parameters": [
           "Saw_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -91267,6 +92423,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -91392,6 +92559,17 @@
          },
          "parameters": [
           "Saw_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -91558,6 +92736,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -91683,6 +92872,17 @@
          },
          "parameters": [
           "Saw_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -91861,6 +93061,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -91975,6 +93186,17 @@
          },
          "parameters": [
           "Drill_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -92130,6 +93352,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -92244,6 +93477,17 @@
          },
          "parameters": [
           "Drill_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -92399,6 +93643,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -92513,6 +93768,17 @@
          },
          "parameters": [
           "Drill_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -92680,6 +93946,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -92816,6 +94093,17 @@
          },
          "parameters": [
           "Magnet_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -92993,6 +94281,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -93129,6 +94428,17 @@
          },
          "parameters": [
           "Magnet_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -93306,6 +94616,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -93442,6 +94763,17 @@
          },
          "parameters": [
           "Magnet_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -93631,6 +94963,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -93745,6 +95088,17 @@
          },
          "parameters": [
           "Slow_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -93900,6 +95254,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -94014,6 +95379,17 @@
          },
          "parameters": [
           "Slow_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -94169,6 +95545,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -94283,6 +95670,17 @@
          },
          "parameters": [
           "Slow_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -94450,6 +95848,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -94575,6 +95984,17 @@
          },
          "parameters": [
           "Drone_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -94741,6 +96161,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -94866,6 +96297,17 @@
          },
          "parameters": [
           "Drone_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -95032,6 +96474,17 @@
           "<=",
           "0"
          ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          "<=",
+          "0"
+         ]
         }
        ],
        "actions": [
@@ -95157,6 +96610,17 @@
          },
          "parameters": [
           "Drone_Cool",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
           "<=",
           "0"
          ]
@@ -106215,6 +107679,59 @@
         }
        ],
        "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Jammed by a JAM block (HazardSystem's JamLeft): every button blue and fully shaded."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "JamLeft",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ChangeColor"
+         },
+         "parameters": [
+          "PowerButton",
+          "\"90;130;255\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "ResizableCapability::ResizableBehavior::SetHeight"
+         },
+         "parameters": [
+          "PowerShade",
+          "Resizable",
+          "=",
+          "60"
+         ]
+        }
+       ],
+       "events": []
       }
      ]
     }
@@ -107191,6 +108708,59 @@
              },
              "parameters": [
               "TarHits",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "HazX",
+              "=",
+              "Cell.CenterX()"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "HazY",
+              "=",
+              "Cell.CenterY()"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"Jam\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "JamHits",
               "+",
               "1"
              ]
@@ -108729,7 +110299,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "HAZARD SYSTEM - owns: StormPullTotal, GasCansSeen, TarSeen, TarLeft, TarTinted.\nObstacleGrid counts broken hazard blocks (GasCansBroken, TarHits, at HazX/HazY). A GAS CAN pulls the gas Tuning.HazardPullM m closer (CloudController applies StormPullTotal); TAR slows the tower to Tuning.TarSpeedMult for Tuning.TarTime s (UpgradeManager reads TarLeft) and darkens it. The warning marks blink."
+     "comment": "HAZARD SYSTEM - owns: StormPullTotal, GasCansSeen, TarSeen, TarLeft, TarTinted, JamSeen, JamLeft.\nA JAM block stops the active powers from starting for Tuning.JamTime s (PowerUps reads JamLeft).\nObstacleGrid counts broken hazard blocks (GasCansBroken, TarHits, at HazX/HazY). A GAS CAN pulls the gas Tuning.HazardPullM m closer (CloudController applies StormPullTotal); TAR slows the tower to Tuning.TarSpeedMult for Tuning.TarTime s (UpgradeManager reads TarLeft) and darkens it. The warning marks blink."
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -108900,6 +110470,123 @@
         "TarSeen",
         "=",
         "Variable(TarHits)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(JamHits)",
+        ">",
+        "Variable(JamSeen)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "JamLeft",
+        "=",
+        "GlobalVariable(Tuning.JamTime)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Create"
+       },
+       "parameters": [
+        "",
+        "GemPopup",
+        "Variable(HazX) - 60",
+        "Variable(HazY) - 30",
+        "\"\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+       },
+       "parameters": [
+        "GemPopup",
+        "Text",
+        "=",
+        "\"POWERS JAMMED!\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextObject::ChangeColor"
+       },
+       "parameters": [
+        "GemPopup",
+        "\"120;180;255\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetZOrder"
+       },
+       "parameters": [
+        "GemPopup",
+        "=",
+        "60"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "JamSeen",
+        "=",
+        "Variable(JamHits)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "JamLeft",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "JamLeft",
+        "=",
+        "max(0, Variable(JamLeft) - Variable(Dt))"
        ]
       }
      ],
@@ -119569,6 +121256,59 @@
       "textG": 0,
       "textR": 0
      },
+     "comment": "The gas catches up: beyond Tuning.GasCatchUpStartM m behind it gains GasCatchUpRate x the extra gap per second, so no lead lasts (a big lead shrinks fast, then the normal chase goes on)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Tower.X() - 22 - Variable(CloudX)",
+        ">",
+        "GlobalVariable(Tuning.GasCatchUpStartM) * GlobalVariable(Tuning.PixelsPerMeter)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "CloudX",
+        "+",
+        "(Tower.X() - 22 - Variable(CloudX) - GlobalVariable(Tuning.GasCatchUpStartM) * GlobalVariable(Tuning.PixelsPerMeter)) * GlobalVariable(Tuning.GasCatchUpRate) * Variable(Dt)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
      "comment": "The gas blower (PowerUps) adds to GasPushTotal; push the cloud back by what's new."
     },
     {
@@ -122460,7 +124200,7 @@
        "parameters": [
         "Tip",
         "=",
-        "\"WATCH OUT!\nSKULL blocks pull the gas closer\nTAR blocks slow your tower\""
+        "\"WATCH OUT!\nSKULL blocks pull the gas closer\nTAR blocks slow your tower\nLIGHTNING blocks jam your powers\""
        ]
       }
      ],
@@ -122929,6 +124669,17 @@
         "Heard_TarHits",
         "=",
         "Variable(TarHits)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_JamHits",
+        "=",
+        "Variable(JamHits)"
        ]
       },
       {
@@ -124303,6 +126054,49 @@
           "sfx_break.mp3",
           "no",
           "30",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(JamHits)",
+          ">",
+          "Variable(Heard_JamHits)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_JamHits",
+          "=",
+          "Variable(JamHits)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_shock.mp3",
+          "no",
+          "70",
           "1"
          ]
         }

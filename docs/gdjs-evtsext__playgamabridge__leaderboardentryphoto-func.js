@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__LeaderboardEntryPhoto = {};
 gdjs.evtsExt__PlaygamaBridge__LeaderboardEntryPhoto.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__LeaderboardEntryPhoto.userFunc0x2370850 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__LeaderboardEntryPhoto.userFunc0x1fd0780 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const entryIndex = eventsFunctionContext.getArgument('EntryIndex');
 
@@ -26,7 +26,7 @@ gdjs.evtsExt__PlaygamaBridge__LeaderboardEntryPhoto.eventsList0 = function(runti
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__LeaderboardEntryPhoto.userFunc0x2370850(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__LeaderboardEntryPhoto.userFunc0x1fd0780(runtimeScene, eventsFunctionContext);
 
 }
 

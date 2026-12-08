@@ -157,7 +157,14 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 
 ## Hazard blocks (Dec 2026, answer to "too easy")
 
-- Materials with `Hazard: 1`: `GasCan` (Q, 1 HP, Special StormPull) and `Tar` (K, 2 HP, Special Tar). Tiles are the owner's metal/rubber tiles recoloured by `import_third_party.py hazards()`; the blinking `HazardMark` (linked to its cell like GemMark) uses game-icons skull-crossed-bones / drop.
-- ObstacleGenerator `embed_hazards()`: after `Tuning.EasyStart` formations, with `Regions[].HazardChance` it turns 1..`HazardMax` plain cells (no gem, no special, HP <= 3, text-grid formations only) into hazards; above the lane with `HazardAboveLaneChance`, else anywhere; `TarShare` of them tar.
+- Materials with `Hazard: 1`: `GasCan` (Q, 1 HP, Special StormPull), `Tar` (K, 2 HP, Special Tar) and `Jam` (J, 2 HP, Special Jam: no active power can start for `Tuning.JamTime` s; PowerUps' `ready` checks `JamLeft`, buttons go blue). Tiles are the owner's metal/rubber tiles recoloured by `import_third_party.py hazards()`; the blinking `HazardMark` (linked to its cell like GemMark) uses game-icons skull-crossed-bones / drop.
+- ObstacleGenerator `embed_hazards()`: after `Tuning.EasyStart` formations, with `Regions[].HazardChance` it turns 1..`HazardMax` plain cells (no gem, no special, HP <= 3, text-grid formations only) into hazards; above the lane with `HazardAboveLaneChance`, else anywhere; `TarShare` tar, `JamShare` jam, the rest gas cans.
 - Breaking: ObstacleGrid counts `GasCansBroken` / `TarHits` (+ `HazX/HazY`); `HazardSystem` (after ObstacleGrid) owns `StormPullTotal` (CloudController pulls the gas `HazardPullM` m, never closer than `HazardMinGapM` m), `TarLeft` (UpgradeManager x `TarSpeedMult`, tower darkened), popups via GemPopup.
 - Tip for every player the first time a hazard is on screen (saved `HazardTaught`, key `hazards`). INFO how-to mentions them. Test `hazards` (6 checks; patches Regions[0] HazardChance/HazardMax through the tuning regex, first match).
+
+## Harder balance (Dec 2026, owner: "300 m ahead by holding BOOST and spamming powers")
+
+- Gas catch-up (CloudController): beyond `Tuning.GasCatchUpStartM` (40 m) the gas gains `GasCatchUpRate` (0.3) x the extra gap per second. Tests default `GasCatchUpRate` to 0 in `openGame` (they start far ahead on purpose); `hazards` H8 turns it on.
+- Region gas speeds 62..78; BOOST: FuelPerHP 1.0, BoostBurn 70, BoostSpeedMult 2.2, BoostDps 10, BoostMinStart 30; power cooldowns x1.25.
+- Fewer gems: region GemChance 0.45..0.65, values 1/3/12 (weights 75/21/4), combo gems from 30 (one per 20), MissionRewards 6..25. Skin and booster prices unchanged.
+- Hazards more often: Regions HazardChance 0.4..0.9.

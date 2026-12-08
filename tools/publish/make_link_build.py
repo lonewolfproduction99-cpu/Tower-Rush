@@ -33,12 +33,20 @@ page = """<title>Tower Rush</title>
   #canvasArea { margin-left: auto; margin-right: auto; overflow: hidden; }
 </style>
 """ + "\n".join(scripts) + "\n" + inline
+# An artifact version holds at most 512 files: join the export's scripts into one bundle, in page order.
+names = [re.search(r'src="([^"]+)"', t).group(1) for t in scripts]
+with open(os.path.join(build, "bundle.js"), "w") as f:
+    for n in names:
+        f.write("/* " + n + " */\n" + open(os.path.join(build, n)).read() + "\n;\n")
+for n in names:
+    os.remove(os.path.join(build, n))
+page = page.replace("\n".join(scripts), '<script src="bundle.js" crossorigin="anonymous"></script>')
 open(os.path.join(out, "tower-rush.html"), "w").write(page)
 
 # The Playgama Bridge script normally loads from bridge.playgama.com, which the artifact page may not allow:
 # ship a copy next to the game and load it from there (local play = the Bridge's mock platform).
 BRIDGE_URL = "https://bridge.playgama.com/v2/stable/playgama-bridge.js"
-loader = os.path.join(build, "gdjs-evtsext__playgamabridge__onfirstsceneloaded-func.js")
+loader = os.path.join(build, "bundle.js")
 if os.path.exists(loader) and BRIDGE_URL in open(loader).read():
     import urllib.request
     try:

@@ -1355,6 +1355,31 @@
      "name": "ReviveBlastRadius",
      "type": "number",
      "value": 110
+    },
+    {
+     "name": "FuelPerHP",
+     "type": "number",
+     "value": 1.5
+    },
+    {
+     "name": "BoostMinStart",
+     "type": "number",
+     "value": 25
+    },
+    {
+     "name": "BoostBurn",
+     "type": "number",
+     "value": 55
+    },
+    {
+     "name": "BoostSpeedMult",
+     "type": "number",
+     "value": 2.6
+    },
+    {
+     "name": "BoostDps",
+     "type": "number",
+     "value": 14
     }
    ]
   },
@@ -5659,6 +5684,75 @@
        ]
       }
      ]
+    },
+    {
+     "name": "FuelTank",
+     "type": "structure",
+     "children": [
+      {
+       "name": "Label",
+       "type": "string",
+       "value": "Fuel tank"
+      },
+      {
+       "name": "Stat",
+       "type": "string",
+       "value": "FuelMax"
+      },
+      {
+       "name": "Unit",
+       "type": "string",
+       "value": ""
+      },
+      {
+       "name": "Values",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 100
+        },
+        {
+         "type": "number",
+         "value": 130
+        },
+        {
+         "type": "number",
+         "value": 165
+        },
+        {
+         "type": "number",
+         "value": 205
+        },
+        {
+         "type": "number",
+         "value": 250
+        }
+       ]
+      },
+      {
+       "name": "Costs",
+       "type": "array",
+       "children": [
+        {
+         "type": "number",
+         "value": 0
+        },
+        {
+         "type": "number",
+         "value": 0
+        },
+        {
+         "type": "number",
+         "value": 0
+        },
+        {
+         "type": "number",
+         "value": 0
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -8449,6 +8543,11 @@
      "value": 0
     },
     {
+     "name": "boosted",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "b_level",
      "type": "number",
      "value": 0
@@ -8662,6 +8761,29 @@
       },
       {
        "name": "PowerKey"
+      },
+      {
+       "name": "BoostButton"
+      },
+      {
+       "name": "BoostText"
+      },
+      {
+       "name": "BoostFill"
+      }
+     ]
+    },
+    {
+     "name": "BoostUI",
+     "objects": [
+      {
+       "name": "BoostButton"
+      },
+      {
+       "name": "BoostText"
+      },
+      {
+       "name": "BoostFill"
       }
      ]
     },
@@ -8718,6 +8840,76 @@
      "value": 1
     },
     {
+     "name": "FuelMax",
+     "type": "number",
+     "value": 100
+    },
+    {
+     "name": "Fuel",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "FuelSeen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostHeld",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostTouch",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostMouse",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostOn",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostWas",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostsUsed",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostSeconds",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostIdx",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostId",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TipBoost",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BoostTaught",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Lv_Damage",
      "type": "number",
      "value": 0
@@ -8739,6 +8931,11 @@
     },
     {
      "name": "Lv_PickupRadius",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Lv_FuelTank",
      "type": "number",
      "value": 0
     },
@@ -9018,6 +9215,11 @@
      "value": 0
     },
     {
+     "name": "Heard_BoostsUsed",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Heard_Used_Ram",
      "type": "number",
      "value": 0
@@ -9109,6 +9311,11 @@
     },
     {
      "name": "SndGap_Region",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_BoostsUsed",
      "type": "number",
      "value": 0
     },
@@ -9629,6 +9836,11 @@
     },
     {
      "name": "Restored_TutorialDone",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_BoostTaught",
      "type": "number",
      "value": 0
     },
@@ -11047,6 +11259,54 @@
      "x": 28,
      "y": 146,
      "zOrder": 6,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 58,
+     "width": 140,
+     "layer": "UI",
+     "locked": false,
+     "name": "BoostButton",
+     "persistentUuid": "1d67905d-f49f-53fd-b43e-527caaf5a9a3",
+     "x": 382,
+     "y": 822,
+     "zOrder": 20,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "BoostText",
+     "persistentUuid": "2f49a313-783c-5d53-bda9-610856ff59ee",
+     "x": 412,
+     "y": 836,
+     "zOrder": 22,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": true,
+     "height": 6,
+     "width": 1,
+     "layer": "UI",
+     "locked": false,
+     "name": "BoostFill",
+     "persistentUuid": "1a1807e1-fc4a-5324-a6f1-c443d764822d",
+     "x": 394,
+     "y": 865,
+     "zOrder": 21,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
@@ -12967,6 +13227,96 @@
      "assetStoreId": "",
      "name": "XPFill",
      "persistentUuid": "26da657e-39c9-5dc5-8475-711b0ed1df7c",
+     "type": "Sprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "adaptCollisionMaskAutomatically": false,
+     "updateIfNotVisible": false,
+     "animations": [
+      {
+       "name": "Idle",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "xp_fill.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "assetStoreId": "",
+     "name": "BoostButton",
+     "persistentUuid": "f9f6157e-e7ed-55b8-9f89-9f14209ca27d",
+     "type": "PanelSpriteObject::PanelSprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "texture": "button_9slice.png",
+     "width": 140,
+     "height": 58,
+     "leftMargin": 12,
+     "topMargin": 12,
+     "rightMargin": 12,
+     "bottomMargin": 12,
+     "tiled": true
+    },
+    {
+     "assetStoreId": "",
+     "name": "BoostText",
+     "persistentUuid": "874feed5-68f8-57cd-bb29-de7277acb99a",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "BOOST",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 20,
+      "lineHeight": 0,
+      "color": "255;255;255"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "BoostFill",
+     "persistentUuid": "7e6df382-fe00-59fa-87b2-98206d0bbc97",
      "type": "Sprite",
      "variables": [],
      "effects": [],
@@ -16710,6 +17060,15 @@
       "objectName": "XPFill"
      },
      {
+      "objectName": "BoostButton"
+     },
+     {
+      "objectName": "BoostText"
+     },
+     {
+      "objectName": "BoostFill"
+     },
+     {
       "objectName": "LevelText"
      },
      {
@@ -17034,6 +17393,13 @@
       "includeConfig": 0
      },
      "target": "ObstacleGenerator"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
+     "target": "BoostSystem"
     },
     {
      "type": "BuiltinCommonInstructions::Link",
@@ -17366,6 +17732,16 @@
            },
            "parameters": [
             "",
+            "\"boosted\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
             "\"b_level\""
            ]
           },
@@ -17611,6 +17987,35 @@
             "Save.tutorial",
             "=",
             "ToNumber(PlaygamaBridge::StorageData(\"tutorial\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"boosted\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.boosted",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"boosted\"))"
            ]
           }
          ],
@@ -18042,6 +18447,36 @@
             "value": "BuiltinCommonInstructions::CompareNumbers"
            },
            "parameters": [
+            "Variable(BoostTaught)",
+            "!=",
+            "GlobalVariable(Save.boosted)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
             "Variable(Boost_Level)",
             "!=",
             "GlobalVariable(Save.b_level)"
@@ -18200,6 +18635,17 @@
             "value": "SetNumberVariable"
            },
            "parameters": [
+            "Save.boosted",
+            "=",
+            "Variable(BoostTaught)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
             "Save.b_level",
             "=",
             "Variable(Boost_Level)"
@@ -18280,6 +18726,17 @@
             "",
             "\"tutorial\"",
             "ToString(Variable(TutorialDone))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"boosted\"",
+            "ToString(Variable(BoostTaught))"
            ]
           },
           {
@@ -22372,7 +22829,7 @@
          "parameters": [
           "InfoLines",
           "=",
-          "\"HOW TO PLAY\nYour tower drives right by itself. Touch and hold to fire, drag to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP. Each level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: tap one when it is charged.\""
+          "\"HOW TO PLAY\nYour tower drives right by itself. Touch and hold to fire, drag to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: tap one when it is charged.\""
          ]
         }
        ],
@@ -22402,7 +22859,7 @@
          "parameters": [
           "InfoLines",
           "=",
-          "\"HOW TO PLAY\nYour tower drives right by itself. Click and hold to fire, move the mouse to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP. Each level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged.\""
+          "\"HOW TO PLAY\nYour tower drives right by itself. Click and hold to fire, move the mouse to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged.\""
          ]
         }
        ],
@@ -24210,6 +24667,47 @@
         {
          "type": {
           "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Lv_FuelTank)",
+          ">=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "InfoLines",
+          "+",
+          "\"\nFUEL TANK  LV \" + ToString(Variable(Lv_FuelTank)) + \": store more boost fuel (\" + ToString(GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank)])) + \")\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "InfoCountP",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
           "value": "NumberVariable"
          },
          "parameters": [
@@ -24547,6 +25045,17 @@
         "=",
         "GlobalVariable(Upgrades.PickupRadius.Values[Variable(Lv_PickupRadius)])"
        ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "FuelMax",
+        "=",
+        "GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank)])"
+       ]
       }
      ],
      "events": []
@@ -24641,6 +25150,48 @@
         "TowerSpeed",
         "*",
         "GlobalVariable(PowerUps.Drill.SpeedMult)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "BOOST (BoostSystem's BoostOn, last frame) drives the tower faster."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "BoostOn",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TowerSpeed",
+        "*",
+        "GlobalVariable(Tuning.BoostSpeedMult)"
        ]
       }
      ],
@@ -27936,7 +28487,7 @@
            "parameters": [
             "PickR",
             "=",
-            "Random(49)"
+            "Random(50)"
            ]
           },
           {
@@ -30358,6 +30909,47 @@
               "PowerLv_Drone",
               ">=",
               "1"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "PickOk",
+              "=",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "PickR",
+              "=",
+              "50"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "Lv_FuelTank",
+              "<",
+              "4"
              ]
             }
            ],
@@ -39436,6 +40028,153 @@
           {
            "type": {
             "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card0",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkName",
+            "Row",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkName",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PerkName",
+            "Text",
+            "=",
+            "\"FUEL TANK   LV \" + ToString(Variable(Lv_FuelTank) + 1)"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card0",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkDesc",
+            "Row",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkDesc",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PerkDesc",
+            "Text",
+            "=",
+            "\"store more boost fuel\n\" + ToString(GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank)])) + \" > \" + ToString(GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank) + 1])) + \"\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card0",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkCard",
+            "Row",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkCard",
+            ""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
             "value": "NumberObjectVariable"
            },
            "parameters": [
@@ -47706,6 +48445,153 @@
           {
            "type": {
             "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card1",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkName",
+            "Row",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkName",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PerkName",
+            "Text",
+            "=",
+            "\"FUEL TANK   LV \" + ToString(Variable(Lv_FuelTank) + 1)"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card1",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkDesc",
+            "Row",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkDesc",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PerkDesc",
+            "Text",
+            "=",
+            "\"store more boost fuel\n\" + ToString(GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank)])) + \" > \" + ToString(GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank) + 1])) + \"\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card1",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkCard",
+            "Row",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkCard",
+            ""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
             "value": "NumberObjectVariable"
            },
            "parameters": [
@@ -55941,6 +56827,153 @@
             "Card2",
             "=",
             "49"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkCard",
+            "Row",
+            "=",
+            "2"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkCard",
+            ""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card2",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkName",
+            "Row",
+            "=",
+            "2"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkName",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PerkName",
+            "Text",
+            "=",
+            "\"FUEL TANK   LV \" + ToString(Variable(Lv_FuelTank) + 1)"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card2",
+            "=",
+            "50"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberObjectVariable"
+           },
+           "parameters": [
+            "PerkDesc",
+            "Row",
+            "=",
+            "2"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "PerkDesc",
+            ""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "PerkDesc",
+            "Text",
+            "=",
+            "\"store more boost fuel\n\" + ToString(GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank)])) + \" > \" + ToString(GlobalVariable(Upgrades.FuelTank.Values[Variable(Lv_FuelTank) + 1])) + \"\""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Card2",
+            "=",
+            "50"
            ]
           },
           {
@@ -62043,6 +63076,47 @@
            },
            "parameters": [
             "ModLv_DroneRecharge",
+            "+",
+            "1"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Applied",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "Chosen",
+            "=",
+            "50"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Lv_FuelTank",
             "+",
             "1"
            ]
@@ -71863,6 +72937,1291 @@
   {
    "associatedLayout": "Game",
    "lastChangeTimeStamp": 0,
+   "name": "BoostSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "BOOST SYSTEM - owns: Fuel, FuelSeen, BoostHeld, BoostTouch, BoostMouse, BoostOn, BoostWas, BoostsUsed, BoostSeconds, BoostIdx, BoostId and the BoostButton, BoostText and BoostFill objects.\nEvery broken piece adds fuel (Tuning.FuelPerHP per point of strength, up to FuelMax: the FUEL TANK perk). Holding BOOST (the button under the ground line, or Space) burns fuel (Tuning.BoostBurn per s): the tower drives Tuning.BoostSpeedMult times faster (UpgradeManager) and rams the pieces it touches (Tuning.BoostDps). A boost needs Tuning.BoostMinStart fuel to start, then runs while held and fuel lasts. On a phone the boost finger is tracked by its touch id, like the aim finger (TurretController never takes a touch that starts on the button as the aim finger)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SceneJustBegins"
+       },
+       "parameters": [
+        ""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Fuel",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "FuelSeen",
+        "=",
+        "Variable(BrokenHP)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Fuel from broken pieces",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Fuel",
+          "+",
+          "(Variable(BrokenHP) - Variable(FuelSeen)) * GlobalVariable(Tuning.FuelPerHP)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "FuelSeen",
+          "=",
+          "Variable(BrokenHP)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Fuel",
+          "=",
+          "min(Variable(Fuel), Variable(FuelMax))"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Holding BOOST (button or Space)",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostHeld",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "KeyFromTextPressed"
+         },
+         "parameters": [
+          "",
+          "\"Space\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostHeld",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Mouse: a press that started on the button, until the button is released."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "HasAnyTouchOrMouseStarted"
+         },
+         "parameters": [
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "BoostButton",
+          "",
+          "",
+          ""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostMouse",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": true,
+          "value": "MouseButtonFromTextPressed"
+         },
+         "parameters": [
+          "",
+          "\"Left\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostMouse",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostMouse",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostMouse",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostHeld",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "Touch: the finger that started on the button, until it lifts."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostTouch",
+          ">",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "HasTouchEnded"
+         },
+         "parameters": [
+          "",
+          "Variable(BoostTouch)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostTouch",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostIdx",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Repeat",
+         "repeatExpression": "StartedTouchOrMouseCount()",
+         "conditions": [],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "BoostId",
+            "=",
+            "StartedTouchOrMouseId(Variable(BoostIdx))"
+           ]
+          }
+         ],
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostId",
+              ">",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "TouchX(Variable(BoostId), \"UI\", 0)",
+              ">=",
+              "BoostButton.X()"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "TouchX(Variable(BoostId), \"UI\", 0)",
+              "<=",
+              "BoostButton.X() + 140"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "TouchY(Variable(BoostId), \"UI\", 0)",
+              ">=",
+              "BoostButton.Y()"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "TouchY(Variable(BoostId), \"UI\", 0)",
+              "<=",
+              "BoostButton.Y() + 58"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "BoostTouch",
+              "=",
+              "Variable(BoostId)"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "BoostIdx",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InputTouch",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostTouch",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostTouch",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostHeld",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Boosting",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostWas",
+          "=",
+          "Variable(BoostOn)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostHeld",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Paused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "InfoOpen",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "PlatformPaused",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Fuel",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "BoostWas",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "BoostOn",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(Fuel)",
+            ">=",
+            "GlobalVariable(Tuning.BoostMinStart)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "BoostOn",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Fuel",
+          "=",
+          "max(0, Variable(Fuel) - GlobalVariable(Tuning.BoostBurn) * Variable(Dt))"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostSeconds",
+          "+",
+          "Variable(Dt)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostWas",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BoostsUsed",
+          "+",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "The tower rams what it touches while boosting (a damage source: it only lowers Cell.HP)."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PosX"
+         },
+         "parameters": [
+          "Cell",
+          ">=",
+          "Tower.X() + 28 - 12"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PosX"
+         },
+         "parameters": [
+          "Cell",
+          "<",
+          "Tower.X() + 28 + 8"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PosY"
+         },
+         "parameters": [
+          "Cell",
+          ">",
+          "GlobalVariable(Tuning.GroundY) - 96"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberObjectVariable"
+         },
+         "parameters": [
+          "Cell",
+          "HP",
+          "-",
+          "GlobalVariable(Tuning.BoostDps) * Variable(Dt)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ChangeColor"
+         },
+         "parameters": [
+          "Tower",
+          "\"255;205;140\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostWas",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ChangeColor"
+         },
+         "parameters": [
+          "Tower",
+          "\"255;255;255\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "The BOOST button: fuel gauge, ready / boosting colours",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ResizableCapability::ResizableBehavior::SetWidth"
+         },
+         "parameters": [
+          "BoostFill",
+          "Resizable",
+          "=",
+          "max(1, 116 * Variable(Fuel) / Variable(FuelMax))"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MettreXY"
+         },
+         "parameters": [
+          "BoostFill",
+          "=",
+          "BoostButton.X() + 12",
+          "=",
+          "BoostButton.Y() + 43"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "MettreXY"
+         },
+         "parameters": [
+          "BoostText",
+          "=",
+          "BoostButton.X() + 70 - BoostText.Width() / 2",
+          "=",
+          "BoostButton.Y() + 25 - BoostText.Height() / 2"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Fuel)",
+          "<",
+          "GlobalVariable(Tuning.BoostMinStart)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ChangeColor"
+         },
+         "parameters": [
+          "BoostButton",
+          "\"150;150;150\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Fuel)",
+          ">=",
+          "GlobalVariable(Tuning.BoostMinStart)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ChangeColor"
+         },
+         "parameters": [
+          "BoostButton",
+          "\"255;255;255\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ChangeColor"
+         },
+         "parameters": [
+          "BoostButton",
+          "\"255;240;120\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "BoostText",
+          "Text",
+          "=",
+          "\"BOOST\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "BoostText",
+          "Text",
+          "=",
+          "\"BOOST [SPACE]\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextObject::Size"
+         },
+         "parameters": [
+          "BoostText",
+          "=",
+          "15"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "BoostUI",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "!=",
+          "\"Run\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "BoostUI"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
    "name": "TurretController",
    "events": [
     {
@@ -72436,6 +74795,18 @@
           "<",
           "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
          ]
+        },
+        {
+         "type": {
+          "inverted": true,
+          "value": "IsCursorOnObject"
+         },
+         "parameters": [
+          "BoostButton",
+          "",
+          "",
+          ""
+         ]
         }
        ],
        "actions": [
@@ -72805,6 +75176,17 @@
               "TouchY(Variable(TouchIdx2), \"UI\", 0)",
               "<",
               "GlobalVariable(Tuning.ButtonStripY) + Variable(UiBottom)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "BoostTouch",
+              "!=",
+              "Variable(TouchIdx2)"
              ]
             }
            ],
@@ -101566,6 +103948,58 @@
         "value": "NumberVariable"
        },
        "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_BoostTaught",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "BoostTaught",
+        "=",
+        "GlobalVariable(Save.boosted)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_BoostTaught",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
         "TutorialDone",
         "=",
         "0"
@@ -102107,6 +104541,227 @@
       "textG": 0,
       "textR": 0
      },
+     "comment": "BOOST is taught to every player, new or returning (TutorialDone may already be 1), the first time the tank can start a boost, until they have boosted once (BoostTaught, saved)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "BoostTaught",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipBoost",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "<=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(Fuel)",
+        ">=",
+        "GlobalVariable(Tuning.BoostMinStart)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipBoost",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "6"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"BOOST READY!\nHold BOOST to smash forward\nBroken blocks refill it\""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "TouchDevice",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetStringVariable"
+         },
+         "parameters": [
+          "Tip",
+          "=",
+          "\"BOOST READY!\nHold SPACE to smash forward\nBroken blocks refill it\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipBoost",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "BoostsUsed",
+        ">",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "BoostTaught",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "BoostTaught",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
      "comment": "The power tip goes as soon as the player uses a power."
     },
     {
@@ -102483,6 +105138,17 @@
         "Heard_Region",
         "=",
         "Variable(Region)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_BoostsUsed",
+        "=",
+        "Variable(BoostsUsed)"
        ]
       },
       {
@@ -103599,6 +106265,49 @@
           "sfx_region.mp3",
           "no",
           "60",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(BoostsUsed)",
+          ">",
+          "Variable(Heard_BoostsUsed)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_BoostsUsed",
+          "=",
+          "Variable(BoostsUsed)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_overdrive.mp3",
+          "no",
+          "55",
           "1"
          ]
         }

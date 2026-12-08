@@ -27,6 +27,7 @@ All gameplay is **native GDevelop events**, with no JavaScript blocks. Each syst
 | `ObstacleGenerator` | NextFormationX, FormationCount, LastFormation, Shape… | picks and builds formations ahead of the camera, hides gems in them, removes cells left behind |
 | `PowerUps` | <Power>_Time, <Power>_Cool, Salvo_Left/Timer, PowerUsed, RocketsFired, Blasts | the power buttons, ram, rockets and blasts, laser beam |
 | `TowerController` | TowerStep, Blocked | auto-drive, stop on any cell in the way |
+| `BoostSystem` | Fuel, Boost*, BoostButton/Text/Fill | fuel from broken pieces, BOOST input (Space / button / its own finger), boosting and ramming |
 | `TurretController` | Aim*, Pivot*, TurretAngle, InputTouch, Firing, FireCooldown, AimOffset | mouse/touch aim, smooth turning, chassis-safe angles, firing, muzzle flash |
 | `ProjectileSystem` | BulletStep, BulletHit, HitX/Y | ray-cast bullets (no tunnelling), damage |
 | `ObstacleGrid` | CellsDestroyed + Cell variables | breaks every cell whose HP reached 0 (from any weapon): gem release, debris; hit flash, sparks |
@@ -60,6 +61,7 @@ Full guide: **[art/formations/README.md](art/formations/README.md)**.
 - **Turret:** it pivots on the tower sprite's `TurretMount` point (default (18, 10): set back so the level barrel ends at the chassis front). Move the point in GDevelop's sprite editor, or `TowerArt.TurretMount` in `data/game_data.json`, to match your art.
   - The turret and bullets never collide with the tower: bullets only test against obstacle cells, and they're drawn above the tower.
   - Its angle stays between straight left, up, and 88° (almost straight down in front), and it turns through the top only.
+- **BOOST:** every broken piece adds fuel (`Tuning.FuelPerHP` per point of strength, up to `FuelMax`, raised by the FUEL TANK perk). Holding BOOST (the button under the ground line, or Space) burns `Tuning.BoostBurn` fuel per second: the tower drives `Tuning.BoostSpeedMult` times faster and rams the pieces it touches (`Tuning.BoostDps`). A boost needs `Tuning.BoostMinStart` fuel to start. On a phone the boost finger is tracked by its touch id, so it never moves the aim. Every player gets a one-time tip the first time the tank is ready (saved `boosted`).
 - **Frame time:** it is capped (`Tuning.MaxFrameTime`), and all movement uses it.
 
 ## Rebuilding (for development with Claude / scripts)

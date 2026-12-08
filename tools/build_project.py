@@ -398,7 +398,7 @@ GROUND = tune("GroundY")
 
 # Saved values: key in the platform storage -> the variable that holds it in a run (owned by that system).
 SHOP = DATA.get("Shop", {}).get("Boosters", [])
-SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone")] + [
+SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone"), ("boosted", "BoostTaught")] + [
     ("b_" + b["Key"].lower(), "Boost_" + b["Key"]) for b in SHOP]
 
 
@@ -864,6 +864,8 @@ def upgrade_manager():
             setv("Damage", "+", "GlobalVariable(PowerUps.Overdrive.DamageBonus)")]),
         comment("The drill (an active power) slows the tower while it bores."),
         ev([isv("Drill_Time", ">", "0")], [setv("TowerSpeed", "*", "GlobalVariable(PowerUps.Drill.SpeedMult)")]),
+        comment("BOOST (BoostSystem's BoostOn, last frame) drives the tower faster."),
+        ev([isv("BoostOn", "=", "1")], [setv("TowerSpeed", "*", tune("BoostSpeedMult"))]),
     ]
 
 
@@ -1462,7 +1464,8 @@ def turret_controller():
                     "goes (into the button strip or the top bar) until it is lifted, so low shots work."),
             comment("Mouse: the cursor aims; the left button held (pressed in the play area) fires."),
             ev([isv("InputTouch", "=", "0"), C("HasAnyTouchOrMouseStarted"), isv("InfoOpen", "=", "0"), cmp('CursorY("UI", 0)', ">", "96 + Variable(UiTop)"),
-                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [setv("AimHeld", "=", "1")]),
+                cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)"),
+                C("IsCursorOnObject", "BoostButton", inv=True)], [setv("AimHeld", "=", "1")]),
             ev([isv("InputTouch", "=", "0"), C("MouseButtonFromTextPressed", q("Left"), inv=True)], [setv("AimHeld", "=", "0")]),
             comment("Otherwise clicks in the button strip at the bottom (Tuning.ButtonStripY) don't move the aim."),
             ev([isv("InputTouch", "=", "0"), cmp('CursorY("UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")], [setv("AimFollow", "=", "1")]),
@@ -1482,7 +1485,8 @@ def turret_controller():
                 repeat("StartedTouchOrMouseCount()", [setv("TouchIdx2", "=", "StartedTouchOrMouseId(Variable(TouchIdx))")], [
                     ev([isv("TouchIdx2", ">", "1"),
                         cmp('TouchY(Variable(TouchIdx2), "UI", 0)', ">", "96 + Variable(UiTop)"),
-                        cmp('TouchY(Variable(TouchIdx2), "UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)")],
+                        cmp('TouchY(Variable(TouchIdx2), "UI", 0)', "<", tune("ButtonStripY") + " + Variable(UiBottom)"),
+                        isv("BoostTouch", "!=", "Variable(TouchIdx2)")],
                        [setv("AimTouch", "=", "Variable(TouchIdx2)"), setv("AimHeld", "=", "1")]),
                     ev([], [setv("TouchIdx", "+", "1")]),
                 ]),
@@ -2016,7 +2020,7 @@ def heard(counter, name, throttle=None):
 
 
 AUDIO_COUNTERS = ["ShotsFired", "CellsDestroyed", "RocketsFired", "ShellsFired", "Blasts", "MortarBlasts", "Explosions",
-                  "GemsCollected", "LevelUps", "Region"] + ["Used_" + k for k in POWER_SFX]
+                  "GemsCollected", "LevelUps", "Region", "BoostsUsed"] + ["Used_" + k for k in POWER_SFX]
 
 
 def audio_system():
@@ -2057,6 +2061,7 @@ def audio_system():
             heard("GemsCollected", "gem", 0.05),
             heard("LevelUps", "levelup"),
             heard("Region", "region"),
+            heard("BoostsUsed", "overdrive"),
         ] + [heard("Used_" + k, n) for k, n in POWER_SFX.items() if k in POWER_KEYS], []) + [
             comment("A level-up card was chosen: the pause ends."),
             ev([isv("WasPaused", "=", "1"), isv("Paused", "=", "0"), iss("State", q("Run"))], [sfx("pick")]),
@@ -2099,7 +2104,7 @@ def tutorial_system():
                 "the TipText object.\nThe first run teaches the game with short tips, each the first time it matters "
                 "(the start prompt has already taught aiming and firing). Tips never pause the game. After the first "
                 "run TutorialDone is 1 and no tips show again."),
-        restore("tutorial", "TutorialDone"),
+        restore("tutorial", "TutorialDone"), restore("boosted", "BoostTaught"),
         tip("TipBlocked", [isv("Blocked", "=", "1")], "BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through",
             "BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through", 5),
         tip("TipGas", [cmp(V("CloudGap"), "<", tune("WarningDistance"))], "THE GAS IS COMING!\nKeep breaking through to stay ahead",
@@ -2108,6 +2113,14 @@ def tutorial_system():
             "NEW POWER!\nClick its button at the bottom, or press 1", 6),
         tip("TipGems", [isv("GemsCollected", ">", "0")], "GEMS!\nSpend them in the SHOP after a run",
             "GEMS!\nSpend them in the SHOP after a run", 4),
+        comment("BOOST is taught to every player, new or returning (TutorialDone may already be 1), the first time the "
+                "tank can start a boost, until they have boosted once (BoostTaught, saved)."),
+        ev([isv("BoostTaught", "=", "0"), isv("TipBoost", "=", "0"), iss("State", q("Run")), isv("TipTime", "<=", "0"),
+            cmp(V("Fuel"), ">=", tune("BoostMinStart"))], [setv("TipBoost", "=", "1"), setv("TipTime", "=", "6")], [
+            ev([isv("TouchDevice", "=", "1")], [sets("Tip", q("BOOST READY!\nHold BOOST to smash forward\nBroken blocks refill it"))]),
+            ev([isv("TouchDevice", "=", "0")], [sets("Tip", q("BOOST READY!\nHold SPACE to smash forward\nBroken blocks refill it"))]),
+        ]),
+        ev([isv("TipBoost", "=", "1"), isv("BoostsUsed", ">", "0"), isv("BoostTaught", "=", "0")], [setv("BoostTaught", "=", "1"), setv("TipTime", "=", "0")]),
         comment("The power tip goes as soon as the player uses a power."),
         ev([isv("TipPower", "=", "1"), isv("PowerUsed", ">", "0"), isv("TipPowerDone", "=", "0")], [setv("TipPowerDone", "=", "1"), setv("TipTime", "=", "0")]),
         ev([], [setv("TipTime", "-", "TimeDelta()")]),
@@ -2196,7 +2209,9 @@ def info_system():
         extra = [ev([cmp(lv, ">=", rip)], [add(q("\n   + rips gems out of buildings"))])] if pk["Key"] == "PickupRadius" else []
         build_p.append(ev([cmp(lv, ">=", "1")], [add(line), setv("InfoCountP", "+", "1")], extra))
     howto_rest = ("\nBlast a gap 7 blocks high through each building and stay ahead of the red gas."
-                  "\nBroken blocks give XP. Each level-up offers 3 choices: new powers or upgrades."
+                  "\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: "
+                  "save fuel for a tight spot or spend it."
+                  "\nEach level-up offers 3 choices: new powers or upgrades."
                   "\nCollect gems and spend them in the SHOP after a run.")
     return [
         comment("INFO SYSTEM - owns: InfoOpen (0 closed, 2 opened this frame, 1 open, 3 closed this frame), InfoLines, "
@@ -2264,9 +2279,85 @@ def magnet_rip():
     ])]
 
 
+
+BOOST_BTN = (382, 822, 140, 58)  # x, y, w, h on the UI layer (under the ground line, right of centre, above the power strip)
+
+
+def boost_system():
+    bx, by, bw, bh = BOOST_BTN
+    on_btn = lambda xe, ye: [cmp(xe, ">=", "BoostButton.X()"), cmp(xe, "<=", "BoostButton.X() + %d" % bw),
+                             cmp(ye, ">=", "BoostButton.Y()"), cmp(ye, "<=", "BoostButton.Y() + %d" % bh)]
+    fill_w = bw - 24
+    return [
+        comment("BOOST SYSTEM - owns: Fuel, FuelSeen, BoostHeld, BoostTouch, BoostMouse, BoostOn, BoostWas, BoostsUsed, "
+                "BoostSeconds, BoostIdx, BoostId and the BoostButton, BoostText and BoostFill objects.\n"
+                "Every broken piece adds fuel (Tuning.FuelPerHP per point of strength, up to FuelMax: the FUEL TANK perk). "
+                "Holding BOOST (the button under the ground line, or Space) burns fuel (Tuning.BoostBurn per s): the tower "
+                "drives Tuning.BoostSpeedMult times faster (UpgradeManager) and rams the pieces it touches (Tuning.BoostDps). "
+                "A boost needs Tuning.BoostMinStart fuel to start, then runs while held and fuel lasts. On a phone the boost "
+                "finger is tracked by its touch id, like the aim finger (TurretController never takes a touch that starts on "
+                "the button as the aim finger)."),
+        ev([C("SceneJustBegins")], [setv("Fuel", "=", "0"), setv("FuelSeen", "=", V("BrokenHP"))]),
+        group("Fuel from broken pieces", [
+            ev([], [setv("Fuel", "+", "(Variable(BrokenHP) - Variable(FuelSeen)) * %s" % tune("FuelPerHP")),
+                    setv("FuelSeen", "=", V("BrokenHP")), setv("Fuel", "=", "min(Variable(Fuel), Variable(FuelMax))")]),
+        ]),
+        group("Holding BOOST (button or Space)", [
+            ev([], [setv("BoostHeld", "=", "0")]),
+            ev([C("KeyFromTextPressed", q("Space"))], [setv("BoostHeld", "=", "1")]),
+            comment("Mouse: a press that started on the button, until the button is released."),
+            ev([isv("InputTouch", "=", "0"), C("HasAnyTouchOrMouseStarted"), C("IsCursorOnObject", "BoostButton")], [setv("BoostMouse", "=", "1")]),
+            ev([isv("InputTouch", "=", "0"), C("MouseButtonFromTextPressed", q("Left"), inv=True)], [setv("BoostMouse", "=", "0")]),
+            ev([isv("InputTouch", "=", "1")], [setv("BoostMouse", "=", "0")]),
+            ev([isv("BoostMouse", "=", "1")], [setv("BoostHeld", "=", "1")]),
+            comment("Touch: the finger that started on the button, until it lifts."),
+            ev([isv("BoostTouch", ">", "0"), C("HasTouchEnded", "Variable(BoostTouch)")], [setv("BoostTouch", "=", "0")]),
+            ev([isv("InputTouch", "=", "1")], [setv("BoostIdx", "=", "0")], [
+                repeat("StartedTouchOrMouseCount()", [setv("BoostId", "=", "StartedTouchOrMouseId(Variable(BoostIdx))")], [
+                    ev([isv("BoostId", ">", "1")] + on_btn('TouchX(Variable(BoostId), "UI", 0)', 'TouchY(Variable(BoostId), "UI", 0)'),
+                       [setv("BoostTouch", "=", V("BoostId"))]),
+                    ev([], [setv("BoostIdx", "+", "1")]),
+                ]),
+            ]),
+            ev([isv("InputTouch", "=", "0")], [setv("BoostTouch", "=", "0")]),
+            ev([isv("BoostTouch", ">", "0")], [setv("BoostHeld", "=", "1")]),
+        ]),
+        group("Boosting", [
+            ev([], [setv("BoostWas", "=", V("BoostOn")), setv("BoostOn", "=", "0")]),
+            ev([isv("BoostHeld", "=", "1"), iss("State", q("Run")), isv("Paused", "=", "0"), isv("InfoOpen", "=", "0"),
+                isv("PlatformPaused", "=", "0"), isv("Fuel", ">", "0")], [], [
+                ev([isv("BoostWas", "=", "1")], [setv("BoostOn", "=", "1")]),
+                ev([cmp(V("Fuel"), ">=", tune("BoostMinStart"))], [setv("BoostOn", "=", "1")]),
+            ]),
+            ev([isv("BoostOn", "=", "1")], [setv("Fuel", "=", "max(0, Variable(Fuel) - %s * %s)" % (tune("BoostBurn"), DT)),
+                                           setv("BoostSeconds", "+", DT)]),
+            ev([isv("BoostOn", "=", "1"), isv("BoostWas", "=", "0")], [setv("BoostsUsed", "+", "1")]),
+            comment("The tower rams what it touches while boosting (a damage source: it only lowers Cell.HP)."),
+            ev([isv("BoostOn", "=", "1"), C("PosX", "Cell", ">=", "Tower.X() + %d - 12" % FRONT), C("PosX", "Cell", "<", "Tower.X() + %d + 8" % FRONT),
+                C("PosY", "Cell", ">", "%s - 96" % GROUND)],
+               [setov("Cell", "HP", "-", "%s * %s" % (tune("BoostDps"), DT))]),
+            ev([isv("BoostOn", "=", "1")], [A("ChangeColor", "Tower", q("255;205;140"))]),
+            ev([isv("BoostOn", "=", "0"), isv("BoostWas", "=", "1")], [A("ChangeColor", "Tower", q("255;255;255"))]),
+        ]),
+        group("The BOOST button: fuel gauge, ready / boosting colours", [
+            ev([], [A("ResizableCapability::ResizableBehavior::SetWidth", "BoostFill", "Resizable", "=",
+                      "max(1, %d * Variable(Fuel) / Variable(FuelMax))" % fill_w),
+                    A("MettreXY", "BoostFill", "=", "BoostButton.X() + 12", "=", "BoostButton.Y() + %d" % (bh - 15)),
+                    A("MettreXY", "BoostText", "=", "BoostButton.X() + %d - BoostText.Width() / 2" % (bw // 2), "=",
+                      "BoostButton.Y() + %d - BoostText.Height() / 2" % (bh // 2 - 4))]),
+            ev([cmp(V("Fuel"), "<", tune("BoostMinStart")), isv("BoostOn", "=", "0")], [A("ChangeColor", "BoostButton", q("150;150;150"))]),
+            ev([cmp(V("Fuel"), ">=", tune("BoostMinStart")), isv("BoostOn", "=", "0")], [A("ChangeColor", "BoostButton", q("255;255;255"))]),
+            ev([isv("BoostOn", "=", "1")], [A("ChangeColor", "BoostButton", q("255;240;120"))]),
+            ev([isv("TouchDevice", "=", "1")], [set_text("BoostText", q("BOOST"))]),
+            ev([isv("TouchDevice", "=", "0")], [set_text("BoostText", q("BOOST [SPACE]")), A("TextObject::Size", "BoostText", "=", "15")]),
+            ev([iss("State", q("Run"))], [A("Show", "BoostUI")]),
+            ev([C("StringVariable", "State", "!=", q("Run"))], [A("Hide", "BoostUI")]),
+        ]),
+    ]
+
 SYSTEMS = [
     ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("InfoSystem", info_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
-    ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("TurretController", turret_controller),
+    ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("BoostSystem", boost_system), ("TurretController", turret_controller),
     ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
     ("CameraAndHUD", camera_and_hud), ("TutorialSystem", tutorial_system), ("AudioSystem", audio_system),
@@ -2274,6 +2365,9 @@ SYSTEMS = [
 
 SCENE_VARS = {
     "Zoom": 1,  # never 0: HALF_W / HALF_H divide by it
+    "FuelMax": 100,
+    **{k: 0 for k in ("Fuel", "FuelSeen", "BoostHeld", "BoostTouch", "BoostMouse", "BoostOn", "BoostWas", "BoostsUsed",
+                      "BoostSeconds", "BoostIdx", "BoostId", "TipBoost", "BoostTaught")},
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
     **{"ModLv_" + k: 0 for k in DATA.get("Mods", {})},
     **{"Heard_" + c: 0 for c in AUDIO_COUNTERS}, **{"SndGap_" + c: 0 for c in AUDIO_COUNTERS},
@@ -2424,7 +2518,7 @@ def nine_slice(name, texture, w, h, mx, my, variables=None, tiled=True):
 BUTTON9 = os.path.exists(os.path.join(ROOT, "art", "ui", "button_9slice.png"))
 BUTTON_SIZE = {"SkipButton": (150, 50), "OffsetButton": (150, 50), "RestartButton": (240, 64), "SoundButton": (82, 50),
                "CreditsButton": (96, 34), "InfoButton": (76, 50), "ShopButton": (140, 46), "LeaderButton": (140, 46), "DoubleButton": (240, 50),
-               "ReviveButton": (320, 64), "GiveUpButton": (200, 50), "ShopCloseButton": (150, 50), "RerollButton": (150, 50)}
+               "ReviveButton": (320, 64), "GiveUpButton": (200, 50), "ShopCloseButton": (150, 50), "RerollButton": (150, 50), "BoostButton": (BOOST_BTN[2], BOOST_BTN[3])}
 
 
 def button(name, fallback_image, w, h):
@@ -2495,6 +2589,9 @@ def build_objects():
         ram_object(),
         (nine_slice("XPBack", "xp_back_2x.png", XP_W, XP_H, 10, 8) if XP_OWNER else sprite("XPBack", [("Idle", ["xp_back.png"])])),
         sprite("XPFill", [("Idle", ["xp_fill.png"])]),
+        button("BoostButton", "button_small.png", *BUTTON_SIZE["BoostButton"]),
+        text("BoostText", 20, "255;255;255", "BOOST"),
+        sprite("BoostFill", [("Idle", ["xp_fill.png"])]),
         text("LevelText", 20, "170;255;140", "LV 1"),
         panel("LevelPanel", "panel.png", 480, 460),
         ptext("LevelTitle", 30, "40;100;20", "170;255;140", "LEVEL UP!"),
@@ -2624,6 +2721,9 @@ def build_instances():
         inst("TipText", 100, 250, 7, "UI"),
         inst("XPBack", XP_X, XP_Y, 5, "UI", w=XP_W, h=XP_H),
         inst("XPFill", XP_FILL[0], XP_FILL[1], 6, "UI", w=1, h=XP_FILL[3]),
+        inst("BoostButton", BOOST_BTN[0], BOOST_BTN[1], 20, "UI", w=BOOST_BTN[2], h=BOOST_BTN[3]),
+        inst("BoostText", BOOST_BTN[0] + 30, BOOST_BTN[1] + 14, 22, "UI"),
+        inst("BoostFill", BOOST_BTN[0] + 12, BOOST_BTN[1] + BOOST_BTN[3] - 15, 21, "UI", w=1, h=6),
         inst("LevelText", 470, 112, 6, "UI"),
         inst("LevelPanel", 30, 250, 40, "UI", w=480, h=460),
         inst("LevelTitle", 70, 275, 41, "UI"),
@@ -2844,7 +2944,8 @@ def build_project():
                         {"name": "TopHUD", "objects": [{"name": n} for n in ("DistanceText", "BestText", "GasText", "GemText", "XPBack", "XPFill",
                                                                              "LevelText", "SoundButton", "SoundText", "OffsetButton", "OffsetText", "InfoButton", "InfoButtonText")]},
                         {"name": "InfoUI", "objects": [{"name": n} for n in ("InfoPanel", "InfoText")]},
-                        {"name": "BottomHUD", "objects": [{"name": n} for n in ("PowerButton", "PowerShade", "PowerKey")]},
+                        {"name": "BottomHUD", "objects": [{"name": n} for n in ("PowerButton", "PowerShade", "PowerKey", "BoostButton", "BoostText", "BoostFill")]},
+                        {"name": "BoostUI", "objects": [{"name": n} for n in ("BoostButton", "BoostText", "BoostFill")]},
                         {"name": "CreditsUI", "objects": [{"name": n} for n in ("CreditsPanel", "CreditsText")]}, {"name": "LevelUI", "objects": [{"name": n} for n in ("LevelPanel", "LevelTitle", "PerkCard", "PerkName", "PerkDesc")]},
                         {"name": "SwapUI", "objects": [{"name": n} for n in ("SwapText", "SkipButton", "SkipText")]}],
                        bg=(236, 196, 150))

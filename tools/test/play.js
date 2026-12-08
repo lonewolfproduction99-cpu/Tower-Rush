@@ -1133,6 +1133,61 @@ async function inputScenario(browser) {
   }
 }
 
+// BOOST: broken pieces fill the fuel gauge; holding BOOST (Space / the button / a second finger) burns it,
+// drives the tower faster and rams the pieces it touches.
+async function boostScenario(browser) {
+  const vars = (page) => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber(), t = s.getObjects('Tower')[0];
+    const cells = s.getObjects('Cell'); let hp = 0; cells.forEach((c) => { if (c.getX() < t.getX() + 60) hp += c.getVariables().get('HP').getAsNumber(); });
+    const b = s.getObjects('BoostButton')[0];
+    return { state: g.get('State').getAsString(), fuel: n('Fuel'), max: n('FuelMax'), on: n('BoostOn'), used: n('BoostsUsed'), x: t.getX(), speed: n('TowerSpeed'),
+      broken: n('BrokenHP'), blocked: n('Blocked'), aimX: n('AimX'), aimY: n('AimY'), held: n('AimHeld'), frontHP: hp,
+      btn: b ? [b.getX() + b.getWidth() / 2, b.getY() + b.getHeight() / 2, b.isVisible()] : null }; });
+  const setFuel = (page, f) => page.evaluate((f) => window.__scene.getVariables().get('Fuel').setNumber(f), f);
+  {
+    // Desktop: ramming while blocked, Space boost, the minimum to start, fuel from broken pieces.
+    const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900);
+    const t0 = Date.now(); let f; while (Date.now() - t0 < 20000) { f = await vars(page); if (f.blocked === 1) break; await wait(200); }
+    await setFuel(page, 10); await page.keyboard.down('Space'); await wait(300); const c = await vars(page); await page.keyboard.up('Space');
+    await wait(100); const n = await vars(page);
+    await setFuel(page, 100); await page.keyboard.down('Space'); await wait(150); const d0 = await vars(page); await wait(700); const d1 = await vars(page);
+    await page.keyboard.up('Space'); await wait(150); const e = await vars(page);
+    check('BO2', 'Holding Space with fuel boosts (tower speed x BoostSpeedMult, fuel burns); letting go stops it; too little fuel does not start one',
+      c.on === 0 && d1.on === 1 && d1.fuel < d0.fuel && d1.speed > 2 * n.speed && e.on === 0 && d1.used === c.used + 1,
+      `with 10 fuel: boosting ${c.on}; speed ${n.speed.toFixed(0)} -> boosting ${d1.speed.toFixed(0)}; fuel ${d0.fuel.toFixed(1)} -> ${d1.fuel.toFixed(1)}; after release ${e.on}; boosts ${d1.used}`);
+    check('BO3', 'A boost rams the pieces in front of the tower: they break without a shot and the tower gets through',
+      f.blocked === 1 && d1.broken > c.broken && d1.x > d0.x,
+      `blocked ${f.blocked}; broken strength ${c.broken} -> ${d1.broken} with no shots; tower x ${d0.x.toFixed(0)} -> ${d1.x.toFixed(0)}`);
+    await setFuel(page, 0); await wait(100); const a = await vars(page);
+    await clearWithMouse(page, a.x + 400, 4000); await page.mouse.up();
+    const b = await vars(page);
+    check('BO1', 'Broken pieces fill the boost fuel gauge (capped at FuelMax)', b.broken > a.broken && b.fuel > a.fuel && b.fuel <= b.max,
+      `broken strength ${a.broken} -> ${b.broken}; fuel ${a.fuel.toFixed(1)} -> ${b.fuel.toFixed(1)} of ${b.max}`);
+    await page.screenshot({ path: path.join(OUT, 'boost_desktop.png') });
+    check('BO4', 'No script errors (desktop boost)', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  {
+    // Phone: the aim finger keeps aiming while a second finger holds the BOOST button.
+    const { ctx, page, errors } = await openGame(browser, { hasTouch: true, isMobile: true, userAgent: PHONE_UA, noStart: true }, genIndex('gen_z1_rubble'), 900);
+    const cdp = await ctx.newCDPSession(page);
+    const tp = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+    const A = { x: 420, y: 560, id: 0 };
+    await tp('touchStart', [A]); await wait(700);
+    await setFuel(page, 100); await wait(100);
+    const a = await vars(page);
+    const B = { x: Math.round(a.btn[0]), y: Math.round(a.btn[1]), id: 1 };
+    await tp('touchStart', [A, B]); await wait(400); const b = await vars(page);
+    await page.screenshot({ path: path.join(OUT, 'boost_phone.png') });
+    await tp('touchEnd', [B]); await wait(300); const c = await vars(page);
+    await tp('touchEnd', [A]); await wait(200);
+    check('BO5', 'Phone: a second finger on BOOST boosts without moving the aim; lifting it stops the boost, the aim finger keeps firing',
+      a.btn[2] && b.on === 1 && Math.abs(b.aimX - a.aimX - (b.x - a.x)) < 40 && Math.abs(b.aimY - a.aimY) < 3 && c.on === 0 && c.held === 1,
+      `button at (${B.x}, ${B.y}) visible ${a.btn[2]}; boosting ${b.on}; aim y ${a.aimY.toFixed(0)} -> ${b.aimY.toFixed(0)}; after lifting: boosting ${c.on}, aim held ${c.held}`);
+    check('BO6', 'No script errors (phone boost)', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+}
+
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
 // Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
 async function zoneScenario(browser) {
@@ -1260,6 +1315,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'store') await storeScenario(browser);
     else if (SCENARIO === 'revive') await reviveScenario(browser);
     else if (SCENARIO === 'input') await inputScenario(browser);
+    else if (SCENARIO === 'boost') await boostScenario(browser);
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else if (SCENARIO === 'info') await infoScenario(browser);

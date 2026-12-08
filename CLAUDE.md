@@ -52,7 +52,7 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 
 ## Power-ups
 
-- System order: PlatformBridge, ShopSystem, InfoSystem, UpgradeManager, RunManager, RegionManager, LevelSystem, ObstacleGenerator, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD, TutorialSystem, AudioSystem.
+- System order: PlatformBridge, ShopSystem, InfoSystem, UpgradeManager, RunManager, RegionManager, LevelSystem, ObstacleGenerator, BoostSystem, TurretController, PowerUps, ProjectileSystem, ObstacleGrid (breaks HP<=0 cells), TowerController, GemSystem, CloudController, CameraAndHUD, TutorialSystem, AudioSystem.
 - Damage sources only lower `Cell.HP`; `break_children()` in ObstacleGrid does the breaking.
 - Sprites rotate around their **centre point**, not the origin. A long rotated sprite (LaserBeam) needs a custom centre at its start (`frame(center=...)`).
 - Keyboard digit keys are `Num1`..`Num9` in GDevelop.
@@ -139,3 +139,9 @@ Portrait (540×960) GDevelop 5 arcade game: a tracked tower auto-drives right, t
 - Level-up cards, REROLL, swap and SKIP need `FreshPress` (a press that started 0.25 s+ after the cards appeared), so releasing a held fire button never picks a card. Test `input` (5 checks: two fingers, held fire over a card).
 - Leaderboard: Playgama's own platform and CrazyGames have no leaderboard; the game uses the Playgama-hosted (SaaS) one. It was empty because no leaderboard existed in the Playgama console and `Platform.SaasPublicToken` was blank. The `best_distance` leaderboard now exists (best score, highest first) and the token is set. Unnamed guests show as "Guest" in TOP RUNS.
 
+
+## BOOST (Dec 2026, answer to "you can only shoot")
+
+- `BoostSystem` (before TurretController): `Fuel` from `BrokenHP` (Tuning.FuelPerHP, cap `FuelMax` = Upgrades.FuelTank, perk FUEL TANK). Held by Space, a mouse press on `BoostButton`, or a touch that starts on it (`BoostTouch`, per finger like `AimTouch`; TurretController skips that finger). `BoostOn` needs Run, not Paused/InfoOpen/PlatformPaused, and `BoostMinStart` fuel to start; UpgradeManager multiplies TowerSpeed (`BoostSpeedMult`) and the boost lowers HP of cells at the tower front (`BoostDps`). Sound via `BoostsUsed` (overdrive sfx). UI group `BoostUI` (shown only in Run), also in BottomHUD.
+- Tip for every player until the first boost (`TipBoost`, saved `BoostTaught` key `boosted`). INFO how-to mentions it.
+- Test `boost` (6 checks: fuel, Space boost + speed + min start, ram while blocked, phone second finger).

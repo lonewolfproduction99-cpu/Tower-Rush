@@ -54,7 +54,12 @@
   "AdsEnabled": 1,
   "MagnetRipLevel": 3,
   "ReviveLateWait": 2,
-  "ReviveBlastRadius": 110
+  "ReviveBlastRadius": 110,
+  "FuelPerHP": 1.5,
+  "BoostMinStart": 25,
+  "BoostBurn": 55,
+  "BoostSpeedMult": 2.6,
+  "BoostDps": 14
  },
  "Materials": {
   "Stone": {
@@ -374,6 +379,24 @@
     60,
     120,
     240
+   ]
+  },
+  "FuelTank": {
+   "Label": "Fuel tank",
+   "Stat": "FuelMax",
+   "Unit": "",
+   "Values": [
+    100,
+    130,
+    165,
+    205,
+    250
+   ],
+   "Costs": [
+    0,
+    0,
+    0,
+    0
    ]
   }
  },
@@ -896,6 +919,13 @@
    "For": "Drone",
    "Max": 3,
    "Desc": "ready again sooner"
+  },
+  {
+   "Name": "FUEL TANK",
+   "Kind": "passive",
+   "Key": "FuelTank",
+   "Max": 4,
+   "Desc": "store more boost fuel"
   }
  ],
  "Mods": {

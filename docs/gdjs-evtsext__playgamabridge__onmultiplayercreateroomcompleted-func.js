@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__OnMultiplayerCreateRoomCompleted = {};
 gdjs.evtsExt__PlaygamaBridge__OnMultiplayerCreateRoomCompleted.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__OnMultiplayerCreateRoomCompleted.userFunc0x1fd0760 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__OnMultiplayerCreateRoomCompleted.userFunc0x280b0e8 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.isMultiplayerCreateRoomCompleted;
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__PlaygamaBridge__OnMultiplayerCreateRoomCompleted.eventsList0 = fun
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__OnMultiplayerCreateRoomCompleted.userFunc0x1fd0760(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__OnMultiplayerCreateRoomCompleted.userFunc0x280b0e8(runtimeScene, eventsFunctionContext);
 
 }
 

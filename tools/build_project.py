@@ -398,7 +398,7 @@ GROUND = tune("GroundY")
 
 # Saved values: key in the platform storage -> the variable that holds it in a run (owned by that system).
 SHOP = DATA.get("Shop", {}).get("Boosters", [])
-SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone"), ("boosted", "BoostTaught"),
+SAVE_KEYS = [("best", "BestDistance"), ("gems", "TotalGems"), ("aim", "AimOffset"), ("muted", "Muted"), ("tutorial", "TutorialDone"), ("boosted", "BoostTaught"), ("hazards", "HazardTaught"),
              ("m1", "M1"), ("m2", "M2"), ("m3", "M3"), ("mt1", "MT1"), ("mt2", "MT2"), ("mt3", "MT3"),
              ("skin", "Skin")] + [("sk_" + sk["Key"].lower(), "SkinOwned_" + sk["Key"]) for sk in DATA["Skins"][1:]] + [
     ("b_" + b["Key"].lower(), "Boost_" + b["Key"]) for b in SHOP]
@@ -789,6 +789,7 @@ def obstacle_generator():
                        + [ev([], [setv("Col", "+", "1"), setv("Idx", "+", "1")])]),
                 group("Art formations: give the new cells their picture", art_events),
                 group("Embed gems in some of the new cells", embed_gems()),
+                group("Turn a few plain cells into hazard blocks", embed_hazards()),
                 ev([], [
                     setv("NextFormationX", "=", "Variable(SpawnX) + Variable(ShapeW) * %s + RandomInRange(%s, %s)"
                          % (cs, tune("GapMin"), tune("GapMax"))),
@@ -808,6 +809,7 @@ def obstacle_generator():
             ev([C("PosX", "Cell", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "Cell")]),
             ev([C("PosX", "Crack", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "Crack")]),
             ev([C("PosX", "GemMark", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "GemMark")]),
+            ev([C("PosX", "HazardMark", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [A("Delete", "HazardMark")]),
         ]),
     ]
 
@@ -850,6 +852,82 @@ def embed_gems():
     ]
 
 
+HAZARDS = [(k, m) for k, m in DATA["Materials"].items() if m.get("Hazard")]  # [(material, info)], the HazardMark animation order
+
+
+def embed_hazards():
+    """HAZARD blocks: with chance RegionHazardChance a new formation (after the easy start) gets 1..RegionHazardMax
+    of its plain cells turned into hazards: a GAS CAN (pulls the gas closer when it breaks) or TAR (slows the tower).
+    A hazard goes above the tower's lane with chance HazardAboveLaneChance (avoidable with careful aim), else
+    anywhere. Cells holding a gem and special materials are never turned."""
+    if not HAZARDS:
+        return []
+    set_mat = lambda e: (A("SetStringObjectVariable", "Cell", "Material", "=", e) if "A:SetStringObjectVariable" in META
+                         else A("ModVarObjetTxt", "Cell", "Material", "=", e))
+    plain = [isov("Cell", "Batch", "=", V("FormationCount")), isov("Cell", "Gem", "=", "0")] + [
+        C("StringObjectVariable", "Cell", "Material", "=", q(m), inv=True)
+        for m, info in DATA["Materials"].items() if info.get("Special") or info.get("Hazard") or info["HP"] > 3]
+    make = [
+        set_mat("VariableString(HazKind)"),
+        setov("Cell", "MaxHP", "=", "GlobalVariable(Materials[VariableString(HazKind)].HP)"),
+        setov("Cell", "HP", "=", "GlobalVariable(Materials[VariableString(HazKind)].HP)"),
+        A("Create", "HazardMark", "Cell.X() + 1", "Cell.Y() + 1", q("")),
+        A("SetZOrder", "HazardMark", "=", "12"),
+        A("LinkedObjects::LinkObjects", "Cell", "HazardMark"),
+        setv("HazPlaced", "=", "1"), setv("HazardsPlaced", "+", "1"),
+    ]
+    kinds = [ev([iss("HazKind", q(m))], [A("TiledSpriteObject::SetImageFromResource", "Cell", info["Tile"]),
+                                          A("AnimatableCapability::AnimatableBehavior::SetIndex", "HazardMark", "Animation", "=", str(i))])
+             for i, (m, info) in enumerate(HAZARDS)]
+    tar = [m for m, info in HAZARDS if info.get("Special") == "Tar"]
+    gas = [m for m, info in HAZARDS if info.get("Special") != "Tar"]
+    return [
+        ev([isv("FormationArt", "=", "0"), cmp(V("FormationCount"), ">=", tune("EasyStart")),
+            cmp("RandomFloat(1)", "<", V("RegionHazardChance"))],
+           [setv("HazardsToPlace", "=", "RandomInRange(1, Variable(RegionHazardMax))")], [
+            repeat(V("HazardsToPlace"), [setv("HazPlaced", "=", "0"), sets("HazKind", q(gas[0]))] , ([
+                ev([cmp("RandomFloat(1)", "<", tune("TarShare"))], [sets("HazKind", q(tar[0]))])] if tar else []) + [
+                ev([cmp("RandomFloat(1)", "<", tune("HazardAboveLaneChance"))] + plain +
+                   [C("PosY", "Cell", "<=", "%s - 96" % GROUND)], [A("PickRandomInstance", "Cell")] + make, kinds),
+                ev([isv("HazPlaced", "=", "0")] + plain, [A("PickRandomInstance", "Cell")] + make, kinds),
+            ]),
+        ]),
+    ]
+
+
+def hazard_system():
+    pull = "%s * %s" % (tune("HazardPullM"), tune("PixelsPerMeter"))
+    return [
+        comment("HAZARD SYSTEM - owns: StormPullTotal, GasCansSeen, TarSeen, TarLeft, TarTinted.\n"
+                "ObstacleGrid counts broken hazard blocks (GasCansBroken, TarHits, at HazX/HazY). A GAS CAN pulls the "
+                "gas Tuning.HazardPullM m closer (CloudController applies StormPullTotal); TAR slows the tower to "
+                "Tuning.TarSpeedMult for Tuning.TarTime s (UpgradeManager reads TarLeft) and darkens it. The warning "
+                "marks blink."),
+        ev([cmp(V("GasCansBroken"), ">", V("GasCansSeen"))], [
+            setv("StormPullTotal", "+", "(Variable(GasCansBroken) - Variable(GasCansSeen)) * %s" % pull),
+            A("Create", "GemPopup", "Variable(HazX) - 40", "Variable(HazY) - 30", q("")),
+            set_text("GemPopup", '"GAS +" + ToString(%s * (Variable(GasCansBroken) - Variable(GasCansSeen))) + " m!"' % tune("HazardPullM")),
+            A("TextObject::ChangeColor", "GemPopup", q("255;90;90")),
+            A("SetZOrder", "GemPopup", "=", "60"),
+            setv("GasCansSeen", "=", V("GasCansBroken")),
+        ]),
+        ev([cmp(V("TarHits"), ">", V("TarSeen"))], [
+            setv("TarLeft", "=", tune("TarTime")),
+            A("Create", "GemPopup", "Variable(HazX) - 40", "Variable(HazY) - 30", q("")),
+            set_text("GemPopup", q("TAR! SLOWED")),
+            A("TextObject::ChangeColor", "GemPopup", q("255;170;60")),
+            A("SetZOrder", "GemPopup", "=", "60"),
+            setv("TarSeen", "=", V("TarHits")),
+        ]),
+        ev([isv("TarLeft", ">", "0")], [setv("TarLeft", "=", "max(0, Variable(TarLeft) - %s)" % DT),
+                                        A("ChangeColor", "Tower", q("120;95;70")), setv("TarTinted", "=", "1")]),
+        ev([isv("TarLeft", "<=", "0"), isv("TarTinted", "=", "1")], [setv("TarTinted", "=", "0")], [
+            ev([isv("BoostOn", "=", "0")], [A("ChangeColor", "Tower", q("255;255;255"))]),
+        ]),
+        ev([], [set_opacity("HazardMark", "150 + 105 * sin(TimeFromStart() * 9)")]),
+    ]
+
+
 UPGRADES = list(DATA["Upgrades"].items())  # [(key, {Label, Stat, Unit, Values, Costs})], shop order
 
 
@@ -870,6 +948,8 @@ def upgrade_manager():
         ev([isv("Drill_Time", ">", "0")], [setv("TowerSpeed", "*", "GlobalVariable(PowerUps.Drill.SpeedMult)")]),
         comment("BOOST (BoostSystem's BoostOn, last frame) drives the tower faster."),
         ev([isv("BoostOn", "=", "1")], [setv("TowerSpeed", "*", tune("BoostSpeedMult"))]),
+        comment("TAR (HazardSystem's TarLeft) slows the tower."),
+        ev([isv("TarLeft", ">", "0")], [setv("TowerSpeed", "*", tune("TarSpeedMult"))]),
     ]
 
 
@@ -1577,6 +1657,9 @@ def special_break_events():
                 C("PosX", "Cell", "<=", "Variable(FX) + %s" % tune("FractureReach"))],
                [setov("Cell", "HP", "=", "0")]),
         ]))
+    for m, info in HAZARDS:
+        counter = "TarHits" if info.get("Special") == "Tar" else "GasCansBroken"
+        out.append(ev([mat(m)], [setv(counter, "+", "1"), setv("HazX", "=", "Cell.CenterX()"), setv("HazY", "=", "Cell.CenterY()")]))
     if "Growth" in DATA["Materials"]:
         out.append(ev([mat("Growth")], [
             A("Create", "Regrowth", "Cell.X()", "Cell.Y()", q("")),
@@ -1633,6 +1716,7 @@ def break_children():
     """What happens when a cell breaks (ObstacleGrid runs this for every cell whose HP reached 0)."""
     return special_break_events() + [
                     ev([C("LinkedObjects::PickObjectsLinkedTo", "Crack", "Cell")], [A("Delete", "Crack")]),
+                    ev([C("LinkedObjects::PickObjectsLinkedTo", "HazardMark", "Cell")], [A("Delete", "HazardMark")]),
                     comment("A gem is released only when the cell holding it breaks; GemSystem takes it from here."),
                     ev([isov("Cell", "Gem", ">", "0")], [
                         A("Create", "Gem", "Cell.CenterX()", "Cell.CenterY()", q("")),
@@ -1852,7 +1936,7 @@ def region_manager():
     n = len(DATA["Regions"])
     nxt = "GlobalVariable(Regions[Variable(Region) + 1].Start)"
     return [
-        comment("REGION MANAGER - owns: Region, RegionCloudSpeed, RegionGemChance, RegionBannerTime.\n"
+        comment("REGION MANAGER - owns: Region, RegionCloudSpeed, RegionGemChance, RegionHazardChance, RegionHazardMax, RegionBannerTime.\n"
                 "The run passes through the regions in the global variable Regions (Start = distance in m). Each "
                 "sets the gas speed, the chance a formation hides gems and the sky tint, and is announced by a "
                 "banner."),
@@ -1866,6 +1950,8 @@ def region_manager():
         ev([], [
             setv("RegionCloudSpeed", "=", "GlobalVariable(Regions[Variable(Region)].CloudSpeed)"),
             setv("RegionGemChance", "=", "GlobalVariable(Regions[Variable(Region)].GemChance)"),
+            setv("RegionHazardChance", "=", "GlobalVariable(Regions[Variable(Region)].HazardChance)"),
+            setv("RegionHazardMax", "=", "GlobalVariable(Regions[Variable(Region)].HazardMax)"),
             A("TiledSpriteObject::SetColor", "SkyWide", "GlobalVariableString(Regions[Variable(Region)].Tint)"),
             A("TiledSpriteObject::SetColor", "SkyTop", "GlobalVariableString(Regions[Variable(Region)].Tint)"),
             setv("RegionBannerTime", "=", "max(0, Variable(RegionBannerTime) - %s)" % DT),
@@ -1891,6 +1977,12 @@ def cloud_controller():
         ev([cmp(V("GasPushTotal"), ">", V("GasPushApplied"))],
            [setv("CloudX", "-", "Variable(GasPushTotal) - Variable(GasPushApplied)"),
             setv("GasPushApplied", "=", V("GasPushTotal"))]),
+        comment("A broken GAS CAN (HazardSystem's StormPullTotal) pulls the gas closer, but never nearer than "
+                "Tuning.HazardMinGapM m: a hazard costs ground, it does not end the run by itself."),
+        ev([cmp(V("StormPullTotal"), ">", V("StormPullApplied"))],
+           [setv("CloudX", "=", "max(Variable(CloudX), min(Variable(CloudX) + Variable(StormPullTotal) - Variable(StormPullApplied), "
+                                "Tower.X() - 22 - %s * %s))" % (tune("HazardMinGapM"), tune("PixelsPerMeter"))),
+            setv("StormPullApplied", "=", V("StormPullTotal"))]),
         comment("A revive (RunManager's RevivePush) blows the gas back the same way."),
         ev([cmp(V("RevivePush"), ">", V("RevivePushApplied"))],
            [setv("CloudX", "-", "Variable(RevivePush) - Variable(RevivePushApplied)"),
@@ -2033,7 +2125,7 @@ def heard(counter, name, throttle=None):
 
 
 AUDIO_COUNTERS = ["ShotsFired", "CellsDestroyed", "RocketsFired", "ShellsFired", "Blasts", "MortarBlasts", "Explosions",
-                  "GemsCollected", "LevelUps", "Region", "BoostsUsed", "ComboTiers", "NewBestHits", "MissionsCompleted", "SkinBuys"] + ["Used_" + k for k in POWER_SFX]
+                  "GemsCollected", "LevelUps", "Region", "BoostsUsed", "ComboTiers", "NewBestHits", "MissionsCompleted", "SkinBuys", "GasCansBroken", "TarHits"] + ["Used_" + k for k in POWER_SFX]
 
 
 def audio_system():
@@ -2078,6 +2170,8 @@ def audio_system():
             heard("NewBestHits", "newbest"),
             heard("MissionsCompleted", "mission"),
             heard("SkinBuys", "levelup"),
+            heard("GasCansBroken", "blower"),
+            heard("TarHits", "break"),
             [ev([cmp(V("ComboTiers"), ">", V("Heard_ComboTiers"))], [setv("Heard_ComboTiers", "=", V("ComboTiers")),
                 A("PlaySound", "sfx_combo.mp3", "no", str(40), "1 + 0.08 * min(Variable(ComboTier), 12)")])],
         ] + [heard("Used_" + k, n) for k, n in POWER_SFX.items() if k in POWER_KEYS], []) + [
@@ -2122,7 +2216,7 @@ def tutorial_system():
                 "the TipText object.\nThe first run teaches the game with short tips, each the first time it matters "
                 "(the start prompt has already taught aiming and firing). Tips never pause the game. After the first "
                 "run TutorialDone is 1 and no tips show again."),
-        restore("tutorial", "TutorialDone"), restore("boosted", "BoostTaught"),
+        restore("tutorial", "TutorialDone"), restore("boosted", "BoostTaught"), restore("hazards", "HazardTaught"),
         tip("TipBlocked", [isv("Blocked", "=", "1")], "BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through",
             "BLAST A TUNNEL!\nYour tower needs a gap\n7 blocks high to fit through", 5),
         tip("TipGas", [cmp(V("CloudGap"), "<", tune("WarningDistance"))], "THE GAS IS COMING!\nKeep breaking through to stay ahead",
@@ -2139,6 +2233,11 @@ def tutorial_system():
             ev([isv("TouchDevice", "=", "0")], [sets("Tip", q("BOOST READY!\nHold SPACE to smash forward\nBroken blocks refill it"))]),
         ]),
         ev([isv("TipBoost", "=", "1"), isv("BoostsUsed", ">", "0"), isv("BoostTaught", "=", "0")], [setv("BoostTaught", "=", "1"), setv("TipTime", "=", "0")]),
+        comment("Hazard blocks are explained to every player the first time one comes on screen (HazardTaught, saved)."),
+        ev([isv("HazardTaught", "=", "0"), iss("State", q("Run")), isv("TipTime", "<=", "0"),
+            C("PosX", "HazardMark", "<", "%s + %s - 30" % (CAM_X, HALF_W))],
+           [setv("HazardTaught", "=", "1"), setv("TipHazard", "=", "1"), setv("TipTime", "=", "6"),
+            sets("Tip", q("WATCH OUT!\nSKULL blocks pull the gas closer\nTAR blocks slow your tower"))]),
         comment("The power tip goes as soon as the player uses a power."),
         ev([isv("TipPower", "=", "1"), isv("PowerUsed", ">", "0"), isv("TipPowerDone", "=", "0")], [setv("TipPowerDone", "=", "1"), setv("TipTime", "=", "0")]),
         ev([], [setv("TipTime", "-", "TimeDelta()")]),
@@ -2229,6 +2328,7 @@ def info_system():
     howto_rest = ("\nBlast a gap 7 blocks high through each building and stay ahead of the red gas."
                   "\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: "
                   "save fuel for a tight spot or spend it."
+                  "\nWatch for hazard blocks: SKULL blocks pull the gas closer, TAR blocks slow your tower."
                   "\nEach level-up offers 3 choices: new powers or upgrades."
                   "\nCollect gems and spend them in the SHOP after a run.")
     return [
@@ -2612,7 +2712,7 @@ def garage_system():
 SYSTEMS = [
     ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("InfoSystem", info_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("BoostSystem", boost_system), ("TurretController", turret_controller),
-    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()), ("ComboSystem", combo_system), ("MarkerSystem", marker_system), ("MissionSystem", mission_system), ("GarageSystem", garage_system),
+    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()), ("HazardSystem", hazard_system), ("ComboSystem", combo_system), ("MarkerSystem", marker_system), ("MissionSystem", mission_system), ("GarageSystem", garage_system),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
     ("CameraAndHUD", camera_and_hud), ("TutorialSystem", tutorial_system), ("AudioSystem", audio_system),
 ]
@@ -2668,7 +2768,9 @@ SCENE_VARS = {
     "Damage": 1, "FireRate": 6, "Spread": 0, "TowerSpeed": 85, "PickupRadius": 90,
     **{k + "_Time": 0 for k in DATA["PowerUps"]}, **{k + "_Cool": 0 for k in DATA["PowerUps"]},
     "FX": 0, "FY": 0, "FB": 0, "CoreAlive": 0, "RegrowBlocked": 0, "Explosions": 0, "Fractures": 0, "Regrowths": 0,
-    "Region": 0, "RegionCloudSpeed": 60, "RegionGemChance": 0.75, "RegionBannerTime": 0,
+    "Region": 0, "RegionCloudSpeed": 60, "RegionGemChance": 0.75, "RegionBannerTime": 0, "RegionHazardChance": 0, "RegionHazardMax": 1,
+    **{k: 0 for k in ("HazardsToPlace", "HazPlaced", "HazardsPlaced", "HazX", "HazY", "GasCansBroken", "TarHits", "GasCansSeen",
+                      "TarSeen", "StormPullTotal", "StormPullApplied", "TarLeft", "TarTinted", "TipHazard", "HazardTaught")}, "HazKind": "",
     "Salvo_Left": 0, "Salvo_Timer": 0, "PowerUsed": 0, "RocketStep": 0, "RocketHit": 0, "RocketsFired": 0, "Blasts": 0,
 }
 
@@ -2885,6 +2987,7 @@ def build_objects():
         sprite("Gem", [(n, ["gem_%s.png" % n.lower()]) for n, _ in GEM_TYPES],
                {"Type": 1, "Value": 1, "VX": 0, "VY": 0, "Magnet": 0, "Speed": 0}, origin=(6, 6)),
         sprite("GemMark", [(n, ["gem_mark_%s.png" % n.lower()]) for n, _ in GEM_TYPES]),
+        sprite("HazardMark", [(m, ["hazard_%s.png" % ("tar" if info.get("Special") == "Tar" else "gas")]) for m, info in HAZARDS]),
         dict(text("GemPopup", 24, "120;230;255", "+1"), variables=[var("Life", 0)]),
         text("ComboText", 30, "255;210;80", "COMBO 10"),
         sprite("BestFlag", [("Idle", ["best_flag.png"])]),

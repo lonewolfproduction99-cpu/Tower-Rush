@@ -28,6 +28,7 @@ All gameplay is **native GDevelop events**, with no JavaScript blocks. Each syst
 | `PowerUps` | <Power>_Time, <Power>_Cool, Salvo_Left/Timer, PowerUsed, RocketsFired, Blasts | the power buttons, ram, rockets and blasts, laser beam |
 | `TowerController` | TowerStep, Blocked | auto-drive, stop on any cell in the way |
 | `BoostSystem` | Fuel, Boost*, BoostButton/Text/Fill | fuel from broken pieces, BOOST input (Space / button / its own finger), boosting and ramming |
+| `HazardSystem` | StormPullTotal, TarLeft | hazard blocks: GAS CAN pulls the gas closer, TAR slows the tower |
 | `ComboSystem` | Combo*, Shake*, HitStop | SMASH combos (bonus gems), screen shake, hit-stop |
 | `MarkerSystem` | PassedBest, NewBestHits | best-distance flag, NEW BEST!, 100 m signs |
 | `MissionSystem` | M1..3, MT1..3 (saved), MissionGems | three goals that pay gems and get harder |

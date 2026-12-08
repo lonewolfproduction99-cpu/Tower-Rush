@@ -8,7 +8,7 @@
       "licence_url": "https://creativecommons.org/licenses/by/3.0/",
       "url": "https://game-icons.net",
       "attribution_required": true,
-      "used_for": "the pictures on the 12 power buttons, the best-distance flag and the missions trophy",
+      "used_for": "the pictures on the 12 power buttons, the best-distance flag, the missions trophy and the hazard-block warning marks",
       "files": {
         "delapouite_plow.svg": "https://game-icons.net/1x1/delapouite/plow.html",
         "lorc_missile-swarm.svg": "https://game-icons.net/1x1/lorc/missile-swarm.html",
@@ -23,9 +23,11 @@
         "lorc_hourglass.svg": "https://game-icons.net/1x1/lorc/hourglass.html",
         "delapouite_delivery-drone.svg": "https://game-icons.net/1x1/delapouite/delivery-drone.html",
         "lorc_flying-flag.svg": "https://game-icons.net/1x1/lorc/flying-flag.html",
-        "lorc_trophy.svg": "https://game-icons.net/1x1/lorc/trophy.html"
+        "lorc_trophy.svg": "https://game-icons.net/1x1/lorc/trophy.html",
+        "lorc_skull-crossed-bones.svg": "https://game-icons.net/1x1/lorc/skull-crossed-bones.html",
+        "lorc_drop.svg": "https://game-icons.net/1x1/lorc/drop.html"
       },
-      "credit": "Power icons: Delapouite & Lorc, game-icons.net (CC BY 3.0)"
+      "credit": "Icons: Delapouite & Lorc, game-icons.net (CC BY 3.0)"
     },
     "ansimuz-explosions": {
       "title": "Animated Explosions",

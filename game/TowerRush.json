@@ -246,6 +246,22 @@
     "userAdded": true
    },
    {
+    "file": "assets/hazard_gas.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "hazard_gas.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/hazard_tar.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "hazard_tar.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/mission_trophy.png",
     "kind": "image",
     "metadata": "",
@@ -718,6 +734,14 @@
     "userAdded": true
    },
    {
+    "file": "assets/tile_gascan.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "tile_gascan.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/tile_girder.png",
     "kind": "image",
     "metadata": "",
@@ -794,6 +818,14 @@
     "kind": "image",
     "metadata": "",
     "name": "tile_stone.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/tile_tar.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "tile_tar.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -1722,6 +1754,36 @@
      "name": "HitStopTime",
      "type": "number",
      "value": 0.05
+    },
+    {
+     "name": "HazardPullM",
+     "type": "number",
+     "value": 10
+    },
+    {
+     "name": "TarTime",
+     "type": "number",
+     "value": 3
+    },
+    {
+     "name": "TarSpeedMult",
+     "type": "number",
+     "value": 0.45
+    },
+    {
+     "name": "HazardAboveLaneChance",
+     "type": "number",
+     "value": 0.6
+    },
+    {
+     "name": "TarShare",
+     "type": "number",
+     "value": 0.4
+    },
+    {
+     "name": "HazardMinGapM",
+     "type": "number",
+     "value": 3
     }
    ]
   },
@@ -2237,6 +2299,88 @@
        "name": "DebrisColor",
        "type": "string",
        "value": "63;62;62"
+      }
+     ]
+    },
+    {
+     "name": "GasCan",
+     "type": "structure",
+     "children": [
+      {
+       "name": "Char",
+       "type": "string",
+       "value": "Q"
+      },
+      {
+       "name": "HP",
+       "type": "number",
+       "value": 1
+      },
+      {
+       "name": "Tile",
+       "type": "string",
+       "value": "tile_gascan.png"
+      },
+      {
+       "name": "MapColor",
+       "type": "string",
+       "value": "#cc0033"
+      },
+      {
+       "name": "DebrisColor",
+       "type": "string",
+       "value": "173;35;45"
+      },
+      {
+       "name": "Special",
+       "type": "string",
+       "value": "StormPull"
+      },
+      {
+       "name": "Hazard",
+       "type": "number",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "name": "Tar",
+     "type": "structure",
+     "children": [
+      {
+       "name": "Char",
+       "type": "string",
+       "value": "K"
+      },
+      {
+       "name": "HP",
+       "type": "number",
+       "value": 2
+      },
+      {
+       "name": "Tile",
+       "type": "string",
+       "value": "tile_tar.png"
+      },
+      {
+       "name": "MapColor",
+       "type": "string",
+       "value": "#332211"
+      },
+      {
+       "name": "DebrisColor",
+       "type": "string",
+       "value": "48;34;17"
+      },
+      {
+       "name": "Special",
+       "type": "string",
+       "value": "Tar"
+      },
+      {
+       "name": "Hazard",
+       "type": "number",
+       "value": 1
       }
      ]
     }
@@ -6572,6 +6716,16 @@
        "name": "Tint",
        "type": "string",
        "value": "255;255;255"
+      },
+      {
+       "name": "HazardChance",
+       "type": "number",
+       "value": 0.3
+      },
+      {
+       "name": "HazardMax",
+       "type": "number",
+       "value": 1
       }
      ]
     },
@@ -6602,6 +6756,16 @@
        "name": "Tint",
        "type": "string",
        "value": "235;220;205"
+      },
+      {
+       "name": "HazardChance",
+       "type": "number",
+       "value": 0.45
+      },
+      {
+       "name": "HazardMax",
+       "type": "number",
+       "value": 1
       }
      ]
     },
@@ -6632,6 +6796,16 @@
        "name": "Tint",
        "type": "string",
        "value": "210;222;245"
+      },
+      {
+       "name": "HazardChance",
+       "type": "number",
+       "value": 0.6
+      },
+      {
+       "name": "HazardMax",
+       "type": "number",
+       "value": 2
       }
      ]
     },
@@ -6662,6 +6836,16 @@
        "name": "Tint",
        "type": "string",
        "value": "205;235;195"
+      },
+      {
+       "name": "HazardChance",
+       "type": "number",
+       "value": 0.7
+      },
+      {
+       "name": "HazardMax",
+       "type": "number",
+       "value": 2
       }
      ]
     },
@@ -6692,6 +6876,16 @@
        "name": "Tint",
        "type": "string",
        "value": "240;205;205"
+      },
+      {
+       "name": "HazardChance",
+       "type": "number",
+       "value": 0.8
+      },
+      {
+       "name": "HazardMax",
+       "type": "number",
+       "value": 3
       }
      ]
     }
@@ -9250,6 +9444,11 @@
      "value": 0
     },
     {
+     "name": "hazards",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "m1",
      "type": "number",
      "value": 0
@@ -10369,6 +10568,16 @@
      "value": 0
     },
     {
+     "name": "Heard_GasCansBroken",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_TarHits",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Heard_Used_Ram",
      "type": "number",
      "value": 0
@@ -10485,6 +10694,16 @@
     },
     {
      "name": "SndGap_SkinBuys",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_GasCansBroken",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_TarHits",
      "type": "number",
      "value": 0
     },
@@ -11010,6 +11229,11 @@
     },
     {
      "name": "Restored_BoostTaught",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Restored_HazardTaught",
      "type": "number",
      "value": 0
     },
@@ -11887,6 +12111,96 @@
      "name": "RegionBannerTime",
      "type": "number",
      "value": 0
+    },
+    {
+     "name": "RegionHazardChance",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "RegionHazardMax",
+     "type": "number",
+     "value": 1
+    },
+    {
+     "name": "HazardsToPlace",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HazPlaced",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HazardsPlaced",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HazX",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HazY",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "GasCansBroken",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TarHits",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "GasCansSeen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TarSeen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "StormPullTotal",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "StormPullApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TarLeft",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TarTinted",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "TipHazard",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HazardTaught",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HazKind",
+     "type": "string",
+     "value": ""
     },
     {
      "name": "Salvo_Left",
@@ -18446,6 +18760,77 @@
     },
     {
      "assetStoreId": "",
+     "name": "HazardMark",
+     "persistentUuid": "09860336-21c1-5808-bcff-de7a417f6332",
+     "type": "Sprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "adaptCollisionMaskAutomatically": false,
+     "updateIfNotVisible": false,
+     "animations": [
+      {
+       "name": "GasCan",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "hazard_gas.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tar",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "hazard_tar.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "assetStoreId": "",
      "name": "GemPopup",
      "persistentUuid": "2ebc53e0-1e39-529d-94b7-03ab48c143a6",
      "type": "TextObject::Text",
@@ -21585,7 +21970,7 @@
       "shadowOpacity": 160,
       "smoothed": true,
       "underlined": false,
-      "text": "CREDITS\n\nArt: the owner (tower, tiles, sky, ground).\nPower icons: Delapouite & Lorc, game-icons.net (CC BY\n  3.0)\nExplosions: ansimuz (CC0)\nRocket: Master484 (CC0)\nTurret barrel: mishonis (CC0)\nGems: software_atelier (CC0)\nCrosshair: Kenney (CC0)\nMuzzle flash: zisongbr (CC0)\nDrone: knik1985 (CC0)\nLaser: Rawdanitsu (CC0)\nTower skin plates: Kutejnikov (CC0)\nTower skin textures: Kutejnikov (CC0)\nSound effects: Juhani Junkala (CC0)\nMusic 'Act of War': Alexandr Zhelanov (CC BY 3.0)\nMusic 'Iron Wasteland': Alexandr Zhelanov (CC BY 4.0)\n\nFull list with links: CREDITS.md\n\nTap anywhere to close",
+      "text": "CREDITS\n\nArt: the owner (tower, tiles, sky, ground).\nIcons: Delapouite & Lorc, game-icons.net (CC BY 3.0)\nExplosions: ansimuz (CC0)\nRocket: Master484 (CC0)\nTurret barrel: mishonis (CC0)\nGems: software_atelier (CC0)\nCrosshair: Kenney (CC0)\nMuzzle flash: zisongbr (CC0)\nDrone: knik1985 (CC0)\nLaser: Rawdanitsu (CC0)\nTower skin plates: Kutejnikov (CC0)\nTower skin textures: Kutejnikov (CC0)\nSound effects: Juhani Junkala (CC0)\nMusic 'Act of War': Alexandr Zhelanov (CC BY 3.0)\nMusic 'Iron Wasteland': Alexandr Zhelanov (CC BY 4.0)\n\nFull list with links: CREDITS.md\n\nTap anywhere to close",
       "font": "",
       "textAlignment": "left",
       "verticalTextAlignment": "top",
@@ -21711,6 +22096,9 @@
      },
      {
       "objectName": "GemMark"
+     },
+     {
+      "objectName": "HazardMark"
      },
      {
       "objectName": "GemPopup"
@@ -22078,6 +22466,13 @@
      "include": {
       "includeConfig": 0
      },
+     "target": "HazardSystem"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
      "target": "ComboSystem"
     },
     {
@@ -22405,6 +22800,16 @@
            "parameters": [
             "",
             "\"boosted\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataGetRequest"
+           },
+           "parameters": [
+            "",
+            "\"hazards\""
            ]
           },
           {
@@ -22838,6 +23243,35 @@
             "Save.boosted",
             "=",
             "ToNumber(PlaygamaBridge::StorageData(\"boosted\"))"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::HasStorageData"
+           },
+           "parameters": [
+            "",
+            "\"hazards\""
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Save.hazards",
+            "=",
+            "ToNumber(PlaygamaBridge::StorageData(\"hazards\"))"
            ]
           }
          ],
@@ -23734,6 +24168,36 @@
             "value": "BuiltinCommonInstructions::CompareNumbers"
            },
            "parameters": [
+            "Variable(HazardTaught)",
+            "!=",
+            "GlobalVariable(Save.hazards)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "SaveDirty",
+            "=",
+            "1"
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
             "Variable(M1)",
             "!=",
             "GlobalVariable(Save.m1)"
@@ -24353,6 +24817,17 @@
             "value": "SetNumberVariable"
            },
            "parameters": [
+            "Save.hazards",
+            "=",
+            "Variable(HazardTaught)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
             "Save.m1",
             "=",
             "Variable(M1)"
@@ -24609,6 +25084,17 @@
             "",
             "\"boosted\"",
             "ToString(Variable(BoostTaught))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "PlaygamaBridge::AppendStorageDataSetRequest"
+           },
+           "parameters": [
+            "",
+            "\"hazards\"",
+            "ToString(Variable(HazardTaught))"
            ]
           },
           {
@@ -28888,7 +29374,7 @@
          "parameters": [
           "InfoLines",
           "=",
-          "\"HOW TO PLAY\nYour tower drives right by itself. Touch and hold to fire, drag to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: tap one when it is charged.\""
+          "\"HOW TO PLAY\nYour tower drives right by itself. Touch and hold to fire, drag to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nWatch for hazard blocks: SKULL blocks pull the gas closer, TAR blocks slow your tower.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: tap one when it is charged.\""
          ]
         }
        ],
@@ -28918,7 +29404,7 @@
          "parameters": [
           "InfoLines",
           "=",
-          "\"HOW TO PLAY\nYour tower drives right by itself. Click and hold to fire, move the mouse to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged.\""
+          "\"HOW TO PLAY\nYour tower drives right by itself. Click and hold to fire, move the mouse to aim.\nBlast a gap 7 blocks high through each building and stay ahead of the red gas.\nBroken blocks give XP and BOOST fuel. Hold BOOST to smash forward and gain ground on the gas: save fuel for a tight spot or spend it.\nWatch for hazard blocks: SKULL blocks pull the gas closer, TAR blocks slow your tower.\nEach level-up offers 3 choices: new powers or upgrades.\nCollect gems and spend them in the SHOP after a run.\nPowers are the buttons at the bottom: click one or press 1-3 when it is charged.\""
          ]
         }
        ],
@@ -31255,6 +31741,48 @@
       }
      ],
      "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "TAR (HazardSystem's TarLeft) slows the tower."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TarLeft",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TowerSpeed",
+        "*",
+        "GlobalVariable(Tuning.TarSpeedMult)"
+       ]
+      }
+     ],
+     "events": []
     }
    ]
   },
@@ -33255,7 +33783,7 @@
       "textG": 0,
       "textR": 0
      },
-     "comment": "REGION MANAGER - owns: Region, RegionCloudSpeed, RegionGemChance, RegionBannerTime.\nThe run passes through the regions in the global variable Regions (Start = distance in m). Each sets the gas speed, the chance a formation hides gems and the sky tint, and is announced by a banner."
+     "comment": "REGION MANAGER - owns: Region, RegionCloudSpeed, RegionGemChance, RegionHazardChance, RegionHazardMax, RegionBannerTime.\nThe run passes through the regions in the global variable Regions (Start = distance in m). Each sets the gas speed, the chance a formation hides gems and the sky tint, and is announced by a banner."
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -33404,6 +33932,28 @@
         "RegionGemChance",
         "=",
         "GlobalVariable(Regions[Variable(Region)].GemChance)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "RegionHazardChance",
+        "=",
+        "GlobalVariable(Regions[Variable(Region)].HazardChance)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "RegionHazardMax",
+        "=",
+        "GlobalVariable(Regions[Variable(Region)].HazardMax)"
        ]
       },
       {
@@ -78351,6 +78901,758 @@
           },
           {
            "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringVariable"
+             },
+             "parameters": [
+              "Ch",
+              "=",
+              "\"Q\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Create"
+             },
+             "parameters": [
+              "",
+              "Cell",
+              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
+              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
+              "\"\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"GasCan\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "MaxHP",
+              "=",
+              "GlobalVariable(Materials.GasCan.HP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "HP",
+              "=",
+              "GlobalVariable(Materials.GasCan.HP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Batch",
+              "=",
+              "Variable(FormationCount)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "FormIdx",
+              "=",
+              "Variable(FormationIndex)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetZOrder"
+             },
+             "parameters": [
+              "Cell",
+              "=",
+              "10"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "CellsSpawned",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "0"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "TiledSpriteObject::SetImageFromResource"
+               },
+               "parameters": [
+                "Cell",
+                "tile_gascan.png",
+                ""
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "1"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceX",
+                "=",
+                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceY",
+                "=",
+                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringVariable"
+             },
+             "parameters": [
+              "Ch",
+              "=",
+              "\"q\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Create"
+             },
+             "parameters": [
+              "",
+              "Cell",
+              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
+              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
+              "\"\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"GasCan\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "MaxHP",
+              "=",
+              "GlobalVariable(Tuning.PartialHP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "HP",
+              "=",
+              "GlobalVariable(Tuning.PartialHP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Batch",
+              "=",
+              "Variable(FormationCount)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "FormIdx",
+              "=",
+              "Variable(FormationIndex)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetZOrder"
+             },
+             "parameters": [
+              "Cell",
+              "=",
+              "10"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "CellsSpawned",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "0"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "TiledSpriteObject::SetImageFromResource"
+               },
+               "parameters": [
+                "Cell",
+                "tile_gascan.png",
+                ""
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "1"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceX",
+                "=",
+                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceY",
+                "=",
+                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringVariable"
+             },
+             "parameters": [
+              "Ch",
+              "=",
+              "\"K\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Create"
+             },
+             "parameters": [
+              "",
+              "Cell",
+              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
+              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
+              "\"\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"Tar\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "MaxHP",
+              "=",
+              "GlobalVariable(Materials.Tar.HP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "HP",
+              "=",
+              "GlobalVariable(Materials.Tar.HP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Batch",
+              "=",
+              "Variable(FormationCount)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "FormIdx",
+              "=",
+              "Variable(FormationIndex)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetZOrder"
+             },
+             "parameters": [
+              "Cell",
+              "=",
+              "10"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "CellsSpawned",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "0"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "TiledSpriteObject::SetImageFromResource"
+               },
+               "parameters": [
+                "Cell",
+                "tile_tar.png",
+                ""
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "1"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceX",
+                "=",
+                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceY",
+                "=",
+                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringVariable"
+             },
+             "parameters": [
+              "Ch",
+              "=",
+              "\"k\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Create"
+             },
+             "parameters": [
+              "",
+              "Cell",
+              "Variable(SpawnX) + Variable(Col) * GlobalVariable(Tuning.CellSize)",
+              "GlobalVariable(Tuning.GroundY) - (Variable(ShapeRows) - Variable(Row)) * GlobalVariable(Tuning.CellSize)",
+              "\"\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetStringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"Tar\""
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "MaxHP",
+              "=",
+              "GlobalVariable(Tuning.PartialHP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "HP",
+              "=",
+              "GlobalVariable(Tuning.PartialHP)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Batch",
+              "=",
+              "Variable(FormationCount)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "FormIdx",
+              "=",
+              "Variable(FormationIndex)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetZOrder"
+             },
+             "parameters": [
+              "Cell",
+              "=",
+              "10"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "CellsSpawned",
+              "+",
+              "1"
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "0"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "TiledSpriteObject::SetImageFromResource"
+               },
+               "parameters": [
+                "Cell",
+                "tile_tar.png",
+                ""
+               ]
+              }
+             ],
+             "events": []
+            },
+            {
+             "type": "BuiltinCommonInstructions::Standard",
+             "conditions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "NumberVariable"
+               },
+               "parameters": [
+                "FormationArt",
+                "=",
+                "1"
+               ]
+              }
+             ],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceX",
+                "=",
+                "Variable(Col) * GlobalVariable(Tuning.CellSize)"
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberObjectVariable"
+               },
+               "parameters": [
+                "Cell",
+                "SliceY",
+                "=",
+                "Variable(Row) * GlobalVariable(Tuning.CellSize)"
+               ]
+              }
+             ],
+             "events": []
+            }
+           ]
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
            "conditions": [],
            "actions": [
             {
@@ -78847,6 +80149,773 @@
          ]
         },
         {
+         "type": "BuiltinCommonInstructions::Group",
+         "name": "Turn a few plain cells into hazard blocks",
+         "source": "",
+         "folded": false,
+         "colorR": 74,
+         "colorG": 112,
+         "colorB": 150,
+         "creationTime": 0,
+         "events": [
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "NumberVariable"
+             },
+             "parameters": [
+              "FormationArt",
+              "=",
+              "0"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "Variable(FormationCount)",
+              ">=",
+              "GlobalVariable(Tuning.EasyStart)"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "BuiltinCommonInstructions::CompareNumbers"
+             },
+             "parameters": [
+              "RandomFloat(1)",
+              "<",
+              "Variable(RegionHazardChance)"
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "HazardsToPlace",
+              "=",
+              "RandomInRange(1, Variable(RegionHazardMax))"
+             ]
+            }
+           ],
+           "events": [
+            {
+             "type": "BuiltinCommonInstructions::Repeat",
+             "repeatExpression": "Variable(HazardsToPlace)",
+             "conditions": [],
+             "actions": [
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetNumberVariable"
+               },
+               "parameters": [
+                "HazPlaced",
+                "=",
+                "0"
+               ]
+              },
+              {
+               "type": {
+                "inverted": false,
+                "value": "SetStringVariable"
+               },
+               "parameters": [
+                "HazKind",
+                "=",
+                "\"GasCan\""
+               ]
+              }
+             ],
+             "events": [
+              {
+               "type": "BuiltinCommonInstructions::Standard",
+               "conditions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "BuiltinCommonInstructions::CompareNumbers"
+                 },
+                 "parameters": [
+                  "RandomFloat(1)",
+                  "<",
+                  "GlobalVariable(Tuning.TarShare)"
+                 ]
+                }
+               ],
+               "actions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetStringVariable"
+                 },
+                 "parameters": [
+                  "HazKind",
+                  "=",
+                  "\"Tar\""
+                 ]
+                }
+               ],
+               "events": []
+              },
+              {
+               "type": "BuiltinCommonInstructions::Standard",
+               "conditions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "BuiltinCommonInstructions::CompareNumbers"
+                 },
+                 "parameters": [
+                  "RandomFloat(1)",
+                  "<",
+                  "GlobalVariable(Tuning.HazardAboveLaneChance)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "NumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Batch",
+                  "=",
+                  "Variable(FormationCount)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "NumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Gem",
+                  "=",
+                  "0"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Explosive\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Fracture\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Reinforced\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Growth\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Core\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"GasCan\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Tar\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "PosY"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "<=",
+                  "GlobalVariable(Tuning.GroundY) - 96"
+                 ]
+                }
+               ],
+               "actions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "PickRandomInstance"
+                 },
+                 "parameters": [
+                  "",
+                  "Cell"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetStringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "VariableString(HazKind)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "MaxHP",
+                  "=",
+                  "GlobalVariable(Materials[VariableString(HazKind)].HP)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "HP",
+                  "=",
+                  "GlobalVariable(Materials[VariableString(HazKind)].HP)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "Create"
+                 },
+                 "parameters": [
+                  "",
+                  "HazardMark",
+                  "Cell.X() + 1",
+                  "Cell.Y() + 1",
+                  "\"\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetZOrder"
+                 },
+                 "parameters": [
+                  "HazardMark",
+                  "=",
+                  "12"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "LinkedObjects::LinkObjects"
+                 },
+                 "parameters": [
+                  "",
+                  "Cell",
+                  "HazardMark"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberVariable"
+                 },
+                 "parameters": [
+                  "HazPlaced",
+                  "=",
+                  "1"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberVariable"
+                 },
+                 "parameters": [
+                  "HazardsPlaced",
+                  "+",
+                  "1"
+                 ]
+                }
+               ],
+               "events": [
+                {
+                 "type": "BuiltinCommonInstructions::Standard",
+                 "conditions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "StringVariable"
+                   },
+                   "parameters": [
+                    "HazKind",
+                    "=",
+                    "\"GasCan\""
+                   ]
+                  }
+                 ],
+                 "actions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "TiledSpriteObject::SetImageFromResource"
+                   },
+                   "parameters": [
+                    "Cell",
+                    "tile_gascan.png",
+                    ""
+                   ]
+                  },
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+                   },
+                   "parameters": [
+                    "HazardMark",
+                    "Animation",
+                    "=",
+                    "0"
+                   ]
+                  }
+                 ],
+                 "events": []
+                },
+                {
+                 "type": "BuiltinCommonInstructions::Standard",
+                 "conditions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "StringVariable"
+                   },
+                   "parameters": [
+                    "HazKind",
+                    "=",
+                    "\"Tar\""
+                   ]
+                  }
+                 ],
+                 "actions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "TiledSpriteObject::SetImageFromResource"
+                   },
+                   "parameters": [
+                    "Cell",
+                    "tile_tar.png",
+                    ""
+                   ]
+                  },
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+                   },
+                   "parameters": [
+                    "HazardMark",
+                    "Animation",
+                    "=",
+                    "1"
+                   ]
+                  }
+                 ],
+                 "events": []
+                }
+               ]
+              },
+              {
+               "type": "BuiltinCommonInstructions::Standard",
+               "conditions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "NumberVariable"
+                 },
+                 "parameters": [
+                  "HazPlaced",
+                  "=",
+                  "0"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "NumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Batch",
+                  "=",
+                  "Variable(FormationCount)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "NumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Gem",
+                  "=",
+                  "0"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Explosive\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Fracture\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Reinforced\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Growth\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Core\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"GasCan\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": true,
+                  "value": "StringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "\"Tar\""
+                 ]
+                }
+               ],
+               "actions": [
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "PickRandomInstance"
+                 },
+                 "parameters": [
+                  "",
+                  "Cell"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetStringObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "Material",
+                  "=",
+                  "VariableString(HazKind)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "MaxHP",
+                  "=",
+                  "GlobalVariable(Materials[VariableString(HazKind)].HP)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberObjectVariable"
+                 },
+                 "parameters": [
+                  "Cell",
+                  "HP",
+                  "=",
+                  "GlobalVariable(Materials[VariableString(HazKind)].HP)"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "Create"
+                 },
+                 "parameters": [
+                  "",
+                  "HazardMark",
+                  "Cell.X() + 1",
+                  "Cell.Y() + 1",
+                  "\"\""
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetZOrder"
+                 },
+                 "parameters": [
+                  "HazardMark",
+                  "=",
+                  "12"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "LinkedObjects::LinkObjects"
+                 },
+                 "parameters": [
+                  "",
+                  "Cell",
+                  "HazardMark"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberVariable"
+                 },
+                 "parameters": [
+                  "HazPlaced",
+                  "=",
+                  "1"
+                 ]
+                },
+                {
+                 "type": {
+                  "inverted": false,
+                  "value": "SetNumberVariable"
+                 },
+                 "parameters": [
+                  "HazardsPlaced",
+                  "+",
+                  "1"
+                 ]
+                }
+               ],
+               "events": [
+                {
+                 "type": "BuiltinCommonInstructions::Standard",
+                 "conditions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "StringVariable"
+                   },
+                   "parameters": [
+                    "HazKind",
+                    "=",
+                    "\"GasCan\""
+                   ]
+                  }
+                 ],
+                 "actions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "TiledSpriteObject::SetImageFromResource"
+                   },
+                   "parameters": [
+                    "Cell",
+                    "tile_gascan.png",
+                    ""
+                   ]
+                  },
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+                   },
+                   "parameters": [
+                    "HazardMark",
+                    "Animation",
+                    "=",
+                    "0"
+                   ]
+                  }
+                 ],
+                 "events": []
+                },
+                {
+                 "type": "BuiltinCommonInstructions::Standard",
+                 "conditions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "StringVariable"
+                   },
+                   "parameters": [
+                    "HazKind",
+                    "=",
+                    "\"Tar\""
+                   ]
+                  }
+                 ],
+                 "actions": [
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "TiledSpriteObject::SetImageFromResource"
+                   },
+                   "parameters": [
+                    "Cell",
+                    "tile_tar.png",
+                    ""
+                   ]
+                  },
+                  {
+                   "type": {
+                    "inverted": false,
+                    "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+                   },
+                   "parameters": [
+                    "HazardMark",
+                    "Animation",
+                    "=",
+                    "1"
+                   ]
+                  }
+                 ],
+                 "events": []
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
          "type": "BuiltinCommonInstructions::Standard",
          "conditions": [],
          "actions": [
@@ -79036,6 +81105,35 @@
          },
          "parameters": [
           "GemMark",
+          ""
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "PosX"
+         },
+         "parameters": [
+          "HazardMark",
+          "<",
+          "CameraX(\"\", 0) - (SceneWindowWidth() / 2 / Variable(Zoom)) - 60"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Delete"
+         },
+         "parameters": [
+          "HazardMark",
           ""
          ]
         }
@@ -105028,6 +107126,112 @@
               "Cell",
               "Material",
               "=",
+              "\"GasCan\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "GasCansBroken",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "HazX",
+              "=",
+              "Cell.CenterX()"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "HazY",
+              "=",
+              "Cell.CenterY()"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
+              "\"Tar\""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "TarHits",
+              "+",
+              "1"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "HazX",
+              "=",
+              "Cell.CenterX()"
+             ]
+            },
+            {
+             "type": {
+              "inverted": false,
+              "value": "SetNumberVariable"
+             },
+             "parameters": [
+              "HazY",
+              "=",
+              "Cell.CenterY()"
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "StringObjectVariable"
+             },
+             "parameters": [
+              "Cell",
+              "Material",
+              "=",
               "\"Growth\""
              ]
             }
@@ -105132,6 +107336,36 @@
              },
              "parameters": [
               "Crack",
+              ""
+             ]
+            }
+           ],
+           "events": []
+          },
+          {
+           "type": "BuiltinCommonInstructions::Standard",
+           "conditions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "LinkedObjects::PickObjectsLinkedTo"
+             },
+             "parameters": [
+              "",
+              "HazardMark",
+              "Cell",
+              ""
+             ]
+            }
+           ],
+           "actions": [
+            {
+             "type": {
+              "inverted": false,
+              "value": "Delete"
+             },
+             "parameters": [
+              "HazardMark",
               ""
              ]
             }
@@ -106477,6 +108711,340 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
+   "name": "HazardSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "HAZARD SYSTEM - owns: StormPullTotal, GasCansSeen, TarSeen, TarLeft, TarTinted.\nObstacleGrid counts broken hazard blocks (GasCansBroken, TarHits, at HazX/HazY). A GAS CAN pulls the gas Tuning.HazardPullM m closer (CloudController applies StormPullTotal); TAR slows the tower to Tuning.TarSpeedMult for Tuning.TarTime s (UpgradeManager reads TarLeft) and darkens it. The warning marks blink."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(GasCansBroken)",
+        ">",
+        "Variable(GasCansSeen)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "StormPullTotal",
+        "+",
+        "(Variable(GasCansBroken) - Variable(GasCansSeen)) * GlobalVariable(Tuning.HazardPullM) * GlobalVariable(Tuning.PixelsPerMeter)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Create"
+       },
+       "parameters": [
+        "",
+        "GemPopup",
+        "Variable(HazX) - 40",
+        "Variable(HazY) - 30",
+        "\"\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+       },
+       "parameters": [
+        "GemPopup",
+        "Text",
+        "=",
+        "\"GAS +\" + ToString(GlobalVariable(Tuning.HazardPullM) * (Variable(GasCansBroken) - Variable(GasCansSeen))) + \" m!\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextObject::ChangeColor"
+       },
+       "parameters": [
+        "GemPopup",
+        "\"255;90;90\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetZOrder"
+       },
+       "parameters": [
+        "GemPopup",
+        "=",
+        "60"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "GasCansSeen",
+        "=",
+        "Variable(GasCansBroken)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(TarHits)",
+        ">",
+        "Variable(TarSeen)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TarLeft",
+        "=",
+        "GlobalVariable(Tuning.TarTime)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Create"
+       },
+       "parameters": [
+        "",
+        "GemPopup",
+        "Variable(HazX) - 40",
+        "Variable(HazY) - 30",
+        "\"\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+       },
+       "parameters": [
+        "GemPopup",
+        "Text",
+        "=",
+        "\"TAR! SLOWED\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextObject::ChangeColor"
+       },
+       "parameters": [
+        "GemPopup",
+        "\"255;170;60\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetZOrder"
+       },
+       "parameters": [
+        "GemPopup",
+        "=",
+        "60"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TarSeen",
+        "=",
+        "Variable(TarHits)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TarLeft",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TarLeft",
+        "=",
+        "max(0, Variable(TarLeft) - Variable(Dt))"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "ChangeColor"
+       },
+       "parameters": [
+        "Tower",
+        "\"120;95;70\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TarTinted",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TarLeft",
+        "<=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TarTinted",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TarTinted",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "ChangeColor"
+         },
+         "parameters": [
+          "Tower",
+          "\"255;255;255\""
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "OpacityCapability::OpacityBehavior::SetValue"
+       },
+       "parameters": [
+        "HazardMark",
+        "Opacity",
+        "=",
+        "150 + 105 * sin(TimeFromStart() * 9)"
+       ]
+      }
+     ],
+     "events": []
     }
    ]
   },
@@ -117054,6 +119622,59 @@
       "textG": 0,
       "textR": 0
      },
+     "comment": "A broken GAS CAN (HazardSystem's StormPullTotal) pulls the gas closer, but never nearer than Tuning.HazardMinGapM m: a hazard costs ground, it does not end the run by itself."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(StormPullTotal)",
+        ">",
+        "Variable(StormPullApplied)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "CloudX",
+        "=",
+        "max(Variable(CloudX), min(Variable(CloudX) + Variable(StormPullTotal) - Variable(StormPullApplied), Tower.X() - 22 - GlobalVariable(Tuning.HazardMinGapM) * GlobalVariable(Tuning.PixelsPerMeter)))"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "StormPullApplied",
+        "=",
+        "Variable(StormPullTotal)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
      "comment": "A revive (RunManager's RevivePush) blows the gas back the same way."
     },
     {
@@ -118933,6 +121554,58 @@
         "value": "NumberVariable"
        },
        "parameters": [
+        "SaveLoaded",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "Restored_HazardTaught",
+        "=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "HazardTaught",
+        "=",
+        "GlobalVariable(Save.hazards)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Restored_HazardTaught",
+        "=",
+        "1"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
         "TutorialDone",
         "=",
         "0"
@@ -119695,6 +122368,114 @@
       "textG": 0,
       "textR": 0
      },
+     "comment": "Hazard blocks are explained to every player the first time one comes on screen (HazardTaught, saved)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "HazardTaught",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "<=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "PosX"
+       },
+       "parameters": [
+        "HazardMark",
+        "<",
+        "CameraX(\"\", 0) + (SceneWindowWidth() / 2 / Variable(Zoom)) - 30"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "HazardTaught",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipHazard",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "TipTime",
+        "=",
+        "6"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetStringVariable"
+       },
+       "parameters": [
+        "Tip",
+        "=",
+        "\"WATCH OUT!\nSKULL blocks pull the gas closer\nTAR blocks slow your tower\""
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
      "comment": "The power tip goes as soon as the player uses a power."
     },
     {
@@ -120126,6 +122907,28 @@
         "Heard_SkinBuys",
         "=",
         "Variable(SkinBuys)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_GasCansBroken",
+        "=",
+        "Variable(GasCansBroken)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_TarHits",
+        "=",
+        "Variable(TarHits)"
        ]
       },
       {
@@ -121414,6 +124217,92 @@
           "sfx_levelup.mp3",
           "no",
           "70",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(GasCansBroken)",
+          ">",
+          "Variable(Heard_GasCansBroken)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_GasCansBroken",
+          "=",
+          "Variable(GasCansBroken)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_blower.mp3",
+          "no",
+          "55",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(TarHits)",
+          ">",
+          "Variable(Heard_TarHits)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_TarHits",
+          "=",
+          "Variable(TarHits)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_break.mp3",
+          "no",
+          "30",
           "1"
          ]
         }

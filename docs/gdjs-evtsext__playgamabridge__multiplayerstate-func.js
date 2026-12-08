@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__MultiplayerState = {};
 gdjs.evtsExt__PlaygamaBridge__MultiplayerState.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__MultiplayerState.userFunc0x1f8f570 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__MultiplayerState.userFunc0x1ffc358 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.multiplayerState !== null
     ? gdjs._playgamaBridgeExtension.multiplayerState
@@ -20,7 +20,7 @@ gdjs.evtsExt__PlaygamaBridge__MultiplayerState.eventsList0 = function(runtimeSce
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__MultiplayerState.userFunc0x1f8f570(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__MultiplayerState.userFunc0x1ffc358(runtimeScene, eventsFunctionContext);
 
 }
 

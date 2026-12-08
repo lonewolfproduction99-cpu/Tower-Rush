@@ -1270,6 +1270,61 @@ async function missionScenario(browser) {
 }
 
 // GARAGE: tower skins bought with gems on the game-over screen, worn by the tower, saved.
+// HAZARD blocks: GAS CAN pulls the gas closer (never closer than HazardMinGapM), TAR slows the tower for TarTime s.
+async function hazardScenario(browser) {
+  const G = JSON.parse(fs.readFileSync(path.join(DOCS, '..', 'data', 'game_data.json'), 'utf8'));
+  // HazardChance / HazardMax: the first match in data.js is Regions[0] (the region these checks play in).
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900,
+    { EasyStart: 1, HazardChance: 1, HazardMax: 3, GemChance: 0 });
+  const st = () => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber();
+    const cells = s.getObjects('Cell').map((c) => ({ m: c.getVariables().get('Material').getAsString(), b: c.getVariables().get('Batch').getAsNumber(),
+      hp: c.getVariables().get('HP').getAsNumber(), gem: c.getVariables().get('Gem').getAsNumber() }));
+    const pops = s.getObjects('GemPopup').map((o) => o.getText());
+    const t = s.getObjects('Tower')[0];
+    return { placed: n('HazardsPlaced'), marks: s.getObjects('HazardMark').length, cells, pops, gap: n('CloudGap'), pull: n('StormPullApplied'),
+      speed: n('TowerSpeed'), tar: n('TarLeft'), tint: t.getColor ? t.getColor() : '', state: g.get('State').getAsString(), tip: g.get('Tip').getAsString(),
+      taught: n('HazardTaught'), formations: n('FormationCount') }; });
+  // Turn a cell into a hazard of this kind (if none of that kind was placed) and break it: damage sources only lower HP.
+  const breakOne = (kind) => page.evaluate((kind) => { const s = window.__scene;
+    let c = s.getObjects('Cell').find((c) => c.getVariables().get('Material').getAsString() === kind);
+    if (!c) { c = s.getObjects('Cell').find((c) => c.getVariables().get('Batch').getAsNumber() > 0); c.getVariables().get('Material').setString(kind); }
+    c.getVariables().get('HP').setNumber(0); }, kind);
+  // A returning player: the first-run tips and the boost tip were seen before.
+  await page.evaluate(() => { const g = window.__scene.getVariables(); g.get('TutorialDone').setNumber(1); g.get('BoostTaught').setNumber(1); g.get('TipTime').setNumber(0); });
+  await wait(2500);
+  const a = await st();
+  const haz = a.cells.filter((c) => c.m === 'GasCan' || c.m === 'Tar');
+  check('H1', 'Hazard blocks are placed in formations after the easy start (none in the first), one blinking mark each, never on a gem',
+    a.placed > 0 && haz.length === a.marks && haz.every((c) => c.b >= 1 && c.gem === 0 && c.hp === G.Materials[c.m].HP),
+    `${a.formations} formations, ${a.placed} hazards placed (${haz.filter((c) => c.m === 'GasCan').length} gas cans, ${haz.filter((c) => c.m === 'Tar').length} tar), marks ${a.marks}, first formation: ${haz.filter((c) => c.b < 1).length}`);
+  // Clear the first (hazard-free) building so the tower drives on and the next one comes into view.
+  await page.evaluate(() => window.__scene.getObjects('Cell').forEach((c) => { if (c.getVariables().get('Batch').getAsNumber() === 0) c.getVariables().get('HP').setNumber(0); }));
+  let h = a; const th = Date.now(); while (h.taught === 0 && Date.now() - th < 9000) { await wait(250); h = await st(); }
+  check('H5', 'The first hazard on screen explains itself once an earlier tip is done (saved, so only once)', h.taught === 1 && /SKULL/.test(h.tip),
+    `taught ${h.taught} after ${((Date.now() - th) / 1000).toFixed(1)} s, tip "${h.tip.replace(/\n/g, ' / ')}"`);
+  await page.screenshot({ path: path.join(OUT, 'hazards_1.png') });
+  await page.evaluate(() => { const s = window.__scene; s.getVariables().get('CloudX').setNumber(s.getObjects('Tower')[0].getX() - 22 - 900); });
+  await wait(50); const b0 = await st(); await breakOne('GasCan'); await wait(300); const b1 = await st();
+  const pull = G.Tuning.HazardPullM * G.Tuning.PixelsPerMeter;
+  check('H2', `Breaking a GAS CAN pulls the gas ${G.Tuning.HazardPullM} m closer (popup), its mark goes with it`,
+    b1.pull === pull && b0.gap - b1.gap > pull - 30 && b1.pops.some((t) => /GAS \+10 m/.test(t)),
+    `gap ${(b0.gap / 10).toFixed(1)} m -> ${(b1.gap / 10).toFixed(1)} m, pulled ${b1.pull} px, popups ${JSON.stringify(b1.pops)}`);
+  await page.screenshot({ path: path.join(OUT, 'hazards_2_gas.png') });
+  await page.evaluate(() => { const s = window.__scene, g = s.getVariables(); g.get('CloudX').setNumber(s.getObjects('Tower')[0].getX() - 22 - 50); });
+  await wait(50); await breakOne('GasCan'); await wait(250); const c1 = await st();
+  check('H3', `A GAS CAN never pulls the gas closer than ${G.Tuning.HazardMinGapM} m (it costs ground, it does not end the run)`,
+    c1.pull === 2 * pull && c1.gap > 10 && c1.state === 'Run', `gap from 5 m -> ${(c1.gap / 10).toFixed(1)} m, state ${c1.state}`);
+  await page.evaluate(() => { const s = window.__scene, g = s.getVariables(); g.get('CloudX').setNumber(s.getObjects('Tower')[0].getX() - 22 - 900); });
+  const d0 = await st(); await breakOne('Tar'); await wait(300); const d1 = await st();
+  await page.screenshot({ path: path.join(OUT, 'hazards_3_tar.png') });
+  await wait(G.Tuning.TarTime * 1000 + 300); const d2 = await st();
+  check('H4', `Breaking TAR slows the tower to x${G.Tuning.TarSpeedMult} for ${G.Tuning.TarTime} s (darkened), then it drives at full speed again`,
+    Math.abs(d1.speed - d0.speed * G.Tuning.TarSpeedMult) < 0.5 && d1.tar > 0 && d1.pops.some((t) => /TAR/.test(t)) && d2.tar === 0 && Math.abs(d2.speed - d0.speed) < 0.5,
+    `speed ${d0.speed.toFixed(0)} -> ${d1.speed.toFixed(1)} (tar ${d1.tar.toFixed(1)} s) -> ${d2.speed.toFixed(0)}`);
+  check('H6', 'No script errors (hazards)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 async function garageScenario(browser) {
   const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { SaveProgress: 1 });
   const v = () => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber(), o = (k) => s.getObjects(k)[0];
@@ -1438,6 +1493,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'juice') await juiceScenario(browser);
     else if (SCENARIO === 'missions') await missionScenario(browser);
     else if (SCENARIO === 'garage') await garageScenario(browser);
+    else if (SCENARIO === 'hazards') await hazardScenario(browser);
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else if (SCENARIO === 'info') await infoScenario(browser);

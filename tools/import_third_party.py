@@ -108,6 +108,25 @@ def markers():
     save(icon("lorc_trophy", 36, (255, 200, 60)), "mission_trophy.png")
 
 
+def hazards():
+    """Hazard blocks: the owner's 12 x 12 tiles (art/tiles, read only) recoloured by brightness (metal -> the gas's
+    crimson for the GAS CAN, rubber -> black tar), and a blinking warning mark from game-icons drawn over the block."""
+    def recolour(tile, lo, hi):
+        im = Image.open(os.path.join(ROOT, "art", "tiles", tile)).convert("RGBA")
+        px = im.load()
+        lums = [sum(px[x, y][:3]) / 3 for x in range(12) for y in range(12)]
+        a, b = min(lums), max(lums) or 1
+        for y in range(12):
+            for x in range(12):
+                t = (sum(px[x, y][:3]) / 3 - a) / max(1, b - a)
+                px[x, y] = tuple(int(lo[i] + (hi[i] - lo[i]) * t) for i in range(3)) + (255,)
+        return im
+    save(recolour("tile_metal.png", (70, 8, 16), (205, 45, 55)), "tile_gascan.png")
+    save(recolour("tile_rubber.png", (14, 10, 6), (78, 56, 28)), "tile_tar.png")
+    save(icon("lorc_skull-crossed-bones", 10, (255, 236, 150)), "hazard_gas.png")
+    save(icon("lorc_drop", 10, (255, 160, 40)), "hazard_tar.png")
+
+
 def skins():
     """Tower skins: the owner's tower frames (art/tower/tower_<n>.png, read only) with the brown body re-surfaced by a
     16 x 16 texture of a third-party pack (data Skins[].Texture = [pack, file, x, y]); the outline is a dark shade of
@@ -239,6 +258,7 @@ def credits():
 def main():
     buttons()
     markers()
+    hazards()
     skins()
     explosions()
     rocket()

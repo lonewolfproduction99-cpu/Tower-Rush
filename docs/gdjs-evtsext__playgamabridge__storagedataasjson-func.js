@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__StorageDataAsJSON = {};
 gdjs.evtsExt__PlaygamaBridge__StorageDataAsJSON.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__StorageDataAsJSON.userFunc0x1ea6d78 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__StorageDataAsJSON.userFunc0x1efc838 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 const key = eventsFunctionContext.getArgument("Key");
 let value = gdjs._playgamaBridgeExtension.storageData[key];
@@ -25,7 +25,7 @@ gdjs.evtsExt__PlaygamaBridge__StorageDataAsJSON.eventsList0 = function(runtimeSc
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__StorageDataAsJSON.userFunc0x1ea6d78(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__StorageDataAsJSON.userFunc0x1efc838(runtimeScene, eventsFunctionContext);
 
 }
 

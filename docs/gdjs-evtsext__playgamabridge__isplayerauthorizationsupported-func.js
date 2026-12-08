@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsPlayerAuthorizationSupported = {};
 gdjs.evtsExt__PlaygamaBridge__IsPlayerAuthorizationSupported.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsPlayerAuthorizationSupported.userFunc0x2665678 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsPlayerAuthorizationSupported.userFunc0x26bb138 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.player.isAuthorizationSupported;
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsPlayerAuthorizationSupported.eventsList0 = funct
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsPlayerAuthorizationSupported.userFunc0x2665678(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsPlayerAuthorizationSupported.userFunc0x26bb138(runtimeScene, eventsFunctionContext);
 
 }
 

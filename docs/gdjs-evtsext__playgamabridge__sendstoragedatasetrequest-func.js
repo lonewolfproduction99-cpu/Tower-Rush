@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__SendStorageDataSetRequest = {};
 gdjs.evtsExt__PlaygamaBridge__SendStorageDataSetRequest.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__SendStorageDataSetRequest.userFunc0x21b1680 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__SendStorageDataSetRequest.userFunc0x2207140 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 gdjs._playgamaBridgeExtension.isLastActionCompletedSuccessfully = false
 
@@ -40,7 +40,7 @@ gdjs.evtsExt__PlaygamaBridge__SendStorageDataSetRequest.eventsList0 = function(r
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__SendStorageDataSetRequest.userFunc0x21b1680(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__SendStorageDataSetRequest.userFunc0x2207140(runtimeScene, eventsFunctionContext);
 
 }
 

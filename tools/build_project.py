@@ -597,6 +597,8 @@ def run_manager():
             ev([isv("Paused", "=", "1")], [setv("Dt", "=", "0")]),
             comment("The INFO panel (InfoSystem) pauses the run too."),
             ev([isv("InfoOpen", ">", "0")], [setv("Dt", "=", "0")]),
+            comment("A short hit-stop on big blasts (ComboSystem's HitStop)."),
+            ev([isv("HitStop", ">", "0")], [setv("Dt", "=", "0")]),
             comment("Nothing moves while booting or while the platform pauses the game (an ad, a hidden tab)."),
             ev([iss("State", q("Boot"))], [setv("Dt", "=", "0")]),
             ev([iss("State", q("Down"))], [setv("Dt", "=", "0")]),
@@ -1801,6 +1803,11 @@ def gem_system():
         ]),
         ev([C("PosX", "Gem", "<", "%s - %s - 60" % (CAM_X, HALF_W))], [setv("GemsLost", "+", "1"), A("Delete", "Gem")]),
         comment("Gems spent in the shop (ShopSystem counts GemsSpent)."),
+        comment("Bonus gems from SMASH combos (ComboSystem) and missions (MissionSystem) join the run's gems."),
+        ev([cmp(V("ComboGems"), ">", V("ComboGemsApplied"))],
+           [setv("RunGems", "+", "Variable(ComboGems) - Variable(ComboGemsApplied)"), setv("ComboGemsApplied", "=", V("ComboGems"))]),
+        ev([cmp(V("MissionGems"), ">", V("MissionGemsApplied"))],
+           [setv("RunGems", "+", "Variable(MissionGems) - Variable(MissionGemsApplied)"), setv("MissionGemsApplied", "=", V("MissionGems"))]),
         ev([cmp(V("GemsSpent"), ">", V("GemsSpentApplied"))],
            [setv("TotalGems", "-", "Variable(GemsSpent) - Variable(GemsSpentApplied)"), setv("GemsSpentApplied", "=", V("GemsSpent"))]),
         group("x2 gems for a rewarded ad (game-over screen, once per run)", [
@@ -1912,11 +1919,11 @@ def camera_and_hud():
         ev([], [setv("Zoom", "=", "1")]),
         ev([cmp("SceneWindowWidth()", ">", "SceneWindowHeight() * %s" % tune("LandscapeAspect"))], [setv("Zoom", "=", tune("LandscapeZoom"))]),
         ev([], [
-            A("SetCameraCenterX", "=", "Tower.X() + %s" % tune("CameraLead"), q(""), "0"),
+            A("SetCameraCenterX", "=", "Tower.X() + %s + Variable(ShakeX)" % tune("CameraLead"), q(""), "0"),
             comment("Any screen shape: the UI layer stays centred on the 540 x 960 design (480 = its middle), with the top "
                     "bar pinned to the top and the power buttons to the bottom. The world and the sky keep the ground at the "
                     "bottom of the screen (WORLD_CY: 480 at zoom 1)."),
-            A("SetCameraCenterY", "=", WORLD_CY, q(""), "0"),
+            A("SetCameraCenterY", "=", WORLD_CY + " + Variable(ShakeY)", q(""), "0"),
             A("SetCameraCenterX", "=", "270", q("Sky"), "0"), A("SetCameraCenterY", "=", WORLD_CY, q("Sky"), "0"),
             A("SetCameraCenterX", "=", "270", q("UI"), "0"), A("SetCameraCenterY", "=", "480", q("UI"), "0"),
             A("ZoomCamera", "Variable(Zoom)", q(""), "0"), A("ZoomCamera", "Variable(Zoom)", q("Sky"), "0"),
@@ -1995,7 +2002,8 @@ def camera_and_hud():
 # Sound effects (art/third_party_audio/game/sfx_<name>.mp3) and the volume each plays at.
 SFX_VOLUME = {"shoot": 22, "break": 30, "boom": 60, "rocket": 45, "mortar": 55, "laser": 55, "ram": 55, "drill": 55,
               "saw": 55, "overdrive": 55, "blower": 55, "shock": 70, "magnet": 60, "slow": 60, "drone": 35, "gem": 45,
-              "levelup": 70, "pick": 55, "region": 60, "gameover": 70}
+              "levelup": 70, "pick": 55, "region": 60, "gameover": 70,
+              "combo": 40, "mission": 60, "newbest": 70}
 POWER_SFX = {"Ram": "ram", "Laser": "laser", "Overdrive": "overdrive", "Blower": "blower", "Shock": "shock",
              "Saw": "saw", "Drill": "drill", "Magnet": "magnet", "Slow": "slow"}  # Salvo/Mortar: per shot; Drone: loop
 HAS_AUDIO = os.path.exists(os.path.join(ROOT, "art", "third_party_audio", "game", "sfx_shoot.mp3"))
@@ -2020,7 +2028,7 @@ def heard(counter, name, throttle=None):
 
 
 AUDIO_COUNTERS = ["ShotsFired", "CellsDestroyed", "RocketsFired", "ShellsFired", "Blasts", "MortarBlasts", "Explosions",
-                  "GemsCollected", "LevelUps", "Region", "BoostsUsed"] + ["Used_" + k for k in POWER_SFX]
+                  "GemsCollected", "LevelUps", "Region", "BoostsUsed", "ComboTiers", "NewBestHits"] + ["Used_" + k for k in POWER_SFX]
 
 
 def audio_system():
@@ -2062,6 +2070,9 @@ def audio_system():
             heard("LevelUps", "levelup"),
             heard("Region", "region"),
             heard("BoostsUsed", "overdrive"),
+            heard("NewBestHits", "newbest"),
+            [ev([cmp(V("ComboTiers"), ">", V("Heard_ComboTiers"))], [setv("Heard_ComboTiers", "=", V("ComboTiers")),
+                A("PlaySound", "sfx_combo.mp3", "no", str(40), "1 + 0.08 * min(Variable(ComboTier), 12)")])],
         ] + [heard("Used_" + k, n) for k, n in POWER_SFX.items() if k in POWER_KEYS], []) + [
             comment("A level-up card was chosen: the pause ends."),
             ev([isv("WasPaused", "=", "1"), isv("Paused", "=", "0"), iss("State", q("Run"))], [sfx("pick")]),
@@ -2355,10 +2366,102 @@ def boost_system():
         ]),
     ]
 
+
+def combo_system():
+    step, win = tune("ComboStep"), tune("ComboWindow")
+    shake = "%s * %s" % (V("ShakeAmp"), tune("ShakeScale"))
+    return [
+        comment("COMBO SYSTEM - owns: Combo, ComboTime, ComboTier, ComboTiers, ComboBest, ComboGems, ComboLast, ComboSeen, "
+                "ComboPulse, ComboPopTime, ShakeAmp, ShakeX, ShakeY, HitStop, HitStopGap, BlastSeen and the ComboText and "
+                "ComboPop objects.\n"
+                "Pieces broken within Tuning.ComboWindow seconds of each other build a SMASH combo. Every Tuning.ComboStep "
+                "pieces is a new tier (AudioSystem plays a rising blip on ComboTiers). When the combo ends, a combo of at "
+                "least Tuning.ComboMin pays one gem per Tuning.ComboGemEvery pieces (ComboGems -> GemSystem). It also drives "
+                "the screen shake (CameraAndHUD adds ShakeX/ShakeY; Tuning.ShakeScale 0 turns it off) and a short hit-stop "
+                "on blasts (HitStop: RunManager sets Dt to 0)."),
+        ev([C("SceneJustBegins")], [setv("ComboSeen", "=", V("CellsDestroyed")), setv("BlastSeen", "=", "Variable(Explosions) + Variable(Blasts) + Variable(MortarBlasts)"),
+                                    A("Hide", "ComboText"), A("Hide", "ComboPop")]),
+        group("Combo count", [
+            ev([cmp(V("CellsDestroyed"), ">", V("ComboSeen")), iss("State", q("Run"))],
+               [setv("Combo", "+", "Variable(CellsDestroyed) - Variable(ComboSeen)"), setv("ComboTime", "=", win)]),
+            ev([], [setv("ComboSeen", "=", V("CellsDestroyed")), setv("ComboTime", "-", DT)]),
+            ev([cmp("floor(Variable(Combo) / %s)" % step, ">", V("ComboTier"))],
+               [setv("ComboTier", "=", "floor(Variable(Combo) / %s)" % step), setv("ComboTiers", "+", "1"), setv("ComboPulse", "=", "1"),
+                setv("ShakeAmp", "=", "max(Variable(ShakeAmp), min(%s, 1 + Variable(ComboTier) * 0.5))" % tune("ShakeMax"))]),
+            comment("The combo ends: pay it out."),
+            ev([isv("ComboTime", "<=", "0"), isv("Combo", ">", "0")], [setv("ComboBest", "=", "max(Variable(ComboBest), Variable(Combo))"),
+                                                                     setv("ComboLast", "=", "0")], [
+                ev([cmp(V("Combo"), ">=", tune("ComboMin"))], [
+                    setv("ComboLast", "=", "floor(Variable(Combo) / %s)" % tune("ComboGemEvery")),
+                    setv("ComboGems", "+", V("ComboLast")),
+                    set_text("ComboPop", '"SMASH x" + ToString(Variable(Combo)) + "!  +" + ToString(Variable(ComboLast)) + " GEMS"'),
+                    setv("ComboPopTime", "=", "1.6"), A("Show", "ComboPop")]),
+                ev([], [setv("Combo", "=", "0"), setv("ComboTier", "=", "0")]),
+            ]),
+            ev([C("StringVariable", "State", "!=", q("Run"))], [setv("Combo", "=", "0"), setv("ComboTier", "=", "0"), setv("ComboTime", "=", "0")]),
+        ]),
+        group("Combo display", [
+            ev([cmp(V("Combo"), ">=", step)], [A("Show", "ComboText"),
+                set_text("ComboText", '"COMBO " + ToString(Variable(Combo))'),
+                A("TextObject::Scale", "ComboText", "=", "1 + 0.35 * Variable(ComboPulse)"),
+                set_xy("ComboText", "524 - ComboText.Width()", "166 + Variable(UiTop)")]),
+            ev([cmp(V("Combo"), "<", step)], [A("Hide", "ComboText")]),
+            ev([], [setv("ComboPulse", "=", "max(0, Variable(ComboPulse) - TimeDelta() * 5)"), setv("ComboPopTime", "-", "TimeDelta()")]),
+            ev([isv("ComboPopTime", ">", "0")], [set_xy("ComboPop", "524 - ComboPop.Width()", "206 + Variable(UiTop) - (1.6 - Variable(ComboPopTime)) * 12"),
+                                                set_opacity("ComboPop", "min(255, Variable(ComboPopTime) * 400)")]),
+            ev([isv("ComboPopTime", "<=", "0")], [A("Hide", "ComboPop")]),
+        ]),
+        group("Screen shake and hit-stop", [
+            ev([cmp("Variable(Explosions) + Variable(Blasts) + Variable(MortarBlasts)", ">", V("BlastSeen"))],
+               [setv("BlastSeen", "=", "Variable(Explosions) + Variable(Blasts) + Variable(MortarBlasts)"),
+                setv("ShakeAmp", "=", tune("ShakeMax"))], [
+                ev([isv("HitStopGap", "<=", "0")], [setv("HitStop", "=", tune("HitStopTime")), setv("HitStopGap", "=", "0.5")]),
+            ]),
+            ev([isv("BoostOn", "=", "1")], [setv("ShakeAmp", "=", "max(Variable(ShakeAmp), 1.5)")]),
+            ev([C("StringVariable", "State", "!=", q("Run"))], [setv("ShakeAmp", "=", "0"), setv("HitStop", "=", "0")]),
+            ev([], [setv("ShakeAmp", "=", "max(0, Variable(ShakeAmp) - %s * TimeDelta())" % tune("ShakeDecay")),
+                    setv("HitStop", "-", "TimeDelta()"), setv("HitStopGap", "-", "TimeDelta()"),
+                    setv("ShakeX", "=", "RandomFloatInRange(-1, 1) * %s" % shake),
+                    setv("ShakeY", "=", "RandomFloatInRange(-1, 1) * %s" % shake)]),
+        ]),
+    ]
+
+
+def marker_system():
+    ppm = tune("PixelsPerMeter")
+    at = lambda m: "Variable(StartX) + (%s) * %s" % (m, ppm)
+    return [
+        comment("MARKER SYSTEM - owns: PassedBest, NewBestHits, MarkerBannerTime and the BestFlag, BestFlagText, MarkerText and "
+                "MarkerBanner objects.\nA flag stands on the ground at the player's best distance (BestDistance from the "
+                "save, RunManager raises it only at game over), with a NEW BEST! banner and fanfare when the tower passes it. "
+                "Signs on the ground every 100 m show how far the run has gone."),
+        ev([C("SceneJustBegins")], [setv("PassedBest", "=", "0"), A("Hide", "MarkerBanner")]),
+        ev([isv("BestDistance", ">", "0")], [A("Show", "BestFlag"), A("Show", "BestFlagText"),
+            set_xy("BestFlag", at("Variable(BestDistance)") + " - 10", "%s - 46" % GROUND),
+            set_xy("BestFlagText", at("Variable(BestDistance)") + " - BestFlagText.Width() / 2", "%s - 72" % GROUND),
+            set_text("BestFlagText", '"BEST " + ToString(Variable(BestDistance)) + " m"')]),
+        ev([isv("BestDistance", "<=", "0")], [A("Hide", "BestFlag"), A("Hide", "BestFlagText")]),
+        ev([iss("State", q("Run")), isv("BestDistance", ">", "0"), isv("PassedBest", "=", "0"), cmp(V("Distance"), ">", V("BestDistance"))],
+           [setv("PassedBest", "=", "1"), setv("NewBestHits", "+", "1"), setv("MarkerBannerTime", "=", "2.2"),
+            A("Show", "MarkerBanner"), set_text("MarkerBanner", q("NEW BEST!"))]),
+        ev([], [setv("MarkerBannerTime", "-", "TimeDelta()")]),
+        ev([isv("MarkerBannerTime", ">", "0")], [
+            A("TextObject::Scale", "MarkerBanner", "=", "1 + 0.25 * abs(sin(TimeFromStart() * 8))"),
+            set_xy("MarkerBanner", "270 - MarkerBanner.Width() / 2", "300 + Variable(UiTop)")]),
+        ev([isv("MarkerBannerTime", "<=", "0")], [A("Hide", "MarkerBanner")]),
+        comment("Two signs: the last 100 m passed and the next one."),
+        foreach("MarkerText", [], [], [
+            ev([], [setv("MarkerM", "=", "(floor(Variable(Distance) / 100) + MarkerText.Variable(Row)) * 100")]),
+            ev([isv("MarkerM", ">", "0")], [A("Show", "MarkerText"), set_text("MarkerText", 'ToString(Variable(MarkerM)) + " m"'),
+                set_xy("MarkerText", at("Variable(MarkerM)") + " - MarkerText.Width() / 2", "%s + 8" % GROUND)]),
+            ev([isv("MarkerM", "<=", "0")], [A("Hide", "MarkerText")]),
+        ]),
+    ]
+
 SYSTEMS = [
     ("PlatformBridge", platform_bridge), ("ShopSystem", shop_system), ("InfoSystem", info_system), ("UpgradeManager", upgrade_manager), ("RunManager", run_manager), ("RegionManager", region_manager),
     ("LevelSystem", level_system), ("ObstacleGenerator", obstacle_generator), ("BoostSystem", boost_system), ("TurretController", turret_controller),
-    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()),
+    ("PowerUps", power_ups), ("ProjectileSystem", projectile_system), ("ObstacleGrid", lambda: obstacle_grid() + magnet_rip()), ("ComboSystem", combo_system), ("MarkerSystem", marker_system),
     ("TowerController", tower_controller), ("GemSystem", gem_system), ("CloudController", cloud_controller),
     ("CameraAndHUD", camera_and_hud), ("TutorialSystem", tutorial_system), ("AudioSystem", audio_system),
 ]
@@ -2366,6 +2469,9 @@ SYSTEMS = [
 SCENE_VARS = {
     "Zoom": 1,  # never 0: HALF_W / HALF_H divide by it
     "FuelMax": 100,
+    **{k: 0 for k in ("Combo", "ComboTime", "ComboTier", "ComboTiers", "ComboBest", "ComboGems", "ComboLast", "ComboSeen", "ComboPulse",
+                      "ComboPopTime", "ShakeAmp", "ShakeX", "ShakeY", "HitStop", "HitStopGap", "BlastSeen", "ComboGemsApplied",
+                      "MissionGems", "MissionGemsApplied", "PassedBest", "NewBestHits", "MarkerBannerTime", "MarkerM")},
     **{k: 0 for k in ("Fuel", "FuelSeen", "BoostHeld", "BoostTouch", "BoostMouse", "BoostOn", "BoostWas", "BoostsUsed",
                       "BoostSeconds", "BoostIdx", "BoostId", "TipBoost", "BoostTaught")},
     **{"Lv_" + k: 0 for k in DATA["Upgrades"]}, **{"PowerLv_" + k: 0 for k in DATA["PowerUps"]},
@@ -2623,6 +2729,12 @@ def build_objects():
                {"Type": 1, "Value": 1, "VX": 0, "VY": 0, "Magnet": 0, "Speed": 0}, origin=(6, 6)),
         sprite("GemMark", [(n, ["gem_mark_%s.png" % n.lower()]) for n, _ in GEM_TYPES]),
         dict(text("GemPopup", 24, "120;230;255", "+1"), variables=[var("Life", 0)]),
+        text("ComboText", 30, "255;210;80", "COMBO 10"),
+        sprite("BestFlag", [("Idle", ["best_flag.png"])]),
+        text("BestFlagText", 16, "255;210;80", "BEST"),
+        dict(text("MarkerText", 16, "230;230;220", "100 m"), variables=[var("Row", 0)]),
+        text("MarkerBanner", 40, "255;210;80", "NEW BEST!"),
+        text("ComboPop", 20, "120;230;255", "SMASH!"),
         sprite("Debris", [("Chip%d" % i, [f]) for i, f in enumerate(anim("debris"))], {"VX": 0, "VY": 0, "Life": 0},
                origin=centre(anim("debris")[0])),
         sprite("Spark", [("Hit", anim("spark"))], {"Life": 0}, frame_time=SPARK_LIFE / len(anim("spark")),
@@ -2710,6 +2822,10 @@ def build_instances():
         dict(inst("Cloud", tx - 22 - T["CloudStartGap"], -20, 40), customSize=CLOUD_SCALE != 1,
              width=img_size(anim("cloud")[0])[0] * CLOUD_SCALE, height=img_size(anim("cloud")[0])[1] * CLOUD_SCALE),
         inst("Crosshair", tx + 220, g - 86, 50),
+        inst("BestFlag", -500, g - 46, 18),
+        inst("BestFlagText", -500, g - 72, 18),
+        dict(inst("MarkerText", -500, g + 8, 3), initialVariables=[var("Row", 0)], persistentUuid=uid("marker-0")),
+        dict(inst("MarkerText", -500, g + 8, 3), initialVariables=[var("Row", 1)], persistentUuid=uid("marker-1")),
         *power_instances(),
         # UI (540 x 960)
         inst("WarningEdge", 0, 0, 0, "UI"),
@@ -2719,6 +2835,9 @@ def build_instances():
         inst("GemText", 18, 108, 5, "UI"),
         inst("RegionBanner", 120, 190, 6, "UI"),
         inst("TipText", 100, 250, 7, "UI"),
+        inst("ComboText", 380, 60, 8, "UI"),
+        inst("ComboPop", 380, 104, 8, "UI"),
+        inst("MarkerBanner", 160, 300, 9, "UI"),
         inst("XPBack", XP_X, XP_Y, 5, "UI", w=XP_W, h=XP_H),
         inst("XPFill", XP_FILL[0], XP_FILL[1], 6, "UI", w=1, h=XP_FILL[3]),
         inst("BoostButton", BOOST_BTN[0], BOOST_BTN[1], 20, "UI", w=BOOST_BTN[2], h=BOOST_BTN[3]),

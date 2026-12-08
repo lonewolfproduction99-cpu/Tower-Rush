@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__AchievementPropertiesCount = {};
 gdjs.evtsExt__PlaygamaBridge__AchievementPropertiesCount.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__AchievementPropertiesCount.userFunc0x1f42f48 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__AchievementPropertiesCount.userFunc0x1f98a08 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = gdjs._playgamaBridgeExtension.achievementsList.length > 0
     ? Object.keys(gdjs._playgamaBridgeExtension.achievementsList[0] || {}).length
@@ -21,7 +21,7 @@ gdjs.evtsExt__PlaygamaBridge__AchievementPropertiesCount.eventsList0 = function(
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__AchievementPropertiesCount.userFunc0x1f42f48(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__AchievementPropertiesCount.userFunc0x1f98a08(runtimeScene, eventsFunctionContext);
 
 }
 

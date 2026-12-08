@@ -9,7 +9,7 @@ gdjs.evtsExt__PlaygamaBridge__IsJoinCommunitySupported = {};
 gdjs.evtsExt__PlaygamaBridge__IsJoinCommunitySupported.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__PlaygamaBridge__IsJoinCommunitySupported.userFunc0x22e4790 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PlaygamaBridge__IsJoinCommunitySupported.userFunc0x233a250 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 eventsFunctionContext.returnValue = bridge.social.isJoinCommunitySupported;
 
@@ -19,7 +19,7 @@ gdjs.evtsExt__PlaygamaBridge__IsJoinCommunitySupported.eventsList0 = function(ru
 {
 
 
-gdjs.evtsExt__PlaygamaBridge__IsJoinCommunitySupported.userFunc0x22e4790(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PlaygamaBridge__IsJoinCommunitySupported.userFunc0x233a250(runtimeScene, eventsFunctionContext);
 
 }
 

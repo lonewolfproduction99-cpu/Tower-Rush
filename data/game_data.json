@@ -59,7 +59,15 @@
   "BoostMinStart": 25,
   "BoostBurn": 55,
   "BoostSpeedMult": 2.6,
-  "BoostDps": 14
+  "BoostDps": 14,
+  "ComboWindow": 1.0,
+  "ComboStep": 10,
+  "ComboMin": 20,
+  "ComboGemEvery": 10,
+  "ShakeScale": 1,
+  "ShakeMax": 6,
+  "ShakeDecay": 24,
+  "HitStopTime": 0.05
  },
  "Materials": {
   "Stone": {

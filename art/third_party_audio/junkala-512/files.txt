@@ -18,3 +18,6 @@ levelup <- General Sounds/Fanfares/sfx_sounds_fanfare1.wav
 pick <- General Sounds/Menu Sounds/sfx_menu_select1.wav
 region <- General Sounds/Fanfares/sfx_sounds_fanfare3.wav
 gameover <- General Sounds/Weird Sounds/sfx_sound_shutdown2.wav
+combo <- General Sounds/Simple Bleeps/sfx_sounds_Blip3.wav
+mission <- General Sounds/Coins/sfx_coin_cluster3.wav
+newbest <- General Sounds/Fanfares/sfx_sounds_fanfare2.wav

@@ -70,6 +70,14 @@
  "resources": {
   "resources": [
    {
+    "file": "assets/best_flag.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "best_flag.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/bullet_0.png",
     "kind": "image",
     "metadata": "",
@@ -234,6 +242,14 @@
     "kind": "image",
     "metadata": "",
     "name": "ground_fill.png",
+    "smoothed": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/mission_trophy.png",
+    "kind": "image",
+    "metadata": "",
+    "name": "mission_trophy.png",
     "smoothed": false,
     "userAdded": true
    },
@@ -904,6 +920,16 @@
     "userAdded": true
    },
    {
+    "file": "assets/sfx_combo.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_combo.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/sfx_drill.mp3",
     "kind": "audio",
     "metadata": "",
@@ -974,10 +1000,30 @@
     "userAdded": true
    },
    {
+    "file": "assets/sfx_mission.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_mission.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
     "file": "assets/sfx_mortar.mp3",
     "kind": "audio",
     "metadata": "",
     "name": "sfx_mortar.mp3",
+    "preloadAsMusic": false,
+    "preloadAsSound": true,
+    "preloadInCache": false,
+    "userAdded": true
+   },
+   {
+    "file": "assets/sfx_newbest.mp3",
+    "kind": "audio",
+    "metadata": "",
+    "name": "sfx_newbest.mp3",
     "preloadAsMusic": false,
     "preloadAsSound": true,
     "preloadInCache": false,
@@ -1380,6 +1426,46 @@
      "name": "BoostDps",
      "type": "number",
      "value": 14
+    },
+    {
+     "name": "ComboWindow",
+     "type": "number",
+     "value": 1.0
+    },
+    {
+     "name": "ComboStep",
+     "type": "number",
+     "value": 10
+    },
+    {
+     "name": "ComboMin",
+     "type": "number",
+     "value": 20
+    },
+    {
+     "name": "ComboGemEvery",
+     "type": "number",
+     "value": 10
+    },
+    {
+     "name": "ShakeScale",
+     "type": "number",
+     "value": 1
+    },
+    {
+     "name": "ShakeMax",
+     "type": "number",
+     "value": 6
+    },
+    {
+     "name": "ShakeDecay",
+     "type": "number",
+     "value": 24
+    },
+    {
+     "name": "HitStopTime",
+     "type": "number",
+     "value": 0.05
     }
    ]
   },
@@ -8845,6 +8931,121 @@
      "value": 100
     },
     {
+     "name": "Combo",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboTime",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboTier",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboTiers",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboBest",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboGems",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboLast",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboSeen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboPulse",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboPopTime",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ShakeAmp",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ShakeX",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ShakeY",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HitStop",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "HitStopGap",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "BlastSeen",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "ComboGemsApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MissionGems",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MissionGemsApplied",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "PassedBest",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "NewBestHits",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MarkerBannerTime",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "MarkerM",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Fuel",
      "type": "number",
      "value": 0
@@ -9220,6 +9421,16 @@
      "value": 0
     },
     {
+     "name": "Heard_ComboTiers",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "Heard_NewBestHits",
+     "type": "number",
+     "value": 0
+    },
+    {
      "name": "Heard_Used_Ram",
      "type": "number",
      "value": 0
@@ -9316,6 +9527,16 @@
     },
     {
      "name": "SndGap_BoostsUsed",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_ComboTiers",
+     "type": "number",
+     "value": 0
+    },
+    {
+     "name": "SndGap_NewBestHits",
      "type": "number",
      "value": 0
     },
@@ -10843,6 +11064,82 @@
     },
     {
      "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "",
+     "locked": false,
+     "name": "BestFlag",
+     "persistentUuid": "0e7b4fd4-0ada-5d63-a65a-b3dfca5efdc1",
+     "x": -500,
+     "y": 754,
+     "zOrder": 18,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "",
+     "locked": false,
+     "name": "BestFlagText",
+     "persistentUuid": "6990907c-ad56-517d-adfa-e129cb95f500",
+     "x": -500,
+     "y": 728,
+     "zOrder": 18,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "",
+     "locked": false,
+     "name": "MarkerText",
+     "persistentUuid": "63783d09-c679-5094-bb32-b2049e4ae6c3",
+     "x": -500,
+     "y": 808,
+     "zOrder": 3,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "",
+     "locked": false,
+     "name": "MarkerText",
+     "persistentUuid": "5289d54d-8b43-519d-9496-6799006b6e52",
+     "x": -500,
+     "y": 808,
+     "zOrder": 3,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "angle": 0,
      "customSize": true,
      "height": 60,
      "width": 150,
@@ -11227,6 +11524,54 @@
      "x": 100,
      "y": 250,
      "zOrder": 7,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ComboText",
+     "persistentUuid": "b56154b2-363a-5230-ad5d-eb9a8af7228d",
+     "x": 380,
+     "y": 60,
+     "zOrder": 8,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "ComboPop",
+     "persistentUuid": "3db9a074-8503-5084-bd61-82be50d1e050",
+     "x": 380,
+     "y": 104,
+     "zOrder": 8,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "angle": 0,
+     "customSize": false,
+     "height": 0,
+     "width": 0,
+     "layer": "UI",
+     "locked": false,
+     "name": "MarkerBanner",
+     "persistentUuid": "02f80b70-94fd-5ccc-bba7-ff5e9d0720b0",
+     "x": 160,
+     "y": 300,
+     "zOrder": 9,
      "numberProperties": [],
      "stringProperties": [],
      "initialVariables": []
@@ -15355,6 +15700,209 @@
     },
     {
      "assetStoreId": "",
+     "name": "ComboText",
+     "persistentUuid": "15f2a3fc-5945-553a-b002-6af1a3f15f3c",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "COMBO 10",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 30,
+      "lineHeight": 0,
+      "color": "255;210;80"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "BestFlag",
+     "persistentUuid": "d71eb6dc-46e1-5e86-a014-8917e8bcb1d5",
+     "type": "Sprite",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "adaptCollisionMaskAutomatically": false,
+     "updateIfNotVisible": false,
+     "animations": [
+      {
+       "name": "Idle",
+       "useMultipleDirections": false,
+       "directions": [
+        {
+         "looping": false,
+         "timeBetweenFrames": 1,
+         "sprites": [
+          {
+           "hasCustomCollisionMask": false,
+           "image": "best_flag.png",
+           "points": [],
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true,
+            "name": "centre",
+            "x": 0,
+            "y": 0
+           },
+           "customCollisionMask": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "assetStoreId": "",
+     "name": "BestFlagText",
+     "persistentUuid": "e5321fa5-5ac8-5165-97e1-0af6a942355d",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "BEST",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 16,
+      "lineHeight": 0,
+      "color": "255;210;80"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "MarkerText",
+     "persistentUuid": "6c47a3e0-16d8-5b0d-acf3-267ec4c56f2b",
+     "type": "TextObject::Text",
+     "variables": [
+      {
+       "name": "Row",
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "100 m",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 16,
+      "lineHeight": 0,
+      "color": "230;230;220"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "MarkerBanner",
+     "persistentUuid": "894388f7-f251-5309-8104-ac5d35db18bc",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "NEW BEST!",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 40,
+      "lineHeight": 0,
+      "color": "255;210;80"
+     }
+    },
+    {
+     "assetStoreId": "",
+     "name": "ComboPop",
+     "persistentUuid": "eb4bbd99-4364-5514-81c1-3946df6c22bb",
+     "type": "TextObject::Text",
+     "variables": [],
+     "effects": [],
+     "behaviors": [],
+     "content": {
+      "bold": true,
+      "isOutlineEnabled": true,
+      "isShadowEnabled": false,
+      "italic": false,
+      "outlineColor": "20;16;24",
+      "outlineThickness": 3,
+      "shadowAngle": 90,
+      "shadowBlurRadius": 0,
+      "shadowColor": "0;0;0",
+      "shadowDistance": 3,
+      "shadowOpacity": 160,
+      "smoothed": true,
+      "underlined": false,
+      "text": "SMASH!",
+      "font": "",
+      "textAlignment": "left",
+      "verticalTextAlignment": "top",
+      "characterSize": 20,
+      "lineHeight": 0,
+      "color": "120;230;255"
+     }
+    },
+    {
+     "assetStoreId": "",
      "name": "Debris",
      "persistentUuid": "78a038a1-af40-5576-9ba4-9ebe21742834",
      "type": "Sprite",
@@ -17150,6 +17698,24 @@
       "objectName": "GemPopup"
      },
      {
+      "objectName": "ComboText"
+     },
+     {
+      "objectName": "BestFlag"
+     },
+     {
+      "objectName": "BestFlagText"
+     },
+     {
+      "objectName": "MarkerText"
+     },
+     {
+      "objectName": "MarkerBanner"
+     },
+     {
+      "objectName": "ComboPop"
+     },
+     {
       "objectName": "Debris"
      },
      {
@@ -17428,6 +17994,20 @@
       "includeConfig": 0
      },
      "target": "ObstacleGrid"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
+     "target": "ComboSystem"
+    },
+    {
+     "type": "BuiltinCommonInstructions::Link",
+     "include": {
+      "includeConfig": 0
+     },
+     "target": "MarkerSystem"
     },
     {
      "type": "BuiltinCommonInstructions::Link",
@@ -25670,6 +26250,48 @@
          },
          "parameters": [
           "InfoOpen",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Dt",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "A short hit-stop on big blasts (ComboSystem's HitStop)."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "HitStop",
           ">",
           "0"
          ]
@@ -100371,6 +100993,1378 @@
   {
    "associatedLayout": "Game",
    "lastChangeTimeStamp": 0,
+   "name": "ComboSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "COMBO SYSTEM - owns: Combo, ComboTime, ComboTier, ComboTiers, ComboBest, ComboGems, ComboLast, ComboSeen, ComboPulse, ComboPopTime, ShakeAmp, ShakeX, ShakeY, HitStop, HitStopGap, BlastSeen and the ComboText and ComboPop objects.\nPieces broken within Tuning.ComboWindow seconds of each other build a SMASH combo. Every Tuning.ComboStep pieces is a new tier (AudioSystem plays a rising blip on ComboTiers). When the combo ends, a combo of at least Tuning.ComboMin pays one gem per Tuning.ComboGemEvery pieces (ComboGems -> GemSystem). It also drives the screen shake (CameraAndHUD adds ShakeX/ShakeY; Tuning.ShakeScale 0 turns it off) and a short hit-stop on blasts (HitStop: RunManager sets Dt to 0)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SceneJustBegins"
+       },
+       "parameters": [
+        ""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "ComboSeen",
+        "=",
+        "Variable(CellsDestroyed)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "BlastSeen",
+        "=",
+        "Variable(Explosions) + Variable(Blasts) + Variable(MortarBlasts)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "ComboText"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "ComboPop"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Combo count",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(CellsDestroyed)",
+          ">",
+          "Variable(ComboSeen)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "=",
+          "\"Run\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Combo",
+          "+",
+          "Variable(CellsDestroyed) - Variable(ComboSeen)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboTime",
+          "=",
+          "GlobalVariable(Tuning.ComboWindow)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboSeen",
+          "=",
+          "Variable(CellsDestroyed)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboTime",
+          "-",
+          "Variable(Dt)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "floor(Variable(Combo) / GlobalVariable(Tuning.ComboStep))",
+          ">",
+          "Variable(ComboTier)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboTier",
+          "=",
+          "floor(Variable(Combo) / GlobalVariable(Tuning.ComboStep))"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboTiers",
+          "+",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboPulse",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShakeAmp",
+          "=",
+          "max(Variable(ShakeAmp), min(GlobalVariable(Tuning.ShakeMax), 1 + Variable(ComboTier) * 0.5))"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Comment",
+       "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+       },
+       "comment": "The combo ends: pay it out."
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ComboTime",
+          "<=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "Combo",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboBest",
+          "=",
+          "max(Variable(ComboBest), Variable(Combo))"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboLast",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "BuiltinCommonInstructions::CompareNumbers"
+           },
+           "parameters": [
+            "Variable(Combo)",
+            ">=",
+            "GlobalVariable(Tuning.ComboMin)"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "ComboLast",
+            "=",
+            "floor(Variable(Combo) / GlobalVariable(Tuning.ComboGemEvery))"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "ComboGems",
+            "+",
+            "Variable(ComboLast)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+           },
+           "parameters": [
+            "ComboPop",
+            "Text",
+            "=",
+            "\"SMASH x\" + ToString(Variable(Combo)) + \"!  +\" + ToString(Variable(ComboLast)) + \" GEMS\""
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "ComboPopTime",
+            "=",
+            "1.6"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "Show"
+           },
+           "parameters": [
+            "ComboPop",
+            ""
+           ]
+          }
+         ],
+         "events": []
+        },
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "Combo",
+            "=",
+            "0"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "ComboTier",
+            "=",
+            "0"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "!=",
+          "\"Run\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Combo",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboTier",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboTime",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Combo display",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Combo)",
+          ">=",
+          "GlobalVariable(Tuning.ComboStep)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "ComboText",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "ComboText",
+          "Text",
+          "=",
+          "\"COMBO \" + ToString(Variable(Combo))"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextObject::Scale"
+         },
+         "parameters": [
+          "ComboText",
+          "=",
+          "1 + 0.35 * Variable(ComboPulse)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "ComboText",
+          "=",
+          "524 - ComboText.Width()",
+          "=",
+          "60 + Variable(UiTop)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Combo)",
+          "<",
+          "GlobalVariable(Tuning.ComboStep)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "ComboText"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboPulse",
+          "=",
+          "max(0, Variable(ComboPulse) - TimeDelta() * 5)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ComboPopTime",
+          "-",
+          "TimeDelta()"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ComboPopTime",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "ComboPop",
+          "=",
+          "524 - ComboPop.Width()",
+          "=",
+          "104 + Variable(UiTop) - (1.6 - Variable(ComboPopTime)) * 12"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "OpacityCapability::OpacityBehavior::SetValue"
+         },
+         "parameters": [
+          "ComboPop",
+          "Opacity",
+          "=",
+          "min(255, Variable(ComboPopTime) * 400)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "ComboPopTime",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "ComboPop"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    },
+    {
+     "type": "BuiltinCommonInstructions::Group",
+     "name": "Screen shake and hit-stop",
+     "source": "",
+     "folded": false,
+     "colorR": 74,
+     "colorG": 112,
+     "colorB": 150,
+     "creationTime": 0,
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(Explosions) + Variable(Blasts) + Variable(MortarBlasts)",
+          ">",
+          "Variable(BlastSeen)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "BlastSeen",
+          "=",
+          "Variable(Explosions) + Variable(Blasts) + Variable(MortarBlasts)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShakeAmp",
+          "=",
+          "GlobalVariable(Tuning.ShakeMax)"
+         ]
+        }
+       ],
+       "events": [
+        {
+         "type": "BuiltinCommonInstructions::Standard",
+         "conditions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "NumberVariable"
+           },
+           "parameters": [
+            "HitStopGap",
+            "<=",
+            "0"
+           ]
+          }
+         ],
+         "actions": [
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "HitStop",
+            "=",
+            "GlobalVariable(Tuning.HitStopTime)"
+           ]
+          },
+          {
+           "type": {
+            "inverted": false,
+            "value": "SetNumberVariable"
+           },
+           "parameters": [
+            "HitStopGap",
+            "=",
+            "0.5"
+           ]
+          }
+         ],
+         "events": []
+        }
+       ]
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "BoostOn",
+          "=",
+          "1"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShakeAmp",
+          "=",
+          "max(Variable(ShakeAmp), 1.5)"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "StringVariable"
+         },
+         "parameters": [
+          "State",
+          "!=",
+          "\"Run\""
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShakeAmp",
+          "=",
+          "0"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "HitStop",
+          "=",
+          "0"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShakeAmp",
+          "=",
+          "max(0, Variable(ShakeAmp) - GlobalVariable(Tuning.ShakeDecay) * TimeDelta())"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "HitStop",
+          "-",
+          "TimeDelta()"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "HitStopGap",
+          "-",
+          "TimeDelta()"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShakeX",
+          "=",
+          "RandomFloatInRange(-1, 1) * Variable(ShakeAmp) * GlobalVariable(Tuning.ShakeScale)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "ShakeY",
+          "=",
+          "RandomFloatInRange(-1, 1) * Variable(ShakeAmp) * GlobalVariable(Tuning.ShakeScale)"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
+   "name": "MarkerSystem",
+   "events": [
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "MARKER SYSTEM - owns: PassedBest, NewBestHits, MarkerBannerTime and the BestFlag, BestFlagText, MarkerText and MarkerBanner objects.\nA flag stands on the ground at the player's best distance (BestDistance from the save, RunManager raises it only at game over), with a NEW BEST! banner and fanfare when the tower passes it. Signs on the ground every 100 m show how far the run has gone."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SceneJustBegins"
+       },
+       "parameters": [
+        ""
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "PassedBest",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "MarkerBanner"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "BestDistance",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "BestFlag",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "BestFlagText",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "BestFlag",
+        "=",
+        "Variable(StartX) + (Variable(BestDistance)) * GlobalVariable(Tuning.PixelsPerMeter) - 10",
+        "=",
+        "GlobalVariable(Tuning.GroundY) - 46"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "BestFlagText",
+        "=",
+        "Variable(StartX) + (Variable(BestDistance)) * GlobalVariable(Tuning.PixelsPerMeter) - BestFlagText.Width() / 2",
+        "=",
+        "GlobalVariable(Tuning.GroundY) - 72"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+       },
+       "parameters": [
+        "BestFlagText",
+        "Text",
+        "=",
+        "\"BEST \" + ToString(Variable(BestDistance)) + \" m\""
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "BestDistance",
+        "<=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "BestFlag"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "BestFlagText"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "StringVariable"
+       },
+       "parameters": [
+        "State",
+        "=",
+        "\"Run\""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "BestDistance",
+        ">",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "PassedBest",
+        "=",
+        "0"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(Distance)",
+        ">",
+        "Variable(BestDistance)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "PassedBest",
+        "=",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "NewBestHits",
+        "+",
+        "1"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "MarkerBannerTime",
+        "=",
+        "2.2"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "Show"
+       },
+       "parameters": [
+        "MarkerBanner",
+        ""
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+       },
+       "parameters": [
+        "MarkerBanner",
+        "Text",
+        "=",
+        "\"NEW BEST!\""
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "MarkerBannerTime",
+        "-",
+        "TimeDelta()"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "MarkerBannerTime",
+        ">",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "TextObject::Scale"
+       },
+       "parameters": [
+        "MarkerBanner",
+        "=",
+        "1 + 0.25 * abs(sin(TimeFromStart() * 8))"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetXY"
+       },
+       "parameters": [
+        "MarkerBanner",
+        "=",
+        "270 - MarkerBanner.Width() / 2",
+        "=",
+        "300 + Variable(UiTop)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "NumberVariable"
+       },
+       "parameters": [
+        "MarkerBannerTime",
+        "<=",
+        "0"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "Hide"
+       },
+       "parameters": [
+        "MarkerBanner"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "Two signs: the last 100 m passed and the next one."
+    },
+    {
+     "type": "BuiltinCommonInstructions::ForEach",
+     "object": "MarkerText",
+     "conditions": [],
+     "actions": [],
+     "events": [
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "MarkerM",
+          "=",
+          "(floor(Variable(Distance) / 100) + MarkerText.Variable(Row)) * 100"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MarkerM",
+          ">",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Show"
+         },
+         "parameters": [
+          "MarkerText",
+          ""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+         },
+         "parameters": [
+          "MarkerText",
+          "Text",
+          "=",
+          "ToString(Variable(MarkerM)) + \" m\""
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetXY"
+         },
+         "parameters": [
+          "MarkerText",
+          "=",
+          "Variable(StartX) + (Variable(MarkerM)) * GlobalVariable(Tuning.PixelsPerMeter) - MarkerText.Width() / 2",
+          "=",
+          "GlobalVariable(Tuning.GroundY) + 8"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "NumberVariable"
+         },
+         "parameters": [
+          "MarkerM",
+          "<=",
+          "0"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "Hide"
+         },
+         "parameters": [
+          "MarkerText"
+         ]
+        }
+       ],
+       "events": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "associatedLayout": "Game",
+   "lastChangeTimeStamp": 0,
    "name": "TowerController",
    "events": [
     {
@@ -101270,6 +103264,100 @@
       "textR": 0
      },
      "comment": "Gems spent in the shop (ShopSystem counts GemsSpent)."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Comment",
+     "color": {
+      "b": 109,
+      "g": 230,
+      "r": 255,
+      "textB": 0,
+      "textG": 0,
+      "textR": 0
+     },
+     "comment": "Bonus gems from SMASH combos (ComboSystem) and missions (MissionSystem) join the run's gems."
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(ComboGems)",
+        ">",
+        "Variable(ComboGemsApplied)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "RunGems",
+        "+",
+        "Variable(ComboGems) - Variable(ComboGemsApplied)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "ComboGemsApplied",
+        "=",
+        "Variable(ComboGems)"
+       ]
+      }
+     ],
+     "events": []
+    },
+    {
+     "type": "BuiltinCommonInstructions::Standard",
+     "conditions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "BuiltinCommonInstructions::CompareNumbers"
+       },
+       "parameters": [
+        "Variable(MissionGems)",
+        ">",
+        "Variable(MissionGemsApplied)"
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "RunGems",
+        "+",
+        "Variable(MissionGems) - Variable(MissionGemsApplied)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "MissionGemsApplied",
+        "=",
+        "Variable(MissionGems)"
+       ]
+      }
+     ],
+     "events": []
     },
     {
      "type": "BuiltinCommonInstructions::Standard",
@@ -102429,7 +104517,7 @@
        "parameters": [
         "",
         "=",
-        "Tower.X() + GlobalVariable(Tuning.CameraLead)",
+        "Tower.X() + GlobalVariable(Tuning.CameraLead) + Variable(ShakeX)",
         "\"\"",
         "0"
        ]
@@ -102454,7 +104542,7 @@
        "parameters": [
         "",
         "=",
-        "(480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom)))",
+        "(480 + SceneWindowHeight() / 2 - (SceneWindowHeight() / 2 / Variable(Zoom))) + Variable(ShakeY)",
         "\"\"",
         "0"
        ]
@@ -105157,6 +107245,28 @@
         "value": "SetNumberVariable"
        },
        "parameters": [
+        "Heard_ComboTiers",
+        "=",
+        "Variable(ComboTiers)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
+        "Heard_NewBestHits",
+        "=",
+        "Variable(NewBestHits)"
+       ]
+      },
+      {
+       "type": {
+        "inverted": false,
+        "value": "SetNumberVariable"
+       },
+       "parameters": [
         "Heard_Used_Ram",
         "=",
         "Variable(Used_Ram)"
@@ -106309,6 +108419,92 @@
           "no",
           "55",
           "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(NewBestHits)",
+          ">",
+          "Variable(Heard_NewBestHits)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_NewBestHits",
+          "=",
+          "Variable(NewBestHits)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_newbest.mp3",
+          "no",
+          "70",
+          "1"
+         ]
+        }
+       ],
+       "events": []
+      },
+      {
+       "type": "BuiltinCommonInstructions::Standard",
+       "conditions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "BuiltinCommonInstructions::CompareNumbers"
+         },
+         "parameters": [
+          "Variable(ComboTiers)",
+          ">",
+          "Variable(Heard_ComboTiers)"
+         ]
+        }
+       ],
+       "actions": [
+        {
+         "type": {
+          "inverted": false,
+          "value": "SetNumberVariable"
+         },
+         "parameters": [
+          "Heard_ComboTiers",
+          "=",
+          "Variable(ComboTiers)"
+         ]
+        },
+        {
+         "type": {
+          "inverted": false,
+          "value": "PlaySound"
+         },
+         "parameters": [
+          "",
+          "sfx_combo.mp3",
+          "no",
+          "40",
+          "1 + 0.08 * min(Variable(ComboTier), 12)"
          ]
         }
        ],

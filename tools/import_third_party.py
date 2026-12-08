@@ -102,6 +102,12 @@ def buttons():
         save(b, "power_button_%s.png" % key)
 
 
+def markers():
+    """The best-distance flag planted on the ground and the trophy on the missions panel."""
+    save(icon("lorc_flying-flag", 48, (255, 200, 60)), "best_flag.png")
+    save(icon("lorc_trophy", 36, (255, 200, 60)), "mission_trophy.png")
+
+
 # ------------------------------------------------------------------ effects
 def explosions():
     big = Image.open(src("ansimuz-explosions", "explosion-2.png")).convert("RGBA")
@@ -199,6 +205,7 @@ def credits():
 
 def main():
     buttons()
+    markers()
     explosions()
     rocket()
     turret()

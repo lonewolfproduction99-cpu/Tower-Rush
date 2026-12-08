@@ -104,7 +104,7 @@ async function tapStart(page) {
   return waitFor(page, (s) => s && s.state === 'Run', 5000, 20);
 }
 async function openGame(browser, opts = {}, testFormation = -1, gap = 0, tuning = {}, storage = null) {
-  tuning = { XPBase: 999999, AdsEnabled: 0, ...tuning }; // level-ups and ads only in the tests about them
+  tuning = { XPBase: 999999, AdsEnabled: 0, ShakeScale: 0, ...tuning }; // level-ups and ads only in the tests about them
   const { noStart, ...ctxOpts } = opts;
   const ctx = await browser.newContext({ viewport: { width: 540, height: 960 }, ...ctxOpts });
   const page = await ctx.newPage();
@@ -1188,6 +1188,53 @@ async function boostScenario(browser) {
   }
 }
 
+// Juice: SMASH combos pay gems, screen shake + hit-stop on blasts, the best-distance flag and the 100 m signs.
+async function juiceScenario(browser) {
+  const { ctx, page, errors } = await openGame(browser, {}, genIndex('gen_z1_rubble'), 900, { ShakeScale: 1 });
+  const v = () => page.evaluate(() => { const s = window.__scene, g = s.getVariables(), n = (k) => g.get(k).getAsNumber();
+    const o = (k) => s.getObjects(k)[0]; const flag = o('BestFlag'), pop = o('ComboPop'), ban = o('MarkerBanner'), ct = o('ComboText');
+    const marks = s.getObjects('MarkerText').filter((m) => m.isVisible()).map((m) => ({ t: m.getText(), x: m.getX() + m.getWidth() / 2 }));
+    return { combo: n('Combo'), best: n('ComboBest'), cgems: n('ComboGems'), run: n('RunGems'), tiers: n('ComboTiers'), shake: n('ShakeAmp'),
+      hit: n('HitStop'), camX: s.getLayer('').getCameraX(), tower: o('Tower').getX(), startX: n('StartX'), ppm: g.get('Tuning') ? 0 : 0,
+      dist: n('Distance'), bestD: n('BestDistance'), flagX: flag.getX() + 10, flagOn: flag.isVisible(), passed: n('PassedBest'), hits: n('NewBestHits'),
+      banner: ban.isVisible() ? ban.getText() : '', pop: pop.isVisible() ? pop.getText() : '', ctOn: ct.isVisible(), ctText: ct.getText(), marks }; });
+  const ppm = await page.evaluate(() => window.__scene.getGame().getVariables().get('Tuning').getChild('PixelsPerMeter').getAsNumber());
+  // Best-distance flag: pretend the record is 3 m.
+  await page.evaluate(() => window.__scene.getVariables().get('BestDistance').setNumber(3)); await wait(150);
+  const f0 = await v();
+  check('J1', 'A flag stands on the ground at the best distance', f0.flagOn && Math.abs(f0.flagX - (f0.startX + 3 * ppm)) < 2,
+    `visible ${f0.flagOn}; flag x ${f0.flagX.toFixed(0)} vs ${(f0.startX + 3 * ppm).toFixed(0)}`);
+  // Real breaking builds a combo.
+  let maxCombo = 0, f1 = null; const end = Date.now() + 9000;
+  await page.mouse.down();
+  while (Date.now() < end) { const cells = await cellsInPath(page); const s = await snapshot(page);
+    if (cells.length) { const p = toScreen(s, cells[0].x, cells[0].y); await page.mouse.move(p.x, p.y); }
+    const x = await v(); maxCombo = Math.max(maxCombo, x.combo); if (x.passed && !f1) f1 = x; await wait(120); }
+  await page.mouse.up();
+  check('J2', 'Breaking pieces in quick succession builds a combo', maxCombo >= 3, `highest combo seen ${maxCombo}`);
+  check('J3', 'Passing the flag shows NEW BEST! (once) and plays the fanfare counter', !!f1 && /NEW BEST/.test(f1.banner) && f1.hits === 1,
+    f1 ? `banner "${f1.banner}", new-best count ${f1.hits}, distance ${f1.dist.toFixed(1)}` : 'never passed the flag');
+  const m = await v();
+  const want = (Math.floor(m.dist / 100) + 1) * 100;
+  check('J4', 'A sign on the ground shows the next 100 m', m.marks.some((k) => k.t === want + ' m' && Math.abs(k.x - (m.startX + want * ppm)) < 2),
+    `distance ${m.dist.toFixed(0)}; signs ${JSON.stringify(m.marks.map((k) => k.t))}`);
+  // A 25-piece combo pays 2 gems when it ends.
+  await wait(1500);
+  const a = await v();
+  await page.evaluate(() => { const g = window.__scene.getVariables(); g.get('CellsDestroyed').add(25); });
+  await wait(200); const b = await v(); await wait(1400); const c = await v();
+  check('J5', 'A 25-piece SMASH combo shows on screen and pays 2 gems when it ends', b.ctOn && /COMBO 25/.test(b.ctText) && c.cgems === a.cgems + 2 && c.run >= a.run + 2 && /SMASH x25/.test(c.pop) && c.tiers >= a.tiers + 1,
+    `on screen "${b.ctText}" ${b.ctOn}; combo gems ${a.cgems} -> ${c.cgems}; run gems ${a.run} -> ${c.run}; popup "${c.pop}"`);
+  // A blast shakes the camera and gives a short hit-stop, then the shake settles.
+  await page.evaluate(() => window.__scene.getVariables().get('Explosions').add(1));
+  await wait(60); const d = await v(); await wait(700); const e = await v();
+  check('J6', 'A blast shakes the screen (then it settles)', d.shake > 3 && e.shake === 0,
+    `shake ${d.shake.toFixed(1)} -> ${e.shake.toFixed(1)}`);
+  await page.screenshot({ path: path.join(OUT, 'juice.png') });
+  check('J7', 'No script errors (juice)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 // Zones: each region draws its own buildings (generated for that zone, plus art of that difficulty).
 // Test-only: regions start every 60 m and every piece is removed as it appears, so the tower drives on.
 async function zoneScenario(browser) {
@@ -1316,6 +1363,7 @@ async function artScenario(browser) {
     else if (SCENARIO === 'revive') await reviveScenario(browser);
     else if (SCENARIO === 'input') await inputScenario(browser);
     else if (SCENARIO === 'boost') await boostScenario(browser);
+    else if (SCENARIO === 'juice') await juiceScenario(browser);
     else if (SCENARIO === 'screens') await screensScenario(browser);
     else if (SCENARIO === 'tutorial') await tutorialScenario(browser);
     else if (SCENARIO === 'info') await infoScenario(browser);

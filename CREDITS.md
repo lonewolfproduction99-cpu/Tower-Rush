@@ -4,7 +4,7 @@ Game art by the owner (tower, tiles, sky, ground). Code-drawn placeholders are m
 
 ## Third-party art (human-made)
 
-- **game-icons.net icons** by Delapouite and Lorc, CC BY 3.0 (https://game-icons.net). Used for the pictures on the 12 power buttons. Attribution required.
+- **game-icons.net icons** by Delapouite and Lorc, CC BY 3.0 (https://game-icons.net). Used for the pictures on the 12 power buttons, the best-distance flag and the missions trophy. Attribution required.
 - **Animated Explosions** by Luis Zuno (ansimuz), CC0 (https://opengameart.org/content/animated-explosions). Used for explosions (rockets, mortar, shockwave) and bullet hit puffs.
 - **Bullet Collection 1** by Master484, CC0 (https://opengameart.org/content/bullet-collection-1-m484). Used for the rocket.
 - **Tileset and assets for a Scorched Earth type game** by mishonis, CC0 (https://opengameart.org/content/tileset-and-assets-for-a-scorched-earth-type-game). Used for the turret barrel (lengthened by repeating its middle columns).

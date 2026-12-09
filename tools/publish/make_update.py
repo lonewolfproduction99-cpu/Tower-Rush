@@ -1,5 +1,5 @@
 """Edit the "what's new" clips from make_update.js's frames (the phone view, 1080 x 1920): captions timed by the
-recorded events, a title, an end card and the game's own music and sound effects mixed back in.
+recorded events (only the key moments, hard cuts, under 30 s), a title, an end card and the game's own music and sound effects mixed back in.
 
     node tools/publish/make_update.js docs <dir> 30
     python3 tools/publish/make_update.py <dir> [out_dir]
@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,39 +50,73 @@ def captions(events):
     return out
 
 
+def segments(events):
+    """The parts of the recording kept (source times), each with its caption: hard cuts keep the clip under 30 s."""
+    at = {e["e"]: e["t"] for e in events}
+    segs = [(0.0, 2.4, None, None, CAP_UI_Y)]
+
+    def add(a, b, lines, colour, ui_y=CAP_UI_Y):
+        segs.append((max(0.0, a), b, lines, colour, ui_y))
+    if "boost" in at:
+        add(at["boost"] - 0.3, at["boost"] + 2.7, ["NEW: BOOST", "SMASH FORWARD"], YELLOW)
+    if "power1_6.4" in at:
+        add(at["power1_6.4"] - 0.2, at["power1_6.4"] + 3.4, ["CHAIN SMASH COMBOS", "FOR BONUS GEMS"], WHITE)
+    if "gascan" in at:
+        add(at["gascan"] - 1.6, at["gascan"] + 1.8, ["SKULL BLOCK", "PULLS THE GAS CLOSER"], RED)
+    if "tar" in at:
+        add(at["tar"] - 1.3, at["tar"] + 1.8, ["TAR BLOCK", "SLOWS YOU DOWN"], ORANGE)
+    if "jam" in at:
+        add(at["jam"] - 1.2, at["jam"] + 2.4, ["LIGHTNING BLOCK", "JAMS YOUR POWERS"], BLUE)
+    if "catchup" in at:
+        add(at["catchup"] - 0.2, at.get("over", at["catchup"] + 1.3) + 0.5, ["NO HIDING FROM THE GAS:", "IT CATCHES UP NOW"], RED)
+    if "garage" in at:
+        add(at["garage"] - 0.2, at["garage"] + 3.6, ["NEW: TOWER SKINS"], GREEN, LOW_UI_Y)
+    return segs
+
+
 def render(src, out, top, height, events, sounds):
     frames = sorted(glob.glob(os.path.join(src, "frames", "f*.jpg")))
     n = len(frames)
-    end_len = 3.4
-    dur = n / FPS + end_len  # the end card holds the last frame
+    end_len = 2.8
+    segs = segments(events)
+    # Output frame -> (source frame, segment); the end card plays on from the last kept moment.
+    plan = []
+    for si, (a, b, *_rest) in enumerate(segs):
+        for i in range(int(round(a * FPS)), int(round(b * FPS))):
+            plan.append((min(i, n - 1), si))
+    end_at = len(plan) / FPS
+    last = plan[-1][0]
+    for i in range(int(round(end_len * FPS))):
+        plan.append((min(last + 1 + i, n - 1), -1))
+    dur = len(plan) / FPS
     OW, OH = 1080, height
     k = 0.82
     big, mid, tiny = ImageFont.truetype(FONT_TITLE, int(150 * k)), ImageFont.truetype(FONT_TITLE, int(64 * k)), ImageFont.truetype(FONT_TAG, 26)
     small = ImageFont.truetype(FONT_TAG, int(50 * k))
     cx = OW // 2
     title_y = TITLE_UI_Y * 2 - top
-    caps = captions(events)
     tmp = os.path.join(src, "edit_%d" % height)
     os.makedirs(tmp, exist_ok=True)
     for f in glob.glob(os.path.join(tmp, "*.png")):
         os.remove(f)
-    total = int(round(dur * FPS))
-    for i in range(total):
+    seg_start = {}
+    for i, (_fi, si) in enumerate(plan):
+        seg_start.setdefault(si, i / FPS)
+    for i, (fi, si) in enumerate(plan):
         t = i / FPS
-        path = frames[min(i, n - 1)]
-        im = Image.open(path).convert("RGB")
+        im = Image.open(frames[fi]).convert("RGB")
         im = im.crop((0, top, OW, top + OH)).convert("RGBA")
-        if t < 2.6:
+        if si == 0:
             im.alpha_composite(overlay(im.size, [("TOWER RUSH", big, FILL, 12, (cx, title_y)),
-                                                 ("NEW UPDATE", mid, WHITE, 7, (cx, title_y + 120))], ramp(t, -1, 2.6, 0.4)))
-        for a, b, lines, colour, ui_y in caps:
+                                                 ("NEW UPDATE", mid, WHITE, 7, (cx, title_y + 120))], ramp(t, -1, segs[0][1], 0.3)))
+        elif si > 0 and segs[si][2]:
+            a, b, lines, colour, ui_y = segs[si]
+            s0 = seg_start[si]
             cap_y = ui_y * 2 - top
-            if a <= t <= b:
-                items = [(s, mid, colour if j == 0 else WHITE, 7, (cx, cap_y + j * 72)) for j, s in enumerate(lines)]
-                im.alpha_composite(overlay(im.size, items, ramp(t, a, b, 0.25)))
-        end_at = n / FPS
+            items = [(s, mid, colour if j == 0 else WHITE, 7, (cx, cap_y + j * 72)) for j, s in enumerate(lines)]
+            im.alpha_composite(overlay(im.size, items, ramp(t, s0, s0 + (b - a), 0.2)))
         if t >= end_at:
-            e = smooth((t - end_at) / 0.6)
+            e = smooth((t - end_at) / 0.5)
             im.alpha_composite(Image.new("RGBA", im.size, (14, 12, 18, int(205 * e))))
             mid_y = OH // 2
             im.alpha_composite(overlay(im.size, [("TOWER RUSH", big, FILL, 12, (cx, mid_y - 110)),
@@ -91,8 +126,31 @@ def render(src, out, top, height, events, sounds):
             for j, line in enumerate(CREDIT):
                 d.text((cx, OH - 40 - 34 * (len(CREDIT) - 1 - j)), line, font=tiny, fill=(220, 220, 220, int(255 * e)), anchor="mm")
         im.convert("RGB").save(os.path.join(tmp, "e%05d.png" % i), compress_level=1)
+    # Sound: the whole recording mixed, then the same pieces cut out (a few ms fade at each cut) and joined.
+    full = os.path.join(tmp, "full.f32")
+    mix_audio(sounds, n / FPS + 1, full)
+    audio = np.fromfile(full, dtype=np.float32).reshape(-1, 2)
+    spf = RATE // FPS
+    pieces, run = [], []
+    for fi, _si in plan:
+        if run and fi != run[-1] + 1:
+            pieces.append(run); run = []
+        run.append(fi)
+    pieces.append(run)
+    out_audio = []
+    fade = int(0.012 * RATE)
+    for r in pieces:
+        seg = audio[r[0] * spf:(r[-1] + 1) * spf].copy()
+        if len(seg) < (r[-1] - r[0] + 1) * spf:
+            seg = np.concatenate([seg, np.zeros(((r[-1] - r[0] + 1) * spf - len(seg), 2), np.float32)])
+        seg[:fade] *= np.linspace(0, 1, fade)[:, None]
+        seg[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        out_audio.append(seg)
+    mix = np.concatenate(out_audio)
+    tail = int(1.4 * RATE)
+    mix[-tail:] *= np.linspace(1, 0, tail)[:, None]
     wav = os.path.join(tmp, "audio.f32")
-    mix_audio(sounds, dur, wav)
+    mix.astype(np.float32).tofile(wav)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "e%05d.png"),
                     "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", wav,
                     "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
